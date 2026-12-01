@@ -1,0 +1,447 @@
+{
+  "number": 1,
+  "recorded_utc": "2026-11-26T06:12:12.280505+00:00",
+  "parent": null,
+  "name": "Sequential singular-mode extraction and deposition with Bragg-scattering FWM",
+  "hypothesis": "The input and accumulating output can stay on their native bands while two mode-selective swaps synthesize one singular triplet; only the selected orthogonal input mode is removed on a visit.",
+  "construction": "Compute W=U S V\u1d40 electronically upstream. An asymmetric BS-FWM cell with shaped v_j pump and fixed reference couples a single accepted auxiliary idler to the selected v_j supermode of the full input. Set pi/2 to extract it. A second cell with shaped u_j pump transfers a programmed fraction into the output rail. Previously deposited orthonormal modes remain intact. Dump residual ancilla. Use N slots, then recover unity scale with output amplifier. Requires two coherent pump beams per mixer (one programmed), data and auxiliary rail; absolute pump effort for strong selective BS-FWM is unmeasured.",
+  "comparison": "Archived serial Hankel has near N/2 dependency depth but retains N of 3N\u22122 idler bins. Here 2N visits exchange chosen singular modes without per-visit regenerated signal in the ideal beam-splitter model; requires intraguide mode selectivity and N programmable spectra/positions on each of two banks.",
+  "falsifier": "Flat phase matching creates a Toeplitz coupling into many idler modes. Measure the loaded N\u00d7N mode-selective transfer at a full pi/2 internal rotation and native brightness; compare the complete two-stage fields at 20 dB maximum gain. Repeating the calculation with singular-vector misalignment and propagating the accumulated output is a first screen.",
+  "units": "25 GHz, 40 ps; 0.4 dB per inter-slot return on data and output. Initial 25% pump efficiency, 12.1% added coherent light efficiency, 60k photons/unit. 1 pJ per pi/2 sum of both optical pumps is hypothetical. Omits mixer insertion, coefficient preparation, shape change loss, phase/noise, loaded saturation and control.",
+  "resident": "17 independent dense X columns reuse the exact physical extraction/insertion mask and reference in its own slot on the next program frame. 99% usable pump after encounter, one .8 dB storage return, 25% refill; a bank that changes or waits 4360 turns pays fresh. Discard terminal residual.",
+  "source": "https://doi.org/10.1103/PhysRevA.91.012323 \u2014 theoretical temporal-mode selective Bragg scattering. Demonstration of the assumed bright arbitrary 128-tooth coupling is open.",
+  "results": [
+    {
+      "width": 4,
+      "groups": 1,
+      "visits": 8,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 4,
+      "pump_span_thz": 0.07500000000000001,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 8,
+      "useful_macs_per_visit": 2.0,
+      "worst_single_rms_at_20db": 9.859595066203255e-16,
+      "pair_rms_at_20db": 1.1348958666691773e-15,
+      "pair_rms_with_unlimited_gain": 1.1348958666691773e-15,
+      "terminal_gain_db_values": [
+        4.873407150652448,
+        3.461928157611963
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.004154746942649814,
+        0.003187451256536001
+      ],
+      "equivalent_pi2_by_stage": [
+        5.85669256494082,
+        6.41280335715179
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 1464.173141235205,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 10.784290673637035,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 1474.9574319088422,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 340.2113502466986,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    },
+    {
+      "width": 8,
+      "groups": 1,
+      "visits": 16,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 8,
+      "pump_span_thz": 0.17500000000000002,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 16,
+      "useful_macs_per_visit": 4.0,
+      "worst_single_rms_at_20db": 1.395417645514757e-15,
+      "pair_rms_at_20db": 1.8126017570447117e-15,
+      "pair_rms_with_unlimited_gain": 1.8126017570447117e-15,
+      "terminal_gain_db_values": [
+        7.058185188091176,
+        6.408189118734238
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.005830574152296777,
+        0.005302041346158488
+      ],
+      "equivalent_pi2_by_stage": [
+        11.243016720360302,
+        11.579757610823247
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 702.6885450225188,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 6.421215980533807,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 709.1097610030527,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 164.5204288831529,
+      "partial_break_even_pi2_pj_if_gain_sufficient": 0.0050929875615824995
+    },
+    {
+      "width": 16,
+      "groups": 1,
+      "visits": 32,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 16,
+      "pump_span_thz": 0.375,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 32,
+      "useful_macs_per_visit": 8.0,
+      "worst_single_rms_at_20db": 3.091200676223136e-15,
+      "pair_rms_at_20db": 3.8683499366706416e-15,
+      "pair_rms_with_unlimited_gain": 3.8683499366706416e-15,
+      "terminal_gain_db_values": [
+        10.714134242989854,
+        11.31867887707324
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.009481242547537794,
+        0.010225691609475673
+      ],
+      "equivalent_pi2_by_stage": [
+        21.95645179977772,
+        21.504831983749067
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 343.0695593715269,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 3.6584762852035633,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 346.72803565673047,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 80.8463395166279,
+      "partial_break_even_pi2_pj_if_gain_sufficient": 0.01848465869840958
+    },
+    {
+      "width": 24,
+      "groups": 1,
+      "visits": 48,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 24,
+      "pump_span_thz": 0.5750000000000001,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 48,
+      "useful_macs_per_visit": 12.0,
+      "worst_single_rms_at_20db": 2.504829743315429e-15,
+      "pair_rms_at_20db": 4.05815357533168e-15,
+      "pair_rms_with_unlimited_gain": 4.05815357533168e-15,
+      "terminal_gain_db_values": [
+        14.142656794088344,
+        14.29537951115221
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.014421531458857034,
+        0.014687502579510918
+      ],
+      "equivalent_pi2_by_stage": [
+        32.59241077534792,
+        32.39384088860161
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 226.33618593991613,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 2.5624121200074663,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 228.89859805992361,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 53.48621485160719,
+      "partial_break_even_pi2_pj_if_gain_sufficient": 0.03286079885594139
+    },
+    {
+      "width": 32,
+      "groups": 1,
+      "visits": 64,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 32,
+      "pump_span_thz": 0.775,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 64,
+      "useful_macs_per_visit": 16.0,
+      "worst_single_rms_at_20db": 2.3732016824225276e-15,
+      "pair_rms_at_20db": 3.4026831909030837e-15,
+      "pair_rms_with_unlimited_gain": 3.4026831909030837e-15,
+      "terminal_gain_db_values": [
+        17.759246009067237,
+        17.835319475771932
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.022115824700057712,
+        0.022313671979847384
+      ],
+      "equivalent_pi2_by_stage": [
+        42.59004319620046,
+        42.48652072260732
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 166.36735623515804,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 1.96532707033508,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 168.33268330549313,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 39.39663039779321,
+      "partial_break_even_pi2_pj_if_gain_sufficient": 0.0482947683457085
+    },
+    {
+      "width": 48,
+      "groups": 1,
+      "visits": 96,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 48,
+      "pump_span_thz": 1.175,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 96,
+      "useful_macs_per_visit": 24.0,
+      "worst_single_rms_at_20db": 0.4035316226515082,
+      "pair_rms_at_20db": 0.6373137112557008,
+      "pair_rms_with_unlimited_gain": 5.838992684218578e-15,
+      "terminal_gain_db_values": [
+        24.48825152292725,
+        24.32112572693352
+      ],
+      "nominal_gain_sufficient": false,
+      "terminal_amp_only_noise_rms_native": [
+        0.028722813232690145,
+        0.028722813232690145
+      ],
+      "equivalent_pi2_by_stage": [
+        63.1777328274595,
+        63.46778410463098
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 109.68356393656163,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 1.327800384265834,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    },
+    {
+      "width": 64,
+      "groups": 1,
+      "visits": 128,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 64,
+      "pump_span_thz": 1.5750000000000002,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 128,
+      "useful_macs_per_visit": 32.0,
+      "worst_single_rms_at_20db": 0.712931146766561,
+      "pair_rms_at_20db": 0.917387753204414,
+      "pair_rms_with_unlimited_gain": 7.926294897956243e-15,
+      "terminal_gain_db_values": [
+        30.840278511800868,
+        30.81883281261726
+      ],
+      "nominal_gain_sufficient": false,
+      "terminal_amp_only_noise_rms_native": [
+        0.028722813232690145,
+        0.028722813232690145
+      ],
+      "equivalent_pi2_by_stage": [
+        84.25894389055036,
+        84.41746480031557
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 82.28412489311557,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 0.9985823241730823,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    },
+    {
+      "width": 96,
+      "groups": 1,
+      "visits": 192,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 96,
+      "pump_span_thz": 2.375,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 192,
+      "useful_macs_per_visit": 48.0,
+      "worst_single_rms_at_20db": 0.9347610682087597,
+      "pair_rms_at_20db": 0.9957036402507551,
+      "pair_rms_with_unlimited_gain": 9.64191181569179e-15,
+      "terminal_gain_db_values": [
+        43.70986317242924,
+        43.62812404333742
+      ],
+      "nominal_gain_sufficient": false,
+      "terminal_amp_only_noise_rms_native": [
+        0.028722813232690145,
+        0.028722813232690145
+      ],
+      "equivalent_pi2_by_stage": [
+        126.03428499988294,
+        126.45002997416422
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 54.70238064231031,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 0.6662422559786033,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    },
+    {
+      "width": 128,
+      "groups": 1,
+      "visits": 256,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 128,
+      "pump_span_thz": 3.1750000000000003,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 256,
+      "useful_macs_per_visit": 64.0,
+      "worst_single_rms_at_20db": 0.9853279463622103,
+      "pair_rms_at_20db": 0.9997783667828224,
+      "pair_rms_with_unlimited_gain": 1.2990409059591683e-14,
+      "terminal_gain_db_values": [
+        56.67018187972776,
+        56.417121107825835
+      ],
+      "nominal_gain_sufficient": false,
+      "terminal_amp_only_noise_rms_native": [
+        0.028722813232690145,
+        0.028722813232690145
+      ],
+      "equivalent_pi2_by_stage": [
+        167.0948989454275,
+        168.7162806981599
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 40.79465306284851,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 0.49970188422632833,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    }
+  ],
+  "sensitivity_mode_orientation_025_rad": [
+    {
+      "width": 8,
+      "groups": 1,
+      "visits": 16,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 8,
+      "pump_span_thz": 0.17500000000000002,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 16,
+      "useful_macs_per_visit": 4.0,
+      "worst_single_rms_at_20db": 0.032459576216768635,
+      "pair_rms_at_20db": 0.04459607544846869,
+      "pair_rms_with_unlimited_gain": 0.04459607544846869,
+      "terminal_gain_db_values": [
+        7.058185188091176,
+        6.408189118734238
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.005830574152296777,
+        0.005302041346158488
+      ],
+      "equivalent_pi2_by_stage": [
+        11.243016720360302,
+        11.579757610823247
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 702.6885450225188,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 6.421215980533807,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 709.1097610030527,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 164.5204288831529,
+      "partial_break_even_pi2_pj_if_gain_sufficient": 0.0050929875615824995
+    },
+    {
+      "width": 24,
+      "groups": 1,
+      "visits": 48,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 24,
+      "pump_span_thz": 0.5750000000000001,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 48,
+      "useful_macs_per_visit": 12.0,
+      "worst_single_rms_at_20db": 0.034978550428433286,
+      "pair_rms_at_20db": 0.051096422248445295,
+      "pair_rms_with_unlimited_gain": 0.051096422248445295,
+      "terminal_gain_db_values": [
+        14.142656794088344,
+        14.29537951115221
+      ],
+      "nominal_gain_sufficient": true,
+      "terminal_amp_only_noise_rms_native": [
+        0.014421531458857034,
+        0.014687502579510918
+      ],
+      "equivalent_pi2_by_stage": [
+        32.59241077534792,
+        32.39384088860161
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 226.33618593991613,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 2.5624121200074663,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": 228.89859805992361,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": 53.48621485160719,
+      "partial_break_even_pi2_pj_if_gain_sufficient": 0.03286079885594139
+    },
+    {
+      "width": 48,
+      "groups": 1,
+      "visits": 96,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 48,
+      "pump_span_thz": 1.175,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 96,
+      "useful_macs_per_visit": 24.0,
+      "worst_single_rms_at_20db": 0.4045390802662129,
+      "pair_rms_at_20db": 0.6380511964760117,
+      "pair_rms_with_unlimited_gain": 0.048498770894838464,
+      "terminal_gain_db_values": [
+        24.48825152292725,
+        24.32112572693352
+      ],
+      "nominal_gain_sufficient": false,
+      "terminal_amp_only_noise_rms_native": [
+        0.028722813232690145,
+        0.028722813232690145
+      ],
+      "equivalent_pi2_by_stage": [
+        63.1777328274595,
+        63.46778410463098
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 109.68356393656163,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 1.327800384265834,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    },
+    {
+      "width": 64,
+      "groups": 1,
+      "visits": 128,
+      "compute_guides_crosscoupled_core": 2,
+      "pump_teeth": 64,
+      "pump_span_thz": 1.5750000000000002,
+      "raw_spurious_passband_unqualified": true,
+      "source_frequencies": "N programmable pump teeth shared by extraction and insertion on homologous data rails; additional fixed reference tone and a selective ancillary idler.",
+      "independent_shaped_pump_slots": 128,
+      "useful_macs_per_visit": 32.0,
+      "worst_single_rms_at_20db": 0.7132267671768364,
+      "pair_rms_at_20db": 0.9175612402861084,
+      "pair_rms_with_unlimited_gain": 0.048990209312686814,
+      "terminal_gain_db_values": [
+        30.840278511800868,
+        30.81883281261726
+      ],
+      "nominal_gain_sufficient": false,
+      "terminal_amp_only_noise_rms_native": [
+        0.028722813232690145,
+        0.028722813232690145
+      ],
+      "equivalent_pi2_by_stage": [
+        84.25894389055036,
+        84.41746480031557
+      ],
+      "pump_fj_mac_per_pj_of_delivered_pi2": 82.28412489311557,
+      "native_amp_wall_fj_mac_at_unity_assuming_sufficient_gain": 0.9985823241730823,
+      "partial_fresh_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_17_column_fj_mac_at_1pj_pi2_if_gain_sufficient": null,
+      "partial_break_even_pi2_pj_if_gain_sufficient": null
+    }
+  ],
+  "conclusion": "Even with exact arithmetic, longest single nested loop exceeds the 20 dB native-restoration budget on the sample dense programs. Use group parallelization and energy/part Pareto checks next."
+}

@@ -1,0 +1,123 @@
+{
+  "id": "sfg-027",
+  "date_utc": "2026-11-26T07:57:59.176930+00:00",
+  "name": "partial-diagonals-and-asymmetric-native-fold",
+  "parent": "sfg-008, sfg-015, sfg-026",
+  "construction": "Start with N cyclic pump offsets per lane and buy p extra negative ordinary offsets. Where both copies can express W_ri, split the matrix coefficient between them with minimum combined pump norm. Optimize the two native fold amplitudes using the counts of remaining exclusively direct and wrapped matrix entries. At p=N\u22121 the wrapped group has zero weight and its DFG visits disappear.",
+  "falsifier": "Can a partial, deliberately biased optical fold yield a lower source cost than either fully folded or ordinary diagonals under a hard tooth ceiling?",
+  "parts": "At N48/K2/L2 the active pump comb moves from 96 to 190 teeth, 24 physical compute visits. The p<47 cases require four sorted bands and 12 physical native DFG passes. The p=47 case has two and six.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "Same17 at N48 fell from 15.48 at p=0 to 13.02 at p=35, then 8.13 fJ/useful MAC at p=47. Pair error was 9.42\u20139.49%. The full ordinary endpoint wins where 190 teeth fit. At a 128-tooth cap the p=12 candidate is a feasible point with 120 active teeth, 4.175 THz center-to-center span and 14.84 fJ/MAC.",
+  "source": [
+    "partial_diagonals.py",
+    "partial-diagonals-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "width": 48,
+      "extension": 0,
+      "method": "balanced_cost",
+      "target_fold_weights": [
+        0.7107804855202101,
+        0.7034138905393144
+      ],
+      "strong_basis": [
+        4.872215401661244e-06,
+        1.3365432642502303e-06
+      ],
+      "active_weight_teeth": 96,
+      "pump_span_slots": 144,
+      "terminal_groups": 4,
+      "terminal_visits": 12,
+      "compute_visits": 24,
+      "pair_noisy": 0.0942186417218551,
+      "fresh_W_shared_terminal_fj": 40.512096332071145,
+      "same17_fj": 15.475101675830997
+    },
+    {
+      "width": 48,
+      "extension": 12,
+      "method": "balanced_cost",
+      "target_fold_weights": [
+        0.7598632704982979,
+        0.6500829255930588
+      ],
+      "strong_basis": [
+        1.6091077738121611e-06,
+        1.0447104649905328e-06
+      ],
+      "active_weight_teeth": 120,
+      "pump_span_slots": 168,
+      "terminal_groups": 4,
+      "terminal_visits": 12,
+      "compute_visits": 24,
+      "pair_noisy": 0.09428769034538359,
+      "fresh_W_shared_terminal_fj": 35.792065361418466,
+      "same17_fj": 14.843448753237686
+    },
+    {
+      "width": 48,
+      "extension": 24,
+      "method": "balanced_cost",
+      "target_fold_weights": [
+        0.8207613548254906,
+        0.5712712126696261
+      ],
+      "strong_basis": [
+        7.030261981589943e-07,
+        9.755398071838871e-07
+      ],
+      "active_weight_teeth": 144,
+      "pump_span_slots": 192,
+      "terminal_groups": 4,
+      "terminal_visits": 12,
+      "compute_visits": 24,
+      "pair_noisy": 0.09457568780262283,
+      "fresh_W_shared_terminal_fj": 31.68367168588554,
+      "same17_fj": 14.12261347652111
+    },
+    {
+      "width": 48,
+      "extension": 35,
+      "method": "balanced_cost",
+      "target_fold_weights": [
+        0.8917419624309108,
+        0.45254422152964024
+      ],
+      "strong_basis": [
+        1.4124870783816722e-06,
+        1.215439877693273e-06
+      ],
+      "active_weight_teeth": 166,
+      "pump_span_slots": 214,
+      "terminal_groups": 4,
+      "terminal_visits": 12,
+      "compute_visits": 24,
+      "pair_noisy": 0.0946538472205052,
+      "fresh_W_shared_terminal_fj": 27.749281789126552,
+      "same17_fj": 13.017582718931491
+    },
+    {
+      "width": 48,
+      "extension": 47,
+      "method": "balanced_cost",
+      "target_fold_weights": [
+        1.0,
+        0.0
+      ],
+      "strong_basis": [
+        1.6449389369514777e-06,
+        1.3853796928715354e-06
+      ],
+      "active_weight_teeth": 190,
+      "pump_span_slots": 238,
+      "terminal_groups": 2,
+      "terminal_visits": 6,
+      "compute_visits": 24,
+      "pair_noisy": 0.09493886623911636,
+      "fresh_W_shared_terminal_fj": 18.6678496336849,
+      "same17_fj": 8.127218408128954
+    }
+  ]
+}

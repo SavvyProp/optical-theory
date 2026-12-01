@@ -1,0 +1,32 @@
+{
+ "status": "rejected",
+ "error": "concurrent.futures.process._RemoteTraceback: \n\"\"\"\nTraceback (most recent call last):\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 261, in _process_worker\n    r = call_item.fn(*call_item.args, **call_item.kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 210, in _process_chunk\n    return [fn(*args) for args in chunk]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 210, in <listcomp>\n    return [fn(*args) for args in chunk]\n            ^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/system.py\", line 116, in work\n    target=native*((t>=0)&(t<1))[:,None]\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/section/finite.py\", line 82, in simulate_finite\n    if native_input_waves.shape!=(c.calls,RAILS,3*f.per_word):\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/section/calibrate.py\", line 80, in backward_program\n    if window.mux_taps:\n       ^^^^^^^^^^^^^^^\nAttributeError: 'Window' object has no attribute 'mux_taps'\n\"\"\"\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/qualify.py\", line 22, in main\n    row=evaluate(System(**cfg['system']),cfg['seed'],cfg['calls'],cfg.get('challenge','dense'),a.workers,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/system.py\", line 167, in evaluate\n    if front:\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 620, in _chain_from_iterable_of_lists\n    for element in iterable:\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 619, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\nAttributeError: 'Window' object has no attribute 'mux_taps'\n",
+ "config": {
+  "system": {
+   "name": "two-output-parity-pulse-aware",
+   "front": 12,
+   "gain": 41,
+   "input_amp_length": 2.1,
+   "output_amp_length": 5.4,
+   "input_feed": 1.35,
+   "output_feed": 1.4,
+   "output_extra_db": 0.65,
+   "mask_db": 0.7,
+   "gate_equalize": true,
+   "rows": 2,
+   "hold": 2.75,
+   "release_start": 1.62,
+   "pump_extend": 1.1,
+   "normalization_db": 0.10636314845784943,
+   "output_excess": 5.56,
+   "input_excess": 1.66,
+   "mid_loss": 0.35,
+   "nodes": 18
+  },
+  "calls": 3,
+  "seed": 149047
+ },
+ "submitted_file": "007-two-output-real-sort.json",
+ "start_utc": "2026-11-29T16:30:42.384564+00:00",
+ "finish_utc": "2026-11-29T16:30:42.834932+00:00"
+}

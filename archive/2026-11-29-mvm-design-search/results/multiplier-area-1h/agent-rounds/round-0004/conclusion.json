@@ -1,0 +1,9 @@
+{
+  "name": "Bragg-scattering singular-mode transfer with reversed walk-off",
+  "family": "Two recirculating native combs coupled through a selected four-wave-mixing idler",
+  "parent": "The archived Bragg row reader and round 3's four-row SFG design. Serial repeated-Hankel FWM and the two- and eight-branch Fourier layouts are the width-64 controls.",
+  "construction": "Two fresh 64-tooth masks and two reference pulses transfer one singular-vector component per lap from the input comb to the native output comb. Each guide reverses its phase mismatch halfway through. Two inline amplifiers restore the circulating fields. The stage earns 4,096 MACs in 128 guide visits.",
+  "falsifier": "Run two independently programmed dense stages on signed real and complex inputs. Compare periodic and isolated 40 ps packets at 25 GHz pitch with the same pumps and gain. Require at most 10% two-stage field RMS and nonnegative projected gain.",
+  "finding": "The isolated-packet design fails. With three independent complex columns, the same propagation solver gave 3.58% RMS with a periodic window and 99.29% with isolated packets. Each half-guide slips by 80 ps. The weakest loaded stage projection was −23.13 dB, and even the best fitted complex scalar left 84.81% RMS. Fresh weights and references alone cost 2,457–2,465 electrical fJ/MAC. The restored layout has a 17.65 mm² area lower bound. Complete area and selector part count remain unverified.",
+  "next_test": "Extend the pump and data guards independently and retime the selected idler. Measure the minimum guard that recovers both quadratures at unity projected gain, charging the extra photons, delay area and issue time."
+}

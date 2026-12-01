@@ -1,0 +1,17 @@
+{
+  "round": 11,
+  "directory": "agent-rounds/round-0011",
+  "started_utc": "2026-11-26T07:44:54+00:00",
+  "finished_utc": "2026-11-26T07:54:20+00:00",
+  "client_exit": 0,
+  "deadline_or_round_timeout": false,
+  "name": "Reset-free electro-optic translation for a 16\u00d716 spatial mesh",
+  "family": "Coherent frequency translation and signed spatial matrix multiplication",
+  "parent": "Round 8 supplied the common-carrier spatial mesh. Round 7 supplied the finite-bandwidth electrode model and inverse drive. On identical signed matrices and three input columns, the optical-pump mesh gave 7.55% cascade RMS at 17,579 fJ/MAC. Archived serial repeated-Hankel FWM gave 114.94% full-field RMS at 700 fJ/MAC, and grouped circular SFG gave 9.31% native-mode RMS at 737 fJ/MAC. The controls have different energy coverage.",
+  "construction": "Sort 16 native teeth at 25 GHz pitch into spatial lanes. To move tooth j to carrier 8, divide its phase ramp among |8\u2212j| electrodes and reset them during the dark guard. Compile each fresh signed W into two real rotation meshes and singular-value attenuators, compensating the measured lane losses and fixed port signs. Reverse the translations, recombine the native comb, and pass the complete complex field through an independent second matrix. Each layer has 30 modulated guides, 128 electrodes, 240 mixing cells, 16 attenuators, two sorters and one amplifier. Each column incurs 256 fresh weight loads and 30 translation-guide visits for 256 useful MACs and 16 outputs. B=3 uses three frames. The 16 source teeth span 0.375 THz and satisfy all four tooth ceilings. No optical pump is required. Emitted modulation sidebands earn no MAC credit.",
+  "falsifier": "Every column must stay below 10% full-field RMS and within \u00b11 dB projected gain after each layer, with recovery capped at 20 dB. A single electrode that wrapped its ramp during the packet failed all ten complex-input trials at each batch size. Its median cascade RMS was 85.9% at B=1 and 85.0% at B=3. Even with segmented ramps, a weak singular-direction column reached 197% error while pooled RMS was only 6.35%.",
+  "finding": "In conditional simulation, segmented ramps passed all ten complex-input matrix pairs at both B=1 and B=3. Median cascade RMS was 4.89% and 4.92%, respectively. Projected gain ranged from \u22120.12 to +0.09 dB with 9.30\u201311.25 dB recovery. Real-input trials passed 10/10 and 8/10. Median fresh energy was 4,566 fJ/useful MAC, about 98% from RF drive and terminations. On eight further matrix pairs with opposite 0.20 ps bank offsets, carrier-phase calibration reduced B=3 median cascade RMS from 34.6% to 5.00%. A further 0.05 ps drift left only 2/8 passing. The energy estimate excludes calibration, compilation, idle bias, clock distribution and external input launch.",
+  "next_test": "Measure the complex carrier overlap, insertion loss and electrical pulse energy of an eight-electrode lane over a 40 ps packet. Repeat the two-layer test with the measured response and timing drift, holding calibration fixed and scoring the weakest column separately.",
+  "status": "proposal_with_numerical_evidence",
+  "measurement_rows": 135
+}

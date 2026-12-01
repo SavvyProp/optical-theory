@@ -1,0 +1,7 @@
+{
+  "name": "Full-slot circular Fourier program with optical folding",
+  "hypothesis": "Round 1 preserved the full field but needed 95 pump teeth at width 48, exceeding the 64-tooth limit. Grouping coefficients by cyclic offset can reduce the pump to 48 teeth while keeping both quadratures and the same 48 visits.",
+  "construction": "For general N, use one N-tooth pump for each of N Fourier masks. Program the coefficients by index difference modulo N. In each visit, translate the upper N-1 generated idlers down by N tooth spacings and coherently add them to the lower band. Apply the registered output phase ramp and coherently sum all visits. Restore native carrier, temporal mode and gain optically. One reused mixer gives N dense-equivalent MACs per visit. The optical fold, temporal combiner, phase control, gain and their losses are additional parts and costs.",
+  "falsifier": "Under the same source budget, compare the complex basis transfer and two independent cascaded matrices to W1 and W2 W1 at all three sampled widths. Test the swap without a real-quadrature projection. A physical follow-up must price the fold and restoration and measure their noise and bandwidth.",
+  "experiment": "circulant-full-optical-fold"
+}

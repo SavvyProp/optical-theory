@@ -1,0 +1,140 @@
+{
+  "id": "sfg-036",
+  "date_utc": "2026-11-26T08:16:57.932271+00:00",
+  "name": "weighted-ordinary-sfg-across-two-polarizations",
+  "parent": "sfg-020, sfg-025, sfg-026",
+  "construction": "Place odd and even ordinary Fourier masks on separate physical idler polarizations in one SFG waveguide at the same optical pump frequencies. For each physical diagonal solve the weighted minimum-energy completion on its valid input coordinates. The other coordinates can carry a nullspace correction; cost weights include unequal polarized conversion strength, physical collection and chronological roundtrip loss.",
+  "falsifier": "Can the redundant ordinary pump degrees of freedom help a weak-polarization lane, and does sharing frequencies lower the useful optical width?",
+  "parts": "N64/K2/F1 uses 127 distinct optical frequencies and 254 independently programmed polarization-frequency amplitudes in 3.15 THz. Two SFG guides make 32 physical visits, 128 independent MACs/visit, then one mono DFG guide makes three visits. A polarization separator plus calibrated coherent combiner are required.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. The six-field depleted test propagates parasitic cross-polarization interactions and both idler polarizations. Scope is one-bank throughput.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Includes 0.3 dB routing, 0.15 parasitic coupling, and explicitly reported relative TE/TM coupling. Modal-return, phase-matched dual-polarization tensors and native signal bandwidth remain to be measured.",
+  "outcome": "At N64, weak/principal amplitude ratio 0.65 yields 7.42\u20137.63 same17 and 23.10\u201324.01 fresh fJ/MAC over two signed W pairs at 9.1\u20139.3% RMS. A 0.35 ratio raises this to 13.89\u201314.69 same17. At equal strengths it gives 5.68\u20135.79 but one of two seeds exceeds 10% RMS. The weighted nullspace itself provides a modest improvement; the major gain comes from sharing optical frequencies.",
+  "source": [
+    "weighted_ordinary_polar.py",
+    "weighted-ordinary-polar-panel.jsonl",
+    "polar-stress-panel.jsonl",
+    "unequal_lanes.py"
+  ],
+  "representatives": [
+    {
+      "width": 64,
+      "gamma": 0.65,
+      "leakage": 0.15,
+      "weak_share": 0.5,
+      "weak_collection_power": 0.6060606060606061,
+      "weighted_nullspace": false,
+      "native_weak_basis": [
+        2.9232037160619084e-14,
+        2.921720182527865e-14
+      ],
+      "pair_noisy": 0.09315308785411638,
+      "freshW_fj": 23.202699772150638,
+      "same17_fj": 7.445280251633907,
+      "pulse_teeth": 127,
+      "polarization_teeth_pairs": 254,
+      "pump_span_thz": 3.1500000000000004,
+      "compute_visits": 32,
+      "terminal_visits": 3
+    },
+    {
+      "width": 64,
+      "gamma": 0.65,
+      "leakage": 0.15,
+      "weak_share": 0.5,
+      "weak_collection_power": 0.6060606060606061,
+      "weighted_nullspace": true,
+      "native_weak_basis": [
+        2.903916298895542e-14,
+        2.908933693170492e-14
+      ],
+      "pair_noisy": 0.09311263623204248,
+      "freshW_fj": 23.104512672910925,
+      "same17_fj": 7.423188952128676,
+      "pulse_teeth": 127,
+      "polarization_teeth_pairs": 254,
+      "pump_span_thz": 3.1500000000000004,
+      "compute_visits": 32,
+      "terminal_visits": 3
+    },
+    {
+      "width": 64,
+      "gamma": 0.35,
+      "leakage": 0.15,
+      "weak_share": 0.5,
+      "weak_collection_power": 0.7407407407407408,
+      "weighted_nullspace": false,
+      "native_weak_basis": [
+        2.923163163942915e-14,
+        2.922378333123961e-14
+      ],
+      "pair_noisy": 0.08992119028321474,
+      "freshW_fj": 52.131360812571685,
+      "same17_fj": 13.953993924589348,
+      "pulse_teeth": 127,
+      "polarization_teeth_pairs": 254,
+      "pump_span_thz": 3.1500000000000004,
+      "compute_visits": 32,
+      "terminal_visits": 3
+    },
+    {
+      "width": 64,
+      "gamma": 0.35,
+      "leakage": 0.15,
+      "weak_share": 0.5,
+      "weak_collection_power": 0.7407407407407408,
+      "weighted_nullspace": true,
+      "native_weak_basis": [
+        2.8907312838601385e-14,
+        2.9009850257208864e-14
+      ],
+      "pair_noisy": 0.09026444587617471,
+      "freshW_fj": 51.839941866768925,
+      "same17_fj": 13.888427029721498,
+      "pulse_teeth": 127,
+      "polarization_teeth_pairs": 254,
+      "pump_span_thz": 3.1500000000000004,
+      "compute_visits": 32,
+      "terminal_visits": 3
+    },
+    {
+      "width": 64,
+      "gamma": 1.0,
+      "leakage": 0.15,
+      "weak_share": 0.5,
+      "weak_collection_power": 0.5,
+      "weighted_nullspace": false,
+      "native_weak_basis": [
+        2.923261480248457e-14,
+        2.921870193327768e-14
+      ],
+      "pair_noisy": 0.10197141839121804,
+      "freshW_fj": 15.38637326853265,
+      "same17_fj": 5.6866703002332,
+      "pulse_teeth": 127,
+      "polarization_teeth_pairs": 254,
+      "pump_span_thz": 3.1500000000000004,
+      "compute_visits": 32,
+      "terminal_visits": 3
+    },
+    {
+      "width": 64,
+      "gamma": 1.0,
+      "leakage": 0.15,
+      "weak_share": 0.5,
+      "weak_collection_power": 0.5,
+      "weighted_nullspace": true,
+      "native_weak_basis": [
+        2.9152643409607706e-14,
+        2.916295953659382e-14
+      ],
+      "pair_noisy": 0.10158699598269401,
+      "freshW_fj": 15.342868765117343,
+      "same17_fj": 5.676882140462561,
+      "pulse_teeth": 127,
+      "polarization_teeth_pairs": 254,
+      "pump_span_thz": 3.1500000000000004,
+      "compute_visits": 32,
+      "terminal_visits": 3
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "sequence": 11,
+  "timestamp_utc": "2026-11-26T06:23:09.539943+00:00",
+  "parent": "proposal-006",
+  "name": "Complex two-band Hankel control for native complex dense matrices and columns",
+  "construction": "Use independently shaped complex pump amplitudes in reciprocal selected symmetric Hankel coupling K. The 2N-mode generator is i[0,K*;K,0]. Its unitary has [A,B;-conj(B),conj(A)] structure. For any dense complex W/s=U Sigma V*, choose A=W/s and B=U sqrt(1-Sigma\u00b2) V^T: the desired native band is the full complex linear W x. Ancillary band starts empty and is discarded once per complete matrix. No per-vector real quadrature readout.",
+  "hypothesis": "Generators spanning all real/imaginary Hankel taps generate compact symplectic transformations, giving arbitrary complex native A at unrestricted depth. Exact dimension of their commutator Lie span is computed at small widths and compared with n(2n+1); general controllability requires the induction over the edges of the Hankel star.",
+  "falsifier": "Compile two independently supplied complex Gaussian matrices and cascade as optical complex amplitudes. Challenge finite pump bit depth and a common differential phase. Empirical fitted depth is not an exact synthesis guarantee.",
+  "scope": "Pump only at 4x matched .008/pJ, 25% wall efficiency. One complex MAC is reported per complex weight and complex input; it is not ranked directly versus scalar real MAC. Fresh pump comb per pass; unchanged matrix across operation columns can retain per-mask weights only with a demonstrated route (use prior .99/0.8 dB conditional ledger). No verified saturated native gain or broad-band isolation.",
+  "lie_rank": {
+    "2": {
+      "observed": 10,
+      "symplectic_dimension": 10
+    },
+    "3": {
+      "observed": 21,
+      "symplectic_dimension": 21
+    },
+    "4": {
+      "observed": 36,
+      "symplectic_dimension": 36
+    },
+    "5": {
+      "observed": 55,
+      "symplectic_dimension": 55
+    }
+  },
+  "rows": [
+    {
+      "width": 4,
+      "depth": 3,
+      "training": "dilation",
+      "iterations": 600,
+      "pump_teeth": 7,
+      "useful_complex_macs_per_visit": 5.333333333333333,
+      "fresh_pump_fj_per_complex_mac": 98456.85725393702,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.0005631858077266122,
+          "pair": 0.0016850565644995067
+        },
+        "8_bits_0_rad": {
+          "single": 0.008560730774175539,
+          "pair": 0.019457085279193074
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.0065979790821227915,
+          "pair": 0.010126584356311476
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.028353651328781267,
+          "pair": 0.04390554379805162
+        }
+      }
+    },
+    {
+      "width": 4,
+      "depth": 3,
+      "training": "native",
+      "iterations": 600,
+      "pump_teeth": 7,
+      "useful_complex_macs_per_visit": 5.333333333333333,
+      "fresh_pump_fj_per_complex_mac": 73456.57920454658,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.00035625829314606675,
+          "pair": 0.001702867325882372
+        },
+        "8_bits_0_rad": {
+          "single": 0.010099481595966879,
+          "pair": 0.019797264425813317
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.0040800455713678385,
+          "pair": 0.008587850197001031
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.030667147154225395,
+          "pair": 0.06422645600247173
+        }
+      }
+    },
+    {
+      "width": 4,
+      "depth": 4,
+      "training": "dilation",
+      "iterations": 600,
+      "pump_teeth": 7,
+      "useful_complex_macs_per_visit": 4.0,
+      "fresh_pump_fj_per_complex_mac": 70385.89181316731,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.00018581367100885794,
+          "pair": 0.0003259414032064076
+        },
+        "8_bits_0_rad": {
+          "single": 0.014698787299035213,
+          "pair": 0.018550577720390753
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.0055545493916779945,
+          "pair": 0.011971574410909935
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.032241502216998306,
+          "pair": 0.06244945691254518
+        }
+      }
+    },
+    {
+      "width": 4,
+      "depth": 4,
+      "training": "native",
+      "iterations": 600,
+      "pump_teeth": 7,
+      "useful_complex_macs_per_visit": 4.0,
+      "fresh_pump_fj_per_complex_mac": 48187.20385359731,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.00046552986470702924,
+          "pair": 0.0008270827142597787
+        },
+        "8_bits_0_rad": {
+          "single": 0.010508560622040626,
+          "pair": 0.017901264110555797
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.004964787586323562,
+          "pair": 0.009970741559612143
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.034844810292569584,
+          "pair": 0.0698167106189674
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 5,
+      "training": "dilation",
+      "iterations": 600,
+      "pump_teeth": 15,
+      "useful_complex_macs_per_visit": 12.8,
+      "fresh_pump_fj_per_complex_mac": 89839.45899652303,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.002387838790665621,
+          "pair": 0.0024874717271705857
+        },
+        "8_bits_0_rad": {
+          "single": 0.027583874480901126,
+          "pair": 0.04228074161050767
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.011251016781649654,
+          "pair": 0.01828494140194375
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.04802696972346919,
+          "pair": 0.08790473451168485
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 5,
+      "training": "native",
+      "iterations": 600,
+      "pump_teeth": 15,
+      "useful_complex_macs_per_visit": 12.8,
+      "fresh_pump_fj_per_complex_mac": 82042.21993879513,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.007262734182246366,
+          "pair": 0.007682914318989557
+        },
+        "8_bits_0_rad": {
+          "single": 0.04140920502485025,
+          "pair": 0.05194229366099095
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.01326530791397848,
+          "pair": 0.019892288309974582
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.05268644140441303,
+          "pair": 0.09333114301855877
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 8,
+      "training": "dilation",
+      "iterations": 600,
+      "pump_teeth": 15,
+      "useful_complex_macs_per_visit": 8.0,
+      "fresh_pump_fj_per_complex_mac": 38155.49069062045,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.0004359357870502887,
+          "pair": 0.00058718091046341
+        },
+        "8_bits_0_rad": {
+          "single": 0.02469370077830545,
+          "pair": 0.02890029376691135
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.012187932938326825,
+          "pair": 0.022065465760865564
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.07871803720951318,
+          "pair": 0.15035578847623896
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 8,
+      "training": "native",
+      "iterations": 600,
+      "pump_teeth": 15,
+      "useful_complex_macs_per_visit": 8.0,
+      "fresh_pump_fj_per_complex_mac": 30658.236031839948,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.0021591189975570116,
+          "pair": 0.0024977761681788443
+        },
+        "8_bits_0_rad": {
+          "single": 0.027744785007700962,
+          "pair": 0.038256381851626886
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.013473924452945003,
+          "pair": 0.026073943009195907
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.07871132591198211,
+          "pair": 0.1583794056188454
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 7,
+      "training": "dilation",
+      "iterations": 600,
+      "pump_teeth": 23,
+      "useful_complex_macs_per_visit": 20.571428571428573,
+      "fresh_pump_fj_per_complex_mac": 55019.871118916206,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.003672911608702309,
+          "pair": 0.004241979449981474
+        },
+        "8_bits_0_rad": {
+          "single": 0.046712433727356686,
+          "pair": 0.06664537153608634
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.017488779687469952,
+          "pair": 0.025850567128013768
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.06559976794062342,
+          "pair": 0.12756130799462093
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 7,
+      "training": "native",
+      "iterations": 600,
+      "pump_teeth": 23,
+      "useful_complex_macs_per_visit": 20.571428571428573,
+      "fresh_pump_fj_per_complex_mac": 65506.153425520984,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.015068277339714234,
+          "pair": 0.029555211083260056
+        },
+        "8_bits_0_rad": {
+          "single": 0.04825581417766192,
+          "pair": 0.06473878528230732
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.021238832681913754,
+          "pair": 0.03742345331452652
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.06657842551647115,
+          "pair": 0.12838574112250323
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 12,
+      "training": "dilation",
+      "iterations": 600,
+      "pump_teeth": 23,
+      "useful_complex_macs_per_visit": 12.0,
+      "fresh_pump_fj_per_complex_mac": 22091.504245851615,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.000349520020416048,
+          "pair": 0.0004421195881202966
+        },
+        "8_bits_0_rad": {
+          "single": 0.0245045291120986,
+          "pair": 0.03777475218765262
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.016887713687439774,
+          "pair": 0.03450033796236296
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.11770200244063876,
+          "pair": 0.2304286028647006
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 12,
+      "training": "native",
+      "iterations": 600,
+      "pump_teeth": 23,
+      "useful_complex_macs_per_visit": 12.0,
+      "fresh_pump_fj_per_complex_mac": 30392.03813362741,
+      "tests": {
+        "None_bits_0_rad": {
+          "single": 0.0014027161855826118,
+          "pair": 0.005496721862336571
+        },
+        "8_bits_0_rad": {
+          "single": 0.0361308313360407,
+          "pair": 0.05569402588489059
+        },
+        "10_bits_0.003_rad": {
+          "single": 0.019446780408384528,
+          "pair": 0.03668148877205055
+        },
+        "None_bits_0.02_rad": {
+          "single": 0.11646410806080258,
+          "pair": 0.22248000096445414
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "id": "sfg-051",
+  "date_utc": "2026-11-26T08:54:54.174766+00:00",
+  "name": "metered-gain-control-and-cold-inversion",
+  "parent": "sfg-018, sfg-030, sfg-044, sfg-047",
+  "construction": "Tap one scalar measurement of the total preamplifier optical energy and hold the optical data in a delay. Infer an electrical pump target from the measured photon count and a calibrated 30-column power curve. Invert the Frantz\u2013Nodvik saturating-pulse relation, apply a bounded per-pulse gain slew, and explicitly price any increase in stored inversion plus the subsequent normal recovery. Compare an always-pumped native amplifier to starting it uncharged for one 17-column use.",
+  "falsifier": "Can a single scalar detector and causal gain adjustment enforce nonnegative projected output gain at lower distortion than a fixed margin, once tap, delay, control and inversion energy are charged?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. One scalar detector and variable-gain control per physical MVM stage, with an extra optical signal delay; the optical data is never electronically re-encoded. A 0.35 ns delay is used in the favorable sample.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. The underlying nonlinear stages, output grid and physical interleaved W and X are exactly the complete N48 system in sfg-047.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Additional finite amplifier-reservoir top-up and damping are explicit. A cold-device initialization charge is reported separately, as is an example 1 pJ per vector scalar control. Sampled absorption, temporal response, and electronics efficiencies need hardware validation.",
+  "outcome": "N48 seed101, 1% input tap, 0.35 ns wait and 0.14 dB margin gave stage prices 10.78/10.65 fJ/MAC before control electronics, 9.74% paired RMS and minimum projected gains +0.080/+0.022 dB. The same 1% source with a 1 ns wait gave negative minima under the 0.5 dB per-vector gain slew. Starting a 10 pJ-saturation amplifier from zero stored inversion adds about 12.36 fJ/MAC over the finite seventeen-column use.",
+  "source": [
+    "scalar_gain_control.py",
+    "scalar-gain-control-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "seed": 101,
+      "control": "off",
+      "tap": 0,
+      "latency_ns": 0,
+      "additional_target_gain_margin_db": 0.14,
+      "stage_rails_fj": [
+        {
+          "weight": 5.590874762125274,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 2.256066531206484,
+          "emitted_signal_energy_amplifier_check": 2.256075416291597,
+          "temporary_pump_rail_cold_start": 12.358009376560672,
+          "mean_amplifier_optical_dump_pj": 0.0,
+          "with_one_pj_control_per_vector": 10.31084022414358,
+          "warm_optical_total": 10.31084022414358,
+          "freshW_warm_optical_total": 23.751905634975984,
+          "finite_17_cold_amp_optical_total": 22.668849600704252,
+          "mean_meter_detected_photons": null
+        },
+        {
+          "weight": 5.460272178000556,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 2.324019715120083,
+          "emitted_signal_energy_amplifier_check": 2.3186324427481666,
+          "temporary_pump_rail_cold_start": 12.35215881474926,
+          "mean_amplifier_optical_dump_pj": 0.0,
+          "with_one_pj_control_per_vector": 10.248190823932461,
+          "warm_optical_total": 10.248190823932461,
+          "freshW_warm_optical_total": 23.36918116590027,
+          "finite_17_cold_amp_optical_total": 22.60034963868172,
+          "mean_meter_detected_photons": null
+        }
+      ],
+      "noisy_native_pair": 0.09668123774850493,
+      "heldout_projected_gain_db_quantiles": [
+        [
+          0.00756800109340296,
+          0.06998112455009481,
+          0.15565690369404694,
+          0.22445011527640174,
+          0.24564674937207429
+        ],
+        [
+          -0.09669090840857142,
+          -0.05685412175565509,
+          0.12045848705053377,
+          0.21986790150344238,
+          0.2536233895603375
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "control": "energy_only",
+      "tap": 0.01,
+      "latency_ns": 0.35,
+      "additional_target_gain_margin_db": 0.14,
+      "stage_rails_fj": [
+        {
+          "weight": 5.590874762125274,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 2.7250627587263443,
+          "emitted_signal_energy_amplifier_check": 2.2607796057415475,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.10628681654410968,
+          "with_one_pj_control_per_vector": 11.21386422944122,
+          "warm_optical_total": 10.779836451663442,
+          "freshW_warm_optical_total": 24.220901862495843,
+          "finite_17_cold_amp_optical_total": 22.991445683709337,
+          "mean_meter_detected_photons": 106.6078431372549
+        },
+        {
+          "weight": 5.460272178000556,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 2.7435509920524543,
+          "emitted_signal_energy_amplifier_check": 2.323658741077958,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.09366464078626753,
+          "with_one_pj_control_per_vector": 11.101749878642611,
+          "warm_optical_total": 10.667722100864832,
+          "freshW_warm_optical_total": 23.78871244283264,
+          "finite_17_cold_amp_optical_total": 22.87933133291073,
+          "mean_meter_detected_photons": 111.92156862745098
+        }
+      ],
+      "noisy_native_pair": 0.09595298207703155,
+      "heldout_projected_gain_db_quantiles": [
+        [
+          0.0692828547359332,
+          0.08707670863502143,
+          0.15870395513858143,
+          0.19991154377196324,
+          0.21985884996489563
+        ],
+        [
+          0.041053694534988375,
+          0.05433460519372794,
+          0.13479935882695165,
+          0.1919001488610526,
+          0.22476466692967145
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "control": "calibrated",
+      "tap": 0.01,
+      "latency_ns": 0.35,
+      "additional_target_gain_margin_db": 0.14,
+      "stage_rails_fj": [
+        {
+          "weight": 5.590874762125274,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 2.7293632964111922,
+          "emitted_signal_energy_amplifier_check": 2.262114171108564,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.10702237761297033,
+          "with_one_pj_control_per_vector": 11.218164767126067,
+          "warm_optical_total": 10.784136989348289,
+          "freshW_warm_optical_total": 24.22520240018069,
+          "finite_17_cold_amp_optical_total": 22.995746221394185,
+          "mean_meter_detected_photons": 108.11764705882354
+        },
+        {
+          "weight": 5.460272178000556,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 2.7292629352034155,
+          "emitted_signal_energy_amplifier_check": 2.326115845850178,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.08977603653663908,
+          "with_one_pj_control_per_vector": 11.087461821793571,
+          "warm_optical_total": 10.653434044015793,
+          "freshW_warm_optical_total": 23.7744243859836,
+          "finite_17_cold_amp_optical_total": 22.86504327606169,
+          "mean_meter_detected_photons": 111.07843137254902
+        }
+      ],
+      "noisy_native_pair": 0.09742357764841525,
+      "heldout_projected_gain_db_quantiles": [
+        [
+          0.08011140740838252,
+          0.08735480148083859,
+          0.15521465554082295,
+          0.20664290412677902,
+          0.2257659108374589
+        ],
+        [
+          0.02187231549496875,
+          0.06481396511259872,
+          0.13425390079113372,
+          0.18928109406744648,
+          0.2085132723489222
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "control": "calibrated",
+      "tap": 0.03,
+      "latency_ns": 0.35,
+      "additional_target_gain_margin_db": 0.14,
+      "stage_rails_fj": [
+        {
+          "weight": 5.590874762125274,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 3.223529762860142,
+          "emitted_signal_energy_amplifier_check": 2.2627472831489945,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.24053869644455006,
+          "with_one_pj_control_per_vector": 11.712331233575018,
+          "warm_optical_total": 11.27830345579724,
+          "freshW_warm_optical_total": 24.71936886662964,
+          "finite_17_cold_amp_optical_total": 23.489912687843137,
+          "mean_meter_detected_photons": 324.52941176470586
+        },
+        {
+          "weight": 5.460272178000556,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 3.1980284317749534,
+          "emitted_signal_energy_amplifier_check": 2.3264632163311285,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.21600744679122053,
+          "with_one_pj_control_per_vector": 11.55622731836511,
+          "warm_optical_total": 11.122199540587332,
+          "freshW_warm_optical_total": 24.24318988255514,
+          "finite_17_cold_amp_optical_total": 23.333808772633226,
+          "mean_meter_detected_photons": 333.62745098039215
+        }
+      ],
+      "noisy_native_pair": 0.09814309763478539,
+      "heldout_projected_gain_db_quantiles": [
+        [
+          0.08203663188982477,
+          0.0916405870185227,
+          0.16083244854526477,
+          0.19715186697440568,
+          0.2138178681769674
+        ],
+        [
+          0.03766318067924445,
+          0.069165398914384,
+          0.1315573376529176,
+          0.1802424767932328,
+          0.20673718902659358
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "control": "calibrated",
+      "tap": 0.01,
+      "latency_ns": 1.0,
+      "additional_target_gain_margin_db": 0.2,
+      "stage_rails_fj": [
+        {
+          "weight": 5.590874762125274,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 4.116247199945751,
+          "emitted_signal_energy_amplifier_check": 2.250171486481492,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.48385417810854264,
+          "with_one_pj_control_per_vector": 12.605048670660626,
+          "warm_optical_total": 12.171020892882847,
+          "freshW_warm_optical_total": 25.612086303715248,
+          "finite_17_cold_amp_optical_total": 24.382630124928745,
+          "mean_meter_detected_photons": 106.47058823529412
+        },
+        {
+          "weight": 5.460272178000556,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 4.110133307453554,
+          "emitted_signal_energy_amplifier_check": 2.301848117738683,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.46608856293689493,
+          "with_one_pj_control_per_vector": 12.468332194043711,
+          "warm_optical_total": 12.034304416265933,
+          "freshW_warm_optical_total": 25.15529475823374,
+          "finite_17_cold_amp_optical_total": 24.245913648311827,
+          "mean_meter_detected_photons": 111.41176470588235
+        }
+      ],
+      "noisy_native_pair": 0.09865011191398185,
+      "heldout_projected_gain_db_quantiles": [
+        [
+          -0.17337538971671787,
+          -0.043311464785098334,
+          0.16038967174514615,
+          0.228314923045093,
+          0.2573410258031466
+        ],
+        [
+          -0.1603442784814638,
+          -0.07825991045952185,
+          0.13460911339230902,
+          0.22758750114272847,
+          0.2841915078358235
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "control": "calibrated",
+      "tap": 0.03,
+      "latency_ns": 1.0,
+      "additional_target_gain_margin_db": 0.2,
+      "stage_rails_fj": [
+        {
+          "weight": 5.590874762125274,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 5.050305093289359,
+          "emitted_signal_energy_amplifier_check": 2.2948273031117323,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.7255191722198494,
+          "with_one_pj_control_per_vector": 13.539106564004236,
+          "warm_optical_total": 13.105078786226457,
+          "freshW_warm_optical_total": 26.546144197058858,
+          "finite_17_cold_amp_optical_total": 25.31668801827235,
+          "mean_meter_detected_photons": 325.0
+        },
+        {
+          "weight": 5.460272178000556,
+          "terminal": 2.463898930811822,
+          "charge_to_replenish_amplifier_inversion": 5.045297504348415,
+          "emitted_signal_energy_amplifier_check": 2.3893008439578796,
+          "temporary_pump_rail_cold_start": 12.211609232045896,
+          "mean_amplifier_optical_dump_pj": 0.6981744221562405,
+          "with_one_pj_control_per_vector": 13.403496390938571,
+          "warm_optical_total": 12.969468613160792,
+          "freshW_warm_optical_total": 26.0904589551286,
+          "finite_17_cold_amp_optical_total": 25.181077845206687,
+          "mean_meter_detected_photons": 338.62745098039215
+        }
+      ],
+      "noisy_native_pair": 0.10613485668220773,
+      "heldout_projected_gain_db_quantiles": [
+        [
+          0.14204926475390572,
+          0.15163403931086933,
+          0.22070800943670915,
+          0.25715197787685706,
+          0.2761902053709054
+        ],
+        [
+          0.0936855633876047,
+          0.12373430659157464,
+          0.18847591884639325,
+          0.23843843769207257,
+          0.2669655986128868
+        ]
+      ]
+    }
+  ]
+}

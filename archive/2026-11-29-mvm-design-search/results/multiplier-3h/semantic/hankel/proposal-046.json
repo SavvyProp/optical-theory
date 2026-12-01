@@ -1,0 +1,4796 @@
+{
+  "sequence": 46,
+  "timestamp_utc": "2026-11-26T07:41:00.818536+00:00",
+  "parent": "018/032/archive:models/hankel_fourier_sum.py",
+  "name": "Linearize fully used strong Hankel branches by reusing each physical pump with scalar phase commands",
+  "construction": "Use the archive's N full-complex Fourier-mask Hankel sum, which writes arbitrary W on complex x without a quadrature projection. For branch H_j choose t_j=||H_j||\u2082, split and recombine with field coefficients sqrt(t_j/T), T=sum t_j. The physical forward device for each singular value \u03c3 of H_j/t_j is a two-color rotation. Repeat the identical pump L times while setting only its scalar phase. Optimize the scalar word so cross amplitude approximates rho*\u03c3 over [0,1]. All singular modes share the same word and no arbitrary SVD mode router is needed. The weighted physical output is rho W x/T. Charge terminal restoration to T/rho then use one fixed frequency translator and reversal for the original ordered native data port.",
+  "hypothesis": "A strong Hankel SFG factor can perform almost linear field multiplication despite sine saturation, by tuning a short two-color interference sequence and preserving all selected idler modes. Reused words also work for a newly changing matrix, while the archive's universal additive representation avoids learning a factor-generated target.",
+  "falsifier": "Compile two independently supplied dense W at widths through 128. For each actual Hankel matrix compute its full singular decomposition only to simulate physical coupled modes. Re-open all nominally unused raw output frequencies with 10%/100% participation and propagate them through the same word before output projection. Track the real native output field, active gain and cold pump. Hardware acts on whole combs without explicitly diagonalizing H.",
+  "assumptions": "All N Fourier slots with N outputs are required for full-complex native handoff in this branch family. Source 2N\u22121 addresses at 25GHz and .032/pJ, 25% wall, .8dB+1% return per repeated mask, conditional 12.1% inline and terminal gain. Data split and temporal addition coefficients depend on t_j; their support hardware, loss, and auxiliary buffering are unpriced. Inline restoration bounds assume optimistically no excess splitter losses and independent quantum-limited amplification; signal loss across every N-way temporal branch before coherent collection needs exact noise tracing. One cold scalar boundary converter priced, single-width x. No claimed depletion immunity or cross-column savings until tested.",
+  "rows": [
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 1,
+      "main_traversals": 8,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.2013579207903308,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 19.644098704176905,
+      "fresh_main_pump_fj_mac": 370.1845934423025,
+      "inline_bounds": [
+        0.8694756496715159,
+        2.426443673501905
+      ],
+      "average_terminal": 7.97312667132068,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 5198.1699697327085,
+      "conditional_two_stage_complex_amp_noise": 0.11635786972201075,
+      "stress": {
+        "0.0": {
+          "single": 0.0025166126532289016,
+          "pair": 0.005610481036126974
+        },
+        "0.1": {
+          "single": 0.002507102552576252,
+          "pair": 0.005583313353659531
+        },
+        "1.0": {
+          "single": 0.0019819611947694336,
+          "pair": 0.0033959487079167692
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.06711930693011027,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 19.644098704176905,
+      "fresh_main_pump_fj_mac": 55.655515122718214,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.97312667132068,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 4885.3798427124675,
+      "conditional_two_stage_complex_amp_noise": 0.12841785055897065,
+      "stress": {
+        "0.0": {
+          "single": 0.002516612653228955,
+          "pair": 0.005610481036127029
+        },
+        "0.1": {
+          "single": 0.002507102552576236,
+          "pair": 0.005583313353659537
+        },
+        "1.0": {
+          "single": 0.0019819611947694904,
+          "pair": 0.0033959487079168677
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.2342021922046015,
+      "pump_phase_word": [
+        -0.38456369968460874,
+        3.1415926628943187,
+        0.38456370969616954
+      ],
+      "maximum_scalar_response_nonlin": 3.323616692885634e-05,
+      "pre_restoration_field_scale": 19.644098704176905,
+      "fresh_main_pump_fj_mac": 677.6340053218222,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.97312667132068,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 5507.358332911571,
+      "conditional_two_stage_complex_amp_noise": 0.12841785055897065,
+      "stress": {
+        "0.0": {
+          "single": 2.134833553070413e-05,
+          "pair": 2.7507492371446518e-05
+        },
+        "0.1": {
+          "single": 2.148257740795862e-05,
+          "pair": 2.7706684134617276e-05
+        },
+        "1.0": {
+          "single": 5.3146671539184106e-05,
+          "pair": 8.69928440946661e-05
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 5,
+      "main_traversals": 40,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.10184451607378875,
+      "pump_phase_word": [
+        0.2584752849738563,
+        1.0297363097859908,
+        3.1416580216927836,
+        -1.029702929536884,
+        -0.25842545813449597
+      ],
+      "maximum_scalar_response_nonlin": 2.3897737445964322e-05,
+      "pre_restoration_field_scale": 19.644098704176905,
+      "fresh_main_pump_fj_mac": 161.58091986185374,
+      "inline_bounds": [
+        4.347378248357579,
+        12.132218367509523
+      ],
+      "average_terminal": 7.97312667132068,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 4993.044198750946,
+      "conditional_two_stage_complex_amp_noise": 0.13943864183979926,
+      "stress": {
+        "0.0": {
+          "single": 1.6275886941293294e-05,
+          "pair": 2.1479166922426174e-05
+        },
+        "0.1": {
+          "single": 1.6361100465669558e-05,
+          "pair": 2.159013156014255e-05
+        },
+        "1.0": {
+          "single": 4.066161151477846e-05,
+          "pair": 6.73522692238658e-05
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 9,
+      "main_traversals": 72,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.022373102310036756,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538587,
+      "pre_restoration_field_scale": 19.644098704176905,
+      "fresh_main_pump_fj_mac": 11.025244001122815,
+      "inline_bounds": [
+        7.825280847043643,
+        21.837993061517142
+      ],
+      "average_terminal": 7.97312667132068,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 4845.9664254889,
+      "conditional_two_stage_complex_amp_noise": 0.1592077756581355,
+      "stress": {
+        "0.0": {
+          "single": 0.002516612653228906,
+          "pair": 0.005610481036127214
+        },
+        "0.1": {
+          "single": 0.0025071025525762805,
+          "pair": 0.005583313353659654
+        },
+        "1.0": {
+          "single": 0.0019819611947694297,
+          "pair": 0.003395948707916842
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 1,
+      "main_traversals": 8,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.5235987755982989,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 7.857639481670762,
+      "fresh_main_pump_fj_mac": 2503.099702274921,
+      "inline_bounds": [
+        0.8694756496715159,
+        2.426443673501905
+      ],
+      "average_terminal": 7.856993061408922,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 7330.968944955415,
+      "conditional_two_stage_complex_amp_noise": 0.046241373416012505,
+      "stress": {
+        "0.0": {
+          "single": 0.017428656550102055,
+          "pair": 0.03916199391846523
+        },
+        "0.1": {
+          "single": 0.017362669118914677,
+          "pair": 0.038970108676061765
+        },
+        "1.0": {
+          "single": 0.013709949763176578,
+          "pair": 0.02361887002573433
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.17453292519943298,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 7.857639481670762,
+      "fresh_main_pump_fj_mac": 376.32928490673805,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.856993061408922,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 5205.937478886575,
+      "conditional_two_stage_complex_amp_noise": 0.051093865529530824,
+      "stress": {
+        "0.0": {
+          "single": 0.01742865655010207,
+          "pair": 0.0391619939184652
+        },
+        "0.1": {
+          "single": 0.0173626691189147,
+          "pair": 0.038970108676061765
+        },
+        "1.0": {
+          "single": 0.013709949763176578,
+          "pair": 0.023618870025734377
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.5987752500361248,
+      "pump_phase_word": [
+        -0.4116156222113959,
+        -3.141592665196002,
+        0.41161560977205386
+      ],
+      "maximum_scalar_response_nonlin": 0.0012236936613230298,
+      "pre_restoration_field_scale": 7.857639481670762,
+      "fresh_main_pump_fj_mac": 4429.359818811679,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.856993061408922,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 9258.968012791516,
+      "conditional_two_stage_complex_amp_noise": 0.051093865529530824,
+      "stress": {
+        "0.0": {
+          "single": 0.0008563948881203979,
+          "pair": 0.001140710259094535
+        },
+        "0.1": {
+          "single": 0.0008601987908700511,
+          "pair": 0.0011451734411197067
+        },
+        "1.0": {
+          "single": 0.0020730011847257496,
+          "pair": 0.0034077817416765456
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 5,
+      "main_traversals": 40,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.2624077480301442,
+      "pump_phase_word": [
+        -0.2795746994056452,
+        -1.0590995846492153,
+        -3.1413025197195172,
+        -5.223932568084308,
+        0.2797980692742476
+      ],
+      "maximum_scalar_response_nonlin": 0.0010230596334539442,
+      "pre_restoration_field_scale": 7.857639481670762,
+      "fresh_main_pump_fj_mac": 1072.674821460102,
+      "inline_bounds": [
+        4.347378248357579,
+        12.132218367509523
+      ],
+      "average_terminal": 7.856993061408922,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 5904.021966739282,
+      "conditional_two_stage_complex_amp_noise": 0.05552388291627711,
+      "stress": {
+        "0.0": {
+          "single": 0.0007170338781149547,
+          "pair": 0.0009561077243651166
+        },
+        "0.1": {
+          "single": 0.0007202879292141288,
+          "pair": 0.0009599318924525327
+        },
+        "1.0": {
+          "single": 0.0017544824859408279,
+          "pair": 0.002897564807637648
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 9,
+      "main_traversals": 72,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.058177641733144325,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114213,
+      "pre_restoration_field_scale": 7.857639481670762,
+      "fresh_main_pump_fj_mac": 74.55006357799766,
+      "inline_bounds": [
+        7.825280847043643,
+        21.837993061517142
+      ],
+      "average_terminal": 7.856993061408922,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 4909.375111455864,
+      "conditional_two_stage_complex_amp_noise": 0.06346289098994617,
+      "stress": {
+        "0.0": {
+          "single": 0.017428656550102027,
+          "pair": 0.03916199391846527
+        },
+        "0.1": {
+          "single": 0.01736266911891466,
+          "pair": 0.038970108676061696
+        },
+        "1.0": {
+          "single": 0.013709949763176578,
+          "pair": 0.023618870025734283
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 1,
+      "main_traversals": 8,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.9272952180016123,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062416,
+      "pre_restoration_field_scale": 4.911024676044226,
+      "fresh_main_pump_fj_mac": 7850.854782325737,
+      "inline_bounds": [
+        0.8694756496715159,
+        2.426443673501905
+      ],
+      "average_terminal": 7.641316357287084,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 12678.508348302108,
+      "conditional_two_stage_complex_amp_noise": 0.028547278598673405,
+      "stress": {
+        "0.0": {
+          "single": 0.058199623114862716,
+          "pair": 0.13358611256260133
+        },
+        "0.1": {
+          "single": 0.057978181517500484,
+          "pair": 0.13291133880353662
+        },
+        "1.0": {
+          "single": 0.045648969389982,
+          "pair": 0.07983223026985604
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.30909840600053745,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 4.911024676044226,
+      "fresh_main_pump_fj_mac": 1180.3391464807062,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.641316357287084,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 6009.731663756422,
+      "conditional_two_stage_complex_amp_noise": 0.03161402412516686,
+      "stress": {
+        "0.0": {
+          "single": 0.05819962311486279,
+          "pair": 0.13358611256260147
+        },
+        "0.1": {
+          "single": 0.05797818151750049,
+          "pair": 0.1329113388035367
+        },
+        "1.0": {
+          "single": 0.04564896938998207,
+          "pair": 0.07983223026985607
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 1.0047553725824199,
+      "pump_phase_word": [
+        -0.4741804257973095,
+        -3.141592646762091,
+        0.4741804330519551
+      ],
+      "maximum_scalar_response_nonlin": 0.01192062802528615,
+      "pre_restoration_field_scale": 4.911024676044226,
+      "fresh_main_pump_fj_mac": 12471.938316843218,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.641316357287084,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 17301.330834118933,
+      "conditional_two_stage_complex_amp_noise": 0.03161402412516686,
+      "stress": {
+        "0.0": {
+          "single": 0.007939941369595657,
+          "pair": 0.010458598618151346
+        },
+        "0.1": {
+          "single": 0.00797724413293791,
+          "pair": 0.010508055142260447
+        },
+        "1.0": {
+          "single": 0.01817589540950688,
+          "pair": 0.028945056772943685
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 5,
+      "main_traversals": 40,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 0.44851194116839543,
+      "pump_phase_word": [
+        0.3315037572450299,
+        -5.157009944795158,
+        -3.1411757590695357,
+        -1.125926562802311,
+        -0.3311826571081197
+      ],
+      "maximum_scalar_response_nonlin": 0.010264615430996793,
+      "pre_restoration_field_scale": 4.911024676044226,
+      "fresh_main_pump_fj_mac": 3133.738828228842,
+      "inline_bounds": [
+        4.347378248357579,
+        12.132218367509523
+      ],
+      "average_terminal": 7.641316357287084,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 7964.8702968039,
+      "conditional_two_stage_complex_amp_noise": 0.03440851533244334,
+      "stress": {
+        "0.0": {
+          "single": 0.006847558804157895,
+          "pair": 0.009034175919636435
+        },
+        "0.1": {
+          "single": 0.006881724147258639,
+          "pair": 0.009079566897782505
+        },
+        "1.0": {
+          "single": 0.016148043404086827,
+          "pair": 0.026010235338470137
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 9,
+      "main_traversals": 72,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.10303280200017914,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 4.911024676044226,
+      "fresh_main_pump_fj_mac": 233.8227768682495,
+      "inline_bounds": [
+        7.825280847043643,
+        21.837993061517142
+      ],
+      "average_terminal": 7.641316357287084,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 5068.432148041994,
+      "conditional_two_stage_complex_amp_noise": 0.039407419851795675,
+      "stress": {
+        "0.0": {
+          "single": 0.05819962311486274,
+          "pair": 0.1335861125626014
+        },
+        "0.1": {
+          "single": 0.05797818151750039,
+          "pair": 0.13291133880353648
+        },
+        "1.0": {
+          "single": 0.04564896938998206,
+          "pair": 0.07983223026985597
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 1,
+      "main_traversals": 8,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 1.253235897503375,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455137,
+      "pre_restoration_field_scale": 4.135599727195138,
+      "fresh_main_pump_fj_mac": 14339.914319736341,
+      "inline_bounds": [
+        0.8694756496715159,
+        2.426443673501905
+      ],
+      "average_terminal": 7.496149344897387,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 19167.422718700323,
+      "conditional_two_stage_complex_amp_noise": 0.023837309936020522,
+      "stress": {
+        "0.0": {
+          "single": 0.11537041387347823,
+          "pair": 0.2726770262394186
+        },
+        "0.1": {
+          "single": 0.11492867981847694,
+          "pair": 0.2712453241241386
+        },
+        "1.0": {
+          "single": 0.09017661136906258,
+          "pair": 0.1611143783485635
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.4177452991677917,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 4.135599727195138,
+      "fresh_main_pump_fj_mac": 2155.938773300033,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.496149344897387,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 6985.186123563359,
+      "conditional_two_stage_complex_amp_noise": 0.02643961968051648,
+      "stress": {
+        "0.0": {
+          "single": 0.11537041387347824,
+          "pair": 0.2726770262394185
+        },
+        "0.1": {
+          "single": 0.11492867981847699,
+          "pair": 0.2712453241241387
+        },
+        "1.0": {
+          "single": 0.09017661136906255,
+          "pair": 0.16111437834856343
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 3,
+      "main_traversals": 24,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.2392722067221102,
+      "pump_phase_word": [
+        -0.5274954287087686,
+        3.1415926068402675,
+        0.5274953793687255
+      ],
+      "maximum_scalar_response_nonlin": 0.033352783596206685,
+      "pre_restoration_field_scale": 4.135599727195138,
+      "fresh_main_pump_fj_mac": 18973.46715107231,
+      "inline_bounds": [
+        2.6084269490145475,
+        7.2793310205057145
+      ],
+      "average_terminal": 7.496149344897387,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 23802.714501335635,
+      "conditional_two_stage_complex_amp_noise": 0.02643961968051648,
+      "stress": {
+        "0.0": {
+          "single": 0.02135204615100381,
+          "pair": 0.02816183272794185
+        },
+        "0.1": {
+          "single": 0.02145810088692676,
+          "pair": 0.028312284336756394
+        },
+        "1.0": {
+          "single": 0.04617485963382982,
+          "pair": 0.07164374616087177
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 5,
+      "main_traversals": 40,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.3121471113749181,
+      "pump_phase_word": [
+        -0.710303840963109,
+        3.6247597414651063,
+        6.283184645643716,
+        2.658424418544203,
+        0.7103033472401579
+      ],
+      "maximum_scalar_response_nonlin": 0.017333487044813127,
+      "pre_restoration_field_scale": 4.135599727195138,
+      "fresh_main_pump_fj_mac": 26821.300736651123,
+      "inline_bounds": [
+        4.347378248357579,
+        12.132218367509523
+      ],
+      "average_terminal": 7.496149344897387,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 31652.28703821379,
+      "conditional_two_stage_complex_amp_noise": 0.02880780506589848,
+      "stress": {
+        "0.0": {
+          "single": 0.011218872199905704,
+          "pair": 0.014924828089365155
+        },
+        "0.1": {
+          "single": 0.011343523540399766,
+          "pair": 0.015128234440957037
+        },
+        "1.0": {
+          "single": 0.03468409660889183,
+          "pair": 0.05848032416496626
+        }
+      }
+    },
+    {
+      "width": 8,
+      "source_teeth": 15,
+      "full_complex_slots": 8,
+      "subvisits": 9,
+      "main_traversals": 72,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.13924843305593057,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 4.135599727195138,
+      "fresh_main_pump_fj_mac": 427.08707258755777,
+      "inline_bounds": [
+        7.825280847043643,
+        21.837993061517142
+      ],
+      "average_terminal": 7.496149344897387,
+      "cold_fixed_translator": 4819.142773969414,
+      "partial_lower_fj_mac": 5261.551276748913,
+      "conditional_two_stage_complex_amp_noise": 0.033038794173572826,
+      "stress": {
+        "0.0": {
+          "single": 0.1153704138734782,
+          "pair": 0.27267702623941853
+        },
+        "0.1": {
+          "single": 0.11492867981847689,
+          "pair": 0.2712453241241387
+        },
+        "1.0": {
+          "single": 0.09017661136906255,
+          "pair": 0.1611143783485635
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 1,
+      "main_traversals": 16,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.2013579207903308,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 31.29441860781882,
+      "fresh_main_pump_fj_mac": 132.10834062413184,
+      "inline_bounds": [
+        0.43473782483575796,
+        1.2132218367509524
+      ],
+      "average_terminal": 3.9936388764065294,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1341.3224108177276,
+      "conditional_two_stage_complex_amp_noise": 0.19367480399835052,
+      "stress": {
+        "0.0": {
+          "single": 0.003590366703162979,
+          "pair": 0.007026108503929143
+        },
+        "0.1": {
+          "single": 0.0035841252749329987,
+          "pair": 0.007011189858020871
+        },
+        "1.0": {
+          "single": 0.0030770328856071236,
+          "pair": 0.005659356953856492
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.06711930693011027,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 31.29441860781882,
+      "fresh_main_pump_fj_mac": 19.861868591215583,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.9936388764065294,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1229.9454144344827,
+      "conditional_two_stage_complex_amp_noise": 0.2137183168873738,
+      "stress": {
+        "0.0": {
+          "single": 0.003590366703163058,
+          "pair": 0.007026108503929278
+        },
+        "0.1": {
+          "single": 0.0035841252749331163,
+          "pair": 0.007011189858021078
+        },
+        "1.0": {
+          "single": 0.003077032885607175,
+          "pair": 0.005659356953856634
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.2342021922046015,
+      "pump_phase_word": [
+        -0.38456369968460874,
+        3.1415926628943187,
+        0.38456370969616954
+      ],
+      "maximum_scalar_response_nonlin": 3.323616692885634e-05,
+      "pre_restoration_field_scale": 31.29441860781882,
+      "fresh_main_pump_fj_mac": 241.82828129367562,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.9936388764065294,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1451.9118271369427,
+      "conditional_two_stage_complex_amp_noise": 0.2137183168873738,
+      "stress": {
+        "0.0": {
+          "single": 1.6454053244544867e-05,
+          "pair": 2.536940932413332e-05
+        },
+        "0.1": {
+          "single": 1.6534802093229794e-05,
+          "pair": 2.5449170787205873e-05
+        },
+        "1.0": {
+          "single": 3.3031278443872156e-05,
+          "pair": 4.784197289653953e-05
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 5,
+      "main_traversals": 80,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.10184451607378875,
+      "pump_phase_word": [
+        0.2584752849738563,
+        1.0297363097859908,
+        3.1416580216927836,
+        -1.029702929536884,
+        -0.25842545813449597
+      ],
+      "maximum_scalar_response_nonlin": 2.3897737445964322e-05,
+      "pre_restoration_field_scale": 31.29441860781882,
+      "fresh_main_pump_fj_mac": 57.66362938277542,
+      "inline_bounds": [
+        2.1736891241787895,
+        6.066109183754762
+      ],
+      "average_terminal": 3.9936388764065294,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1268.6166508757142,
+      "conditional_two_stage_complex_amp_noise": 0.23203686828291828,
+      "stress": {
+        "0.0": {
+          "single": 1.2845283130498753e-05,
+          "pair": 2.0926157537083377e-05
+        },
+        "0.1": {
+          "single": 1.2887052021551709e-05,
+          "pair": 2.0954540796488628e-05
+        },
+        "1.0": {
+          "single": 2.5282256881424284e-05,
+          "pair": 3.7086858661638364e-05
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 9,
+      "main_traversals": 144,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.022373102310036756,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538587,
+      "pre_restoration_field_scale": 31.29441860781882,
+      "fresh_main_pump_fj_mac": 3.9345956470538948,
+      "inline_bounds": [
+        3.9126404235218213,
+        10.918996530758571
+      ],
+      "average_terminal": 3.9936388764065294,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1216.6265684393356,
+      "conditional_two_stage_complex_amp_noise": 0.2649005224254744,
+      "stress": {
+        "0.0": {
+          "single": 0.003590366703163037,
+          "pair": 0.007026108503929275
+        },
+        "0.1": {
+          "single": 0.003584125274933035,
+          "pair": 0.007011189858021024
+        },
+        "1.0": {
+          "single": 0.0030770328856071566,
+          "pair": 0.005659356953856517
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 1,
+      "main_traversals": 16,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.5235987755982989,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 12.517767443127529,
+      "fresh_main_pump_fj_mac": 893.2850095390007,
+      "inline_bounds": [
+        0.43473782483575796,
+        1.2132218367509524
+      ],
+      "average_terminal": 3.9727186603681472,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 2102.478159516558,
+      "conditional_two_stage_complex_amp_noise": 0.0772889950290979,
+      "stress": {
+        "0.0": {
+          "single": 0.02487557506658765,
+          "pair": 0.04921021175394707
+        },
+        "0.1": {
+          "single": 0.02483206994145324,
+          "pair": 0.0491042961106435
+        },
+        "1.0": {
+          "single": 0.02129971214275471,
+          "pair": 0.039545397828121505
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.17453292519943298,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 12.517767443127529,
+      "fresh_main_pump_fj_mac": 134.30120604153174,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.9727186603681472,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1344.3638316687607,
+      "conditional_two_stage_complex_amp_noise": 0.08532340262616998,
+      "stress": {
+        "0.0": {
+          "single": 0.02487557506658764,
+          "pair": 0.049210211753947075
+        },
+        "0.1": {
+          "single": 0.024832069941453237,
+          "pair": 0.04910429611064349
+        },
+        "1.0": {
+          "single": 0.021299712142754716,
+          "pair": 0.039545397828121456
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.5987752500361248,
+      "pump_phase_word": [
+        -0.4116156222113959,
+        -3.141592665196002,
+        0.41161560977205386
+      ],
+      "maximum_scalar_response_nonlin": 0.0012236936613230298,
+      "pre_restoration_field_scale": 12.517767443127529,
+      "fresh_main_pump_fj_mac": 1580.712396075499,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.9727186603681472,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 2790.775021702728,
+      "conditional_two_stage_complex_amp_noise": 0.08532340262616998,
+      "stress": {
+        "0.0": {
+          "single": 0.0006877573684729356,
+          "pair": 0.0011337678158885366
+        },
+        "0.1": {
+          "single": 0.0006893713259352512,
+          "pair": 0.0011342670188578669
+        },
+        "1.0": {
+          "single": 0.001296477661262083,
+          "pair": 0.001901617558864719
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 5,
+      "main_traversals": 80,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.2624077480301442,
+      "pump_phase_word": [
+        -0.2795746994056452,
+        -1.0590995846492153,
+        -3.1413025197195172,
+        -5.223932568084308,
+        0.2797980692742476
+      ],
+      "maximum_scalar_response_nonlin": 0.0010230596334539442,
+      "pre_restoration_field_scale": 12.517767443127529,
+      "fresh_main_pump_fj_mac": 382.8071000325627,
+      "inline_bounds": [
+        2.1736891241787895,
+        6.066109183754762
+      ],
+      "average_terminal": 3.9727186603681472,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1593.7392013094632,
+      "conditional_two_stage_complex_amp_noise": 0.09266378644760369,
+      "stress": {
+        "0.0": {
+          "single": 0.0005756517837328507,
+          "pair": 0.0009521304977863237
+        },
+        "0.1": {
+          "single": 0.0005770155736908458,
+          "pair": 0.0009526071898162693
+        },
+        "1.0": {
+          "single": 0.0010953015990176314,
+          "pair": 0.0016101874950708648
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 9,
+      "main_traversals": 144,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.058177641733144325,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114213,
+      "pre_restoration_field_scale": 12.517767443127529,
+      "fresh_main_pump_fj_mac": 26.604794924421487,
+      "inline_bounds": [
+        3.9126404235218213,
+        10.918996530758571
+      ],
+      "average_terminal": 3.9727186603681472,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1239.275847500665,
+      "conditional_two_stage_complex_amp_noise": 0.10582800142214858,
+      "stress": {
+        "0.0": {
+          "single": 0.024875575066587625,
+          "pair": 0.04921021175394697
+        },
+        "0.1": {
+          "single": 0.024832069941453226,
+          "pair": 0.04910429611064357
+        },
+        "1.0": {
+          "single": 0.02129971214275472,
+          "pair": 0.03954539782812148
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 1,
+      "main_traversals": 16,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.9272952180016123,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062416,
+      "pre_restoration_field_scale": 7.823604651954705,
+      "fresh_main_pump_fj_mac": 2801.7465236184576,
+      "inline_bounds": [
+        0.43473782483575796,
+        1.2132218367509524
+      ],
+      "average_terminal": 3.9338668305825806,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 4010.9008217662295,
+      "conditional_two_stage_complex_amp_noise": 0.048094912480297417,
+      "stress": {
+        "0.0": {
+          "single": 0.08315649834803349,
+          "pair": 0.16937621090479396
+        },
+        "0.1": {
+          "single": 0.0830088125359542,
+          "pair": 0.16899866264286462
+        },
+        "1.0": {
+          "single": 0.07103891362662478,
+          "pair": 0.1352775469629287
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.30909840600053745,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 7.823604651954705,
+      "fresh_main_pump_fj_mac": 421.2294319579081,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.9338668305825806,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1631.2532057553512,
+      "conditional_two_stage_complex_amp_noise": 0.05313633348118071,
+      "stress": {
+        "0.0": {
+          "single": 0.08315649834803353,
+          "pair": 0.16937621090479413
+        },
+        "0.1": {
+          "single": 0.08300881253595425,
+          "pair": 0.16899866264286473
+        },
+        "1.0": {
+          "single": 0.07103891362662479,
+          "pair": 0.1352775469629288
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 1.0047553725824199,
+      "pump_phase_word": [
+        -0.4741804257973095,
+        -3.141592646762091,
+        0.4741804330519551
+      ],
+      "maximum_scalar_response_nonlin": 0.01192062802528615,
+      "pre_restoration_field_scale": 7.823604651954705,
+      "fresh_main_pump_fj_mac": 4450.879654616124,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.9338668305825806,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 5660.903428413567,
+      "conditional_two_stage_complex_amp_noise": 0.05313633348118071,
+      "stress": {
+        "0.0": {
+          "single": 0.006273899249864195,
+          "pair": 0.009928828878303573
+        },
+        "0.1": {
+          "single": 0.006294155677100904,
+          "pair": 0.00993955434020528
+        },
+        "1.0": {
+          "single": 0.011446098311072357,
+          "pair": 0.016505287707189044
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 5,
+      "main_traversals": 80,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 0.44851194116839543,
+      "pump_phase_word": [
+        0.3315037572450299,
+        -5.157009944795158,
+        -3.1411757590695357,
+        -1.125926562802311,
+        -0.3311826571081197
+      ],
+      "maximum_scalar_response_nonlin": 0.010264615430996793,
+      "pre_restoration_field_scale": 7.823604651954705,
+      "fresh_main_pump_fj_mac": 1118.3421565361532,
+      "inline_bounds": [
+        2.1736891241787895,
+        6.066109183754762
+      ],
+      "average_terminal": 3.9338668305825806,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 2329.235405983268,
+      "conditional_two_stage_complex_amp_noise": 0.057739235058658536,
+      "stress": {
+        "0.0": {
+          "single": 0.005391252734433585,
+          "pair": 0.008605979649319079
+        },
+        "0.1": {
+          "single": 0.005409396812173661,
+          "pair": 0.008617128704344017
+        },
+        "1.0": {
+          "single": 0.010115039940650477,
+          "pair": 0.014676030407349236
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 9,
+      "main_traversals": 144,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.10303280200017914,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 7.823604651954705,
+      "fresh_main_pump_fj_mac": 83.44469110653476,
+      "inline_bounds": [
+        3.9126404235218213,
+        10.918996530758571
+      ],
+      "average_terminal": 3.9338668305825806,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1296.0768918529925,
+      "conditional_two_stage_complex_amp_noise": 0.06598877119503423,
+      "stress": {
+        "0.0": {
+          "single": 0.0831564983480335,
+          "pair": 0.16937621090479396
+        },
+        "0.1": {
+          "single": 0.08300881253595419,
+          "pair": 0.1689986626428646
+        },
+        "1.0": {
+          "single": 0.07103891362662478,
+          "pair": 0.1352775469629287
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 1,
+      "main_traversals": 16,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 1.253235897503375,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455137,
+      "pre_restoration_field_scale": 6.588298654277647,
+      "fresh_main_pump_fj_mac": 5117.507100596996,
+      "inline_bounds": [
+        0.43473782483575796,
+        1.2132218367509524
+      ],
+      "average_terminal": 3.907716560534603,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 6326.63524847472,
+      "conditional_two_stage_complex_amp_noise": 0.04038110948813193,
+      "stress": {
+        "0.0": {
+          "single": 0.165056727110082,
+          "pair": 0.34985904929485845
+        },
+        "0.1": {
+          "single": 0.1647579317161855,
+          "pair": 0.34904362448342285
+        },
+        "1.0": {
+          "single": 0.14060075088569543,
+          "pair": 0.2771736031914482
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.4177452991677917,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 6.588298654277647,
+      "fresh_main_pump_fj_mac": 769.3931591788024,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.907716560534603,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1979.3907827061976,
+      "conditional_two_stage_complex_amp_noise": 0.04463791860295792,
+      "stress": {
+        "0.0": {
+          "single": 0.165056727110082,
+          "pair": 0.34985904929485845
+        },
+        "0.1": {
+          "single": 0.1647579317161855,
+          "pair": 0.34904362448342274
+        },
+        "1.0": {
+          "single": 0.14060075088569543,
+          "pair": 0.2771736031914482
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 3,
+      "main_traversals": 48,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.2392722067221102,
+      "pump_phase_word": [
+        -0.5274954287087686,
+        3.1415926068402675,
+        0.5274953793687255
+      ],
+      "maximum_scalar_response_nonlin": 0.033352783596206685,
+      "pre_restoration_field_scale": 6.588298654277647,
+      "fresh_main_pump_fj_mac": 6771.090168573729,
+      "inline_bounds": [
+        1.3042134745072738,
+        3.6396655102528572
+      ],
+      "average_terminal": 3.907716560534603,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 7981.087792101125,
+      "conditional_two_stage_complex_amp_noise": 0.04463791860295792,
+      "stress": {
+        "0.0": {
+          "single": 0.01668953388305457,
+          "pair": 0.025495464139619936
+        },
+        "0.1": {
+          "single": 0.01675362994774375,
+          "pair": 0.025538776622884552
+        },
+        "1.0": {
+          "single": 0.029213312987580297,
+          "pair": 0.041699642569128385
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 5,
+      "main_traversals": 80,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.3121471113749181,
+      "pump_phase_word": [
+        -0.710303840963109,
+        3.6247597414651063,
+        6.283184645643716,
+        2.658424418544203,
+        0.7103033472401579
+      ],
+      "maximum_scalar_response_nonlin": 0.017333487044813127,
+      "pre_restoration_field_scale": 6.588298654277647,
+      "fresh_main_pump_fj_mac": 9571.758513099905,
+      "inline_bounds": [
+        2.1736891241787895,
+        6.066109183754762
+      ],
+      "average_terminal": 3.907716560534603,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 10782.62561227697,
+      "conditional_two_stage_complex_amp_noise": 0.048522711702007074,
+      "stress": {
+        "0.0": {
+          "single": 0.008142840142181978,
+          "pair": 0.012674534418133812
+        },
+        "0.1": {
+          "single": 0.008195836457721331,
+          "pair": 0.012814607216606202
+        },
+        "1.0": {
+          "single": 0.02084608058950549,
+          "pair": 0.03312226028049459
+        }
+      }
+    },
+    {
+      "width": 16,
+      "source_teeth": 31,
+      "full_complex_slots": 16,
+      "subvisits": 9,
+      "main_traversals": 144,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.13924843305593057,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 6.588298654277647,
+      "fresh_main_pump_fj_mac": 152.41521516846808,
+      "inline_bounds": [
+        3.9126404235218213,
+        10.918996530758571
+      ],
+      "average_terminal": 3.907716560534603,
+      "cold_fixed_translator": 1204.7856934923534,
+      "partial_lower_fj_mac": 1365.021265644878,
+      "conditional_two_stage_complex_amp_noise": 0.05548218721661656,
+      "stress": {
+        "0.0": {
+          "single": 0.1650567271100821,
+          "pair": 0.34985904929485856
+        },
+        "0.1": {
+          "single": 0.16475793171618555,
+          "pair": 0.3490436244834229
+        },
+        "1.0": {
+          "single": 0.14060075088569546,
+          "pair": 0.27717360319144824
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 1,
+      "main_traversals": 32,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.2013579207903308,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 45.077658012849824,
+      "fresh_main_pump_fj_mac": 63.759212235959815,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 1.9978498637100406,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 367.1708543851761,
+      "conditional_two_stage_complex_amp_noise": 0.27877931653465443,
+      "stress": {
+        "0.0": {
+          "single": 0.0036988812053189123,
+          "pair": 0.007128060946870676
+        },
+        "0.1": {
+          "single": 0.0036908618854216424,
+          "pair": 0.007112102556093113
+        },
+        "1.0": {
+          "single": 0.0030427072214431524,
+          "pair": 0.005678469980532913
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.06711930693011027,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 45.077658012849824,
+      "fresh_main_pump_fj_mac": 9.58589812669809,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.9978498637100406,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 313.4322781007501,
+      "conditional_two_stage_complex_amp_noise": 0.30761771127349175,
+      "stress": {
+        "0.0": {
+          "single": 0.0036988812053189825,
+          "pair": 0.007128060946870824
+        },
+        "0.1": {
+          "single": 0.003690861885421713,
+          "pair": 0.0071121025560932265
+        },
+        "1.0": {
+          "single": 0.003042707221443191,
+          "pair": 0.005678469980533056
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.2342021922046015,
+      "pump_phase_word": [
+        -0.38456369968460874,
+        3.1415926628943187,
+        0.38456370969616954
+      ],
+      "maximum_scalar_response_nonlin": 3.323616692885634e-05,
+      "pre_restoration_field_scale": 45.077658012849824,
+      "fresh_main_pump_fj_mac": 116.71315103055915,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.9978498637100406,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 420.5595310046112,
+      "conditional_two_stage_complex_amp_noise": 0.30761771127349175,
+      "stress": {
+        "0.0": {
+          "single": 1.435058840972817e-05,
+          "pair": 2.2477999892598845e-05
+        },
+        "0.1": {
+          "single": 1.4397469558564756e-05,
+          "pair": 2.2570710468834232e-05
+        },
+        "1.0": {
+          "single": 3.192978608514163e-05,
+          "pair": 4.8510667504580555e-05
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 5,
+      "main_traversals": 160,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.10184451607378875,
+      "pump_phase_word": [
+        0.2584752849738563,
+        1.0297363097859908,
+        3.1416580216927836,
+        -1.029702929536884,
+        -0.25842545813449597
+      ],
+      "maximum_scalar_response_nonlin": 2.3897737445964322e-05,
+      "pre_restoration_field_scale": 45.077658012849824,
+      "fresh_main_pump_fj_mac": 27.830094350912724,
+      "inline_bounds": [
+        1.0868445620893947,
+        3.033054591877381
+      ],
+      "average_terminal": 1.9978498637100406,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 332.1112121498005,
+      "conditional_two_stage_complex_amp_noise": 0.33397515663706734,
+      "stress": {
+        "0.0": {
+          "single": 1.1847785639946464e-05,
+          "pair": 1.834069436117446e-05
+        },
+        "0.1": {
+          "single": 1.185862116411022e-05,
+          "pair": 1.8378193987103686e-05
+        },
+        "1.0": {
+          "single": 2.467215657535009e-05,
+          "pair": 3.767255380157116e-05
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 9,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.022373102310036756,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538587,
+      "pre_restoration_field_scale": 45.077658012849824,
+      "fresh_main_pump_fj_mac": 1.8989468623858239,
+      "inline_bounds": [
+        1.9563202117609106,
+        5.459498265379286
+      ],
+      "average_terminal": 1.9978498637100406,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 307.04954031094513,
+      "conditional_two_stage_complex_amp_noise": 0.3812622498674348,
+      "stress": {
+        "0.0": {
+          "single": 0.003698881205318933,
+          "pair": 0.007128060946870778
+        },
+        "0.1": {
+          "single": 0.0036908618854216493,
+          "pair": 0.0071121025560931216
+        },
+        "1.0": {
+          "single": 0.003042707221443167,
+          "pair": 0.005678469980532969
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 1,
+      "main_traversals": 32,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.5235987755982989,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 18.03106320513993,
+      "fresh_main_pump_fj_mac": 431.1245470295059,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 1.9927994896014227,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 734.5311388046135,
+      "conditional_two_stage_complex_amp_noise": 0.11138610852527638,
+      "stress": {
+        "0.0": {
+          "single": 0.0256248465719776,
+          "pair": 0.049919016371436906
+        },
+        "0.1": {
+          "single": 0.025569024712020817,
+          "pair": 0.04980572105307485
+        },
+        "1.0": {
+          "single": 0.021064227744540448,
+          "pair": 0.03967515847207907
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.17453292519943298,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 18.03106320513993,
+      "fresh_main_pump_fj_mac": 64.81755095168624,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.9927994896014227,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 368.65888055162964,
+      "conditional_two_stage_complex_amp_noise": 0.12293325427345773,
+      "stress": {
+        "0.0": {
+          "single": 0.0256248465719776,
+          "pair": 0.04991901637143687
+        },
+        "0.1": {
+          "single": 0.025569024712020827,
+          "pair": 0.049805721053074854
+        },
+        "1.0": {
+          "single": 0.02106422774454044,
+          "pair": 0.03967515847207905
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.5987752500361248,
+      "pump_phase_word": [
+        -0.4116156222113959,
+        -3.141592665196002,
+        0.41161560977205386
+      ],
+      "maximum_scalar_response_nonlin": 0.0012236936613230298,
+      "pre_restoration_field_scale": 18.03106320513993,
+      "fresh_main_pump_fj_mac": 762.8963975267752,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.9927994896014227,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 1066.7377271267187,
+      "conditional_two_stage_complex_amp_noise": 0.12293325427345773,
+      "stress": {
+        "0.0": {
+          "single": 0.0006460908321917142,
+          "pair": 0.000996722836511941
+        },
+        "0.1": {
+          "single": 0.0006459783612643822,
+          "pair": 0.0009977251170126059
+        },
+        "1.0": {
+          "single": 0.0012591384656177984,
+          "pair": 0.0019269527067649463
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 5,
+      "main_traversals": 160,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.2624077480301442,
+      "pump_phase_word": [
+        -0.2795746994056452,
+        -1.0590995846492153,
+        -3.1413025197195172,
+        -5.223932568084308,
+        0.2797980692742476
+      ],
+      "maximum_scalar_response_nonlin": 0.0010230596334539442,
+      "pre_restoration_field_scale": 18.03106320513993,
+      "fresh_main_pump_fj_mac": 184.75350625931645,
+      "inline_bounds": [
+        1.0868445620893947,
+        3.033054591877381
+      ],
+      "average_terminal": 1.9927994896014227,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 489.0295736840956,
+      "conditional_two_stage_complex_amp_noise": 0.13348522330250862,
+      "stress": {
+        "0.0": {
+          "single": 0.0005416214816285579,
+          "pair": 0.0008354643670320878
+        },
+        "0.1": {
+          "single": 0.000541555573846945,
+          "pair": 0.0008363365092161858
+        },
+        "1.0": {
+          "single": 0.0010674536798797206,
+          "pair": 0.001633421077618321
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 9,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.058177641733144325,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114213,
+      "pre_restoration_field_scale": 18.03106320513993,
+      "fresh_main_pump_fj_mac": 12.84022460706404,
+      "inline_bounds": [
+        1.9563202117609106,
+        5.459498265379286
+      ],
+      "average_terminal": 1.9927994896014227,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 317.98576768151474,
+      "conditional_two_stage_complex_amp_noise": 0.15241307197165382,
+      "stress": {
+        "0.0": {
+          "single": 0.02562484657197759,
+          "pair": 0.049919016371436885
+        },
+        "0.1": {
+          "single": 0.025569024712020796,
+          "pair": 0.04980572105307485
+        },
+        "1.0": {
+          "single": 0.021064227744540424,
+          "pair": 0.03967515847207904
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 1,
+      "main_traversals": 32,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.9272952180016123,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062416,
+      "pre_restoration_field_scale": 11.269414503212456,
+      "fresh_main_pump_fj_mac": 1352.2019153885326,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 1.983420223399704,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 1655.5991278974384,
+      "conditional_two_stage_complex_amp_noise": 0.06947027571537746,
+      "stress": {
+        "0.0": {
+          "single": 0.08563968043672142,
+          "pair": 0.1717668721695915
+        },
+        "0.1": {
+          "single": 0.08545083132766607,
+          "pair": 0.17136306448606137
+        },
+        "1.0": {
+          "single": 0.07027201215087726,
+          "pair": 0.1356882362556579
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.30909840600053745,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 11.269414503212456,
+      "fresh_main_pump_fj_mac": 203.297207620297,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.983420223399704,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 507.12915795403865,
+      "conditional_two_stage_complex_amp_noise": 0.07670098446611577,
+      "stress": {
+        "0.0": {
+          "single": 0.08563968043672146,
+          "pair": 0.17176687216959152
+        },
+        "0.1": {
+          "single": 0.08545083132766612,
+          "pair": 0.17136306448606142
+        },
+        "1.0": {
+          "single": 0.07027201215087729,
+          "pair": 0.13568823625565798
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 1.0047553725824199,
+      "pump_phase_word": [
+        -0.4741804257973095,
+        -3.141592646762091,
+        0.4741804330519551
+      ],
+      "maximum_scalar_response_nonlin": 0.01192062802528615,
+      "pre_restoration_field_scale": 11.269414503212456,
+      "fresh_main_pump_fj_mac": 2148.1200898798274,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.983420223399704,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 2451.952040213569,
+      "conditional_two_stage_complex_amp_noise": 0.07670098446611577,
+      "stress": {
+        "0.0": {
+          "single": 0.005633217082222445,
+          "pair": 0.00878268965901963
+        },
+        "0.1": {
+          "single": 0.005637990865283796,
+          "pair": 0.008800032842581114
+        },
+        "1.0": {
+          "single": 0.010866317827364419,
+          "pair": 0.01658517714179807
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 5,
+      "main_traversals": 160,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 0.44851194116839543,
+      "pump_phase_word": [
+        0.3315037572450299,
+        -5.157009944795158,
+        -3.1411757590695357,
+        -1.125926562802311,
+        -0.3311826571081197
+      ],
+      "maximum_scalar_response_nonlin": 0.010264615430996793,
+      "pre_restoration_field_scale": 11.269414503212456,
+      "fresh_main_pump_fj_mac": 539.7434755000213,
+      "inline_bounds": [
+        1.0868445620893947,
+        3.033054591877381
+      ],
+      "average_terminal": 1.983420223399704,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 844.0101636585987,
+      "conditional_two_stage_complex_amp_noise": 0.0833064392959638,
+      "stress": {
+        "0.0": {
+          "single": 0.0048585818209837565,
+          "pair": 0.007570092163076249
+        },
+        "0.1": {
+          "single": 0.004863695123901766,
+          "pair": 0.007586416115702723
+        },
+        "1.0": {
+          "single": 0.009688411208787297,
+          "pair": 0.014785065676030404
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 9,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.10303280200017914,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 11.269414503212456,
+      "fresh_main_pump_fj_mac": 40.27276207611226,
+      "inline_bounds": [
+        1.9563202117609106,
+        5.459498265379286
+      ],
+      "average_terminal": 1.983420223399704,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 345.4089258843612,
+      "conditional_two_stage_complex_amp_noise": 0.09515149209746342,
+      "stress": {
+        "0.0": {
+          "single": 0.08563968043672139,
+          "pair": 0.17176687216959144
+        },
+        "0.1": {
+          "single": 0.08545083132766607,
+          "pair": 0.17136306448606128
+        },
+        "1.0": {
+          "single": 0.07027201215087722,
+          "pair": 0.13568823625565785
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 1,
+      "main_traversals": 32,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 1.253235897503375,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455137,
+      "pre_restoration_field_scale": 9.490033265863122,
+      "fresh_main_pump_fj_mac": 2469.853302255414,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 1.9771072557639318,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 2773.2442017966837,
+      "conditional_two_stage_complex_amp_noise": 0.0584183621296173,
+      "stress": {
+        "0.0": {
+          "single": 0.1699333991424933,
+          "pair": 0.35465957694038097
+        },
+        "0.1": {
+          "single": 0.16955292271914596,
+          "pair": 0.3537876892349264
+        },
+        "1.0": {
+          "single": 0.1391301497275797,
+          "pair": 0.2779311247577358
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.4177452991677917,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 9.490033265863122,
+      "fresh_main_pump_fj_mac": 371.33084479918136,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.9771072557639318,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 675.1564821652873,
+      "conditional_two_stage_complex_amp_noise": 0.06451520683600213,
+      "stress": {
+        "0.0": {
+          "single": 0.1699333991424933,
+          "pair": 0.35465957694038097
+        },
+        "0.1": {
+          "single": 0.16955292271914596,
+          "pair": 0.3537876892349264
+        },
+        "1.0": {
+          "single": 0.13913014972757975,
+          "pair": 0.2779311247577357
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 3,
+      "main_traversals": 96,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.2392722067221102,
+      "pump_phase_word": [
+        -0.5274954287087686,
+        3.1415926068402675,
+        0.5274953793687255
+      ],
+      "maximum_scalar_response_nonlin": 0.033352783596206685,
+      "pre_restoration_field_scale": 9.490033265863122,
+      "fresh_main_pump_fj_mac": 3267.919141874773,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 1.9771072557639318,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 3571.7447792408784,
+      "conditional_two_stage_complex_amp_noise": 0.06451520683600213,
+      "stress": {
+        "0.0": {
+          "single": 0.014220060427555945,
+          "pair": 0.02248285180489769
+        },
+        "0.1": {
+          "single": 0.014249156416934094,
+          "pair": 0.02254777615173875
+        },
+        "1.0": {
+          "single": 0.02726795278557075,
+          "pair": 0.04152035762180391
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 5,
+      "main_traversals": 160,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.3121471113749181,
+      "pump_phase_word": [
+        -0.710303840963109,
+        3.6247597414651063,
+        6.283184645643716,
+        2.658424418544203,
+        0.7103033472401579
+      ],
+      "maximum_scalar_response_nonlin": 0.017333487044813127,
+      "pre_restoration_field_scale": 9.490033265863122,
+      "fresh_main_pump_fj_mac": 4619.600697615698,
+      "inline_bounds": [
+        1.0868445620893947,
+        3.033054591877381
+      ],
+      "average_terminal": 1.9771072557639318,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 4923.86107280664,
+      "conditional_two_stage_complex_amp_noise": 0.07008365567147001,
+      "stress": {
+        "0.0": {
+          "single": 0.007136106947610606,
+          "pair": 0.011521593282496032
+        },
+        "0.1": {
+          "single": 0.007179121765236235,
+          "pair": 0.011603378778308766
+        },
+        "1.0": {
+          "single": 0.02144681220455044,
+          "pair": 0.03290113026814015
+        }
+      }
+    },
+    {
+      "width": 32,
+      "source_teeth": 63,
+      "full_complex_slots": 32,
+      "subvisits": 9,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.13924843305593057,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 9.490033265863122,
+      "fresh_main_pump_fj_mac": 73.55988279017637,
+      "inline_bounds": [
+        1.9563202117609106,
+        5.459498265379286
+      ],
+      "average_terminal": 1.9771072557639318,
+      "cold_fixed_translator": 301.19642337308835,
+      "partial_lower_fj_mac": 378.68973363078953,
+      "conditional_two_stage_complex_amp_noise": 0.08006705034311704,
+      "stress": {
+        "0.0": {
+          "single": 0.16993339914249336,
+          "pair": 0.35465957694038097
+        },
+        "0.1": {
+          "single": 0.16955292271914602,
+          "pair": 0.3537876892349264
+        },
+        "1.0": {
+          "single": 0.13913014972757975,
+          "pair": 0.2779311247577358
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 1,
+      "main_traversals": 64,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.2013579207903308,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 71.54705471553072,
+      "fresh_main_pump_fj_mac": 25.784222567682193,
+      "inline_bounds": [
+        0.10868445620893949,
+        0.3033054591877381
+      ],
+      "average_terminal": 0.9991934462020813,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 102.1912063133653,
+      "conditional_two_stage_complex_amp_noise": 0.4207760027074406,
+      "stress": {
+        "0.0": {
+          "single": 0.0041577323242504615,
+          "pair": 0.00775096308415314
+        },
+        "0.1": {
+          "single": 0.004151515063753115,
+          "pair": 0.007736604650990198
+        },
+        "1.0": {
+          "single": 0.003611483007997349,
+          "pair": 0.006409496912761693
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.06711930693011027,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 71.54705471553072,
+      "fresh_main_pump_fj_mac": 3.8765367723679587,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9991934462020813,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 80.50088943046894,
+      "conditional_two_stage_complex_amp_noise": 0.46429330047181094,
+      "stress": {
+        "0.0": {
+          "single": 0.004157732324250536,
+          "pair": 0.007750963084153271
+        },
+        "0.1": {
+          "single": 0.0041515150637531735,
+          "pair": 0.007736604650990295
+        },
+        "1.0": {
+          "single": 0.00361148300799741,
+          "pair": 0.006409496912761809
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.2342021922046015,
+      "pump_phase_word": [
+        -0.38456369968460874,
+        3.1415926628943187,
+        0.38456370969616954
+      ],
+      "maximum_scalar_response_nonlin": 3.323616692885634e-05,
+      "pre_restoration_field_scale": 71.54705471553072,
+      "fresh_main_pump_fj_mac": 47.1987930404539,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9991934462020813,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 123.82314569855488,
+      "conditional_two_stage_complex_amp_noise": 0.46429330047181094,
+      "stress": {
+        "0.0": {
+          "single": 1.4428426832241858e-05,
+          "pair": 1.981866369007681e-05
+        },
+        "0.1": {
+          "single": 1.4437433212235223e-05,
+          "pair": 1.9843747562795717e-05
+        },
+        "1.0": {
+          "single": 2.4432541404271366e-05,
+          "pair": 3.604723632056407e-05
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 5,
+      "main_traversals": 320,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.10184451607378875,
+      "pump_phase_word": [
+        0.2584752849738563,
+        1.0297363097859908,
+        3.1416580216927836,
+        -1.029702929536884,
+        -0.25842545813449597
+      ],
+      "maximum_scalar_response_nonlin": 2.3897737445964322e-05,
+      "pre_restoration_field_scale": 71.54705471553072,
+      "fresh_main_pump_fj_mac": 11.254488906919379,
+      "inline_bounds": [
+        0.5434222810446974,
+        1.5165272959386904
+      ],
+      "average_terminal": 0.9991934462020813,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 88.09621047743825,
+      "conditional_two_stage_complex_amp_noise": 0.5040675483222091,
+      "stress": {
+        "0.0": {
+          "single": 1.2442907739902822e-05,
+          "pair": 1.694857365716776e-05
+        },
+        "0.1": {
+          "single": 1.2427783786894413e-05,
+          "pair": 1.6932824239290084e-05
+        },
+        "1.0": {
+          "single": 1.913074322246882e-05,
+          "pair": 2.825988749117971e-05
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 9,
+      "main_traversals": 576,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.022373102310036756,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538587,
+      "pre_restoration_field_scale": 71.54705471553072,
+      "fresh_main_pump_fj_mac": 0.7679340259530852,
+      "inline_bounds": [
+        0.9781601058804553,
+        2.729749132689643
+      ],
+      "average_terminal": 0.9991934462020813,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 78.0443934213077,
+      "conditional_two_stage_complex_amp_noise": 0.5754265740202421,
+      "stress": {
+        "0.0": {
+          "single": 0.004157732324250485,
+          "pair": 0.007750963084153183
+        },
+        "0.1": {
+          "single": 0.004151515063753132,
+          "pair": 0.0077366046509902186
+        },
+        "1.0": {
+          "single": 0.003611483007997368,
+          "pair": 0.006409496912761735
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 1,
+      "main_traversals": 64,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.5235987755982989,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 28.618821886212288,
+      "fresh_main_pump_fj_mac": 174.34674747644493,
+      "inline_bounds": [
+        0.10868445620893949,
+        0.3033054591877381
+      ],
+      "average_terminal": 0.9980779594698427,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 250.7526157353958,
+      "conditional_two_stage_complex_amp_noise": 0.16822720087046664,
+      "stress": {
+        "0.0": {
+          "single": 0.028812673696207814,
+          "pair": 0.05432852796371538
+        },
+        "0.1": {
+          "single": 0.028769350341457126,
+          "pair": 0.05422632112086885
+        },
+        "1.0": {
+          "single": 0.02501260693846007,
+          "pair": 0.04482303541392354
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.17453292519943298,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 28.618821886212288,
+      "fresh_main_pump_fj_mac": 26.212214696839865,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9980779594698427,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 102.83545186820862,
+      "conditional_two_stage_complex_amp_noise": 0.1856419214996472,
+      "stress": {
+        "0.0": {
+          "single": 0.0288126736962078,
+          "pair": 0.054328527963715366
+        },
+        "0.1": {
+          "single": 0.02876935034145713,
+          "pair": 0.054226321120868864
+        },
+        "1.0": {
+          "single": 0.025012606938460046,
+          "pair": 0.04482303541392352
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.5987752500361248,
+      "pump_phase_word": [
+        -0.4116156222113959,
+        -3.141592665196002,
+        0.41161560977205386
+      ],
+      "maximum_scalar_response_nonlin": 0.0012236936613230298,
+      "pre_restoration_field_scale": 28.618821886212288,
+      "fresh_main_pump_fj_mac": 308.5152689326855,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9980779594698427,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 385.1385061040543,
+      "conditional_two_stage_complex_amp_noise": 0.1856419214996472,
+      "stress": {
+        "0.0": {
+          "single": 0.0006905612313090059,
+          "pair": 0.0009393458571315218
+        },
+        "0.1": {
+          "single": 0.0006892193870267563,
+          "pair": 0.0009376386732240697
+        },
+        "1.0": {
+          "single": 0.0009915548542029837,
+          "pair": 0.0014594204800656716
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 5,
+      "main_traversals": 320,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.2624077480301442,
+      "pump_phase_word": [
+        -0.2795746994056452,
+        -1.0590995846492153,
+        -3.1413025197195172,
+        -5.223932568084308,
+        0.2797980692742476
+      ],
+      "maximum_scalar_response_nonlin": 0.0010230596334539442,
+      "pre_restoration_field_scale": 28.618821886212288,
+      "fresh_main_pump_fj_mac": 74.71430964235104,
+      "inline_bounds": [
+        0.5434222810446974,
+        1.5165272959386904
+      ],
+      "average_terminal": 0.9980779594698427,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 151.55491572613766,
+      "conditional_two_stage_complex_amp_noise": 0.20155757223049206,
+      "stress": {
+        "0.0": {
+          "single": 0.0005787423547542814,
+          "pair": 0.0007878523866569709
+        },
+        "0.1": {
+          "single": 0.0005776378644944429,
+          "pair": 0.0007864376271541315
+        },
+        "1.0": {
+          "single": 0.0008381054122426559,
+          "pair": 0.0012352921446894722
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 9,
+      "main_traversals": 576,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.058177641733144325,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114213,
+      "pre_restoration_field_scale": 28.618821886212288,
+      "fresh_main_pump_fj_mac": 5.192586255023463,
+      "inline_bounds": [
+        0.9781601058804553,
+        2.729749132689643
+      ],
+      "average_terminal": 0.9980779594698427,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 82.46793016364585,
+      "conditional_two_stage_complex_amp_noise": 0.23010979712777924,
+      "stress": {
+        "0.0": {
+          "single": 0.028812673696207797,
+          "pair": 0.054328527963715345
+        },
+        "0.1": {
+          "single": 0.028769350341457126,
+          "pair": 0.05422632112086888
+        },
+        "1.0": {
+          "single": 0.025012606938460052,
+          "pair": 0.044823035413923545
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 1,
+      "main_traversals": 64,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.9272952180016123,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062416,
+      "pre_restoration_field_scale": 17.88676367888268,
+      "fresh_main_pump_fj_mac": 546.830393916946,
+      "inline_bounds": [
+        0.10868445620893949,
+        0.3033054591877381
+      ],
+      "average_terminal": 0.9960063412528282,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 623.2341905576799,
+      "conditional_two_stage_complex_amp_noise": 0.10504536057534027,
+      "stress": {
+        "0.0": {
+          "single": 0.09637039714076188,
+          "pair": 0.1873616749563642
+        },
+        "0.1": {
+          "single": 0.09622344321256861,
+          "pair": 0.186994952065786
+        },
+        "1.0": {
+          "single": 0.08353543899248461,
+          "pair": 0.15365127593906883
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.30909840600053745,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 17.88676367888268,
+      "fresh_main_pump_fj_mac": 82.21338164077339,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9960063412528282,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 158.83454719392512,
+      "conditional_two_stage_complex_amp_noise": 0.11593863378502421,
+      "stress": {
+        "0.0": {
+          "single": 0.09637039714076193,
+          "pair": 0.18736167495636433
+        },
+        "0.1": {
+          "single": 0.09622344321256866,
+          "pair": 0.1869949520657861
+        },
+        "1.0": {
+          "single": 0.08353543899248467,
+          "pair": 0.15365127593906894
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 1.0047553725824199,
+      "pump_phase_word": [
+        -0.4741804257973095,
+        -3.141592646762091,
+        0.4741804330519551
+      ],
+      "maximum_scalar_response_nonlin": 0.01192062802528615,
+      "pre_restoration_field_scale": 17.88676367888268,
+      "fresh_main_pump_fj_mac": 868.6996679725702,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9960063412528282,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 945.3208335257219,
+      "conditional_two_stage_complex_amp_noise": 0.11593863378502421,
+      "stress": {
+        "0.0": {
+          "single": 0.005901209514319605,
+          "pair": 0.008035279975118676
+        },
+        "0.1": {
+          "single": 0.005893777845975227,
+          "pair": 0.008028416788868791
+        },
+        "1.0": {
+          "single": 0.008589734007836164,
+          "pair": 0.012585576010011123
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 5,
+      "main_traversals": 320,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 0.44851194116839543,
+      "pump_phase_word": [
+        0.3315037572450299,
+        -5.157009944795158,
+        -3.1411757590695357,
+        -1.125926562802311,
+        -0.3311826571081197
+      ],
+      "maximum_scalar_response_nonlin": 0.010264615430996793,
+      "pre_restoration_field_scale": 17.88676367888268,
+      "fresh_main_pump_fj_mac": 218.27223727676233,
+      "inline_bounds": [
+        0.5434222810446974,
+        1.5165272959386904
+      ],
+      "average_terminal": 0.9960063412528282,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 295.11077174233196,
+      "conditional_two_stage_complex_amp_noise": 0.12589283470266552,
+      "stress": {
+        "0.0": {
+          "single": 0.005078144770080144,
+          "pair": 0.006917899862215518
+        },
+        "0.1": {
+          "single": 0.005072426148582707,
+          "pair": 0.006912749821683858
+        },
+        "1.0": {
+          "single": 0.007592756470639194,
+          "pair": 0.01116224183421794
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 9,
+      "main_traversals": 576,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.10303280200017914,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 17.88676367888268,
+      "fresh_main_pump_fj_mac": 16.286303176753126,
+      "inline_bounds": [
+        0.9781601058804553,
+        2.729749132689643
+      ],
+      "average_terminal": 0.9960063412528282,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 93.5595754671585,
+      "conditional_two_stage_complex_amp_noise": 0.1437479873964922,
+      "stress": {
+        "0.0": {
+          "single": 0.09637039714076186,
+          "pair": 0.18736167495636416
+        },
+        "0.1": {
+          "single": 0.09622344321256854,
+          "pair": 0.18699495206578595
+        },
+        "1.0": {
+          "single": 0.08353543899248463,
+          "pair": 0.15365127593906883
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 1,
+      "main_traversals": 64,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 1.253235897503375,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455137,
+      "pre_restoration_field_scale": 15.062537834848573,
+      "fresh_main_pump_fj_mac": 998.8085646227829,
+      "inline_bounds": [
+        0.10868445620893949,
+        0.3033054591877381
+      ],
+      "average_terminal": 0.9946119828375299,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 1075.2109669051015,
+      "conditional_two_stage_complex_amp_noise": 0.08840443313847599,
+      "stress": {
+        "0.0": {
+          "single": 0.19141563493385083,
+          "pair": 0.38797741441901096
+        },
+        "0.1": {
+          "single": 0.1911186079370505,
+          "pair": 0.3871791370805489
+        },
+        "1.0": {
+          "single": 0.16561253185406227,
+          "pair": 0.31566548618211077
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.4177452991677917,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 15.062537834848573,
+      "fresh_main_pump_fj_mac": 150.16617697713014,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9946119828375299,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 226.78594817186658,
+      "conditional_two_stage_complex_amp_noise": 0.0975828691343872,
+      "stress": {
+        "0.0": {
+          "single": 0.19141563493385083,
+          "pair": 0.38797741441901107
+        },
+        "0.1": {
+          "single": 0.1911186079370505,
+          "pair": 0.3871791370805488
+        },
+        "1.0": {
+          "single": 0.1656125318540623,
+          "pair": 0.31566548618211066
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 3,
+      "main_traversals": 192,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.2392722067221102,
+      "pump_phase_word": [
+        -0.5274954287087686,
+        3.1415926068402675,
+        0.5274953793687255
+      ],
+      "maximum_scalar_response_nonlin": 0.033352783596206685,
+      "pre_restoration_field_scale": 15.062537834848573,
+      "fresh_main_pump_fj_mac": 1321.5463543598426,
+      "inline_bounds": [
+        0.32605336862681844,
+        0.9099163775632143
+      ],
+      "average_terminal": 0.9946119828375299,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 1398.1661255545791,
+      "conditional_two_stage_complex_amp_noise": 0.0975828691343872,
+      "stress": {
+        "0.0": {
+          "single": 0.014520160625975727,
+          "pair": 0.019929735663096613
+        },
+        "0.1": {
+          "single": 0.014514722531565036,
+          "pair": 0.019933437520564867
+        },
+        "1.0": {
+          "single": 0.021533212526527304,
+          "pair": 0.03157043161958533
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 5,
+      "main_traversals": 320,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.3121471113749181,
+      "pump_phase_word": [
+        -0.710303840963109,
+        3.6247597414651063,
+        6.283184645643716,
+        2.658424418544203,
+        0.7103033472401579
+      ],
+      "maximum_scalar_response_nonlin": 0.017333487044813127,
+      "pre_restoration_field_scale": 15.062537834848573,
+      "fresh_main_pump_fj_mac": 1868.1663148586422,
+      "inline_bounds": [
+        0.5434222810446974,
+        1.5165272959386904
+      ],
+      "average_terminal": 0.9946119828375299,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 1945.0034549657967,
+      "conditional_two_stage_complex_amp_noise": 0.10596928280621046,
+      "stress": {
+        "0.0": {
+          "single": 0.006714163213418542,
+          "pair": 0.009495787041900563
+        },
+        "0.1": {
+          "single": 0.006729330975293891,
+          "pair": 0.009532300081721116
+        },
+        "1.0": {
+          "single": 0.0155502718820532,
+          "pair": 0.02411393303177088
+        }
+      }
+    },
+    {
+      "width": 64,
+      "source_teeth": 127,
+      "full_complex_slots": 64,
+      "subvisits": 9,
+      "main_traversals": 576,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.13924843305593057,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 15.062537834848573,
+      "fresh_main_pump_fj_mac": 29.747613300102905,
+      "inline_bounds": [
+        0.9781601058804553,
+        2.729749132689643
+      ],
+      "average_terminal": 0.9946119828375299,
+      "cold_fixed_translator": 75.29910584327209,
+      "partial_lower_fj_mac": 107.01949123209297,
+      "conditional_two_stage_complex_amp_noise": 0.12101088380137527,
+      "stress": {
+        "0.0": {
+          "single": 0.1914156349338509,
+          "pair": 0.3879774144190112
+        },
+        "0.1": {
+          "single": 0.1911186079370506,
+          "pair": 0.38717913708054896
+        },
+        "1.0": {
+          "single": 0.16561253185406233,
+          "pair": 0.31566548618211093
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 1,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.2013579207903308,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 88.29817928710597,
+      "fresh_main_pump_fj_mac": 16.739665161378472,
+      "inline_bounds": [
+        0.07245630413929299,
+        0.20220363945849207
+      ],
+      "average_terminal": 0.6661856845673767,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 50.944576413761624,
+      "conditional_two_stage_complex_amp_noise": 0.5416531275295036,
+      "stress": {
+        "0.0": {
+          "single": 0.004226280219640879,
+          "pair": 0.008275632620693318
+        },
+        "0.1": {
+          "single": 0.004219866586433506,
+          "pair": 0.008262250165388256
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.06711930693011027,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 88.29817928710597,
+      "fresh_main_pump_fj_mac": 2.516730042368842,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6661856845673767,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 36.86655390303058,
+      "conditional_two_stage_complex_amp_noise": 0.5976677371857363,
+      "stress": {
+        "0.0": {
+          "single": 0.004226280219640941,
+          "pair": 0.008275632620693429
+        },
+        "0.1": {
+          "single": 0.004219866586433572,
+          "pair": 0.008262250165388394
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.2342021922046015,
+      "pump_phase_word": [
+        -0.38456369968460874,
+        3.1415926628943187,
+        0.38456370969616954
+      ],
+      "maximum_scalar_response_nonlin": 3.323616692885634e-05,
+      "pre_restoration_field_scale": 88.29817928710597,
+      "fresh_main_pump_fj_mac": 30.64245933513992,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6661856845673767,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 64.99228319580166,
+      "conditional_two_stage_complex_amp_noise": 0.5976677371857363,
+      "stress": {
+        "0.0": {
+          "single": 1.3819932916716254e-05,
+          "pair": 1.963674993464459e-05
+        },
+        "0.1": {
+          "single": 1.381342026104882e-05,
+          "pair": 1.962647029416256e-05
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 5,
+      "main_traversals": 480,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.10184451607378875,
+      "pump_phase_word": [
+        0.2584752849738563,
+        1.0297363097859908,
+        3.1416580216927836,
+        -1.029702929536884,
+        -0.25842545813449597
+      ],
+      "maximum_scalar_response_nonlin": 2.3897737445964322e-05,
+      "pre_restoration_field_scale": 88.29817928710597,
+      "fresh_main_pump_fj_mac": 7.306653336929145,
+      "inline_bounds": [
+        0.36228152069646496,
+        1.0110181972924603
+      ],
+      "average_terminal": 0.6661856845673767,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 41.80138980586947,
+      "conditional_two_stage_complex_amp_noise": 0.6488646527458127,
+      "stress": {
+        "0.0": {
+          "single": 1.212941658012402e-05,
+          "pair": 1.7457827398064907e-05
+        },
+        "0.1": {
+          "single": 1.21026029524885e-05,
+          "pair": 1.7410289775551733e-05
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 9,
+      "main_traversals": 864,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.022373102310036756,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538587,
+      "pre_restoration_field_scale": 88.29817928710597,
+      "fresh_main_pump_fj_mac": 0.4985590869276899,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 0.6661856845673767,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 35.283120772425185,
+      "conditional_two_stage_complex_amp_noise": 0.7407176011162389,
+      "stress": {
+        "0.0": {
+          "single": 0.004226280219640908,
+          "pair": 0.008275632620693368
+        },
+        "0.1": {
+          "single": 0.004219866586433514,
+          "pair": 0.00826225016538827
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 1,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.5235987755982989,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 35.31927171484239,
+      "fresh_main_pump_fj_mac": 113.18961303061106,
+      "inline_bounds": [
+        0.07245630413929299,
+        0.20220363945849207
+      ],
+      "average_terminal": 0.6657398090173274,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 147.39407840744417,
+      "conditional_two_stage_complex_amp_noise": 0.21659662437350868,
+      "stress": {
+        "0.0": {
+          "single": 0.029287589396024244,
+          "pair": 0.05805867043395913
+        },
+        "0.1": {
+          "single": 0.029242887177145738,
+          "pair": 0.05796318597069456
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.17453292519943298,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 35.31927171484239,
+      "fresh_main_pump_fj_mac": 17.01752674572521,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6657398090173274,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 51.36690473083689,
+      "conditional_two_stage_complex_amp_noise": 0.23900852673416265,
+      "stress": {
+        "0.0": {
+          "single": 0.029287589396024244,
+          "pair": 0.058058670433959146
+        },
+        "0.1": {
+          "single": 0.029242887177145745,
+          "pair": 0.05796318597069461
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.5987752500361248,
+      "pump_phase_word": [
+        -0.4116156222113959,
+        -3.141592665196002,
+        0.41161560977205386
+      ],
+      "maximum_scalar_response_nonlin": 0.0012236936613230298,
+      "pre_restoration_field_scale": 35.31927171484239,
+      "fresh_main_pump_fj_mac": 200.29466801061784,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6657398090173274,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 234.64404599572953,
+      "conditional_two_stage_complex_amp_noise": 0.23900852673416265,
+      "stress": {
+        "0.0": {
+          "single": 0.0006773143578603964,
+          "pair": 0.0009802955444452208
+        },
+        "0.1": {
+          "single": 0.0006753855333621992,
+          "pair": 0.0009769159258972914
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 5,
+      "main_traversals": 480,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.2624077480301442,
+      "pump_phase_word": [
+        -0.2795746994056452,
+        -1.0590995846492153,
+        -3.1413025197195172,
+        -5.223932568084308,
+        0.2797980692742476
+      ],
+      "maximum_scalar_response_nonlin": 0.0010230596334539442,
+      "pre_restoration_field_scale": 35.31927171484239,
+      "fresh_main_pump_fj_mac": 48.50611737055508,
+      "inline_bounds": [
+        0.36228152069646496,
+        1.0110181972924603
+      ],
+      "average_terminal": 0.6657398090173274,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 83.00040796394535,
+      "conditional_two_stage_complex_amp_noise": 0.2594919151212058,
+      "stress": {
+        "0.0": {
+          "single": 0.0005676797857954649,
+          "pair": 0.0008229250020749646
+        },
+        "0.1": {
+          "single": 0.0005660799604760706,
+          "pair": 0.0008200959396766152
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 9,
+      "main_traversals": 864,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.058177641733144325,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114213,
+      "pre_restoration_field_scale": 35.31927171484239,
+      "fresh_main_pump_fj_mac": 3.371137330299683,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 0.6657398090173274,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 38.155253140247126,
+      "conditional_two_stage_complex_amp_noise": 0.2962397852020274,
+      "stress": {
+        "0.0": {
+          "single": 0.029287589396024247,
+          "pair": 0.05805867043395915
+        },
+        "0.1": {
+          "single": 0.029242887177145765,
+          "pair": 0.05796318597069461
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 1,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.9272952180016123,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062416,
+      "pre_restoration_field_scale": 22.07454482177649,
+      "fresh_main_pump_fj_mac": 355.01391093744445,
+      "inline_bounds": [
+        0.07245630413929299,
+        0.20220363945849207
+      ],
+      "average_terminal": 0.6649117544243788,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 389.2175482596846,
+      "conditional_two_stage_complex_amp_noise": 0.13529784517927768,
+      "stress": {
+        "0.0": {
+          "single": 0.09795791812259595,
+          "pair": 0.20070281085251038
+        },
+        "0.1": {
+          "single": 0.09780619852171062,
+          "pair": 0.20035815959108216
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.30909840600053745,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 22.07454482177649,
+      "fresh_main_pump_fj_mac": 53.37467425432944,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6649117544243788,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 87.72322418484819,
+      "conditional_two_stage_complex_amp_noise": 0.14931232452327872,
+      "stress": {
+        "0.0": {
+          "single": 0.09795791812259598,
+          "pair": 0.2007028108525105
+        },
+        "0.1": {
+          "single": 0.09780619852171071,
+          "pair": 0.20035815959108227
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 1.0047553725824199,
+      "pump_phase_word": [
+        -0.4741804257973095,
+        -3.141592646762091,
+        0.4741804330519551
+      ],
+      "maximum_scalar_response_nonlin": 0.01192062802528615,
+      "pre_restoration_field_scale": 22.07454482177649,
+      "fresh_main_pump_fj_mac": 563.9782828235443,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6649117544243788,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 598.326832754063,
+      "conditional_two_stage_complex_amp_noise": 0.14931232452327872,
+      "stress": {
+        "0.0": {
+          "single": 0.00572739413494427,
+          "pair": 0.008169112733785771
+        },
+        "0.1": {
+          "single": 0.005714548311100008,
+          "pair": 0.008148295248553303
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 5,
+      "main_traversals": 480,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 0.44851194116839543,
+      "pump_phase_word": [
+        0.3315037572450299,
+        -5.157009944795158,
+        -3.1411757590695357,
+        -1.125926562802311,
+        -0.3311826571081197
+      ],
+      "maximum_scalar_response_nonlin": 0.010264615430996793,
+      "pre_restoration_field_scale": 22.07454482177649,
+      "fresh_main_pump_fj_mac": 141.7069743501831,
+      "inline_bounds": [
+        0.36228152069646496,
+        1.0110181972924603
+      ],
+      "average_terminal": 0.6649117544243788,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 176.2004368889804,
+      "conditional_two_stage_complex_amp_noise": 0.1621198124811832,
+      "stress": {
+        "0.0": {
+          "single": 0.004927997543849106,
+          "pair": 0.007043722310214386
+        },
+        "0.1": {
+          "single": 0.004917476602261918,
+          "pair": 0.00702605163142593
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 9,
+      "main_traversals": 864,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.10303280200017914,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 22.07454482177649,
+      "fresh_main_pump_fj_mac": 10.57341407831514,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 0.6649117544243788,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 45.35670183366964,
+      "conditional_two_stage_complex_amp_noise": 0.18509500341098414,
+      "stress": {
+        "0.0": {
+          "single": 0.0979579181225959,
+          "pair": 0.20070281085251032
+        },
+        "0.1": {
+          "single": 0.09780619852171059,
+          "pair": 0.20035815959108214
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 1,
+      "main_traversals": 96,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 1.253235897503375,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455137,
+      "pre_restoration_field_scale": 18.589090376232836,
+      "fresh_main_pump_fj_mac": 648.4477431194239,
+      "inline_bounds": [
+        0.07245630413929299,
+        0.20220363945849207
+      ],
+      "average_terminal": 0.6643544099868174,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 682.6508230972265,
+      "conditional_two_stage_complex_amp_noise": 0.11389247211728187,
+      "stress": {
+        "0.0": {
+          "single": 0.19456666195027364,
+          "pair": 0.4168981480382905
+        },
+        "0.1": {
+          "single": 0.19425978818085296,
+          "pair": 0.4161423970454519
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.4177452991677917,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 18.589090376232836,
+      "fresh_main_pump_fj_mac": 97.49107286686845,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6643544099868174,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 131.83906545294963,
+      "conditional_two_stage_complex_amp_noise": 0.12569813447912911,
+      "stress": {
+        "0.0": {
+          "single": 0.1945666619502736,
+          "pair": 0.4168981480382906
+        },
+        "0.1": {
+          "single": 0.19425978818085293,
+          "pair": 0.416142397045452
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 3,
+      "main_traversals": 288,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.2392722067221102,
+      "pump_phase_word": [
+        -0.5274954287087686,
+        3.1415926068402675,
+        0.5274953793687255
+      ],
+      "maximum_scalar_response_nonlin": 0.033352783596206685,
+      "pre_restoration_field_scale": 18.589090376232836,
+      "fresh_main_pump_fj_mac": 857.9759738403782,
+      "inline_bounds": [
+        0.21736891241787898,
+        0.6066109183754762
+      ],
+      "average_terminal": 0.6643544099868174,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 892.3239664264594,
+      "conditional_two_stage_complex_amp_noise": 0.12569813447912911,
+      "stress": {
+        "0.0": {
+          "single": 0.013879995544436448,
+          "pair": 0.019656307850596508
+        },
+        "0.1": {
+          "single": 0.013860315953929623,
+          "pair": 0.019627121052383827
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 5,
+      "main_traversals": 480,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.3121471113749181,
+      "pump_phase_word": [
+        -0.710303840963109,
+        3.6247597414651063,
+        6.283184645643716,
+        2.658424418544203,
+        0.7103033472401579
+      ],
+      "maximum_scalar_response_nonlin": 0.017333487044813127,
+      "pre_restoration_field_scale": 18.589090376232836,
+      "fresh_main_pump_fj_mac": 1212.8532669314127,
+      "inline_bounds": [
+        0.36228152069646496,
+        1.0110181972924603
+      ],
+      "average_terminal": 0.6643544099868174,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 1247.3461721257725,
+      "conditional_two_stage_complex_amp_noise": 0.13648643455699408,
+      "stress": {
+        "0.0": {
+          "single": 0.006381599208441581,
+          "pair": 0.009286796012448416
+        },
+        "0.1": {
+          "single": 0.00638495118956428,
+          "pair": 0.009299235024191162
+        }
+      }
+    },
+    {
+      "width": 96,
+      "source_teeth": 191,
+      "full_complex_slots": 96,
+      "subvisits": 9,
+      "main_traversals": 864,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.13924843305593057,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 18.589090376232836,
+      "fresh_main_pump_fj_mac": 19.31278264011103,
+      "inline_bounds": [
+        0.6521067372536369,
+        1.8198327551264286
+      ],
+      "average_terminal": 0.6643544099868174,
+      "cold_fixed_translator": 33.46626926367648,
+      "partial_lower_fj_mac": 54.095513051027964,
+      "conditional_two_stage_complex_amp_noise": 0.15583837278146687,
+      "stress": {
+        "0.0": {
+          "single": 0.1945666619502737,
+          "pair": 0.4168981480382907
+        },
+        "0.1": {
+          "single": 0.19425978818085304,
+          "pair": 0.4161423970454521
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 1,
+      "main_traversals": 128,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.2013579207903308,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 102.44978497553045,
+      "fresh_main_pump_fj_mac": 12.253786406297591,
+      "inline_bounds": [
+        0.054342228104469745,
+        0.15165272959386905
+      ],
+      "average_terminal": 0.4996562495164969,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 31.63256134473658,
+      "conditional_two_stage_complex_amp_noise": 0.6326314394473449,
+      "stress": {
+        "0.0": {
+          "single": 0.004300050710817427,
+          "pair": 0.00844860175622177
+        },
+        "0.1": {
+          "single": 0.004293687280021225,
+          "pair": 0.00843537976638969
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.06711930693011027,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538698,
+      "pre_restoration_field_scale": 102.44978497553045,
+      "fresh_main_pump_fj_mac": 1.8422992386163433,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.4996562495164969,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 21.32975863326427,
+      "conditional_two_stage_complex_amp_noise": 0.6980526049257929,
+      "stress": {
+        "0.0": {
+          "single": 0.0043000507108174974,
+          "pair": 0.0084486017562219
+        },
+        "0.1": {
+          "single": 0.004293687280021295,
+          "pair": 0.00843537976638982
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.2342021922046015,
+      "pump_phase_word": [
+        -0.38456369968460874,
+        3.1415926628943187,
+        0.38456370969616954
+      ],
+      "maximum_scalar_response_nonlin": 3.323616692885634e-05,
+      "pre_restoration_field_scale": 102.44978497553045,
+      "fresh_main_pump_fj_mac": 22.43092367957161,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.4996562495164969,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 41.918383074219534,
+      "conditional_two_stage_complex_amp_noise": 0.6980526049257929,
+      "stress": {
+        "0.0": {
+          "single": 1.3497531461710977e-05,
+          "pair": 1.9206139866743813e-05
+        },
+        "0.1": {
+          "single": 1.348401078339171e-05,
+          "pair": 1.918910661306257e-05
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 5,
+      "main_traversals": 640,
+      "response": "optimized",
+      "target_useful_gain": 0.2,
+      "area": 0.10184451607378875,
+      "pump_phase_word": [
+        0.2584752849738563,
+        1.0297363097859908,
+        3.1416580216927836,
+        -1.029702929536884,
+        -0.25842545813449597
+      ],
+      "maximum_scalar_response_nonlin": 2.3897737445964322e-05,
+      "pre_restoration_field_scale": 102.44978497553045,
+      "fresh_main_pump_fj_mac": 5.3486236715273945,
+      "inline_bounds": [
+        0.2717111405223487,
+        0.7582636479693452
+      ],
+      "average_terminal": 0.4996562495164969,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 24.94476752238426,
+      "conditional_two_stage_complex_amp_noise": 0.7578471747721637,
+      "stress": {
+        "0.0": {
+          "single": 1.193880535266106e-05,
+          "pair": 1.723769155764671e-05
+        },
+        "0.1": {
+          "single": 1.190645379926102e-05,
+          "pair": 1.7183412160550472e-05
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 9,
+      "main_traversals": 1152,
+      "response": "equal",
+      "target_useful_gain": 0.2,
+      "area": 0.022373102310036756,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.002611551340538587,
+      "pre_restoration_field_scale": 102.44978497553045,
+      "fresh_main_pump_fj_mac": 0.36495572063327864,
+      "inline_bounds": [
+        0.48908005294022766,
+        1.3648745663448214
+      ],
+      "average_terminal": 0.4996562495164969,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 20.178468483908024,
+      "conditional_two_stage_complex_amp_noise": 0.8651255067578815,
+      "stress": {
+        "0.0": {
+          "single": 0.0043000507108174445,
+          "pair": 0.008448601756221823
+        },
+        "0.1": {
+          "single": 0.004293687280021241,
+          "pair": 0.008435379766389715
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 1,
+      "main_traversals": 128,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.5235987755982989,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 40.97991399021218,
+      "fresh_main_pump_fj_mac": 82.85717355259034,
+      "inline_bounds": [
+        0.054342228104469745,
+        0.15165272959386905
+      ],
+      "average_terminal": 0.4994110198315228,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 102.23570326134436,
+      "conditional_two_stage_complex_amp_noise": 0.2529972452584319,
+      "stress": {
+        "0.0": {
+          "single": 0.029798692954493694,
+          "pair": 0.059288130070336384
+        },
+        "0.1": {
+          "single": 0.029754325452011874,
+          "pair": 0.05919372093181214
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.17453292519943298,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114202,
+      "pre_restoration_field_scale": 40.97991399021218,
+      "fresh_main_pump_fj_mac": 12.457186920721023,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.4994110198315228,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 31.944401085683978,
+      "conditional_two_stage_complex_amp_noise": 0.27917089798005384,
+      "stress": {
+        "0.0": {
+          "single": 0.029798692954493698,
+          "pair": 0.0592881300703364
+        },
+        "0.1": {
+          "single": 0.029754325452011874,
+          "pair": 0.05919372093181214
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.5987752500361248,
+      "pump_phase_word": [
+        -0.4116156222113959,
+        -3.141592665196002,
+        0.41161560977205386
+      ],
+      "maximum_scalar_response_nonlin": 0.0012236936613230298,
+      "pre_restoration_field_scale": 40.97991399021218,
+      "fresh_main_pump_fj_mac": 146.6199028750637,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.4994110198315228,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 166.10711704002665,
+      "conditional_two_stage_complex_amp_noise": 0.27917089798005384,
+      "stress": {
+        "0.0": {
+          "single": 0.0006684483101465731,
+          "pair": 0.000971434827081997
+        },
+        "0.1": {
+          "single": 0.0006662345399523056,
+          "pair": 0.0009676929801440524
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 5,
+      "main_traversals": 640,
+      "response": "optimized",
+      "target_useful_gain": 0.5,
+      "area": 0.2624077480301442,
+      "pump_phase_word": [
+        -0.2795746994056452,
+        -1.0590995846492153,
+        -3.1413025197195172,
+        -5.223932568084308,
+        0.2797980692742476
+      ],
+      "maximum_scalar_response_nonlin": 0.0010230596334539442,
+      "pre_restoration_field_scale": 40.97991399021218,
+      "fresh_main_pump_fj_mac": 35.50749647184924,
+      "inline_bounds": [
+        0.2717111405223487,
+        0.7582636479693452
+      ],
+      "average_terminal": 0.4994110198315228,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 55.10339509302113,
+      "conditional_two_stage_complex_amp_noise": 0.3030926829364643,
+      "stress": {
+        "0.0": {
+          "single": 0.000560327828905822,
+          "pair": 0.0008157967270363965
+        },
+        "0.1": {
+          "single": 0.0005584877363773265,
+          "pair": 0.0008126602307809662
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 9,
+      "main_traversals": 1152,
+      "response": "equal",
+      "target_useful_gain": 0.5,
+      "area": 0.058177641733144325,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.01808314995114213,
+      "pre_restoration_field_scale": 40.97991399021218,
+      "fresh_main_pump_fj_mac": 2.46774331466896,
+      "inline_bounds": [
+        0.48908005294022766,
+        1.3648745663448214
+      ],
+      "average_terminal": 0.4994110198315228,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 22.28101084825873,
+      "conditional_two_stage_complex_amp_noise": 0.3460097437802771,
+      "stress": {
+        "0.0": {
+          "single": 0.029798692954493708,
+          "pair": 0.05928813007033638
+        },
+        "0.1": {
+          "single": 0.029754325452011874,
+          "pair": 0.05919372093181214
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 1,
+      "main_traversals": 128,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.9272952180016123,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062416,
+      "pre_restoration_field_scale": 25.612446243882612,
+      "fresh_main_pump_fj_mac": 259.8776375723856,
+      "inline_bounds": [
+        0.054342228104469745,
+        0.15165272959386905
+      ],
+      "average_terminal": 0.49895559327371386,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 279.2557118545818,
+      "conditional_two_stage_complex_amp_noise": 0.15805903528769316,
+      "stress": {
+        "0.0": {
+          "single": 0.09966632101376674,
+          "pair": 0.20509582938307697
+        },
+        "0.1": {
+          "single": 0.09951560819943701,
+          "pair": 0.2047544278137021
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.30909840600053745,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 25.612446243882612,
+      "fresh_main_pump_fj_mac": 39.071382343253866,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.49895559327371386,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 58.55814108165901,
+      "conditional_two_stage_complex_amp_noise": 0.17442359345206232,
+      "stress": {
+        "0.0": {
+          "single": 0.09966632101376684,
+          "pair": 0.20509582938307708
+        },
+        "0.1": {
+          "single": 0.0995156081994371,
+          "pair": 0.2047544278137023
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 1.0047553725824199,
+      "pump_phase_word": [
+        -0.4741804257973095,
+        -3.141592646762091,
+        0.4741804330519551
+      ],
+      "maximum_scalar_response_nonlin": 0.01192062802528615,
+      "pre_restoration_field_scale": 25.612446243882612,
+      "fresh_main_pump_fj_mac": 412.84394573523895,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.49895559327371386,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 432.3307044736441,
+      "conditional_two_stage_complex_amp_noise": 0.17442359345206232,
+      "stress": {
+        "0.0": {
+          "single": 0.005621782287482653,
+          "pair": 0.008042837703834854
+        },
+        "0.1": {
+          "single": 0.00560633124691608,
+          "pair": 0.008019065203773759
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 5,
+      "main_traversals": 640,
+      "response": "optimized",
+      "target_useful_gain": 0.8,
+      "area": 0.44851194116839543,
+      "pump_phase_word": [
+        0.3315037572450299,
+        -5.157009944795158,
+        -3.1411757590695357,
+        -1.125926562802311,
+        -0.3311826571081197
+      ],
+      "maximum_scalar_response_nonlin": 0.010264615430996793,
+      "pre_restoration_field_scale": 25.612446243882612,
+      "fresh_main_pump_fj_mac": 103.73248086085633,
+      "inline_bounds": [
+        0.2717111405223487,
+        0.7582636479693452
+      ],
+      "average_terminal": 0.49895559327371386,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 123.32792405547042,
+      "conditional_two_stage_complex_amp_noise": 0.18937930528276947,
+      "stress": {
+        "0.0": {
+          "single": 0.004837525364811152,
+          "pair": 0.006937401460689586
+        },
+        "0.1": {
+          "single": 0.004824704185827766,
+          "pair": 0.006917065989701507
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 9,
+      "main_traversals": 1152,
+      "response": "equal",
+      "target_useful_gain": 0.8,
+      "area": 0.10303280200017914,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.060361857434062305,
+      "pre_restoration_field_scale": 25.612446243882612,
+      "fresh_main_pump_fj_mac": 7.7399611313578,
+      "inline_bounds": [
+        0.48908005294022766,
+        1.3648745663448214
+      ],
+      "average_terminal": 0.49895559327371386,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 27.55277323838976,
+      "conditional_two_stage_complex_amp_noise": 0.21620912076666093,
+      "stress": {
+        "0.0": {
+          "single": 0.09966632101376671,
+          "pair": 0.20509582938307702
+        },
+        "0.1": {
+          "single": 0.099515608199437,
+          "pair": 0.20475442781370204
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 1,
+      "main_traversals": 128,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 1.253235897503375,
+      "pump_phase_word": [
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455137,
+      "pre_restoration_field_scale": 21.568375784322203,
+      "fresh_main_pump_fj_mac": 474.67736440534804,
+      "inline_bounds": [
+        0.054342228104469745,
+        0.15165272959386905
+      ],
+      "average_terminal": 0.49864905616749633,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 494.05513215043806,
+      "conditional_two_stage_complex_amp_noise": 0.13306592008544874,
+      "stress": {
+        "0.0": {
+          "single": 0.1979569232764308,
+          "pair": 0.42640172897320344
+        },
+        "0.1": {
+          "single": 0.19765176874813112,
+          "pair": 0.42565141826917124
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.4177452991677917,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 21.568375784322203,
+      "fresh_main_pump_fj_mac": 71.36551250664483,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.49864905616749633,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 90.85196470794375,
+      "conditional_two_stage_complex_amp_noise": 0.1468500189142711,
+      "stress": {
+        "0.0": {
+          "single": 0.1979569232764308,
+          "pair": 0.42640172897320344
+        },
+        "0.1": {
+          "single": 0.19765176874813115,
+          "pair": 0.4256514182691711
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 3,
+      "main_traversals": 384,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.2392722067221102,
+      "pump_phase_word": [
+        -0.5274954287087686,
+        3.1415926068402675,
+        0.5274953793687255
+      ],
+      "maximum_scalar_response_nonlin": 0.033352783596206685,
+      "pre_restoration_field_scale": 21.568375784322203,
+      "fresh_main_pump_fj_mac": 628.0564290755148,
+      "inline_bounds": [
+        0.16302668431340922,
+        0.45495818878160715
+      ],
+      "average_terminal": 0.49864905616749633,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 647.5428812768138,
+      "conditional_two_stage_complex_amp_noise": 0.1468500189142711,
+      "stress": {
+        "0.0": {
+          "single": 0.01351611467849413,
+          "pair": 0.019257103950129736
+        },
+        "0.1": {
+          "single": 0.013489394611027179,
+          "pair": 0.019220460384376054
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 5,
+      "main_traversals": 640,
+      "response": "optimized",
+      "target_useful_gain": 0.95,
+      "area": 1.3121471113749181,
+      "pump_phase_word": [
+        -0.710303840963109,
+        3.6247597414651063,
+        6.283184645643716,
+        2.658424418544203,
+        0.7103033472401579
+      ],
+      "maximum_scalar_response_nonlin": 0.017333487044813127,
+      "pre_restoration_field_scale": 21.568375784322203,
+      "fresh_main_pump_fj_mac": 887.8340595155564,
+      "inline_bounds": [
+        0.2717111405223487,
+        0.7582636479693452
+      ],
+      "average_terminal": 0.49864905616749633,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 907.4291961730644,
+      "conditional_two_stage_complex_amp_noise": 0.1594469097287763,
+      "stress": {
+        "0.0": {
+          "single": 0.006027174191596354,
+          "pair": 0.00877390272267534
+        },
+        "0.1": {
+          "single": 0.006023567426142402,
+          "pair": 0.008781599520814932
+        }
+      }
+    },
+    {
+      "width": 128,
+      "source_teeth": 255,
+      "full_complex_slots": 128,
+      "subvisits": 9,
+      "main_traversals": 1152,
+      "response": "equal",
+      "target_useful_gain": 0.95,
+      "area": 0.13924843305593057,
+      "pump_phase_word": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_scalar_response_nonlin": 0.11960731658455148,
+      "pre_restoration_field_scale": 21.568375784322203,
+      "fresh_main_pump_fj_mac": 14.137362432384798,
+      "inline_bounds": [
+        0.48908005294022766,
+        1.3648745663448214
+      ],
+      "average_terminal": 0.49864905616749633,
+      "cold_fixed_translator": 18.824776460818022,
+      "partial_lower_fj_mac": 33.949868002310545,
+      "conditional_two_stage_complex_amp_noise": 0.18204421154193848,
+      "stress": {
+        "0.0": {
+          "single": 0.1979569232764309,
+          "pair": 0.42640172897320366
+        },
+        "0.1": {
+          "single": 0.1976517687481312,
+          "pair": 0.4256514182691713
+        }
+      }
+    }
+  ]
+}

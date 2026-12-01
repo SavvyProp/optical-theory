@@ -1,0 +1,2026 @@
+{
+  "sequence": 57,
+  "timestamp_utc": "2026-11-26T08:10:58.324406+00:00",
+  "parent": "055/056",
+  "name": "Prewarp fresh dense weights against their actual coupled Toeplitz\u2013Hankel one-sweep operator",
+  "construction": "Retain a SINGLE Walsh sweep. Given each new external W, use its actual calibrated two-process all-frequency transfer F to compile P\u2190P+[W\u2212F(P)] three times. The programmed matrix P is only an intermediate description of the required optical pump combs. No test input or post-hoc change to output is used. Include both data and accumulator guard modes and all 9-bit pump taps in the held-out transfer. Compare calibration on nominal versus broadened physical guard set and fixed new mismatch.",
+  "hypothesis": "The one-sweep noncommuting partials give a reproducible W-dependent error, so make it part of the weight compiler instead of paying a second full traversal schedule, more gain and more noise. We can keep actual optical per-waveguide frequency arithmetic and retain the semantically desired QND accumulator architecture.",
+  "falsifier": "Every basis vector for two new dense W at N8\u2013128. Test opposite layout order, doubled data/accumulator guards, 0.3% or \u22120.5% amplitude bias and fixed 9-bit controls. Price the compiled pump norms and actual per-pass two-color light. Propagate unused optical-mode vacuum and Gaussian two-stage complex field covariance, including conjugate P output.",
+  "assumptions": "This shape precompensates the coherent unloaded operator. Actual data-dependent finite pump distortion is a separate nonlinear residual quantified in 056; it cannot be calibrated away for all x by one linear prewarp. Optical phase/frequency calibration, programmability overhead, source slopes, pump and comb routing, sustained throughput and physical gain costs retain 055 assumptions. No reuse across masks or columns credited; all compiled pumps charged fresh.",
+  "rows": [
+    {
+      "width": 8,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.0835098954916945,
+      "noise": 0.006734835425370098,
+      "pair_rss": 0.08378102800300649,
+      "fresh_fj_mac": 5811.76061276634,
+      "stages": [
+        {
+          "weights": 975.9815232035556,
+          "main_inline": 16.403974554301715,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5811.528271727271,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.17500000000000002,
+          "program_slots": 8
+        },
+        {
+          "weights": 976.7593028512421,
+          "main_inline": 16.090876984754956,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5811.99295380541,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.17500000000000002,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.06512761097879895,
+          0.010760123555904257,
+          0.0019878950316573945
+        ],
+        [
+          0.07395140325610465,
+          0.005353859595177294,
+          0.0006677538464154484
+        ]
+      ],
+      "pair_frobenius": 0.005756164489071488,
+      "noise": 0.006743432812268047,
+      "pair_rss": 0.008866076681307294,
+      "fresh_fj_mac": 5834.264408123023,
+      "stages": [
+        {
+          "weights": 1012.7042946459248,
+          "main_inline": 16.5049335647752,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5848.352002180114,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.17500000000000002,
+          "program_slots": 8
+        },
+        {
+          "weights": 985.0086162458132,
+          "main_inline": 16.02542385070518,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5820.1768140659315,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.17500000000000002,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 1,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.06512761097879895,
+          0.010760123555904257,
+          0.0019878950316573945
+        ],
+        [
+          0.07395140325610465,
+          0.005353859595177294,
+          0.0006677538464154484
+        ]
+      ],
+      "pair_frobenius": 0.05448170677074755,
+      "noise": 0.006893935327859311,
+      "pair_rss": 0.05491614258993821,
+      "fresh_fj_mac": 5834.517846301413,
+      "stages": [
+        {
+          "weights": 1012.7042946459248,
+          "main_inline": 16.75562617288231,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5848.602694788221,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.225,
+          "program_slots": 8
+        },
+        {
+          "weights": 985.0086162458132,
+          "main_inline": 16.281607599376063,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5820.432997814603,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.225,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "order": "gray",
+      "compile_raw_guard": 1,
+      "test_raw_guard": 1,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.07036599903038285,
+          0.010629526632052412,
+          0.00177754184922433
+        ],
+        [
+          0.09845915077950276,
+          0.008480960389246428,
+          0.0010805698255176735
+        ]
+      ],
+      "pair_frobenius": 0.005348279287063005,
+      "noise": 0.006899995249594871,
+      "pair_rss": 0.008730064477245225,
+      "fresh_fj_mac": 5839.736542853476,
+      "stages": [
+        {
+          "weights": 1007.3123112474118,
+          "main_inline": 16.681051549347263,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5843.136136766173,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.225,
+          "program_slots": 8
+        },
+        {
+          "weights": 1000.7912873644514,
+          "main_inline": 16.40288760691248,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5836.336948940778,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.225,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "order": "random",
+      "compile_raw_guard": 1,
+      "test_raw_guard": 1,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.07179728585199262,
+          0.010836492426116763,
+          0.0014488405849966816
+        ],
+        [
+          0.07096145252642395,
+          0.0074714454848086725,
+          0.0008106274864499142
+        ]
+      ],
+      "pair_frobenius": 0.007598121892343076,
+      "noise": 0.006981693603550671,
+      "pair_rss": 0.010318696713479056,
+      "fresh_fj_mac": 5804.441204780929,
+      "stages": [
+        {
+          "weights": 967.3431516089784,
+          "main_inline": 16.5121712530482,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5802.99809683144,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.225,
+          "program_slots": 8
+        },
+        {
+          "weights": 971.7465856300605,
+          "main_inline": 14.994953130944317,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5805.884312730418,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.225,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "order": "gray",
+      "compile_raw_guard": 7,
+      "test_raw_guard": 7,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.06600547419632137,
+          0.009750546733591216,
+          0.0014822057099398878
+        ],
+        [
+          0.12882547105374292,
+          0.014452127309795743,
+          0.0018595760236864449
+        ]
+      ],
+      "pair_frobenius": 0.006301922180085437,
+      "noise": 0.007375646001660713,
+      "pair_rss": 0.009701256470461259,
+      "fresh_fj_mac": 5831.697803187382,
+      "stages": [
+        {
+          "weights": 1011.6765053844703,
+          "main_inline": 17.481377240128747,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5848.300656594012,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.525,
+          "program_slots": 8
+        },
+        {
+          "weights": 978.6928247844722,
+          "main_inline": 17.259351026866632,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5815.094949780752,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.525,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "order": "gray",
+      "compile_raw_guard": 1,
+      "test_raw_guard": 7,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.07036599903038285,
+          0.010629526632052412,
+          0.00177754184922433
+        ],
+        [
+          0.09845915077950276,
+          0.008480960389246428,
+          0.0010805698255176735
+        ]
+      ],
+      "pair_frobenius": 0.09423138936747709,
+      "noise": 0.007460796698193191,
+      "pair_rss": 0.09452628327347291,
+      "fresh_fj_mac": 5840.664491313701,
+      "stages": [
+        {
+          "weights": 1007.3123112474118,
+          "main_inline": 17.345570704389047,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5843.8006559212145,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.525,
+          "program_slots": 8
+        },
+        {
+          "weights": 1000.7912873644514,
+          "main_inline": 17.594265372321303,
+          "translator": 4819.142773969414,
+          "partial_fj_mac": 5837.528326706186,
+          "source_teeth": 30,
+          "raw_span_25GHz": 0.525,
+          "program_slots": 8
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.1070444914542332,
+      "noise": 0.008527231339205908,
+      "pair_rss": 0.10738359662913019,
+      "fresh_fj_mac": 1464.0824693879422,
+      "stages": [
+        {
+          "weights": 244.09004271151935,
+          "main_inline": 15.610008754915363,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1464.485744958788,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.375,
+          "program_slots": 16
+        },
+        {
+          "weights": 244.15407554927927,
+          "main_inline": 14.7394247754636,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1463.6791938170963,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.375,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.0754220540365512,
+          0.009180692808085155,
+          0.0011942073806457186
+        ],
+        [
+          0.08163698275189549,
+          0.012133381199901767,
+          0.0017621964304717133
+        ]
+      ],
+      "pair_frobenius": 0.006528567047812568,
+      "noise": 0.008552984437670327,
+      "pair_rss": 0.010759913126452969,
+      "fresh_fj_mac": 1467.2693267503168,
+      "stages": [
+        {
+          "weights": 242.11715258498242,
+          "main_inline": 15.470231148071775,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1462.3730772254075,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.375,
+          "program_slots": 16
+        },
+        {
+          "weights": 252.41008961135458,
+          "main_inline": 14.969793171518033,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1472.165576275226,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.375,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 2,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.0754220540365512,
+          0.009180692808085155,
+          0.0011942073806457186
+        ],
+        [
+          0.08163698275189549,
+          0.012133381199901767,
+          0.0017621964304717133
+        ]
+      ],
+      "pair_frobenius": 0.06255227540926131,
+      "noise": 0.008707930290224033,
+      "pair_rss": 0.06315548439221631,
+      "fresh_fj_mac": 1467.5561535438337,
+      "stages": [
+        {
+          "weights": 242.11715258498242,
+          "main_inline": 15.763079541282364,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1462.665925618618,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.47500000000000003,
+          "program_slots": 16
+        },
+        {
+          "weights": 252.41008961135458,
+          "main_inline": 15.250598365341647,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1472.4463814690496,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.47500000000000003,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "gray",
+      "compile_raw_guard": 2,
+      "test_raw_guard": 2,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09410720497593046,
+          0.01377167415187649,
+          0.002423944157886737
+        ],
+        [
+          0.08606678730496113,
+          0.014226026039723255,
+          0.0019066383056240536
+        ]
+      ],
+      "pair_frobenius": 0.006803579256934275,
+      "noise": 0.008699756636419944,
+      "pair_rss": 0.01104420464489495,
+      "fresh_fj_mac": 1468.0696742004843,
+      "stages": [
+        {
+          "weights": 244.60439261764614,
+          "main_inline": 15.815231051538737,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1465.2053171615382,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.47500000000000003,
+          "program_slots": 16
+        },
+        {
+          "weights": 250.97817873140164,
+          "main_inline": 15.170159015675482,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1470.9340312394306,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.47500000000000003,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "random",
+      "compile_raw_guard": 2,
+      "test_raw_guard": 2,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09799035976394854,
+          0.013498108511330296,
+          0.0019891813467785608
+        ],
+        [
+          0.07528128500472057,
+          0.012316018734263665,
+          0.002031458918307295
+        ]
+      ],
+      "pair_frobenius": 0.00864555457708257,
+      "noise": 0.008644824095282546,
+      "pair_rss": 0.012226144019423749,
+      "fresh_fj_mac": 1464.8432790008328,
+      "stages": [
+        {
+          "weights": 243.14145282683555,
+          "main_inline": 15.330015713735996,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1463.257162032925,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.47500000000000003,
+          "program_slots": 16
+        },
+        {
+          "weights": 246.21541372549822,
+          "main_inline": 15.428288750889118,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1466.4293959687407,
+          "source_teeth": 62,
+          "raw_span_25GHz": 0.47500000000000003,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "gray",
+      "compile_raw_guard": 15,
+      "test_raw_guard": 15,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.12779345798485917,
+          0.024114965956641154,
+          0.004473862028492889
+        ],
+        [
+          0.1077235766669658,
+          0.018422579651492875,
+          0.0034542351328929978
+        ]
+      ],
+      "pair_frobenius": 0.006938334565028049,
+      "noise": 0.009127794370684275,
+      "pair_rss": 0.011465474984044861,
+      "fresh_fj_mac": 1478.4502857453037,
+      "stages": [
+        {
+          "weights": 262.88419830436027,
+          "main_inline": 17.005363701977938,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1484.6752554986915,
+          "source_teeth": 62,
+          "raw_span_25GHz": 1.125,
+          "program_slots": 16
+        },
+        {
+          "weights": 251.48524684040711,
+          "main_inline": 15.954375659155597,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1472.225315991916,
+          "source_teeth": 62,
+          "raw_span_25GHz": 1.125,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "order": "gray",
+      "compile_raw_guard": 2,
+      "test_raw_guard": 15,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09410720497593046,
+          0.01377167415187649,
+          0.002423944157886737
+        ],
+        [
+          0.08606678730496113,
+          0.014226026039723255,
+          0.0019066383056240536
+        ]
+      ],
+      "pair_frobenius": 0.11877597327843326,
+      "noise": 0.009123286869681176,
+      "pair_rss": 0.11912584182932597,
+      "fresh_fj_mac": 1468.742292125676,
+      "stages": [
+        {
+          "weights": 244.60439261764614,
+          "main_inline": 16.32934177072678,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1465.7194278807262,
+          "source_teeth": 62,
+          "raw_span_25GHz": 1.125,
+          "program_slots": 16
+        },
+        {
+          "weights": 250.97817873140164,
+          "main_inline": 16.001284146870532,
+          "translator": 1204.7856934923534,
+          "partial_fj_mac": 1471.7651563706256,
+          "source_teeth": 62,
+          "raw_span_25GHz": 1.125,
+          "program_slots": 16
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.12616693913279164,
+      "noise": 0.012229485532957217,
+      "pair_rss": 0.12675826145280772,
+      "fresh_fj_mac": 376.9910261431285,
+      "stages": [
+        {
+          "weights": 61.04001864268935,
+          "main_inline": 14.68840225484605,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 376.92484427062374,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.775,
+          "program_slots": 32
+        },
+        {
+          "weights": 61.04393379973707,
+          "main_inline": 14.816850842807904,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 377.0572080156333,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.775,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08375305347410283,
+          0.012481056159112349,
+          0.0019632430761071192
+        ],
+        [
+          0.08700207017396039,
+          0.014152448080104912,
+          0.0022427957007183632
+        ]
+      ],
+      "pair_frobenius": 0.006199657497915029,
+      "noise": 0.01222535045306095,
+      "pair_rss": 0.013707477769145264,
+      "fresh_fj_mac": 377.61345480173674,
+      "stages": [
+        {
+          "weights": 61.42448240379634,
+          "main_inline": 14.650688211167187,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 377.2715939880519,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.775,
+          "program_slots": 32
+        },
+        {
+          "weights": 61.89227173598934,
+          "main_inline": 14.866620506343875,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 377.95531561542157,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.775,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 4,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08375305347410283,
+          0.012481056159112349,
+          0.0019632430761071192
+        ],
+        [
+          0.08700207017396039,
+          0.014152448080104912,
+          0.0022427957007183632
+        ]
+      ],
+      "pair_frobenius": 0.06663138530493243,
+      "noise": 0.012420035686976406,
+      "pair_rss": 0.06777904391565384,
+      "fresh_fj_mac": 377.8687319407205,
+      "stages": [
+        {
+          "weights": 61.42448240379634,
+          "main_inline": 14.953918585479114,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 377.5748243623638,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.9750000000000001,
+          "program_slots": 32
+        },
+        {
+          "weights": 61.89227173598934,
+          "main_inline": 15.073944409999513,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 378.1626395190772,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.9750000000000001,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "gray",
+      "compile_raw_guard": 4,
+      "test_raw_guard": 4,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.1009859620588627,
+          0.017461078915609,
+          0.0031449163935418465
+        ],
+        [
+          0.09452349084642869,
+          0.01644775936591311,
+          0.002954167204479545
+        ]
+      ],
+      "pair_frobenius": 0.006254496653231087,
+      "noise": 0.012421731773319483,
+      "pair_rss": 0.013907485345438033,
+      "fresh_fj_mac": 378.12224865650313,
+      "stages": [
+        {
+          "weights": 61.44195549909629,
+          "main_inline": 14.924056554336573,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 377.56243542652123,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.9750000000000001,
+          "program_slots": 32
+        },
+        {
+          "weights": 62.36559079136151,
+          "main_inline": 15.120047722035151,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 378.68206188648503,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.9750000000000001,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "random",
+      "compile_raw_guard": 4,
+      "test_raw_guard": 4,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09819548600610509,
+          0.018172190165158135,
+          0.003294948001175071
+        ],
+        [
+          0.08925967806217956,
+          0.016239936448543775,
+          0.0028749259260939177
+        ]
+      ],
+      "pair_frobenius": 0.008709448639063517,
+      "noise": 0.012375228468533174,
+      "pair_rss": 0.015132771565211684,
+      "fresh_fj_mac": 378.49212007793165,
+      "stages": [
+        {
+          "weights": 62.102545177982,
+          "main_inline": 15.17311810565019,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 378.47208665672053,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.9750000000000001,
+          "program_slots": 32
+        },
+        {
+          "weights": 62.43936177728195,
+          "main_inline": 14.876368348772463,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 378.51215349914276,
+          "source_teeth": 126,
+          "raw_span_25GHz": 0.9750000000000001,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "gray",
+      "compile_raw_guard": 31,
+      "test_raw_guard": 31,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.13019614101719904,
+          0.02926766002924036,
+          0.006522327826493524
+        ],
+        [
+          0.10641006280886571,
+          0.02144198839411753,
+          0.004142853617592955
+        ]
+      ],
+      "pair_frobenius": 0.0070330065204022765,
+      "noise": 0.013011495410711098,
+      "pair_rss": 0.014790611668858625,
+      "fresh_fj_mac": 378.0879829402655,
+      "stages": [
+        {
+          "weights": 60.740583018569446,
+          "main_inline": 15.581191670737487,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 377.5181980623953,
+          "source_teeth": 126,
+          "raw_span_25GHz": 2.325,
+          "program_slots": 32
+        },
+        {
+          "weights": 61.75579848859372,
+          "main_inline": 15.70554595645355,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 378.65776781813565,
+          "source_teeth": 126,
+          "raw_span_25GHz": 2.325,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "order": "gray",
+      "compile_raw_guard": 4,
+      "test_raw_guard": 31,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.1009859620588627,
+          0.017461078915609,
+          0.0031449163935418465
+        ],
+        [
+          0.09452349084642869,
+          0.01644775936591311,
+          0.002954167204479545
+        ]
+      ],
+      "pair_frobenius": 0.09867103347525798,
+      "noise": 0.013081965036452441,
+      "pair_rss": 0.09953446968910039,
+      "fresh_fj_mac": 378.9022593939659,
+      "stages": [
+        {
+          "weights": 61.44195549909629,
+          "main_inline": 15.768164385034382,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 378.406543257219,
+          "source_teeth": 126,
+          "raw_span_25GHz": 2.325,
+          "program_slots": 32
+        },
+        {
+          "weights": 62.36559079136151,
+          "main_inline": 15.83596136626288,
+          "translator": 301.19642337308835,
+          "partial_fj_mac": 379.39797553071276,
+          "source_teeth": 126,
+          "raw_span_25GHz": 2.325,
+          "program_slots": 32
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.08195422909338163,
+      "noise": 0.01639681908904326,
+      "pair_rss": 0.08357841433366209,
+      "fresh_fj_mac": 173.2609105721509,
+      "stages": [
+        {
+          "weights": 20.346888133161524,
+          "main_inline": 19.018527752336226,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.23049294020367,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.175,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.3488019791113,
+          "main_inline": 19.07744917028088,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.2913282040981,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.175,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.05873425918037364,
+          0.006836791180060038,
+          0.000800894983104164
+        ],
+        [
+          0.057553560921327684,
+          0.006925822885191696,
+          0.0008136715132294194
+        ]
+      ],
+      "pair_frobenius": 0.0068834013800564055,
+      "noise": 0.016375139808626808,
+      "pair_rss": 0.017763063314390252,
+      "fresh_fj_mac": 173.31274846297998,
+      "stages": [
+        {
+          "weights": 20.39423195330467,
+          "main_inline": 19.011294209537166,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.27060321754777,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.175,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.417620438718078,
+          "main_inline": 19.072196214988157,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.35489370841216,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.175,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 6,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.05873425918037364,
+          0.006836791180060038,
+          0.000800894983104164
+        ],
+        [
+          0.057553560921327684,
+          0.006925822885191696,
+          0.0008136715132294194
+        ]
+      ],
+      "pair_frobenius": 0.06925337070224338,
+      "noise": 0.016638947913270117,
+      "pair_rss": 0.07122418087477636,
+      "fresh_fj_mac": 173.5598891827259,
+      "stages": [
+        {
+          "weights": 20.39423195330467,
+          "main_inline": 19.276878538554968,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.53618754656554,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.475,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.417620438718078,
+          "main_inline": 19.300893325462237,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.58359081888625,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.475,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "gray",
+      "compile_raw_guard": 6,
+      "test_raw_guard": 6,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.07470059367441967,
+          0.009912799991112541,
+          0.0013418212733603092
+        ],
+        [
+          0.07555933392424193,
+          0.010541697977156405,
+          0.00146354090633146
+        ]
+      ],
+      "pair_frobenius": 0.0069163206204408715,
+      "noise": 0.016632396476251816,
+      "pair_rss": 0.018013109211570597,
+      "fresh_fj_mac": 173.65309264620043,
+      "stages": [
+        {
+          "weights": 20.4564910054474,
+          "main_inline": 19.284658412513846,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.60622647266717,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.475,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.508229242201438,
+          "main_inline": 19.326652522826343,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.6999588197337,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.475,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "random",
+      "compile_raw_guard": 6,
+      "test_raw_guard": 6,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.0825853210550081,
+          0.012894598303627628,
+          0.0018574198577408346
+        ],
+        [
+          0.08059831916207102,
+          0.011524999845846609,
+          0.001686281321683678
+        ]
+      ],
+      "pair_frobenius": 0.008936846198384077,
+      "noise": 0.016604792106584092,
+      "pair_rss": 0.018856997133065732,
+      "fresh_fj_mac": 173.92639712252122,
+      "stages": [
+        {
+          "weights": 20.662289194747917,
+          "main_inline": 19.64016376926803,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 174.16753001872186,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.475,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.370957706769698,
+          "main_inline": 19.449229464844954,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 173.68526422632056,
+          "source_teeth": 190,
+          "raw_span_25GHz": 1.475,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "gray",
+      "compile_raw_guard": 47,
+      "test_raw_guard": 47,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09729837346506881,
+          0.016049711048779558,
+          0.003272655159672533
+        ],
+        [
+          0.10206348918774191,
+          0.017891057849037148,
+          0.00335745608975024
+        ]
+      ],
+      "pair_frobenius": 0.007360636654467463,
+      "noise": 0.017392448328951666,
+      "pair_rss": 0.018885873843546227,
+      "fresh_fj_mac": 174.70408198491523,
+      "stages": [
+        {
+          "weights": 20.673109995057697,
+          "main_inline": 20.215958854128758,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 174.75414590389238,
+          "source_teeth": 190,
+          "raw_span_25GHz": 3.5250000000000004,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.617205675716907,
+          "main_inline": 20.17173533551527,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 174.6540180659381,
+          "source_teeth": 190,
+          "raw_span_25GHz": 3.5250000000000004,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "order": "gray",
+      "compile_raw_guard": 6,
+      "test_raw_guard": 47,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.07470059367441967,
+          0.009912799991112541,
+          0.0013418212733603092
+        ],
+        [
+          0.07555933392424193,
+          0.010541697977156405,
+          0.00146354090633146
+        ]
+      ],
+      "pair_frobenius": 0.10285250298804183,
+      "noise": 0.01742306460814678,
+      "pair_rss": 0.10431778636093085,
+      "fresh_fj_mac": 174.50164484999044,
+      "stages": [
+        {
+          "weights": 20.4564910054474,
+          "main_inline": 20.12003225934074,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 174.44160031949406,
+          "source_teeth": 190,
+          "raw_span_25GHz": 3.5250000000000004,
+          "program_slots": 64
+        },
+        {
+          "weights": 20.508229242201438,
+          "main_inline": 20.18838308357943,
+          "translator": 133.86507705470592,
+          "partial_fj_mac": 174.5616893804868,
+          "source_teeth": 190,
+          "raw_span_25GHz": 3.5250000000000004,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.12123564570208777,
+      "noise": 0.016298316884165855,
+      "pair_rss": 0.12232627241136239,
+      "fresh_fj_mac": 105.28371243803643,
+      "stages": [
+        {
+          "weights": 15.257797969884042,
+          "main_inline": 14.693862654589093,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.25076646774522,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.5750000000000002,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.259067258207185,
+          "main_inline": 14.75848530684837,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.31665840832764,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.5750000000000002,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08671718121949516,
+          0.014651373968480947,
+          0.002324382058904509
+        ],
+        [
+          0.08808300882111146,
+          0.015323270765238274,
+          0.0025121080948672992
+        ]
+      ],
+      "pair_frobenius": 0.006657504555859037,
+      "noise": 0.016291155382019903,
+      "pair_rss": 0.017598980385022306,
+      "fresh_fj_mac": 105.39770706299697,
+      "stages": [
+        {
+          "weights": 15.310967270664234,
+          "main_inline": 14.637873534997123,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.24794664893344,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.5750000000000002,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.47386436871339,
+          "main_inline": 14.774497265075032,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.54746747706051,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.5750000000000002,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 8,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08671718121949516,
+          0.014651373968480947,
+          0.002324382058904509
+        ],
+        [
+          0.08808300882111146,
+          0.015323270765238274,
+          0.0025121080948672992
+        ]
+      ],
+      "pair_frobenius": 0.06509905661318145,
+      "noise": 0.01652872934705307,
+      "pair_rss": 0.06716461915141288,
+      "fresh_fj_mac": 105.66251013505993,
+      "stages": [
+        {
+          "weights": 15.310967270664234,
+          "main_inline": 14.88038044712318,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.4904535610595,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.975,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.47386436871339,
+          "main_inline": 15.061596497074888,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.83456670906037,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.975,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "gray",
+      "compile_raw_guard": 8,
+      "test_raw_guard": 8,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09593482265452147,
+          0.01757017881819537,
+          0.0032636893591738423
+        ],
+        [
+          0.09756830047294347,
+          0.01823002675881099,
+          0.0033022092864051444
+        ]
+      ],
+      "pair_frobenius": 0.006906421815133347,
+      "noise": 0.016512288222859106,
+      "pair_rss": 0.01789844475487525,
+      "fresh_fj_mac": 105.70022265736077,
+      "stages": [
+        {
+          "weights": 15.423490262601726,
+          "main_inline": 14.92141152590814,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.64400763178196,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.975,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.431314611598799,
+          "main_inline": 15.026017228068701,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.75643768293959,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.975,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "random",
+      "compile_raw_guard": 8,
+      "test_raw_guard": 8,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.10362421520126318,
+          0.0197778343307115,
+          0.003778809053375151
+        ],
+        [
+          0.10020726499562076,
+          0.01840867434373074,
+          0.0032912850124804066
+        ]
+      ],
+      "pair_frobenius": 0.009222196365296823,
+      "noise": 0.016491757727890938,
+      "pair_rss": 0.018895157547783092,
+      "fresh_fj_mac": 105.74323563330549,
+      "stages": [
+        {
+          "weights": 15.376210297865963,
+          "main_inline": 15.149589636301046,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.8249057774391,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.975,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.474634797893954,
+          "main_inline": 14.887824848005819,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 105.66156548917186,
+          "source_teeth": 254,
+          "raw_span_25GHz": 1.975,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "gray",
+      "compile_raw_guard": 63,
+      "test_raw_guard": 63,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.11301128775511306,
+          0.024511822185467824,
+          0.00700877054165868
+        ],
+        [
+          0.11697436065264039,
+          0.024605597718766758,
+          0.005315953634830742
+        ]
+      ],
+      "pair_frobenius": 0.0075305588064553996,
+      "noise": 0.01717372743861424,
+      "pair_rss": 0.018752232669026227,
+      "fresh_fj_mac": 106.50897643628238,
+      "stages": [
+        {
+          "weights": 15.577940240924253,
+          "main_inline": 15.686337463663744,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 106.56338354786008,
+          "source_teeth": 254,
+          "raw_span_25GHz": 4.7250000000000005,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.444102376114007,
+          "main_inline": 15.711361105318563,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 106.45456932470466,
+          "source_teeth": 254,
+          "raw_span_25GHz": 4.7250000000000005,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "order": "gray",
+      "compile_raw_guard": 8,
+      "test_raw_guard": 63,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.09593482265452147,
+          0.01757017881819537,
+          0.0032636893591738423
+        ],
+        [
+          0.09756830047294347,
+          0.01823002675881099,
+          0.0033022092864051444
+        ]
+      ],
+      "pair_frobenius": 0.09748400210417442,
+      "noise": 0.017200860339810532,
+      "pair_rss": 0.09898989980132493,
+      "fresh_fj_mac": 106.41970873686395,
+      "stages": [
+        {
+          "weights": 15.423490262601726,
+          "main_inline": 15.633836830560075,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 106.35643293643389,
+          "source_teeth": 254,
+          "raw_span_25GHz": 4.7250000000000005,
+          "program_slots": 64
+        },
+        {
+          "weights": 15.431314611598799,
+          "main_inline": 15.75256408242314,
+          "translator": 75.29910584327209,
+          "partial_fj_mac": 106.48298453729403,
+          "source_teeth": 254,
+          "raw_span_25GHz": 4.7250000000000005,
+          "program_slots": 64
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.08356004214722493,
+      "noise": 0.022863905442949944,
+      "pair_rss": 0.08663162711013896,
+      "fresh_fj_mac": 57.487389543804724,
+      "stages": [
+        {
+          "weights": 5.0860040185428605,
+          "main_inline": 18.900794610861308,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.45306789308065,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.375,
+          "program_slots": 128
+        },
+        {
+          "weights": 5.086505953028826,
+          "main_inline": 18.968935977823502,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.521711194528805,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.375,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.05868949170075414,
+          0.006995882111087445,
+          0.0008144004661789977
+        ],
+        [
+          0.058506226150106894,
+          0.006745768824184594,
+          0.0007750926628971196
+        ]
+      ],
+      "pair_frobenius": 0.0068264466711687255,
+      "noise": 0.022827315387500467,
+      "pair_rss": 0.023826176822031815,
+      "fresh_fj_mac": 57.46428132554228,
+      "stages": [
+        {
+          "weights": 5.104292850931426,
+          "main_inline": 18.887903832708748,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.458465947316654,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.375,
+          "program_slots": 128
+        },
+        {
+          "weights": 5.084440134691923,
+          "main_inline": 18.919387305399503,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.47009670376791,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.375,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 12,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.05868949170075414,
+          0.006995882111087445,
+          0.0008144004661789977
+        ],
+        [
+          0.058506226150106894,
+          0.006745768824184594,
+          0.0007750926628971196
+        ]
+      ],
+      "pair_frobenius": 0.0557095996407802,
+      "noise": 0.023099921820989563,
+      "pair_rss": 0.06030892040379969,
+      "fresh_fj_mac": 57.710219043512225,
+      "stages": [
+        {
+          "weights": 5.104292850931426,
+          "main_inline": 19.134630499922174,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.70519261453008,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.975,
+          "program_slots": 128
+        },
+        {
+          "weights": 5.084440134691923,
+          "main_inline": 19.164536074125976,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.71524547249438,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.975,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "order": "gray",
+      "compile_raw_guard": 12,
+      "test_raw_guard": 12,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.06910207858306301,
+          0.009368071743039483,
+          0.0012277090877729924
+        ],
+        [
+          0.07006042504040029,
+          0.00933077305426227,
+          0.0012351951776271085
+        ]
+      ],
+      "pair_frobenius": 0.006971594831152964,
+      "noise": 0.023102199076182044,
+      "pair_rss": 0.024131198408808983,
+      "fresh_fj_mac": 57.72756001615245,
+      "stages": [
+        {
+          "weights": 5.114351685027901,
+          "main_inline": 19.14382507232705,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.72444602103143,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.975,
+          "program_slots": 128
+        },
+        {
+          "weights": 5.09366840538532,
+          "main_inline": 19.17073634221167,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.730674011273464,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.975,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "order": "random",
+      "compile_raw_guard": 12,
+      "test_raw_guard": 12,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08182175221597152,
+          0.012382294552953166,
+          0.001839619352625885
+        ],
+        [
+          0.08330986428514002,
+          0.01280811690205623,
+          0.0018813604819331693
+        ]
+      ],
+      "pair_frobenius": 0.009105685838547074,
+      "noise": 0.02319880089713755,
+      "pair_rss": 0.02492183535888452,
+      "fresh_fj_mac": 57.98738246291157,
+      "stages": [
+        {
+          "weights": 5.115670229294917,
+          "main_inline": 19.379016959413715,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 57.96095645238511,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.975,
+          "program_slots": 128
+        },
+        {
+          "weights": 5.1203076215169,
+          "main_inline": 19.427231588244645,
+          "translator": 33.46626926367648,
+          "partial_fj_mac": 58.013808473438026,
+          "source_teeth": 382,
+          "raw_span_25GHz": 2.975,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 0,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [],
+        []
+      ],
+      "pair_frobenius": 0.12577098285872268,
+      "noise": 0.022718957638913656,
+      "pair_rss": 0.1278064597954574,
+      "fresh_fj_mac": 37.22624133601683,
+      "stages": [
+        {
+          "weights": 3.814915087752609,
+          "main_inline": 14.624232308805816,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.26392385737645,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.1750000000000003,
+          "program_slots": 128
+        },
+        {
+          "weights": 3.8149691418500904,
+          "main_inline": 14.548813211989096,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.188558814657206,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.1750000000000003,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 0,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08823989812683349,
+          0.015059313106100078,
+          0.0025271550465213867
+        ],
+        [
+          0.08793243177301614,
+          0.015463985945693879,
+          0.0026633580405295595
+        ]
+      ],
+      "pair_frobenius": 0.007047593300547879,
+      "noise": 0.022707698790751706,
+      "pair_rss": 0.023776209868299737,
+      "fresh_fj_mac": 37.26933299714534,
+      "stages": [
+        {
+          "weights": 3.8395980674219174,
+          "main_inline": 14.600700181054128,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.26507470929407,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.1750000000000003,
+          "program_slots": 128
+        },
+        {
+          "weights": 3.8646366047486267,
+          "main_inline": 14.584178219429965,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.27359128499661,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.1750000000000003,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "order": "gray",
+      "compile_raw_guard": 0,
+      "test_raw_guard": 16,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.08823989812683349,
+          0.015059313106100078,
+          0.0025271550465213867
+        ],
+        [
+          0.08793243177301614,
+          0.015463985945693879,
+          0.0026633580405295595
+        ]
+      ],
+      "pair_frobenius": 0.0728750214580995,
+      "noise": 0.023064549543896386,
+      "pair_rss": 0.07643783224412708,
+      "fresh_fj_mac": 37.52899617894116,
+      "stages": [
+        {
+          "weights": 3.8395980674219174,
+          "main_inline": 14.854796060134204,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.519170588374145,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.975,
+          "program_slots": 128
+        },
+        {
+          "weights": 3.8646366047486267,
+          "main_inline": 14.849408703941535,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.53882176950818,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.975,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "order": "gray",
+      "compile_raw_guard": 16,
+      "test_raw_guard": 16,
+      "actual_sum_to_difference_ratio": 1.003,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.10000270631482136,
+          0.01883810586482705,
+          0.0035198738152103946
+        ],
+        [
+          0.10250703547284222,
+          0.020111774485961544,
+          0.003907999732041775
+        ]
+      ],
+      "pair_frobenius": 0.007311302497358098,
+      "noise": 0.023064989408902673,
+      "pair_rss": 0.024196050930692537,
+      "fresh_fj_mac": 37.55443947715629,
+      "stages": [
+        {
+          "weights": 3.853206179154327,
+          "main_inline": 14.861516400487647,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.539499040459994,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.975,
+          "program_slots": 128
+        },
+        {
+          "weights": 3.88179091859811,
+          "main_inline": 14.862812534436467,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.5693799138526,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.975,
+          "program_slots": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "order": "random",
+      "compile_raw_guard": 16,
+      "test_raw_guard": 16,
+      "actual_sum_to_difference_ratio": 0.995,
+      "prewarp_steps": 3,
+      "loaded_pump_model": false,
+      "actual_bits": 9,
+      "compilation_residuals": [
+        [
+          0.10613348317121189,
+          0.020968112895894554,
+          0.004028465954335965
+        ],
+        [
+          0.10621208518057874,
+          0.02142699008201231,
+          0.004112632560323424
+        ]
+      ],
+      "pair_frobenius": 0.009330024422120982,
+      "noise": 0.0229801211060619,
+      "pair_rss": 0.024801921735354414,
+      "fresh_fj_mac": 37.708180354939735,
+      "stages": [
+        {
+          "weights": 3.8679238268996805,
+          "main_inline": 15.028559602460682,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.72125989017839,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.975,
+          "program_slots": 128
+        },
+        {
+          "weights": 3.8763616775115683,
+          "main_inline": 14.993962681371487,
+          "translator": 18.824776460818022,
+          "partial_fj_mac": 37.69510081970108,
+          "source_teeth": 510,
+          "raw_span_25GHz": 3.975,
+          "program_slots": 128
+        }
+      ]
+    }
+  ]
+}

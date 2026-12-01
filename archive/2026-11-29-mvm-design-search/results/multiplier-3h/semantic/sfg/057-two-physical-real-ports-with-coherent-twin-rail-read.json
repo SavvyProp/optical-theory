@@ -1,0 +1,112 @@
+{
+  "id": "sfg-057",
+  "date_utc": "2026-11-26T09:08:29.966567+00:00",
+  "name": "two-physical-real-ports-with-coherent-twin-rail-read",
+  "parent": "sfg-047, sfg-055, sfg-056",
+  "construction": "Use both physical outputs of the balanced I/Q encoder, (x\u2081+i x\u2082)/\u221a2 and (x\u2081\u2212i x\u2082)/\u221a2. Send both packets through the real matrix on two sequential physical reads, collect and align them, and use the inverse passive optical coupler to recover two separate native physical optical output combs. Repeat encoding and decoding at each independent W stage. Both imaginary and real output errors count.",
+  "falsifier": "Does the two-real-column throughput gain survive if the original contract requires two physically independent signed optical combs at both boundaries?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Two balanced couplers and a differential delay per stage, plus timing for the two physical rail visits.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. The physical separate real-port contract is closed without an electronic decoder or an unpriced phase-conjugate copy.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "Seventeen real columns still require seventeen physical reads under this implementation. N48 seed101 4\u00d7 gives 10.33/10.28 fJ per real MAC and 9.84% complex physical-port RMS with ideal extra couplers. With 0.1 dB excess and a 1 ns storage arm, it gives 10.60/10.56 at 10.13%. The single paired-I/Q port in sfg-056 is a distinct external interface.",
+  "source": [
+    "native_twin_rails.py",
+    "native-twin-rails-panel.jsonl",
+    "paired-real-columns-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "slope": 4.0,
+      "seed": 101,
+      "balanced_split_excess_loss_db": 0.0,
+      "delay_hold_ns": 0.0,
+      "one_encoder_or_decoder_path_loss_db": 0.0,
+      "all_complex_physical_output_pair_RMS": 0.09838048502758921,
+      "stage_energy_fj_per_real_MAC": [
+        10.329006403746783,
+        10.275890595887047
+      ],
+      "real_native_projected_gain_db_quantiles": [
+        [
+          0.06340756240975595,
+          0.10537416866799262,
+          0.1918835317984398,
+          0.27011699476973206
+        ],
+        [
+          -0.004183149864461866,
+          0.03461778721798016,
+          0.16964120982614686,
+          0.27832819400485426
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "slope": 4.0,
+      "seed": 101,
+      "balanced_split_excess_loss_db": 0.1,
+      "delay_hold_ns": 0.1,
+      "one_encoder_or_decoder_path_loss_db": 0.14088078972727272,
+      "all_complex_physical_output_pair_RMS": 0.09911416278798481,
+      "stage_energy_fj_per_real_MAC": [
+        10.401953597591486,
+        10.350487377142729
+      ],
+      "real_native_projected_gain_db_quantiles": [
+        [
+          0.06266418049632709,
+          0.1049066626768108,
+          0.18982441886436408,
+          0.2672904346788455
+        ],
+        [
+          -0.009471374817875597,
+          0.032523115455058066,
+          0.1674966100127394,
+          0.27666683666242664
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "slope": 4.0,
+      "seed": 101,
+      "balanced_split_excess_loss_db": 0.1,
+      "delay_hold_ns": 1.0,
+      "one_encoder_or_decoder_path_loss_db": 0.5088078972727271,
+      "all_complex_physical_output_pair_RMS": 0.10131503822814816,
+      "stage_energy_fj_per_real_MAC": [
+        10.604731758241698,
+        10.557690934702952
+      ],
+      "real_native_projected_gain_db_quantiles": [
+        [
+          0.05977895687610987,
+          0.10297279955498248,
+          0.18447754777073225,
+          0.2608644150076806
+        ],
+        [
+          -0.02407049469995586,
+          0.026350750192225363,
+          0.1704470946005236,
+          0.27280385037141275
+        ]
+      ]
+    }
+  ]
+}

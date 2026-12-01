@@ -1,0 +1,201 @@
+<section id="four-dot-sfg-frequencies" aria-labelledby="four-dot-sfg-title">
+  <style>
+    #four-dot-sfg-frequencies {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.9);
+    }
+    #four-dot-sfg-frequencies .sfg-heading {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.25);
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum {
+      display: block;
+      width: 100%;
+      height: 240px;
+      overflow: visible;
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum text {
+      fill: var(--foreground);
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum .sfg-secondary {
+      fill: var(--muted-foreground);
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum .sfg-axis {
+      stroke: var(--border);
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum .sfg-other {
+      stroke: var(--muted-foreground);
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum .sfg-pair {
+      stroke: color-mix(in srgb, var(--foreground) 43%, var(--background));
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum .sfg-selected {
+      stroke: var(--viz-series-1);
+    }
+    #four-dot-sfg-frequencies .sfg-spectrum .sfg-dot {
+      fill: var(--viz-series-1);
+    }
+  </style>
+  <div class="sfg-heading">
+    <h2 id="four-dot-sfg-title">Four dot products in one SFG pass</h2>
+    <span class="text-muted">256 input teeth · 514 pump teeth · 12.5 GHz per bin</span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Readout
+      <select class="form-select" data-sfg="row">
+        <option value="0">Row 0 · idler 510 · I</option>
+        <option value="1">Row 1 · idler 511 · I</option>
+        <option value="2">Row 2 · idler 512 · Q</option>
+        <option value="3">Row 3 · idler 513 · Q</option>
+      </select>
+    </label>
+    <label class="form-label">
+      <span>Input column <output class="tabular-nums" for="four-dot-sfg-column" data-sfg="column-number">1</output></span>
+      <input class="form-range" type="range" min="0" max="255" value="1" step="1" id="four-dot-sfg-column" data-sfg="column">
+    </label>
+  </div>
+  <div class="sfg-heading">
+    <span class="text-small text-muted" data-sfg="window"></span>
+    <svg class="sfg-spectrum tabular-nums" data-sfg="spectrum" role="img"></svg>
+  </div>
+  <output class="tabular-nums" aria-live="polite" data-sfg="pair"></output>
+  <script>
+    (() => {
+      const root = document.getElementById("four-dot-sfg-frequencies");
+      const get = name => root.querySelector('[data-sfg="' + name + '"]');
+      const rowSelect = get("row");
+      const columnInput = get("column");
+      const diagram = get("spectrum");
+      const formatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+      const ghz = bin => "+" + formatter.format(bin * 12.5) + " GHz";
+      const quad = row => row < 2 ? "I" : "Q";
+      const selectedBins = [510, 511, 512, 513];
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      function draw(tag, attributes, value) {
+        const element = document.createElementNS(svgNS, tag);
+        for (const [key, attr] of Object.entries(attributes)) element.setAttribute(key, attr);
+        if (value !== undefined) element.textContent = value;
+        diagram.appendChild(element);
+        return element;
+      }
+
+      function label(x, y, value, style, anchor = "middle") {
+        return draw("text", { x, y, "text-anchor": anchor, class: style }, value);
+      }
+
+      function wire(x1, y1, x2, y2, active) {
+        const mid = (y1 + y2) / 2;
+        draw("path", {
+          d: "M " + x1 + " " + y1 + " C " + x1 + " " + mid + ", " + x2 + " " + mid + ", " + x2 + " " + y2,
+          fill: "none", class: active ? "sfg-selected" : "sfg-pair",
+          "stroke-width": active ? 2.75 : 1.1, "pointer-events": "none"
+        });
+      }
+
+      function tooth(x, y, bin, kind, tooltip, numberY) {
+        const height = kind === "sfg-other" ? 7 : 13;
+        draw("line", { x1: x, x2: x, y1: y - height, y2: y, class: kind,
+          "stroke-width": kind === "sfg-selected" ? 3 : 1.6, "data-tooltip": tooltip });
+        if (kind === "sfg-selected") {
+          draw("circle", { cx: x, cy: y - height, r: 3, class: "sfg-dot", "data-tooltip": tooltip });
+        }
+        label(x, numberY, bin, "text-small" + (kind === "sfg-other" ? " sfg-secondary" : ""))
+          .setAttribute("data-tooltip", tooltip);
+      }
+
+      function pumpTooltip(bin) {
+        const entries = [];
+        for (const [row, idler] of selectedBins.entries()) {
+          const column = (idler - bin) / 2;
+          if (Number.isInteger(column) && column >= 0 && column < 256) {
+            entries.push(quad(row) + " weight for row " + row + ", column " + column);
+          }
+        }
+        return "Pump bin " + bin + " (" + ghz(bin) + "). " + entries.join(". ");
+      }
+
+      function render() {
+        const row = Number(rowSelect.value);
+        const col = Number(columnInput.value);
+        const start = 4 * Math.floor(col / 4);
+        const columns = [start, start + 1, start + 2, start + 3];
+        const idler = selectedBins[row];
+        const pump = idler - 2 * col;
+        const pumpStart = selectedBins[0] - 2 * (start + 3);
+        const chosenPumps = columns.map(c => idler - 2 * c);
+        const width = Math.max(240, diagram.getBoundingClientRect().width);
+        const left = width < 460 ? 65 : 92;
+        const right = width - 15;
+        const position = slot => left + slot * (right - left) / 9;
+        const inputX = c => position(2 * (c - start) + 1);
+        const pumpX = p => position(p - pumpStart);
+        const idlerX = k => position(k - 507);
+
+        diagram.replaceChildren();
+        diagram.setAttribute("viewBox", "0 0 " + width + " 240");
+        diagram.setAttribute("aria-label", "Columns " + start + " through " + (start + 3) +
+          ". Input bin " + 2 * col + " and pump bin " + pump + " mix at idler " + idler +
+          ". All four pairs shown feed row " + row + " through its " + quad(row) + " quadrature.");
+        get("column-number").textContent = col;
+        columnInput.setAttribute("aria-valuetext", "Column " + col + " of 0 through 255");
+        get("window").textContent = "Columns " + start + "–" + (start + 3) +
+          " of 0–255 · bin numbers relative to each band’s origin";
+
+        // The same horizontal distance represents one fine-grid step on each rail.
+        // Each rail has its own origin so all four pairs remain resolved at width 256.
+        for (const [name, spacing, y] of [["Input", "25 GHz", 38], ["Pump", "12.5 GHz", 108], ["SFG idler", "12.5 GHz", 198]]) {
+          label(0, y - 4, name, "text-small", "start");
+          label(0, y + 12, spacing, "text-small sfg-secondary", "start");
+        }
+        for (const c of [...columns.filter(c => c !== col), col]) {
+          const p = idler - 2 * c;
+          wire(inputX(c), 38, pumpX(p), 95, c === col);
+          wire(pumpX(p), 132, idlerX(idler), 185, c === col);
+        }
+        for (const y of [38, 108, 198]) {
+          draw("line", { x1: left - 5, x2: right + 5, y1: y, y2: y, class: "sfg-axis" });
+        }
+        for (const c of columns) {
+          tooth(inputX(c), 38, 2 * c, c === col ? "sfg-selected" : "sfg-pair",
+            "Input x[" + c + "], bin " + 2 * c + " (" + ghz(2 * c) + ")", 15);
+        }
+        for (let p = pumpStart; p < pumpStart + 10; p++) {
+          const kind = p === pump ? "sfg-selected" : chosenPumps.includes(p) ? "sfg-pair" : "sfg-other";
+          tooth(pumpX(p), 108, p, kind, pumpTooltip(p), 126);
+        }
+        for (let k = 507; k <= 516; k++) {
+          const r = selectedBins.indexOf(k);
+          const kind = k === idler ? "sfg-selected" : r >= 0 ? "sfg-pair" : "sfg-other";
+          const readout = r >= 0 ? "Row " + r + ", " + quad(r) + " readout" : "Unselected frequency";
+          tooth(idlerX(k), 198, k, kind, readout + " at idler bin " + k + " (" + ghz(k) + ")", 217);
+          if (r >= 0) label(idlerX(k), 236, quad(r), "text-small");
+        }
+        get("pair").textContent = "Input " + ghz(2 * col) + " + pump " + ghz(pump).slice(1) +
+          " → idler " + ghz(idler) + " (" + quad(row) + ").";
+      }
+
+      function restore(state) {
+        if (!state || !state.modelContent) return;
+        const { row, column } = state.modelContent;
+        if (Number.isInteger(row) && row >= 0 && row <= 3) rowSelect.value = row;
+        if (Number.isInteger(column) && column >= 0 && column <= 255) columnInput.value = column;
+      }
+      function save() {
+        window.openai?.setWidgetState?.({ modelContent: {
+          row: Number(rowSelect.value), column: Number(columnInput.value)
+        }, privateContent: null })?.catch(() => {});
+      }
+      restore(window.openai?.widgetState);
+      rowSelect.addEventListener("change", () => { render(); save(); });
+      columnInput.addEventListener("input", render);
+      columnInput.addEventListener("change", save);
+      window.addEventListener("openai:set_globals", event => {
+        restore(event.detail?.globals?.widgetState);
+        render();
+      });
+      new ResizeObserver(render).observe(diagram);
+      render();
+    })();
+  </script>
+</section>

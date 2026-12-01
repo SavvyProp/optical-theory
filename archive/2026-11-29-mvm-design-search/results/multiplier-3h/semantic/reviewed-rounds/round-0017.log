@@ -1,0 +1,472 @@
+2026-11-26T08:54:23.322577Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a21710-22a4-7bf1-a359-08af27b9e662
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll inspect the three files with bounded read-only commands and check the selected results against the probe’s scoring rules.
+exec
+/bin/bash -lc "rg -n '"'^def |''^class |''^#|selected|matched|json.dump'"' probe.py | head -100" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+exec
+/bin/bash -lc 'head -c 5000 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+exec
+/bin/bash -lc 'head -c 2500 measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+ succeeded in 44ms:
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/loaded-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/search-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/044.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/proposal-066.json"].
+Recent verified-or-failed proposer rounds: [{"round": 12, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0012"}, {"round": 13, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0013"}, {"round": 14, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0014"}, {"round": 15, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0015"}, {"round": 16, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0016"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "01f40dedcdf97ae5", "width": 128, "family": "4x64 column-tiled iq SFG ring", "energy_fj_mac": 18.29072061492166, "rms": 0.09544099416590146, "guides": 16, "scope": "isolated", "spectral_caps": [516]}, {"worker": "controls128", "id": "57fa4cbfdf339b20", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 71.84149304436735, "rms": 0.6434686008504854, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "c467639ee2dbd61c", "width": 128, "family": "SFG circular convolution with two-band signed readout", "energy_fj_mac": 103.48941295312153, "rms": 0.07693957943899148, "guides": 32, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "hankel256", "id": "ede9331b441427d1", "width": 256, "family": "Single circular SFG with local charge accumulation", "energy_fj_mac": 29.813306120678913, "rms": 0.0858047820145505, "guides": 128, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "rows128", "id": "953c1d3f7d61b8ba", "width": 128, "family": "1-row SFG real ring", "energy_fj_mac": 37.701210665855086, "rms": 0.07724983926128778, "guides": 64, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "rows256", "id": "355ab163b727e6e4", "width": 256, "family": "2-row SFG real straight", "energy_fj_mac": 26.446337035474293, "rms": 0.12779622126308343, "guides": 128, "scope": "isolated", "spectral_caps": [516]}, {"worker": "stripes128", "id": "dce6967d20b51b67", "width": 128, "family": "2x32 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 58.66973979915313, "rms": 0.09232122600309334, "guides": 64, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "stripes256", "id": "48cfc3941f595836", "width": 256, "family": "2x64 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 39.47360926223994, "rms": 0.10560576731545522, "guides": 128, "scope": "isolated", "spectral_caps": [128, 256, 516]}].
+Round 17 exploration focus: A hybrid of primitives from different successful or informative earlier trials; also test a failure mode.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python wi
+ succeeded in 13ms:
+{
+ "settings": {
+  "seed": 171126,
+  "R": 16,
+  "K": 16,
+  "pitch_GHz": 25,
+  "packet_ps": 40.0,
+  "vector_period_ps": 1000,
+  "photons_per_unit": 60000.0,
+  "detected_weight_photons_per_unit_row_norm": 60000.0,
+  "photon_fJ": 0.0001289899907239564,
+  "source_eff": 0.2,
+  "writer_peak_transmission": 0.72,
+  "weight_path": 0.8,
+  "detector_QE": 0.85,
+  "frequency_shifter_transmission": 0.5,
+  "row_pair_combiner_transmission": 0.5,
+  "data_fanout_excess": 0.7,
+  "extension_excess": 0.85,
+  "IQ_writer_component_range": 4.0,
+  "receiver_pole_GHz": 15,
+  "thermal_electrons_rms_per_demodulated_quadrature": 80,
+  "gate": "For both matrices and every column require full optical packet relative RMS <=0.10 and absolute projected field gain within 1 dB of unity; no sample-based scalar fit.",
+  "evidence": "Conditional time-domain optical interference, sampled Poisson photodetection, causal linear electrical pole and native IQ rewrite. No fabricated receiver, shifter, driver or delay tree.",
+  "parent": "Round 16 delayed packet collection and models/comb_overlap.py balanced signed row readout. Round 16 32 taps: zero of eight signed B=3 trials passed, median cascade RMS 0.08739 but gain requests up to 20.61 dB. Archived notes/scattering_multipliers.md distinguishes product counts from retained outputs.",
+  "compiler": "Set signed native weight MZMs by 10-bit quantized arcsine(Wij / maxabs(W)) using one gain/launch scale per layer. Two common pre-shifted carriers (+3.125,+9.375 GHz relative to native) feed even and odd rows. Pair them by passive 3 dB couplers. Reconstruct both complex rows from the two complex RF correlations of one real difference current. Optical amplitudes/fixed read gains determined before X arrives.",
+  "omissions": "Excluded external memory transport beyond stated word charge, actual inverse-sine compiler, DAC/driver losses above proxy, RF fanout and real comb shaping beyond efficiency, photodiode/TIA nonlinearity except explicit peak stress, laser RIN, oscillator drift beyond assigned phases, thermal control beyond shared rail and standby outside active 1 GHz. Flat burst sources, dispersion-free switching and phase-registered delays are conditional. No shared-W credit.",
+  "hardware": {
+   "native_teeth": 16,
+   "native_span_THz": 0.375,
+   "master_comb_teeth": 16,
+   "shifted_LO_teeth_per_receiver_pair": 32,
+   "active_shifted_teeth_across_all_pairs": 32,
+   "distinct_intended_optical_centers_including_native": 48,
+   "distinct_centers_including
+exec
+/bin/bash -lc 'wc -lc brief.txt probe.py measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+ succeeded in 94ms:
+33:def hardware():
+69:def save(rows,finding,**extra):
+70:    (HERE/'measurements.json').write_text(json.dumps(dict(settings=SETTINGS,seed=SEED,
+74:def grid(m,copies,offsets,tail):
+85:def stage(weight,field,target,rng,copies,offsets,tail,m,ideal,drift,image_db,limit_mA,direct,imbalance):
+166:def trial(seed,b,case,mode='tail',m=128,ideal=False,drift=.01,image_db=40.,limit=5.,imbalance=0.):
+183:    return dict(role='matched IQ control' if direct else 'candidate',diode_half_mismatch=imbalance,seed=seed,B=b,case=case,mode=mode,samples_per_period=m,
+193:def run():
+
+ succeeded in 53ms:
+     21    5560 brief.txt
+    265   20603 probe.py
+  56276 1636292 measurements.json
+  56562 1662455 total
+
+exec
+/bin/bash -lc "sed -n '193,265p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+ succeeded in 20ms:
+def run():
+    pilot=[trial(SEED,3,'IQ',mode) for mode in ('one','mirror','edge','tail')]
+    save(pilot,'Pilot compares one period, colliding image, early electrical gate and four copies with receiver ringdown.')
+    rows=pilot+[r for r in json.loads((HERE.parent/'round-0016/measurements.json').read_text())['rows']
+                if r.get('role')=='archived paired comparison']
+    for seed in PAIR:
+        for b in [1,3]:
+            rows.append(trial(seed,b,'signed'))
+            rows.append(trial(seed,b,'signed','eight',imbalance=.02))
+    for seed in range(SEED+1,SEED+17):
+        for b in (1,3):
+            for case in ('signed','IQ','null'):
+                rows.append(trial(seed,b,case))
+        for mode in ('one','mirror','edge'):
+            rows.append(trial(seed,3,'IQ',mode))
+    for mode in ('one','mirror','edge','tail'):
+        rows.append(trial(SEED,3,'IQ',mode,m=512,ideal=True,limit=1000.))
+    for drift,image_db,limit in [(.15,40,5),(.01,20,5),(.01,40,.15)]:
+        for seed in range(SEED+1,SEED+9):
+            rows.append(trial(seed,3,'IQ',drift=drift,image_db=image_db,limit=limit))
+    for seed in range(SEED+1,SEED+17):
+        for mode in ('tail','eight','direct IQ'):
+            if mode=='direct IQ':
+                rows.append(trial(seed,3,'IQ',mode))
+            for skew in (.02,.06):
+                rows.append(trial(seed,3,'IQ',mode,imbalance=skew))
+    for seed in PAIR:
+        for b in (1,3):
+            rows.append(trial(seed,b,'signed','direct IQ'))
+    for seed in range(SEED+1,SEED+9):
+        rows.append(trial(seed,3,'crest'))
+    for seed in range(SEED+1,SEED+17):
+        for b in (1,3):
+            for case in ('signed','IQ','null'):
+                if b!=3 or case!='IQ':
+                    rows.append(trial(seed,b,case,'eight',imbalance=.02))
+        rows.append(trial(seed,3,'IQ','eight'))
+    # Fixed all-basis full complex small-signal check, with the physical finite tail.
+    checks=[]
+    for m in (128,512):
+        basis=grid(m,8,(1/8,3/8),8*TAU)[0]
+        w,_,_=packet.operands(N,1,SEED,'IQ')
+        x=np.r_[np.eye(N),1j*np.eye(N)]
+        for tau in (8.,24.):
+            _,st=stage(w,x@basis,x@w.T,np.random.default_rng(SEED),8,(1/8,3/8),tau*TAU,m,
+                       True,0.,100.,1000.,False,.02)
+            checks.append(dict(samples=m,tail_tau=tau,full_basis_complex_rms=st['rms']))
+            assert st['rms'] < (0.0002 if tau==8. else 1e-10)
+    summary=[]
+    for b,case,mode in [(b,c,'tail') for b in (1,3) for c in ('signed','IQ','null')]+[(b,c,'eight') for b in (1,3) for c in ('signed','IQ','null')]+[(3,'IQ',mode) for mode in ('one','mirror','edge')]:
+        group=[r for r in rows if r.get('role')=='candidate' and SEED<r['seed']<=SEED+16 and
+               (r['B'],r['case'],r['mode'],r['copy_phase_sd_rad'],r['image_suppression_dB'],r['diode_limit_mA'],r['diode_half_mismatch'])==(b,case,mode,.01,40.,5.,.02 if mode=='eight' else 0.)]
+        k=sum(r['passed'] for r in group); n=len(group); p=k/n; z=1.96
+        rad=z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))
+        wilson=(p+z*z/(2*n)+np.array([-rad,rad]))/(1+z*z/n)
+        summary.append(dict(B=b,case=case,mode=mode,pairs=n,passed=k,wilson95=np.clip(wilson,0,1).tolist(),
+            cascade_rms_q10_q50_q90=np.quantile([r['stages'][1]['rms'] for r in group],[.1,.5,.9]).tolist(),
+            restored_gain_dB_minmax=[fn(g for r in group for s in r['stages'] for g in s['projected_gain_dB']) for fn in (min,max)],
+            fresh_fJ_MAC_median=float(np.median([r['fresh_fJ_MAC'] for r in group]))))
+    stress=[]
+    for mode in ('tail','eight','direct IQ'):
+        for skew in (0.,.02,.06):
+            group=[r for r in rows if r.get('mode')==mode and r['case']=='IQ' and r['B']==3 and
+                SEED<r['seed']<=SEED+16 and r['diode_half_mismatch']==skew and r['copy_phase_sd_rad']==.01 and
+                r['image_suppression_dB']==40 and r['diode_limit_mA']==5]
+            if group:
+                stress.append(dict(mode=mode,diode_half_mismatch=skew,n=len(group),passed=sum(r['passed'] for r in group),
+                    median_pair_rms=float(np.median([r['stages'][1]['rms'] for r in group])),
+                    median_fresh_fJ_MAC=float(np.median([r['fresh_fJ_MAC'] for r in group]))))
+    save(rows,'At +/-2% responsivity imbalance the four-copy two-row receiver passed 0/16 complex B=3 trials. Eight copies rejected the self-beats and passed 16/16, at higher energy than a perfectly balanced conventional IQ receiver.',summary=summary,mismatch_and_direct_control=stress,all_basis_checks=checks)
+
+if __name__=='__main__':
+    run()
+
+exec
+/bin/bash -lc "jq 'keys, (.settings.hardware), (.finding)' measurements.json | head -c 6500" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+exec
+/bin/bash -lc "sed -n '74,192p' probe.py | cut -c1-220" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+ succeeded in 12ms:
+def grid(m,copies,offsets,tail):
+    t=(np.arange(m*copies)+.5)/m
+    native=np.exp(2j*np.pi*np.arange(N)[:,None]*t[:m])
+    shifts=np.exp(2j*np.pi*np.asarray(offsets)[:,None]*t)
+    omega=np.asarray(offsets)*2*np.pi/T
+    left=(copies-t)*T+tail
+    # Integrated response of an electron impulse at time t to the demodulator.
+    # The inverse of the infinite-gate single-pole transfer is fixed in the mixer.
+    receive=shifts*(1-np.exp(-(1/TAU-1j*omega[:,None])*left))
+    return native,shifts,receive
+
+def stage(weight,field,target,rng,copies,offsets,tail,m,ideal,drift,image_db,limit_mA,direct,imbalance):
+    basis,phase,read=grid(m,copies,offsets,tail)
+    b=len(field)
+    peak=np.max(abs(weight))
+    angle=np.arcsin(weight/peak)
+    qangle=np.rint(angle*1022/np.pi)*np.pi/1022
+    program=weight if ideal else peak*np.sin(qangle)
+    if direct:
+        # Four output ports on each *separate* spatial row, identical light and noise conventions.
+        data_ph=BRIGHT*DX*QE/N
+        sig=field[:,None,:]*np.sqrt(data_ph)
+        lo=(program@basis)*np.sqrt(WPH)
+        plus=np.stack([abs(sig+lo)**2,abs(sig+1j*lo)**2],axis=-2)/(4*m)
+        minus=np.stack([abs(sig-lo)**2,abs(sig-1j*lo)**2],axis=-2)/(4*m)
+        phases=np.zeros((b,1))
+    else:
+        wd=np.tile(program@basis,(1,copies)).reshape(P,2,-1)
+        image=0 if ideal else 10**(-image_db/20)
+        lo=np.sum(wd*(phase+image*phase.conj()),axis=1)*np.sqrt(WPH/copies)
+        data_ph=BRIGHT*DX*DELAY*QE/P
+        phases=rng.normal(0,drift,(b,copies)) if not ideal else np.zeros((b,copies))
+        signal=(field[:,None,:]*np.exp(1j*phases)[:,:,None]).reshape(b,-1)*np.sqrt(data_ph/copies)
+        plus=abs(signal[:,None,:]+lo)**2/(2*m)
+        minus=abs(signal[:,None,:]-lo)**2/(2*m)
+    # Residual relative responsivity difference; the actual two shot streams are independent.
+    plus*=1+imbalance
+    minus*=1-imbalance
+    ma_per_count=1.602176634e-19*1e15*m/T
+    peak_mA=float(max(plus.max(),minus.max())*ma_per_count)
+    limit=limit_mA/ma_per_count
+    clip=float((np.sum(np.maximum(plus-limit,0))+np.sum(np.maximum(minus-limit,0)))/(plus.sum()+minus.sum()))
+    plus=np.minimum(plus,limit); minus=np.minimum(minus,limit)
+    counts=plus-minus if ideal else rng.poisson(plus)-rng.poisson(minus)
+    if direct:
+        dc=1-np.exp(-((1-(np.arange(m)+.5)/m)*T+tail)/TAU)
+        charges=counts@dc
+        if not ideal:
+            charges+=rng.normal(0,80,charges.shape)
+        est=(charges[:,:,0]+1j*charges[:,:,1])/np.sqrt(data_ph*WPH)
+    else:
+        est=counts@read.T
+        if not ideal:
+            thermal=rng.normal(size=est.shape)+1j*rng.normal(size=est.shape)
+            est+=80*thermal*np.sqrt(1+(np.asarray(offsets)*2*np.pi*TAU/T)**2)
+        est=est.reshape(b,N)/np.sqrt(data_ph*WPH)
+    # Dual-parallel IQ MZM: carrier amplitude 2H at chip, read field H(sin I+i sin Q).
+    # Near the leading edge, the held phase drive is still settling in the dark guard.
+    settle=1 if ideal else 1-np.exp(-(6+(np.arange(m)+.5)*T/m)/3.)
+    def drive(x):
+        a=np.arcsin(np.clip(x/HEAD,-1,1))
+        if not ideal:
+            a=np.rint(a*1022/np.pi)*np.pi/1022
+        return HEAD*np.sin(a[:,:,None]*settle)
+    out=np.sum((drive(est.real)+1j*drive(est.imag))*basis[None,:,:],axis=1)
+    truth=target@basis
+    denom=norm(truth,axis=1)
+    proj=np.sum(truth.conj()*out,axis=1)/denom**2
+    coeff=out@basis.conj().T/m
+    error=coeff-target
+    # Rail energies are fJ per layer over B fresh frames, including all cold light.
+    rails=dict(fresh_W_words=b*N*N*1.,weight_DAC_and_driver=b*N*N*20.,
+        flat_weight_light=b*WPH*N*N*peak**2*HF/(FLAT*TX*WP*QE*SSB*COMBINE),
+        output_IQ_carrier=b*N*4*HEAD**2*BRIGHT*HF/(FLAT*TX),
+        output_IQ_drivers=b*2*N*70.,balanced_frontend=b*P*190.,
+        RF_mix_integrate_hold=b*4*P*190.,data_delay_switch=b*copies*10*np.ceil(np.log2(copies)),
+        two_SSB_RF_drives=b*2*10.*copies*T,clock_bias_reference=b*8000.)
+    if direct:
+        rails.update(flat_weight_light=rails['flat_weight_light']*SSB*COMBINE,
+            balanced_frontend=b*2*N*190.,RF_mix_integrate_hold=b*2*N*190.,
+            data_delay_switch=0.,two_SSB_RF_drives=0.)
+    return out,dict(max_delivered_optical_pJ=float(np.max(np.mean(abs(out)**2,axis=1))*BRIGHT*HF/1000),
+        rms=float(norm(out-truth)/norm(truth)),column_rms=(norm(out-truth,axis=1)/denom).tolist(),
+        projected_gain_dB=(20*np.log10(abs(proj))).tolist(),projected_phase_rad=np.angle(proj).tolist(),
+        full_field_power_gain_dB=(20*np.log10(norm(out,axis=1)/denom)).tolist(),
+        I_abs_rms=float(np.mean(error.real**2)**.5),Q_abs_rms=float(np.mean(error.imag**2)**.5),
+        first_output_abs_error=abs(error[:,0]).tolist(),target_first_output_abs=abs(target[:,0]).tolist(),
+        nonnative_fraction_of_target=float(norm(out-coeff@basis)**2/norm(truth)**2),
+        peak_diode_mA=peak_mA,diode_overload_fraction=clip,writer_clipped_components=int(np.count_nonzero(abs(est.real)>HEAD)+np.count_nonzero(abs(est.imag)>HEAD)),
+        max_abs_weight=float(peak),weight_quantization_rel_fro=float(norm(program-weight)/norm(weight)),
+        wall_fJ=rails,fresh_fJ_MAC=sum(rails.values())/(N*N*b),measured_peak_copy_phase_rad=float(np.max(abs(phases))))
+
+def trial(seed,b,case,mode='tail',m=128,ideal=False,drift=.01,image_db=40.,limit=5.,imbalance=0.):
+    direct=mode=='direct IQ'
+    copies=1 if direct or mode=='one' else (8 if mode=='eight' else 4)
+    offsets=(1/8,-1/8) if mode=='mirror' else (1/8,3/8)
+    if direct:
+        offsets=(0.,0.)
+    tail=0. if mode=='edge' else 8*TAU
+    basis=grid(m,copies,offsets,tail)[0]
+    w,v,x=packet.operands(N,b,seed,case)
+    target=x
+    field=x@basis
+    stages=[]
+    for depth,mat in enumerate((w,v)):
+        target=target@mat.T
+        rng=np.random.default_rng([SEED,seed,b,depth])
+        field,row=stage(mat,field,target,rng,copies,offsets,tail,m,ideal,drift,image_db,limit,direct,imbalance)
+        stages.append(row)
+    return dict(role='matched IQ control' if direct else 'candidate',diode_half_mismatch=imbalance,seed=seed,B=b,case=case,mode=mode,samples_per_period=m,
+        ideal_electronics=ideal,copy_phase_sd_rad=drift,image_suppression_dB=image_db,
+        diode_limit_mA=limit,receiver_tail_ps=tail,offsets_GHz=[25*f for f in offsets],
+        copies=copies,guide_visits_nonlinear=0,receiver_pair_packets=b*(2*N if direct else P),
+        receiver_pair_40ps_windows=b*(2*N if direct else P)*copies,useful_MAC_per_layer=N*N*b,real_weight_words_charged=N*N*b,
+        distinct_W_words_per_layer=N*N,output_native_complex_values=N*b,
+        fresh_fJ_MAC=float(np.mean([s['fresh_fJ_MAC'] for s in stages])),
+        external_input_allocated_carrier_and_drive_fJ_per_MAC=(4*HEAD**2*BRIGHT*HF/(FLAT*TX)+140)/N,
+        stages=stages,passed=bool(all(max(s['column_rms'])<=.10 and max(abs(np.array(s['projected_gain_dB'])))<=1 for s in stages)))
+
+
+ succeeded in 126ms:
+[
+  "all_basis_checks",
+  "finding",
+  "mismatch_and_direct_control",
+  "rows",
+  "seed",
+  "settings",
+  "summary"
+]
+{
+  "native_teeth": 16,
+  "native_span_THz": 0.375,
+  "master_comb_teeth": 16,
+  "shifted_LO_teeth_per_receiver_pair": 32,
+  "active_shifted_teeth_across_all_pairs": 32,
+  "distinct_intended_optical_centers_including_native": 48,
+  "distinct_centers_including_residual_images": 80,
+  "finest_address_pitch_GHz": 3.125,
+  "shifted_LO_enclosing_grid_bins": 123,
+  "enclosing_grid_bins_with_images": 127,
+  "intended_centers_span_THz": 0.384375,
+  "total_span_including_images_THz": 0.39375000000000004,
+  "admitted_caps_for_16_tooth_master_or_32_active_LO": [
+    64,
+    128,
+    256,
+    516
+  ],
+  "admitted_caps_for_contiguous_fine_grid_or_80_centers_with_images": [
+    128,
+    256,
+    516
+  ],
+  "source_span_limit_THz": 6.5,
+  "nonlinear_idler_teeth": 0,
+  "signed_RF_data_LO_centers": 124,
+  "absolute_RF_data_LO_centers": 62,
+  "raw_diode_RF_centers_including_self_beats_and_images": 251,
+  "max_raw_diode_RF_GHz": 393.75,
+  "data_LO_optical_pair_terms_per_receiver_pair_per_period": 512,
+  "useful_diagonal_terms_per_receiver_pair": 32,
+  "nonlinear_guide_visits": 0,
+  "number_of_four_copy_or_eight_copy_receivers": 8,
+  "installed_photodiodes": 16,
+  "balanced_optical_hybrids": 8,
+  "real_RF_mixer_integrators": 32,
+  "standby_per_layer": "Two global offset generators and filtered SSB modulators, 16 row feeds in two fanouts, 256 signed MZM weight cells and 256 DACs, 8 lossy pair combiners, 8 balanced receivers, 32 RF integrators, 16 nested IQ output MZMs and a phase-registered carrier demux/remux. One input 1:8 row-pair fanout. Upstream 1:M tap splitter with M-1 couplers and M-1 timed binary switches plus M optical delay paths up to (M-1)*40 ps. Per two-stage pipeline install two banks. No optical amplifier or nonlinear mixing guide.",
+  "schedule": "One 40 ps input packet per column. Split its energy M ways, delay each entire packet and actively serialize to a single rail before the 1:8 fanout. Relative optical phases trimmed. Weight light spans all M periods, priced by total photons; average LO power halves from M=4 to 8. One cold frame per column incl. 8-pole-time-constant tail, then 6 ps writer guard and 40 ps output; M=8 totals 450.9 ps plus electronic latency within a 1 ns frame. Tested waveform uses fresh state and dark guard between frames. Continuous RF lock and clock assumed; 1 GHz is conditional on programming/settling throughput.",
+  "full_system_GMAC_s_per_layer": 256,
+  "useful_GMAC_s_per_installed_balanced_pair": 32,
+  "useful_MAC_per_eight_copy_40ps_receiver_pair_visit": 4,
+  "useful_MAC_per_nonlinear_guide_visit": null,
+  "throughput_note": "No nonlinear guide denominator. Counting each of the 256 independently programmed weight MZM guides as one cell gives 1 GMAC/s per weight cell at 1 Gvector/s; counting all optical components changes this denominator. B columns take B ns at steady state.",
+  "raw_products_note": "Each illuminated row pair has 512 ordered data/LO terms per period; 32 matching-tooth products contribute to the two complex row outputs. Count only R*K*B real MACs for the workload, even for IQ stress. Copies, conjugate beats, shot noise, self-beats and residual images add zero useful MACs. Quoted spectral spans are carrier-center demands; gated pulses also have continuous skirts."
+}
+"At +/-2% responsivity imbalance the four-copy two-row receiver passed 0/16 complex B=3 trials. Eight copies rejected the self-beats and passed 16/16, at higher energy than a perfectly balanced conventional IQ receiver."
+
+exec
+/bin/bash -lc "jq -c '.mismatch_and_direct_control[],.all_basis_checks[],(.rows[]|select(.role==\"archived paired comparison\")|del(.stages))' measurements.json | head -c 5000" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+exec
+/bin/bash -lc 'head -n 26 probe.py; tail -c 670 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+exec
+/bin/bash -lc "jq -c '.summary[]|[.B,.case,.mode,.passed,.cascade_rms_q10_q50_q90[1],.fresh_fJ_MAC_median,.restored_gain_dB_minmax]' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+ succeeded in 0ms:
+"""Two RF-offset row combs on one balanced diode pair, with a four-copy data packet."""
+import importlib.util
+import json
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("packet", HERE.parent / "round-0008/probe.py")
+packet = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(packet)
+N, T, BRIGHT, WPH, SEED = 16, 40., 60000., 60000., 171126
+P = N // 2
+HF = 6.62607015e-34 * 299792458 / 1540e-9 * 1e15  # fJ
+QE, TX, FLAT, WP, SSB, COMBINE = .85, .72, .20, .8, .50, .50
+DX, DELAY, HEAD = .70, .85, 4.
+TAU = 1000/(2*np.pi*15)  # ps, one-pole detector/TIA at 15 GHz
+PAIR = (12112773, 12112774)
+norm = np.linalg.norm
+
+SETTINGS = dict(seed=SEED,R=N,K=N,pitch_GHz=25,packet_ps=T,vector_period_ps=1000,
+    photons_per_unit=BRIGHT,detected_weight_photons_per_unit_row_norm=WPH,
+    photon_fJ=HF,source_eff=FLAT,writer_peak_transmission=TX,weight_path=WP,
+    detector_QE=QE,frequency_shifter_transmission=SSB,row_pair_combiner_transmission=COMBINE,
+    data_fanout_excess=DX,extension_excess=DELAY,IQ_writer_component_range=HEAD,
+ omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+
+ succeeded in 156ms:
+[1,"signed","tail",16,0.055678218979680914,492.36580810298636,[-0.36884543160647937,0.29059496633696896]]
+[1,"IQ","tail",16,0.05777235155312002,492.36580810298636,[-0.3810196869803944,0.03884578016771365]]
+[1,"null","tail",16,0.05717657664434759,492.36580810298636,[-0.5797284592030418,0.12782402752101307]]
+[3,"signed","tail",16,0.05234732366540973,492.36580810298636,[-0.2529119315049015,0.21027726881954614]]
+[3,"IQ","tail",16,0.061173816411415644,492.36580810298636,[-0.42121405252125294,0.2592648945550227]]
+[3,"null","tail",16,0.05918211638029547,492.36580810298636,[-0.5385631603058322,0.0858706081005649]]
+[1,"signed","eight",16,0.0522795464978254,505.49080810298636,[-0.15235218745450166,0.356753880528176]]
+[1,"IQ","eight",16,0.056106035358827286,505.49080810298636,[-0.5471286950523611,0.010434614457833783]]
+[1,"null","eight",16,0.06424656299845774,505.49080810298636,[-0.3573025262812731,0.01650552253861047]]
+[3,"signed","eight",16,0.05101570559661031,505.4908081029863,[-0.23555117697689673,0.31554392439004736]]
+[3,"IQ","eight",16,0.05841520016812862,505.4908081029863,[-0.4202811967131414,0.06621454618371375]]
+[3,"null","eight",16,0.05925249929233322,505.4908081029863,[-0.3897604948109449,0.18189838885399484]]
+[3,"IQ","one",0,3.0379305766798073,482.67830810298636,[-15.364697497333133,7.472264044083795]]
+[3,"IQ","mirror",0,1.6892134625122077,492.36580810298636,[-33.238112280221664,5.172162004147055]]
+[3,"IQ","edge",0,0.24640509187424886,492.36580810298636,[-4.008233983526508,0.9411803590088307]]
+
+ succeeded in 217ms:
+{"mode":"tail","diode_half_mismatch":0,"n":16,"passed":16,"median_pair_rms":0.061173816411415644,"median_fresh_fJ_MAC":492.36580810298636}
+{"mode":"tail","diode_half_mismatch":0.02,"n":16,"passed":0,"median_pair_rms":0.16426458492531568,"median_fresh_fJ_MAC":492.36580810298636}
+{"mode":"tail","diode_half_mismatch":0.06,"n":16,"passed":0,"median_pair_rms":0.4676303176306278,"median_fresh_fJ_MAC":492.36580810298636}
+{"mode":"eight","diode_half_mismatch":0,"n":16,"passed":16,"median_pair_rms":0.0578708069700892,"median_fresh_fJ_MAC":505.4908081029863}
+{"mode":"eight","diode_half_mismatch":0.02,"n":16,"passed":16,"median_pair_rms":0.05841520016812862,"median_fresh_fJ_MAC":505.4908081029863}
+{"mode":"eight","diode_half_mismatch":0.06,"n":16,"passed":16,"median_pair_rms":0.05762276942535817,"median_fresh_fJ_MAC":505.4908081029863}
+{"mode":"direct IQ","diode_half_mismatch":0,"n":16,"passed":16,"median_pair_rms":0.0537069537030823,"median_fresh_fJ_MAC":366.9539404306921}
+{"mode":"direct IQ","diode_half_mismatch":0.02,"n":16,"passed":0,"median_pair_rms":0.16209573707414665,"median_fresh_fJ_MAC":366.9539404306921}
+{"mode":"direct IQ","diode_half_mismatch":0.06,"n":16,"passed":0,"median_pair_rms":0.4749002612676255,"median_fresh_fJ_MAC":366.9539404306921}
+{"samples":128,"tail_tau":8,"full_basis_complex_rms":3.070278784990459e-05}
+{"samples":128,"tail_tau":24,"full_basis_complex_rms":3.4551328037581695e-12}
+{"samples":512,"tail_tau":8,"full_basis_complex_rms":3.0691134285887357e-05}
+{"samples":512,"tail_tau":24,"full_basis_complex_rms":3.453838940223317e-12}
+{"role":"archived paired comparison","source":"../round-0012/measurements.json","family":"serial repeated-Hankel FWM","policy":"archive_powers","seed":12112773,"B":1,"case":"signed","R":16,"K":16,"useful_MACs_per_layer":256,"pitch_GHz":25,"photons_per_unit":60000,"gain_db":-14.444124356529738,"first_rms":0.9993400046371813,"cascade_rms":1.2448894983642766,"fresh_fj_MAC":711.4000903977235,"guide_visits_per_layer":10,"installed_guides":4,"teeth":31,"stage_max_gain_db":[18.329469682328664,18.382191009336005],"scope":"Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced."}
+{"role":"archived paired comparison","source":"../round-0012/measurements.json","family":"serial repeated-Hankel FWM","policy":"archive_powers","seed":12112773,"B":3,"case":"signed","R":16,"K":16,"useful_MACs_per_layer":768,"pitch_GHz":25,"photons_per_unit":60000,"gain_db":-9.89866547452764,"first_rms":1.0989707440979284,"cascade_rms":1.4668434744701968,"fresh_fj_MAC":716.9111243985444,"guide_visits_per_layer":30,"installed_guides":4,"teeth":31,"stage_max_gain_db":[18.329469682328664,18.382191009336005],"scope":"Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced."}
+{"role":"archived paired comparison","source":"../round-0012/measurements.json","family":"serial repeated-Hankel FWM","policy":"Kerr enabled, 260 pJ/vector design budget per layer","seed":12112773,"B":1,"case":"signed","R":16,"K":16,"useful_MACs_per_layer":256,"pitch_GHz":25,"photons_per_unit":60000,"gain_db":9.341682262630796,"first_rms":8.738851526107771,"cascade_rms":6.756536668213796,"fresh_fj_MAC":1170.336983837481,"guide_visits_per_layer":10,"installed_guides":4,"teeth":31,"stage_max_gain_db":[20,20],"scope":"Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced."}
+{"role":"archived paired comparison","source":"../round-0012/measurements.json","family":"serial repeated-Hankel FWM","policy":"Kerr enabled, 260 pJ/vector desigError: writing output failed: Broken pipe
+
+exec
+/bin/bash -lc "jq -c '(.rows[]|select(.seed==12112773 and .B==3)|[.family,.policy,.mode,.passed,(.stages[1].rms//.cascade_rms),(.fresh_fJ_MAC//.fresh_fj_MAC)]),(.rows|map(select(.case==\"crest\" or (.copy_phase_sd_rad//0)>.1 or .image_suppression_dB==20 or .diode_limit_mA==0.15))|group_by([.case,.copy_phase_sd_rad,.image_suppression_dB,.diode_limit_mA])[]|[.[0].case,.[0].copy_phase_sd_rad,.[0].image_suppression_dB,.[0].diode_limit_mA,length,(map(select(.passed))|length)]),.rows[0].external_input_allocated_carrier_and_drive_fJ_per_MAC' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0017
+ succeeded in 122ms:
+["serial repeated-Hankel FWM","archive_powers",null,null,1.4668434744701968,716.9111243985444]
+["serial repeated-Hankel FWM","Kerr enabled, 260 pJ/vector design budget per layer",null,null,8.666538983649271,1146.0551019444101]
+["grouped circular SFG",null,null,null,0.031508580076754195,4747.127992606002]
+[null,null,"tail",true,0.06124174985205263,492.82051490028385]
+[null,null,"eight",true,0.06290270124650366,505.9455149002839]
+[null,null,"direct IQ",true,0.06647348917746179,367.0676171300165]
+["IQ",0.01,20,5,8,0]
+["IQ",0.01,40,0.15,8,0]
+["IQ",0.15,40,5,8,0]
+["crest",0.01,40,5,8,8]
+223.73331787326072
+
+codex
+{
+  "name": "Eight-copy, two-row RF heterodyne comb multiplier",
+  "family": "Linear coherent optical multiplication with balanced photodetection, electrical I/Q demodulation and native-comb I/Q rewrite.",
+  "parent": "Round 16 delayed-packet collection combined with the balanced signed-row readout in models/comb_overlap.py. The round-16 32-tap parent passed 0/8 signed B=3 trials despite median cascade RMS 0.0874, with requested gain as high as 20.61 dB.",
+  "construction": "Each of two cascaded 16×16 signed dense layers programs 256 weight MZMs with 10-bit arcsine settings. A 16-tooth, 25 GHz-pitch input packet is split into eight phase-registered 40 ps copies and serialized. Two weight combs offset by +3.125 and +9.375 GHz encode adjacent rows. One balanced diode pair per row pair supplies a real difference current. Two complex RF correlations recover both rows after the 15 GHz receiver rings down for eight time constants. Sixteen I/Q writers restore the native comb. Each layer uses eight balanced pairs, 32 real mixer-integrators and zero nonlinear guide visits. Of 512 data/LO terms per row pair per period, 32 contribute. Each layer charges 256B fresh weight words for 256B useful MACs and emits 16B complex values. The spectrum has 48 intended optical centers, or 80 including residual images across 127 fine-grid bins.",
+  "falsifier": "Every independent column after each of W and V must have full-packet relative RMS ≤0.10 and projected field gain within ±1 dB of unity, without a fitted scalar. In matched B=3 I/Q trials, ±2% diode responsivity mismatch exposed self-beat leakage in the four-copy receiver. One copy, mirrored offsets and closing the integration gate before ringdown each also passed 0/16. Separate four-copy stresses at 0.15 rad copy-phase scatter, 20 dB image suppression or a 0.15 mA diode limit each passed 0/8. Those stress thresholds were not established for eight copies.",
+  "finding": "At ±2% mismatch on the same 16 B=3 I/Q seeds, eight copies passed 16/16 with median cascade RMS 0.0584 and median fresh energy 505.49 fJ/MAC. Four copies passed 0/16 at 0.1643 and 492.37 fJ/MAC. Direct per-row I/Q passed 0/16 at 0.1621 and 366.95 fJ/MAC. With balanced diodes, direct I/Q passed 16/16 at 0.0537 and 366.95 fJ/MAC. Eight copies also passed 16/16 at ±6% mismatch. At ±2%, eight copies passed 16/16 in each signed, I/Q and null group at both B=1 and B=3 (per-group Wilson 95% interval 0.806–1.000). Across those groups, projected gain ranged from −0.547 to +0.357 dB. On matched signed seed 12112773 at B=3, eight-copy RMS was 0.0629 at 505.95 fJ/MAC, archived serial repeated-Hankel FWM was 1.4668 at 716.91, and grouped circular SFG was 0.0315 at 4747.13. These are conditional simulations. Layer energy charges fresh weights and output rewrite, with external input launch and drive reported separately at 223.73 fJ/MAC. Physical RF distribution, excess driver losses and additional thermal control remain unpriced.",
+  "next_test": "Measure the existing eight-copy receiver and direct I/Q control on identical B=3 packets with measured diode mismatch, delay-phase drift, image leakage and peak current. Apply the same two-layer gate and meter the RF, delay-switch and rewrite rails. Verify fresh-weight programming and settling within the assumed 1 ns frame."
+}
+tokens used
+22,118
+{
+  "name": "Eight-copy, two-row RF heterodyne comb multiplier",
+  "family": "Linear coherent optical multiplication with balanced photodetection, electrical I/Q demodulation and native-comb I/Q rewrite.",
+  "parent": "Round 16 delayed-packet collection combined with the balanced signed-row readout in models/comb_overlap.py. The round-16 32-tap parent passed 0/8 signed B=3 trials despite median cascade RMS 0.0874, with requested gain as high as 20.61 dB.",
+  "construction": "Each of two cascaded 16×16 signed dense layers programs 256 weight MZMs with 10-bit arcsine settings. A 16-tooth, 25 GHz-pitch input packet is split into eight phase-registered 40 ps copies and serialized. Two weight combs offset by +3.125 and +9.375 GHz encode adjacent rows. One balanced diode pair per row pair supplies a real difference current. Two complex RF correlations recover both rows after the 15 GHz receiver rings down for eight time constants. Sixteen I/Q writers restore the native comb. Each layer uses eight balanced pairs, 32 real mixer-integrators and zero nonlinear guide visits. Of 512 data/LO terms per row pair per period, 32 contribute. Each layer charges 256B fresh weight words for 256B useful MACs and emits 16B complex values. The spectrum has 48 intended optical centers, or 80 including residual images across 127 fine-grid bins.",
+  "falsifier": "Every independent column after each of W and V must have full-packet relative RMS ≤0.10 and projected field gain within ±1 dB of unity, without a fitted scalar. In matched B=3 I/Q trials, ±2% diode responsivity mismatch exposed self-beat leakage in the four-copy receiver. One copy, mirrored offsets and closing the integration gate before ringdown each also passed 0/16. Separate four-copy stresses at 0.15 rad copy-phase scatter, 20 dB image suppression or a 0.15 mA diode limit each passed 0/8. Those stress thresholds were not established for eight copies.",
+  "finding": "At ±2% mismatch on the same 16 B=3 I/Q seeds, eight copies passed 16/16 with median cascade RMS 0.0584 and median fresh energy 505.49 fJ/MAC. Four copies passed 0/16 at 0.1643 and 492.37 fJ/MAC. Direct per-row I/Q passed 0/16 at 0.1621 and 366.95 fJ/MAC. With balanced diodes, direct I/Q passed 16/16 at 0.0537 and 366.95 fJ/MAC. Eight copies also passed 16/16 at ±6% mismatch. At ±2%, eight copies passed 16/16 in each signed, I/Q and null group at both B=1 and B=3 (per-group Wilson 95% interval 0.806–1.000). Across those groups, projected gain ranged from −0.547 to +0.357 dB. On matched signed seed 12112773 at B=3, eight-copy RMS was 0.0629 at 505.95 fJ/MAC, archived serial repeated-Hankel FWM was 1.4668 at 716.91, and grouped circular SFG was 0.0315 at 4747.13. These are conditional simulations. Layer energy charges fresh weights and output rewrite, with external input launch and drive reported separately at 223.73 fJ/MAC. Physical RF distribution, excess driver losses and additional thermal control remain unpriced.",
+  "next_test": "Measure the existing eight-copy receiver and direct I/Q control on identical B=3 packets with measured diode mismatch, delay-phase drift, image leakage and peak current. Apply the same two-layer gate and meter the RF, delay-switch and rewrite rails. Verify fresh-weight programming and settling within the assumed 1 ns frame."
+}

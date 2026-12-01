@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1395" height="638" viewBox="0 0 1395 638"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Recirculating weight memory for one parity guide</title>
+  <desc id="desc">A 66-packet fiber loop feeds a timed Mach–Zehnder tap. On read it sends a fraction
+  of packet m to the chip. The residual DFG pump returns through a fiber stretcher and interferes
+  with the resident bypass at a directional coupler. On write the entire resident packet takes the bypass.
+  At a separate refill coupler a phase-locked external field can replace loss in slot m.
+  The SFG increment then enters the write coupler through a variable attenuator and phase trim.
+  When the matching packet arrives, the coupler adds the signed increment. Loop gain, phase trim and a 66-slot fiber delay return the packet for a later input vector.
+  Any later coherent refill must track the updated complex weights.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#172b3a}
+      .title {font-size:32px;font-weight:700}
+      .sub {font-size:18px;fill:#425867}
+      .port,.head {font-size:18px;font-weight:700}
+      .detail {font-size:16px;fill:#425867}
+      .path {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .pump {stroke:#745491}
+      .increment {stroke:#98451a}
+      .refill {stroke:#256b7d}
+      .electrode {fill:#d5ab57;stroke:#997329;stroke-width:0.8}
+      .stop {fill:#344956}
+    </style>
+    <g id="phase-trim">
+      <rect x="-12" y="-17" width="24" height="34" rx="5" fill="#f6eedc" stroke="#ae9362"/>
+      <rect x="-9" y="-12" width="3" height="24" rx="1" class="electrode"/>
+      <rect x="6" y="-12" width="3" height="24" rx="1" class="electrode"/>
+      <path class="path" stroke="currentColor" d="M0 -17V17"/>
+    </g>
+  </defs>
+  <rect width="1395" height="638" fill="white"/>
+  <text x="36" y="51" class="title">Recirculating weight memory for one guide</text>
+  <text x="36" y="82" class="sub">Each parity guide has its own external bank. Its 66 time slots each hold a weight packet on the same 267-position pump grid near 770 nm.</text>
+  <path d="M36 102H1359" stroke="#d6e0e5"/>
+
+  <g text-anchor="middle" class="port">
+    <text x="253" y="146" style="fill:#745491">Read pump to chip</text>
+    <text x="478" y="146" style="fill:#745491">Residual pump from DFG</text>
+    <text x="765" y="146" style="fill:#256b7d">Coherent refill field</text>
+    <text x="1060" y="146" style="fill:#98451a">Write increment from SFG</text>
+  </g>
+
+  <!-- The resident field enters the lower-left port of the electrically timed read MZI. -->
+  <path class="path pump" d="M96 460H89Q68 460 68 439V349Q68 327 90 327H112"/>
+  <path class="path pump" d="M112 327C123 327 127 319 138 319H148C159 319 161 330 172 330H191
+    C202 330 204 319 215 319H223C234 319 236 327 247 327H473"/>
+  <path class="path pump" d="M101 305H112C123 305 127 314 138 314H148C159 314 161 302 172 302H191
+    C202 302 204 314 215 314H223C235 314 237 305 247 305Q253 305 253 297V164"/>
+  <path class="stop" d="M99 305l12 -4v8z"/>
+  <rect x="168" y="291" width="28" height="5" rx="1" class="electrode"/>
+  <path fill="#745491" d="M247 173l6 -12 6 12z M356 321l12 6 -12 6z"/>
+  <text x="175" y="365" text-anchor="middle" class="head">Timed read tap</text>
+  <text x="175" y="388" text-anchor="middle" class="detail">2 × 2 Mach–Zehnder switch</text>
+  <text x="356" y="304" text-anchor="middle" class="detail">Resident bypass</text>
+
+  <!-- The stretcher phases the recovered read pump into the bypass. -->
+  <path class="path pump" d="M478 164V194C478 199 470 201 470 206
+    S486 213 486 219S470 225 470 231S478 238 478 244V292Q478 305 491 305H499"/>
+  <path fill="#745491" d="M472 177l6 12 6 -12z"/>
+  <text x="505" y="218" class="head">Fiber stretcher</text>
+  <text x="505" y="241" class="detail">Trim return phase</text>
+  <path class="path pump" d="M473 327H491C504 327 508 319 522 319H549C561 319 564 327 577 327H723"/>
+  <path class="path pump" d="M499 305C510 305 510 314 522 314H549C561 314 564 305 577 305H589"/>
+  <path class="stop" d="M588 301l12 4 -12 4z"/>
+  <path fill="#745491" d="M668 321l12 6 -12 6z"/>
+  <text x="540" y="365" text-anchor="middle" class="head">Read-return coupler</text>
+  <text x="540" y="388" text-anchor="middle" class="detail">Coherently add residual to bypass</text>
+
+  <!-- A separate, externally supplied refill field can replace round-trip loss in the stored packet. -->
+  <path class="path refill" d="M765 164V292Q765 305 778 305H787"/>
+  <path fill="#256b7d" d="M759 176l6 12 6 -12z"/>
+  <text x="782" y="217" class="head">External top-up</text>
+  <text x="782" y="240" class="detail">Phase-locked to slot m</text>
+  <path class="path pump" d="M723 327H776C789 327 793 319 807 319H834C846 319 849 327 862 327H1082"/>
+  <path class="path refill" d="M787 305C798 305 795 314 807 314H834C846 314 849 305 862 305H874"/>
+  <path class="stop" d="M873 301l12 4 -12 4z"/>
+  <path fill="#745491" d="M966 321l12 6 -12 6z"/>
+  <text x="821" y="365" text-anchor="middle" class="head">Refill coupler</text>
+  <text x="821" y="388" text-anchor="middle" class="detail">Replenish the recovered packet</text>
+
+  <!-- A variable attenuator and signed phase control condition the SFG field. -->
+  <g transform="translate(275 0)">
+  <path class="path increment" d="M785 164V188Q785 193 780 197L775 201Q773 204 773 208V216
+    Q773 221 779 226Q785 230 785 236V292Q785 305 798 305H833"/>
+  <path class="path increment" d="M785 188Q785 193 790 197L795 201Q797 204 797 208V216Q797 221 791 226Q785 230 785 236"/>
+  <rect x="764" y="203" width="4" height="16" rx="1" class="electrode"/>
+  <path fill="#98451a" d="M779 171l6 12 6 -12z"/>
+  <use href="#phase-trim" transform="translate(785 263)" style="color:#98451a"/>
+  <text x="816" y="218" class="head">Variable attenuator</text>
+  <text x="816" y="265" class="head">Write phase trim</text>
+  <text x="816" y="287" class="detail">Set sign and strength jointly</text>
+  <path class="path pump" d="M807 327H825C838 327 842 319 856 319H883C895 319 898 327 911 327H1025
+    Q1046 327 1046 348V439Q1046 460 1025 460H862"/>
+  <path class="path increment" d="M833 305C844 305 844 314 856 314H883C895 314 898 305 911 305H923"/>
+  <path class="stop" d="M922 301l12 4 -12 4z"/>
+  <path fill="#745491" d="M990 321l12 6 -12 6z M1040 403l6 12 6 -12z"/>
+  <text x="868" y="365" text-anchor="middle" class="head">Write coupler</text>
+  <text x="868" y="388" text-anchor="middle" class="detail">Add ΔPₘ on arrival of slot m</text>
+
+  </g>
+
+  <!-- All three components are in the closed loop, from right to left. -->
+  <path class="path pump" d="M1137 460H1011 M979 460H300 M204 460H96"/>
+  <path d="M1012 447L979 460L1012 473Z" fill="#f0e9f6" stroke="#745491" stroke-width="2.5"/>
+  <use href="#phase-trim" transform="translate(660 460) rotate(90)" style="color:#745491"/>
+  <path class="path pump" d="M300 460H281C267 460 264 433 277 433C292 433 291 460 273 460H266
+    C252 460 249 433 262 433C277 433 276 460 258 460H251
+    C237 460 234 433 247 433C262 433 261 460 243 460H236
+    C222 460 219 433 232 433C247 433 246 460 228 460H204"/>
+  <path fill="#745491" d="M1228 454l-12 6 12 6z M409 454l-12 6 12 6z M75 397l-7 -12 -7 12z"/>
+  <g class="head" text-anchor="middle">
+    <text x="251" y="496">66-slot fiber delay</text>
+    <text x="660" y="496">Loop phase trim</text>
+    <text x="995" y="496">Loop amplifier</text>
+  </g>
+  <path d="M36 522H1359" stroke="#d6e0e5"/>
+  <text x="36" y="554" class="head">Read</text>
+  <text x="132" y="554" class="detail">The tap sets how much power goes to the guide. The modeled inference case used the full packet and coherent refill.</text>
+  <text x="36" y="584" class="head">Write</text>
+  <text x="132" y="584" class="detail">The full resident packet takes the bypass. The write coupler adds ΔPₘ at slot m. Any subsequent refill must track the updated complex weights.</text>
+  <text x="36" y="614" class="head">Reuse</text>
+  <text x="132" y="614" class="detail">After one bank round trip, slot m supplies Fourier visit m for a later independent vector.</text>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="694" viewBox="0 0 1240 694" role="img" aria-labelledby="title desc">
+  <title id="title">A row dot product in one 9 mm difference-frequency guide</title>
+  <desc id="desc">Worked example for output rail 3, input rail 2 and bus 5 of the 1,056-guide array. Pump indices 5 through 136 pair with signal indices 0 through 131 so that each difference is 5. The 132 complex products add coherently at tooth 5. The diagram traces signal and weight injection, the traveling partial result and the off-chip weight return. Other differences travel onward. After the eighth section the shared collector selects tooth 5 from this bus.</desc>
+  <defs>
+    <style>
+      text {font-family:"Liberation Sans",Arial,Helvetica,sans-serif;fill:#173243}
+      .title {font-size:35px;font-weight:700}
+      .sub {font-size:19px;fill:#49606f}
+      .head {font-size:24px;font-weight:700}
+      .label {font-size:17px;font-weight:700}
+      .body {font-size:16px;fill:#435b68}
+      .caption {font-size:15px;fill:#435b68}
+      .axis {font-size:17px;font-weight:700}
+      .value {font-family:"DejaVu Sans Mono",monospace;font-size:15px;fill:#586c77}
+      .hit {font-family:"DejaVu Sans Mono",monospace;font-size:18px;font-weight:700;fill:#fff}
+      .blue {fill:#17638b} .teal {fill:#147468} .purple {fill:#7544a0}
+      .wire {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .guide {stroke:#147468} .pump {stroke:#7544a0} .signal {stroke:#17638b}
+    </style>
+    <pattern id="domains" patternUnits="userSpaceOnUse" x="0" y="0" width="17" height="60">
+      <rect width="17" height="60" fill="#edf5f1"/>
+      <rect width="8.5" height="60" fill="#b7d8cb"/>
+    </pattern>
+    <marker id="signalArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1L9 5 0 9Z" fill="#17638b"/></marker>
+    <marker id="pumpArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1L9 5 0 9Z" fill="#7544a0"/></marker>
+    <marker id="partialArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1L9 5 0 9Z" fill="#147468"/></marker>
+  </defs>
+  <rect width="1240" height="694" fill="white"/>
+  <text x="40" y="52" class="title">A row dot product in one 9 mm DFG guide</text>
+  <text x="41" y="86" class="sub">Destination slot 3 · input rail 2 · output-frequency bus 5</text>
+  <path d="M40 107H1200" stroke="#cbd9de"/>
+
+  <!-- Pump and signal indices are in distinct spectral bands, each on a 24 GHz grid. -->
+  <text x="40" y="150" class="head">Which products land on tooth 5?</text>
+  <text x="40" y="178" class="body">Each cell gives the output index p − j on the 24 GHz grid.</text>
+  <text x="73" y="225" class="label purple">Pump p</text>
+  <text x="325" y="211" text-anchor="middle" class="label blue">Signal tooth j</text>
+  <g class="axis blue" text-anchor="middle">
+    <text class="blue" x="176" y="239">0</text><text class="blue" x="244" y="239">1</text>
+    <text class="blue" x="312" y="239">2</text><text class="blue" x="380" y="239">…</text>
+    <text class="blue" x="448" y="239">130</text><text class="blue" x="516" y="239">131</text>
+  </g>
+  <rect x="142" y="250" width="408" height="240" rx="5" fill="#f6f8f9" stroke="#ccd9de"/>
+  <path d="M210 250V490 M278 250V490 M346 250V490 M414 250V490 M482 250V490 M142 290H550 M142 330H550 M142 370H550 M142 410H550 M142 450H550" stroke="#dce5e8" fill="none"/>
+  <g text-anchor="end" class="axis">
+    <text x="123" y="276" class="purple">5</text><text x="123" y="316" class="purple">6</text>
+    <text x="123" y="356" class="purple">7</text><text x="123" y="396" class="purple">⋮</text>
+    <text x="123" y="436" class="purple">135</text><text x="123" y="476" class="purple">136</text>
+  </g>
+  <g fill="#147468">
+    <rect x="146" y="253" width="60" height="34" rx="5"/><rect x="214" y="293" width="60" height="34" rx="5"/>
+    <rect x="282" y="333" width="60" height="34" rx="5"/><rect x="418" y="413" width="60" height="34" rx="5"/>
+    <rect x="486" y="453" width="60" height="34" rx="5"/>
+  </g>
+  <rect x="215" y="254" width="58" height="32" rx="5" fill="none" stroke="#637985" stroke-dasharray="3 3"/>
+  <g class="value" text-anchor="middle">
+    <text x="176" y="276" class="hit">5</text><text x="244" y="276">4</text><text x="312" y="276">3</text><text x="380" y="276">…</text><text x="448" y="276">−125</text><text x="516" y="276">−126</text>
+    <text x="176" y="316">6</text><text x="244" y="316" class="hit">5</text><text x="312" y="316">4</text><text x="380" y="316">…</text><text x="448" y="316">−124</text><text x="516" y="316">−125</text>
+    <text x="176" y="356">7</text><text x="244" y="356">6</text><text x="312" y="356" class="hit">5</text><text x="380" y="356">…</text><text x="448" y="356">−123</text><text x="516" y="356">−124</text>
+    <text x="176" y="396">⋮</text><text x="244" y="396">⋮</text><text x="312" y="396">⋮</text><text x="380" y="396" class="teal">⋱</text><text x="448" y="396">⋮</text><text x="516" y="396">⋮</text>
+    <text x="176" y="436">135</text><text x="244" y="436">134</text><text x="312" y="436">133</text><text x="380" y="436">…</text><text x="448" y="436" class="hit">5</text><text x="516" y="436">4</text>
+    <text x="176" y="476">136</text><text x="244" y="476">135</text><text x="312" y="476">134</text><text x="380" y="476">…</text><text x="448" y="476">6</text><text x="516" y="476" class="hit">5</text>
+  </g>
+  <rect x="43" y="514" width="14" height="14" rx="3" fill="#147468"/>
+  <text x="68" y="527" class="body">All 132 pairs on the diagonal generate tooth 5.</text>
+  <rect x="43" y="539" width="14" height="14" rx="3" fill="none" stroke="#637985" stroke-dasharray="3 2"/>
+  <text x="68" y="552" class="body">Pump 5 with signal 1 generates tooth 4.</text>
+  <text x="43" y="579" class="caption">Indices are offsets from the respective optical band origins.</text>
+
+  <path d="M590 137V573" stroke="#dbe4e7"/>
+  <text x="622" y="150" class="head">How the field joins the traveling partial</text>
+  <text x="622" y="178" class="body">Rail 2 adds one dot product in the third section of bus 5.</text>
+  <text x="627" y="225" class="label blue">Input rail 2</text>
+  <text x="627" y="248" class="caption">132 signal teeth</text>
+  <text x="1195" y="225" text-anchor="end" class="label blue">Spent input</text>
+  <path d="M629 268H727Q756 268 779 302T837 338H849" class="wire signal"/>
+  <path d="M657 268H711" class="wire signal" marker-end="url(#signalArrow)"/>
+  <path d="M989 338Q1020 338 1045 303T1100 268H1194" class="wire signal" marker-end="url(#signalArrow)"/>
+  <text x="623" y="321" class="label teal">Earlier partial</text>
+  <text x="1195" y="321" text-anchor="end" class="label teal">Updated partial</text>
+  <path d="M626 344H849" class="wire guide"/>
+  <path d="M649 344H718" class="wire guide" marker-end="url(#partialArrow)"/>
+  <path d="M982 344H1194" class="wire guide" marker-end="url(#partialArrow)"/>
+  <text x="623" y="369" class="caption">From rails 0 and 1</text>
+  <text x="1195" y="369" text-anchor="end" class="caption">On to rail 3</text>
+  <rect x="844" y="322" width="146" height="44" rx="4" fill="url(#domains)" stroke="#71978a" stroke-width="1.5"/>
+  <path d="M838 338H994" class="wire signal"/>
+  <path d="M838 344H994" class="wire guide"/>
+  <path d="M838 350H994" class="wire pump"/>
+  <text x="917" y="251" text-anchor="middle" class="label">9 mm poled guide</text>
+  <text x="917" y="275" text-anchor="middle" class="caption">Type-II DFG</text>
+  <path d="M917 287V314" stroke="#93a5ad"/>
+  <rect x="799" y="459" width="236" height="61" rx="7" fill="#f5f0f8" stroke="#c4b0d5"/>
+  <text x="917" y="484" text-anchor="middle" class="label purple">Off-chip weight loop</text>
+  <text x="917" y="506" text-anchor="middle" class="caption">8 stored destination-slot masks</text>
+  <path d="M799 487H783Q768 487 768 472V415Q768 402 780 393L803 375Q812 367 820 358Q827 350 844 350" class="wire pump"/>
+  <path d="M768 444V419" class="wire pump" marker-end="url(#pumpArrow)"/>
+  <path d="M990 350Q1005 350 1016 361L1037 386Q1053 402 1053 418V471Q1053 487 1035 487" class="wire pump" marker-end="url(#pumpArrow)"/>
+  <path d="M1053 425V448" class="wire pump" marker-end="url(#pumpArrow)"/>
+  <text x="626" y="408" class="label purple">Weight comb</text>
+  <text x="626" y="431" class="caption">Pump teeth 5–136</text>
+  <text x="1195" y="409" text-anchor="end" class="label purple">Residual pump</text>
+  <text x="1195" y="431" text-anchor="end" class="caption">Returns to loop</text>
+  <text x="622" y="556" class="body">Other generated teeth travel with the partial. After the eighth section,</text>
+  <text x="622" y="579" class="body">the shared collector selects tooth 5 from this bus.</text>
+
+  <rect x="40" y="604" width="1160" height="66" rx="6" fill="#ecf5f2"/>
+  <text x="59" y="631" class="label teal">Ideal field added at tooth 5</text>
+  <text x="59" y="654" class="body">The pump sets each complex row weight H. DFG conjugates each signal field a.</text>
+  <text x="1178" y="646" text-anchor="end" font-size="23" fill="#174c42">ΔA₅ = H₅,₀ a₀* + H₅,₁ a₁* + ··· + H₅,₁₃₁ a₁₃₁*</text>
+</svg>

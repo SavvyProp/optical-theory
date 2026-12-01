@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>128 × 128 optical multiplier with SFG weight updates</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #193648; background: #f1f4f3; font: 16px/1.4 "DejaVu Sans", Arial, sans-serif; }
+    main { max-width: 1660px; margin: auto; padding: 20px clamp(10px, 2.4vw, 40px) 28px; }
+    header, .modes { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header { justify-content: space-between; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: clamp(19px, 2.1vw, 28px); line-height: 1.2; }
+    .modes { gap: 4px; padding: 3px; border: 1px solid #aebfc2; border-radius: 7px; background: white; }
+    button { min-height: 40px; border: 0; border-radius: 4px; padding: 6px 15px; background: white; color: #24404e; cursor: pointer; font: inherit; font-weight: 600; }
+    button[aria-pressed="true"] { color: white; background: #205f7b; }
+    button[data-mode="write"][aria-pressed="true"], button[data-mode="update"][aria-pressed="true"] { background: #92501e; }
+    button[aria-pressed="false"]:hover { background: #eef2f3; }
+    a { color: #214f66; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #007ca6; outline-offset: 2px; }
+    figure { margin: 0; border: 1px solid #c7d2d3; background: #fff; }
+    img { display: block; width: 100%; height: auto; }
+    footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 20px; margin-top: 12px; font-size: 15px; }
+    summary { cursor: pointer; color: #24404e; }
+    summary:focus-visible { outline: 3px solid #007ca6; outline-offset: 2px; }
+    details .modes { margin-top: 8px; }
+    @media (max-width: 620px) { header { gap: 14px; } main { padding-top: 14px; } }
+    @media print { body { background: white; } main { padding: 0; } header, footer { display: none; } figure { border: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>128 × 128 optical multiplier and weight update</h1>
+      <div class="modes" role="group" aria-label="Standalone matrix views">
+        <button type="button" data-mode="matrix" data-svg="cell-128.svg" data-pdf="cell-128.pdf" aria-pressed="true" aria-controls="schematic">Full multiplier</button>
+        <button type="button" data-mode="returns" data-svg="cell-returns.svg" data-pdf="cell-returns.pdf" aria-pressed="false" aria-controls="schematic">DFG read loops</button>
+        <button type="button" data-mode="update" data-svg="cell-update.svg" data-pdf="cell-update.pdf" aria-pressed="false" aria-controls="schematic">SFG weight update</button>
+      </div>
+    </header>
+    <figure>
+      <img id="schematic" src="cell-128.svg" alt="One 128 by 128 multiplier in two switch states. During DFG reads two poled guides multiply the even and odd input teeth. Their outputs combine coherently. An external output-gradient input g appears beneath the forward output on the right. A 3 dB splitter feeds its complete 132-tooth comb G to both return/error switches. During SFG writes each guide selects G, mixes it with its half of the saved input and sends the correction to its own weight memory.">
+    </figure>
+    <footer>
+      <a id="vector-link" href="cell-128.svg">Full multiplier (SVG)</a>
+      <a id="pdf-link" href="cell-128.pdf">All three sheets (PDF)</a>
+      <details id="array-context">
+        <summary>Eight-rail array diagrams</summary>
+        <div class="modes" role="group" aria-label="Array views">
+          <button type="button" data-mode="cycle" data-svg="cell-cycle.svg" aria-pressed="false" aria-controls="schematic">Array read and update</button>
+          <button type="button" data-mode="read" data-svg="cell-read.svg" aria-pressed="false" aria-controls="schematic">Array read</button>
+          <button type="button" data-mode="write" data-svg="cell-write.svg" aria-pressed="false" aria-controls="schematic">Gradient write</button>
+        </div>
+      </details>
+      <noscript><a href="cell-returns.svg">DFG read loops (SVG)</a> · <a href="cell-update.svg">SFG weight update (SVG)</a> · <a href="cell.pdf">Array read and update (PDF)</a></noscript>
+    </footer>
+  </main>
+  <script>
+    const buttons = Array.from(document.querySelectorAll('button[data-mode]'));
+    const schematic = document.getElementById('schematic');
+    const vectorLink = document.getElementById('vector-link');
+    const pdfLink = document.getElementById('pdf-link');
+    const arrayContext = document.getElementById('array-context');
+    const descriptions = {
+      matrix: schematic.alt,
+      returns: 'One parity branch. Two Mach–Zehnder switches select the input and accumulated partial result. A fixed extra waveguide delay creates the input phase ramp. The partial-result loop has its own phase trim. Mode-selective couplers connect the loops to the poled guide. Wavelength-selective couplers connect the weight pump to external fiber storage.',
+      update: 'One parity branch during an SFG write. A saved, phase-ramped input and the supplied error enter separate modes of the same poled guide. A wavelength-selective coupler extracts their sum-frequency field. The resident weight bypasses the guide. A calibrated coherent write adds the signed correction to the matching packet in fiber memory.',
+      cycle: 'In the array, the forward DFG guides read the current matrix and feed the output row. A later SFG write updates the stored packets for the next forward read.',
+      read: 'Forward read. Even and odd teeth of input rail 5 mix with separate resident weight packets in two guides. Both full-width partial results contribute to output rail 2.',
+      write: 'Gradient write. The even and odd guides mix their respective halves of saved input rail 5 with full error rail 2. The two pump-band corrections return to their addressed weight packets.'
+    };
+    function renderMode() {
+      const requested = location.hash.slice(1);
+      const selected = buttons.find(button => button.dataset.mode === requested) || buttons[0];
+      const mode = selected.dataset.mode;
+      const source = selected.dataset.svg;
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      }
+      schematic.alt = descriptions[mode];
+      if (schematic.getAttribute('src') !== source) schematic.src = source;
+      if (arrayContext.contains(selected)) arrayContext.open = true;
+      vectorLink.href = source;
+      vectorLink.textContent = selected.textContent + ' (SVG)';
+      pdfLink.href = selected.dataset.pdf || 'cell.pdf';
+      const pdfLabel = mode === 'matrix' ? 'All three sheets' : selected.dataset.pdf ? selected.textContent : 'Array read and update';
+      pdfLink.textContent = pdfLabel + ' (PDF)';
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        location.hash = button.dataset.mode;
+        renderMode();
+      });
+      button.addEventListener('keydown', event => {
+        const group = Array.from(button.parentElement.querySelectorAll('button'));
+        const index = group.indexOf(button);
+        let next;
+        if (event.key === 'ArrowLeft') next = group[(index + group.length - 1) % group.length];
+        if (event.key === 'ArrowRight') next = group[(index + 1) % group.length];
+        if (event.key === 'Home') next = group[0];
+        if (event.key === 'End') next = group[group.length - 1];
+        if (!next) return;
+        event.preventDefault();
+        next.focus();
+        next.click();
+      });
+    }
+    window.addEventListener('hashchange', renderMode);
+    renderMode();
+  </script>
+</body>
+</html>

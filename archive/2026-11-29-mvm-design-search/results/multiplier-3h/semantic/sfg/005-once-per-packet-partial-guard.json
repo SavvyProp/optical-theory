@@ -1,0 +1,188 @@
+{
+  "id": "sfg-005",
+  "date_utc": "2026-11-26T06:36:54.568843+00:00",
+  "name": "once-per-packet-partial-guard",
+  "parent": "sfg-004",
+  "construction": "Replace every idler wrap switch with one shared input tap and one recombination gate. Split the first H temporal bins of the data comb into a delayed copy, leaving other bins at full amplitude. Launch each pump mask on T plus H times T/N, integrate its actual optical energy, and after all free-running idler delays collect the first native T window. A fixed line-phase register aligns each branch. Compile the real finite-window operator with truncated GMRES and an outer strong-conversion inverse.",
+  "falsifier": "Can zero guard or a fractional guard substitute for complete bank-specific group overlap while retaining all dense weight degrees of freedom at usable gain?",
+  "representative": {
+    "width": 48,
+    "branches": 4,
+    "db": 24.0,
+    "seed": 261126,
+    "profile": "dense",
+    "input_amplitude": 1.0,
+    "columns": 12,
+    "guard_ratio": 1.0,
+    "guard_slices": 11,
+    "window_ps": 49.16666666666667,
+    "gate_open_ps": 9.166666666666666,
+    "basis": [
+      0.0008227068472040336,
+      0.0004596949051188764
+    ],
+    "pair_deterministic": 0.01587772092209779,
+    "single_deterministic": 0.008975694627760069,
+    "single_expected": 0.06805745312558542,
+    "pair_noisy": 0.09630799942150284,
+    "fresh_fj": 45.76090202863377,
+    "same17_fj": 11.324450029031953,
+    "delivered_pump_pj": 25.59379146872823,
+    "ampwall_pj": 3.0579523990592854,
+    "compute_guides": 4,
+    "compute_visits": 48,
+    "pump_teeth": 48,
+    "useful_macs_per_transit": 48,
+    "input_tap_switches": 2,
+    "additional_final_branch_phase_registers": 4,
+    "weak_krylov_iters": 3,
+    "outer_iters": 7,
+    "oversample": 8
+  },
+  "zero_guard": {
+    "width": 48,
+    "branches": 4,
+    "db": 24.0,
+    "seed": 261126,
+    "profile": "dense",
+    "input_amplitude": 1.0,
+    "columns": 12,
+    "guard_ratio": 0.0,
+    "guard_slices": 0,
+    "window_ps": 40.0,
+    "gate_open_ps": 0.0,
+    "basis": [
+      0.3618797378245906,
+      0.3623271007766497
+    ],
+    "pair_deterministic": 0.4885018646984001,
+    "single_deterministic": 0.3605746297233443,
+    "single_expected": 0.36683145643744536,
+    "pair_noisy": 0.5009759554330323,
+    "fresh_fj": 66.11391502574784,
+    "same17_fj": 15.903712574058053,
+    "delivered_pump_pj": 37.31712695506593,
+    "ampwall_pj": 3.0579523990592854,
+    "compute_guides": 4,
+    "compute_visits": 48,
+    "pump_teeth": 48,
+    "useful_macs_per_transit": 48,
+    "input_tap_switches": 0,
+    "additional_final_branch_phase_registers": 4,
+    "weak_krylov_iters": 3,
+    "outer_iters": 7,
+    "oversample": 8
+  },
+  "weak_condition": [
+    {
+      "width": 16,
+      "branches": 4,
+      "layout": "guard",
+      "guard_slices": 0,
+      "rank": 256,
+      "unknowns": 256,
+      "e_min": 0.0001338764246358435,
+      "e_median": 1.0,
+      "e_max": 1.0405683121980844,
+      "separate_full_rank": true,
+      "weak_identity_rms": 0.2742010483810985,
+      "svd_cutoff": [
+        1e-09,
+        0.0001,
+        0.01,
+        0.05,
+        0.1
+      ],
+      "relative_weak_ls_residual": [
+        3.3019820031490683e-13,
+        3.3019820031490683e-13,
+        0.21129347885842867,
+        0.23463625266192556,
+        0.23463625266192556
+      ],
+      "program_l2_ratio_to_nominal": [
+        384.3212932491953,
+        384.3212932491953,
+        4.916479729141235,
+        1.108446676923421,
+        1.108446676923421
+      ]
+    },
+    {
+      "width": 16,
+      "branches": 4,
+      "layout": "guard",
+      "guard_slices": 1,
+      "rank": 256,
+      "unknowns": 256,
+      "e_min": 0.0002651594403025051,
+      "e_median": 0.9999999999999973,
+      "e_max": 1.0293004547529303,
+      "separate_full_rank": true,
+      "weak_identity_rms": 0.20336870121589923,
+      "svd_cutoff": [
+        1e-09,
+        0.0001,
+        0.01,
+        0.05,
+        0.1
+      ],
+      "relative_weak_ls_residual": [
+        4.289568131539491e-12,
+        4.289568131539491e-12,
+        0.144842991229669,
+        0.144842991229669,
+        0.144842991229669
+      ],
+      "program_l2_ratio_to_nominal": [
+        507.1517241838788,
+        507.1517241838788,
+        1.2202729717612162,
+        1.2202729717612162,
+        1.2202729717612162
+      ]
+    },
+    {
+      "width": 16,
+      "branches": 4,
+      "layout": "guard",
+      "guard_slices": 3,
+      "rank": 256,
+      "unknowns": 256,
+      "e_min": 0.7020129080259835,
+      "e_median": 0.9999999954550267,
+      "e_max": 1.010638795249156,
+      "separate_full_rank": true,
+      "weak_identity_rms": 0.1180739687390655,
+      "svd_cutoff": [
+        1e-09,
+        0.0001,
+        0.01,
+        0.05,
+        0.1
+      ],
+      "relative_weak_ls_residual": [
+        2.5951982076357933e-15,
+        2.5951982076357933e-15,
+        2.5951982076357933e-15,
+        2.5951982076357933e-15,
+        2.5951982076357933e-15
+      ],
+      "program_l2_ratio_to_nominal": [
+        1.0796457833049184,
+        1.0796457833049184,
+        1.0796457833049184,
+        1.0796457833049184,
+        1.0796457833049184
+      ]
+    }
+  ],
+  "parts": "Four SFG guides in N48 example, 48 compute visits, 48 useful MACs per visit, 48 pump teeth, one shared input gate pair; native band fold/translation, branch phase registers and one signal amp.",
+  "port_and_reuse": "Native N signed/IQ teeth spaced 25 GHz at both ports and the same 40 ps symbol. Physical gain and compression under load, component path loss and paid auxiliary sources remain open; the amplifier gain used in each trial is nominal. Energy estimates include the weight pump wall at 25% and signal restoration at 12.1% added-light efficiency only. The 17-call estimator requires the same matrix on the pump clock, 0.8 dB complete return and only 1% usable modal loss. Distinct matrix load costs fresh. In all two-stage precision tests the matrices are independent.",
+  "conclusion": "A guard of L-1 slices for L local turns is well conditioned. Half and zero guards impair the inverse markedly. A full partial guard at width 48 removes per-hop active switches at 45.76 fresh / 11.32 same-program fJ/MAC; single-seed noisy pair RMS 9.63%. Gate loss and edge time are examined in packed descendants.",
+  "source": [
+    "partial_guard.py",
+    "partial-panel.jsonl",
+    "finite-condition.jsonl"
+  ]
+}

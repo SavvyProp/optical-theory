@@ -1,0 +1,1518 @@
+[
+ {
+  "name": "hold64",
+  "capabilities": {
+   "n": 64,
+   "arbitrary_coefficients": 4096,
+   "useful_MACs_per_guide_transit": 32,
+   "distinct_pump_teeth": 63,
+   "pump_span_THz": 1.55
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 105.0,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 13.0,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 44.78260846820454,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -1.8417235954545474,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 53.794358401769564,
+   "area_ledger": {
+    "device_sites": 37.15,
+    "pump_fiber_landings": 0.64,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 4.0125750004938725,
+    "idler_flight": 4.239712521267197,
+    "neighbor_access": 0.47850000000000004,
+    "local_access": 1.1600000000000001,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "private_branch_initial_delay": 0.20440394863636363
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 1.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 67.8581588773258,
+  "conditional_density": 0.05724948376778101,
+  "technical_budget": {
+   "name": "hold64",
+   "width": 64,
+   "rate": 0.37593984962406013,
+   "SOA_sites": 2,
+   "core_fj": 6.510873636259091,
+   "driver_schedule": {
+    "device_pulses": 44,
+    "voltage_edges": 88,
+    "flat_top_device_ps": 3040.0,
+    "equivalent_device_ps_linear_ramps": 3084.0,
+    "nominal_mask_packets_supplied_or_returned": 128,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       2100.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       1080.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 6.510873636259091,
+     "remaining_for_all_DC_mW_at_10fJ": 5.372729919504798,
+     "remaining_each_bare_SOA_mW_if_equal": 2.686364959752399
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 15.42,
+     "core_plus_gates_fj": 10.275522073759092,
+     "remaining_for_all_DC_mW_at_10fJ": -0.4242625616982088,
+     "remaining_each_bare_SOA_mW_if_equal": -0.2121312808491044
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 61.68,
+     "core_plus_gates_fj": 21.569467386259088,
+     "remaining_for_all_DC_mW_at_10fJ": -17.81524000530723,
+     "remaining_each_bare_SOA_mW_if_equal": -8.907620002653616
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 298.53120000000007,
+     "core_plus_gates_fj": 79.39446738625911,
+     "remaining_for_all_DC_mW_at_10fJ": -106.85704451658545,
+     "remaining_each_bare_SOA_mW_if_equal": -53.42852225829272
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 1.1,
+     "core_plus_gate_fj": 6.779428323759091
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 4.4,
+     "core_plus_gate_fj": 7.585092386259091
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 11.0,
+     "core_plus_gate_fj": 9.196420511259092
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold128",
+  "capabilities": {
+   "n": 128,
+   "arbitrary_coefficients": 16384,
+   "useful_MACs_per_guide_transit": 64,
+   "distinct_pump_teeth": 127,
+   "pump_span_THz": 3.15
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 102.5,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 10.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 44.74683777719318,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -2.1823968431818197,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 53.69215642745139,
+   "area_ledger": {
+    "device_sites": 37.15,
+    "pump_fiber_landings": 0.64,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 4.012575000493874,
+    "idler_flight": 4.239712521267197,
+    "neighbor_access": 0.47850000000000004,
+    "local_access": 1.1600000000000001,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "private_branch_initial_delay": 0.10220197431818182
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 1.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 67.75595690300761,
+  "conditional_density": 0.12454979244149796,
+  "technical_budget": {
+   "name": "hold128",
+   "width": 128,
+   "rate": 0.20408163265306123,
+   "SOA_sites": 2,
+   "core_fj": 2.973935559507897,
+   "driver_schedule": {
+    "device_pulses": 44,
+    "voltage_edges": 88,
+    "flat_top_device_ps": 3040.0,
+    "equivalent_device_ps_linear_ramps": 3084.0,
+    "nominal_mask_packets_supplied_or_returned": 256,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       4440.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       4340.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 2.973935559507897,
+     "remaining_for_all_DC_mW_at_10fJ": 23.492865263882166,
+     "remaining_each_bare_SOA_mW_if_equal": 11.746432631941083
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 15.42,
+     "core_plus_gates_fj": 3.9150976688828973,
+     "remaining_for_all_DC_mW_at_10fJ": 20.345926488371962,
+     "remaining_each_bare_SOA_mW_if_equal": 10.172963244185981
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 61.68,
+     "core_plus_gates_fj": 6.738583997007898,
+     "remaining_for_all_DC_mW_at_10fJ": 10.905110161841352,
+     "remaining_each_bare_SOA_mW_if_equal": 5.452555080920676
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 298.53120000000007,
+     "core_plus_gates_fj": 21.194833997007905,
+     "remaining_for_all_DC_mW_at_10fJ": -37.4318694299954,
+     "remaining_each_bare_SOA_mW_if_equal": -18.7159347149977
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 1.1,
+     "core_plus_gate_fj": 3.0410742313828973
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 4.4,
+     "core_plus_gate_fj": 3.242490247007897
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 11.0,
+     "core_plus_gate_fj": 3.645322278257897
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold256",
+  "capabilities": {
+   "n": 256,
+   "arbitrary_coefficients": 65536,
+   "useful_MACs_per_guide_transit": 64,
+   "distinct_pump_teeth": 127,
+   "pump_span_THz": 3.15
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 105.0,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 13.0,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 168.7550200525909,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -2.8417235954545474,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 185.74707212907117,
+   "area_ledger": {
+    "device_sites": 138.94,
+    "pump_fiber_landings": 2.56,
+    "one_period_input_guard": 5.370833862744274,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 12.128289957436394,
+    "idler_flight": 12.325313215254148,
+    "neighbor_access": 2.173,
+    "local_access": 3.2800000000000002,
+    "native_chip_access": 0.44,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 6.075749999999999,
+    "private_branch_initial_delay": 0.9538850936363635
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 2.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 251.28497605084885,
+  "conditional_density": 0.13622543070768905,
+  "technical_budget": {
+   "name": "hold256",
+   "width": 256,
+   "rate": 0.19305019305019305,
+   "SOA_sites": 4,
+   "core_fj": 4.289379102592373,
+   "driver_schedule": {
+    "device_pulses": 296,
+    "voltage_edges": 592,
+    "flat_top_device_ps": 22080.0,
+    "equivalent_device_ps_linear_ramps": 22376.0,
+    "nominal_mask_packets_supplied_or_returned": 1024,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 32,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 32,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 32,
+      "clock_offsets_ps": [
+       4440.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 32,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 32,
+      "clock_offsets_ps": [
+       4340.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 32,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 64,
+      "clock_offsets_ps": [
+       1080.0,
+       2200.0,
+       3320.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 192,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 4.289379102592373,
+     "remaining_for_all_DC_mW_at_10fJ": 72.2492762804066,
+     "remaining_each_bare_SOA_mW_if_equal": 18.06231907010165
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 111.88,
+     "core_plus_gates_fj": 5.996532422904873,
+     "remaining_for_all_DC_mW_at_10fJ": 50.65082068195101,
+     "remaining_each_bare_SOA_mW_if_equal": 12.662705170487753
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 447.52,
+     "core_plus_gates_fj": 11.117992383842372,
+     "remaining_for_all_DC_mW_at_10fJ": -14.14454611341578,
+     "remaining_each_bare_SOA_mW_if_equal": -3.536136528353945
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 2165.9968000000003,
+     "core_plus_gates_fj": 37.33986738384238,
+     "remaining_for_all_DC_mW_at_10fJ": -345.89682410569384,
+     "remaining_each_bare_SOA_mW_if_equal": -86.47420602642346
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 7.4,
+     "core_plus_gate_fj": 4.402294141654873
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 29.6,
+     "core_plus_gate_fj": 4.741039258842374
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 74.0,
+     "core_plus_gate_fj": 5.418529493217373
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold128-four",
+  "capabilities": {
+   "n": 128,
+   "arbitrary_coefficients": 16384,
+   "useful_MACs_per_guide_transit": 32,
+   "distinct_pump_teeth": 63,
+   "pump_span_THz": 1.55
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 105.0,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 13.0,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 89.56521693640909,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -1.8417235954545474,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 106.10896680353913,
+   "area_ledger": {
+    "device_sites": 74.3,
+    "pump_fiber_landings": 1.28,
+    "one_period_input_guard": 5.370833862744274,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 8.025150000987745,
+    "idler_flight": 8.479425042534395,
+    "neighbor_access": 0.9570000000000001,
+    "local_access": 2.3200000000000003,
+    "native_chip_access": 0.44,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 3.02775,
+    "private_branch_initial_delay": 0.40880789727272726
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 1.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 134.23656775465162,
+  "conditional_density": 0.059616721531000096,
+  "technical_budget": {
+   "name": "hold128-four",
+   "width": 128,
+   "rate": 0.19305019305019305,
+   "SOA_sites": 4,
+   "core_fj": 4.559947918836685,
+   "driver_schedule": {
+    "device_pulses": 152,
+    "voltage_edges": 304,
+    "flat_top_device_ps": 11200.0,
+    "equivalent_device_ps_linear_ramps": 11352.0,
+    "nominal_mask_packets_supplied_or_returned": 512,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       4440.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       4340.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 32,
+      "clock_offsets_ps": [
+       1080.0,
+       2200.0,
+       3320.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 96,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 4.559947918836685,
+     "remaining_for_all_DC_mW_at_10fJ": 17.206527663664044,
+     "remaining_each_bare_SOA_mW_if_equal": 4.301631915916011
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 56.76,
+     "core_plus_gates_fj": 8.024303387586684,
+     "remaining_for_all_DC_mW_at_10fJ": 6.248998706135087,
+     "remaining_each_bare_SOA_mW_if_equal": 1.5622496765337717
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 227.04,
+     "core_plus_gates_fj": 18.417369793836688,
+     "remaining_for_all_DC_mW_at_10fJ": -26.623588166451785,
+     "remaining_each_bare_SOA_mW_if_equal": -6.655897041612946
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 1098.8736000000001,
+     "core_plus_gates_fj": 71.62986979383669,
+     "remaining_for_all_DC_mW_at_10fJ": -194.9312329540966,
+     "remaining_each_bare_SOA_mW_if_equal": -48.73280823852415
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 3.8000000000000003,
+     "core_plus_gate_fj": 4.791881512586685
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 15.200000000000001,
+     "core_plus_gate_fj": 5.487682293836686
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 38.0,
+     "core_plus_gate_fj": 6.879283856336685
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold64-legacy",
+  "capabilities": {
+   "n": 64,
+   "arbitrary_coefficients": 4096,
+   "useful_MACs_per_guide_transit": 64,
+   "distinct_pump_teeth": 127,
+   "pump_span_THz": 3.15
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 142.5,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 50.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 22.37341888859659,
+  "provisional_cell_plan": {
+   "positive_flight": true,
+   "shortest_signal_free_mm": 8.718375120454542,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 27.490511471884034,
+   "area_ledger": {
+    "device_sites": 18.575,
+    "pump_fiber_landings": 0.32,
+    "one_period_input_guard": 1.3427084656860686,
+    "signal_common_flight": 2.1500957584052793,
+    "signal_alternate_route_delay": 0.0,
+    "idler_flight": 2.1198562606335987,
+    "neighbor_access": 0.0,
+    "local_access": 0.5800000000000001,
+    "native_chip_access": 0.11,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 0.74175,
+    "private_branch_initial_delay": 0.05110098715909091
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 1.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 34.52559306097009,
+  "conditional_density": 0.12520744876802375,
+  "technical_budget": {
+   "name": "hold64-legacy",
+   "width": 64,
+   "rate": 0.42016806722689076,
+   "SOA_sites": 1,
+   "core_fj": 4.695077379687829,
+   "driver_schedule": {
+    "device_pulses": 14,
+    "voltage_edges": 28,
+    "flat_top_device_ps": 880.0,
+    "equivalent_device_ps_linear_ramps": 894.0,
+    "nominal_mask_packets_supplied_or_returned": 64,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 1,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 1,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 1,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 1,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2100.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "common idler timing across all branches"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 4.695077379687829,
+     "remaining_for_all_DC_mW_at_10fJ": 9.12981640873893,
+     "remaining_each_bare_SOA_mW_if_equal": 9.12981640873893
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 4.47,
+     "core_plus_gates_fj": 5.786385973437828,
+     "remaining_for_all_DC_mW_at_10fJ": 7.251665148234729,
+     "remaining_each_bare_SOA_mW_if_equal": 7.251665148234729
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 17.88,
+     "core_plus_gates_fj": 9.060311754687827,
+     "remaining_for_all_DC_mW_at_10fJ": 1.6172113667221242,
+     "remaining_each_bare_SOA_mW_if_equal": 1.6172113667221242
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 86.53920000000002,
+     "core_plus_gates_fj": 25.822811754687834,
+     "remaining_for_all_DC_mW_at_10fJ": -27.23119199462242,
+     "remaining_each_bare_SOA_mW_if_equal": -27.23119199462242
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 0.35000000000000003,
+     "core_plus_gate_fj": 4.780526598437829
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 1.4000000000000001,
+     "core_plus_gate_fj": 5.036874254687828
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 3.5,
+     "core_plus_gate_fj": 5.549569567187829
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold128-legacy",
+  "capabilities": {
+   "n": 128,
+   "arbitrary_coefficients": 16384,
+   "useful_MACs_per_guide_transit": 128,
+   "distinct_pump_teeth": 255,
+   "pump_span_THz": 6.35
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 142.5,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 50.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 42.14702254030114,
+  "provisional_cell_plan": {
+   "positive_flight": true,
+   "shortest_signal_free_mm": 8.718375120454542,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 46.993880308707354,
+   "area_ledger": {
+    "device_sites": 34.735,
+    "pump_fiber_landings": 0.64,
+    "one_period_input_guard": 1.3427084656860686,
+    "signal_common_flight": 3.14185790250321,
+    "signal_alternate_route_delay": 0.0,
+    "idler_flight": 3.081328303813537,
+    "neighbor_access": 0.0,
+    "local_access": 0.8200000000000001,
+    "native_chip_access": 0.11,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "private_branch_initial_delay": 0.11923563670454544
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 2.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 63.38076131864047,
+  "conditional_density": 0.29297574783029173,
+  "technical_budget": {
+   "name": "hold128-legacy",
+   "width": 128,
+   "rate": 0.42016806722689076,
+   "SOA_sites": 1,
+   "core_fj": 3.319596890638604,
+   "driver_schedule": {
+    "device_pulses": 26,
+    "voltage_edges": 52,
+    "flat_top_device_ps": 1680.0,
+    "equivalent_device_ps_linear_ramps": 1706.0,
+    "nominal_mask_packets_supplied_or_returned": 128,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 1,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 1,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 1,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 1,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       2100.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "common idler timing across all branches"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 3.319596890638604,
+     "remaining_for_all_DC_mW_at_10fJ": 45.98811955620887,
+     "remaining_each_bare_SOA_mW_if_equal": 45.98811955620887
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 8.53,
+     "core_plus_gates_fj": 3.840226773451104,
+     "remaining_for_all_DC_mW_at_10fJ": 42.404085942763494,
+     "remaining_each_bare_SOA_mW_if_equal": 42.404085942763494
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 34.12,
+     "core_plus_gates_fj": 5.402116421888604,
+     "remaining_for_all_DC_mW_at_10fJ": 31.65198510242736,
+     "remaining_each_bare_SOA_mW_if_equal": 31.65198510242736
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 165.1408,
+     "core_plus_gates_fj": 13.398991421888605,
+     "remaining_for_all_DC_mW_at_10fJ": -23.398771200093655,
+     "remaining_each_bare_SOA_mW_if_equal": -23.398771200093655
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 0.65,
+     "core_plus_gate_fj": 3.359269742201104
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 2.6,
+     "core_plus_gate_fj": 3.478288296888604
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 6.5,
+     "core_plus_gate_fj": 3.716325406263604
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold256-two",
+  "capabilities": {
+   "n": 256,
+   "arbitrary_coefficients": 65536,
+   "useful_MACs_per_guide_transit": 128,
+   "distinct_pump_teeth": 255,
+   "pump_span_THz": 6.35
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 102.5,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 10.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 84.29404508060227,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -3.1823968431818197,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 93.37493979112648,
+   "area_ledger": {
+    "device_sites": 69.47,
+    "pump_fiber_landings": 1.28,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 6.064144978718194,
+    "idler_flight": 6.162656607627074,
+    "neighbor_access": 1.0865,
+    "local_access": 1.6400000000000001,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 3.02775,
+    "private_branch_initial_delay": 0.23847127340909088
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 2.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 126.14389175201534,
+  "conditional_density": 0.28647287821484696,
+  "technical_budget": {
+   "name": "hold256-two",
+   "width": 256,
+   "rate": 0.20408163265306123,
+   "SOA_sites": 2,
+   "core_fj": 2.46218479504976,
+   "driver_schedule": {
+    "device_pulses": 84,
+    "voltage_edges": 168,
+    "flat_top_device_ps": 5920.0,
+    "equivalent_device_ps_linear_ramps": 6004.0,
+    "nominal_mask_packets_supplied_or_returned": 512,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       4440.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 16,
+      "clock_offsets_ps": [
+       4340.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 16,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 32,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 32,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 2.46218479504976,
+     "remaining_for_all_DC_mW_at_10fJ": 100.81597087175898,
+     "remaining_each_bare_SOA_mW_if_equal": 50.40798543587949
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 30.02,
+     "core_plus_gates_fj": 2.9202536427060104,
+     "remaining_for_all_DC_mW_at_10fJ": 94.68944025951409,
+     "remaining_each_bare_SOA_mW_if_equal": 47.34472012975704
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 120.08,
+     "core_plus_gates_fj": 4.29446018567476,
+     "remaining_for_all_DC_mW_at_10fJ": 76.30984842277938,
+     "remaining_each_bare_SOA_mW_if_equal": 38.15492421138969
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 581.1872000000001,
+     "core_plus_gates_fj": 11.330397685674761,
+     "remaining_for_all_DC_mW_at_10fJ": -17.793661781302266,
+     "remaining_each_bare_SOA_mW_if_equal": -8.896830890651133
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 2.1,
+     "core_plus_gate_fj": 2.49422825208101
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 8.4,
+     "core_plus_gate_fj": 2.59035862317476
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 21.0,
+     "core_plus_gate_fj": 2.78261936536226
+    }
+   ]
+  }
+ },
+ {
+  "name": "hold512",
+  "capabilities": {
+   "n": 512,
+   "arbitrary_coefficients": 262144,
+   "useful_MACs_per_guide_transit": 64,
+   "distinct_pump_teeth": 127,
+   "pump_span_THz": 3.15
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 105.0,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 13.0,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 337.5100401051818,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -2.8417235954545474,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 370.0143942581424,
+   "area_ledger": {
+    "device_sites": 277.88,
+    "pump_fiber_landings": 5.12,
+    "one_period_input_guard": 10.741667725488549,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 24.256579914872788,
+    "idler_flight": 24.650626430508296,
+    "neighbor_access": 4.346,
+    "local_access": 6.5600000000000005,
+    "native_chip_access": 0.88,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 12.171750000000003,
+    "private_branch_initial_delay": 1.907770187272727
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 2.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 501.09020210169774,
+  "conditional_density": 0.13864378383865358,
+  "technical_budget": {
+   "name": "hold512",
+   "width": 512,
+   "rate": 0.09784735812133072,
+   "SOA_sites": 8,
+   "core_fj": 7.364984422895239,
+   "driver_schedule": {
+    "device_pulses": 1104,
+    "voltage_edges": 2208,
+    "flat_top_device_ps": 85120.0,
+    "equivalent_device_ps_linear_ramps": 86224.0,
+    "nominal_mask_packets_supplied_or_returned": 4096,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 64,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 64,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 64,
+      "clock_offsets_ps": [
+       8920.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 64,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 64,
+      "clock_offsets_ps": [
+       8820.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 64,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 128,
+      "clock_offsets_ps": [
+       1080.0,
+       2200.0,
+       3320.0,
+       4440.0,
+       5560.0,
+       6680.0,
+       7800.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 896,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 7.364984422895239,
+     "remaining_for_all_DC_mW_at_10fJ": 67.58840738204997,
+     "remaining_each_bare_SOA_mW_if_equal": 8.448550922756246
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 431.12,
+     "core_plus_gates_fj": 9.009576708051489,
+     "remaining_for_all_DC_mW_at_10fJ": 25.40445434878186,
+     "remaining_each_bare_SOA_mW_if_equal": 3.1755567935977327
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 1724.48,
+     "core_plus_gates_fj": 13.94335356352024,
+     "remaining_for_all_DC_mW_at_10fJ": -101.14740475102244,
+     "remaining_each_bare_SOA_mW_if_equal": -12.643425593877804
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 8346.483200000002,
+     "core_plus_gates_fj": 39.204291063520245,
+     "remaining_for_all_DC_mW_at_10fJ": -749.0929233420208,
+     "remaining_each_bare_SOA_mW_if_equal": -93.6366154177526
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 27.6,
+     "core_plus_gate_fj": 7.470270067426489
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 110.4,
+     "core_plus_gate_fj": 7.786127001020239
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 276.0,
+     "core_plus_gate_fj": 8.417840868207737
+    }
+   ]
+  }
+ }
+]

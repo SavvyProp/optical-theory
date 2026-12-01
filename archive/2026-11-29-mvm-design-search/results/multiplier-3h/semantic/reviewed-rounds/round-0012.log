@@ -1,0 +1,484 @@
+2026-11-26T08:04:32.788912Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a216e2-8150-7e42-8222-fd48e8ba3f8f
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll check the brief, probe, and saved measurements with bounded read-only excerpts and summarize the recorded run.
+exec
+/bin/bash -lc "rg -n '"'^def |''^class |''^#|''^if __name__'"' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 0ms:
+26:def basis(m):
+31:def ramp(delays, m):
+41:def ref_overlap(m, direction, position):
+48:def observe(seed, depth, col, direction, m, policy, launched, latency_ps, lane_ps, drift_ps, position, phase_std):
+83:def lo_photons(launched):
+87:def reference_brightness(position):
+95:def trial(seed,b,case,policy,role,*,position='inner',launched=None,latency=.005,lane=0.,drift=.065,m=512,phase_std=0.):
+173:def save(rows):
+186:def main():
+202:def group_control(seed,b,target_fj):
+249:def final_sfg_controls():
+259:def controls_and_stress(rows):
+315:def analysis_panel(rows):
+372:if __name__=='__main__':
+
+exec
+/bin/bash -lc 'head -c 2200 measurements.json && tail -c 1500 measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 0ms:
+{
+ "settings": {
+  "evidence": "Conditional coherent finite-packet simulation. No device data.",
+  "seed": 12112673,
+  "pitch_GHz": 25,
+  "frame_ps": 1000,
+  "packet_ps": 40.0,
+  "native_teeth": 16,
+  "photons_per_unit": 60000,
+  "pilot_launch_photons_per_tone": 2400,
+  "clock_step_ps": 0.005,
+  "pilot_to_data_ps": 500,
+  "amplifier_band_teeth": 64,
+  "output_cap_pJ": 4,
+  "maximum_gain_db": 20,
+  "run": "OPENBLAS_NUM_THREADS=1 /home/cadmium/miniconda3/envs/decoherence/bin/python -B probe.py",
+  "prior": "Round 11 segmented EO mesh. Its ideal one-time trim on eight pairs at B=3 passed 8/8 with 0.20 ps offsets but only 2/8 after 0.05 ps drift (round-0011/measurements.json).",
+  "archive": "archive/2026-11-25-mvm/README.md, notes/scattering_multipliers.md and design/hankel-systems.md: serial factors must operate on the retained preceding field.",
+  "parent_model": "round-0011/probe.py electrode ZOH/R-C response, 80 GHz pole, 0.5 ps commands, 10-bit +/-2.5 V, 2 V/pi and 0.12 dB per electrode. Round 8 finite-gate cyclic sorters and round 7 supplied operands.",
+  "workload": "W,V independent dense real Normal(0,1/16) entries. X has independent bounded real columns; IQ stress uses independent bounded real/imaginary components. Same W,V for all policies, cases and B within seed. No fit to X, V(WX), or holdout errors. Full first optical waveform enters V. Ideal references are the unscaled complex W X and V W X. Weak-direction stress aligns one column with the smallest right singular vector of W. Row-null stress cancels the first row exactly.",
+  "schedule": "One 40 ps pilot and one 40 ps data packet per 1 ns vector frame, fired 500 ps apart; each RF waveform lasts 64 ps including guard. Only the two pilot lanes in each bank replay during calibration; all active lanes fire on data. Feed-forward clock command must be ready before data, and the output bank has a local pilot independent of W. One pipeline bank per layer. Every column reissues all W, actuator controls, pilot, LO and data waveforms. B=3 takes three frames. No W reuse or simultaneous-column credit.",
+  "matrix_compiler": "Sort j=0..15 by finite-gate cyclic Fourier delays. Translate j to mode 8 with |8-j| resetdian_rms": 0.026147349909212657,
+   "max_single_column_rms": 0.042574335072733456
+  },
+  {
+   "role": "final matched wall grouped SFG",
+   "position": null,
+   "case": "signed",
+   "phase_rms": 0,
+   "B": 3,
+   "n": 16,
+   "passed": 16,
+   "median_rms": 0.026123503131319593,
+   "max_single_column_rms": 0.0662312560400934
+  },
+  {
+   "role": "insufficient pilot photons",
+   "position": "inner",
+   "case": "IQ",
+   "phase_rms": 0.0,
+   "B": 3,
+   "n": 8,
+   "passed": 1,
+   "median_rms": 0.1444153043908942,
+   "max_single_column_rms": 0.2438646386974021
+  },
+  {
+   "role": "lane-dependent drift",
+   "position": "inner",
+   "case": "IQ",
+   "phase_rms": 0.0,
+   "B": 3,
+   "n": 8,
+   "passed": 0,
+   "median_rms": 0.1261025859996825,
+   "max_single_column_rms": 0.21997803223507467
+  },
+  {
+   "role": "matched wall grouped SFG",
+   "position": null,
+   "case": "signed",
+   "phase_rms": 0,
+   "B": 1,
+   "n": 16,
+   "passed": 16,
+   "median_rms": 0.027027446491436416,
+   "max_single_column_rms": 0.06321652551644845
+  },
+  {
+   "role": "matched wall grouped SFG",
+   "position": null,
+   "case": "signed",
+   "phase_rms": 0,
+   "B": 3,
+   "n": 16,
+   "passed": 16,
+   "median_rms": 0.028202657457187925,
+   "max_single_column_rms": 0.06321652551644844
+  },
+  {
+   "role": "stale pilot from latency",
+   "position": "inner",
+   "case": "IQ",
+   "phase_rms": 0.0,
+   "B": 3,
+   "n": 8,
+   "passed": 1,
+   "median_rms": 0.11352916684681293,
+   "max_single_column_rms": 0.1543842474936546
+  }
+ ]
+}
+
+exec
+/bin/bash -lc 'wc -lc brief.txt probe.py measurements.json && head -c 4000 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 0ms:
+     21    6255 brief.txt
+    373   29684 probe.py
+ 121266 3798808 measurements.json
+ 121660 3834747 total
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/loaded-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/search-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/031.json"].
+Recent verified-or-failed proposer rounds: [{"round": 7, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0007"}, {"round": 8, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0008"}, {"round": 9, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0009"}, {"round": 10, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0010"}, {"round": 11, "name": "Reset-free electro-optic translation for a 16\u00d716 spatial mesh", "finding": "In conditional simulation, segmented ramps passed all ten complex-input matrix pairs at both B=1 and B=3. Median cascade RMS was 4.89% and 4.92%, respectively. Projected gain ranged from \u22120.12 to +0.09 dB with 9.30\u201311.25 dB recovery. Real-input trials passed 10/10 and 8/10. Median fresh energy was 4,566 fJ/useful MAC, about 98% from RF drive and terminations. On eight further matrix pairs with opposite 0.20 ps bank offsets, carrier-phase calibration reduced B=3 median cascade RMS from 34.6% to 5.00%. A further 0.05 ps drift left only 2/8 passing. The energy estimate excludes calibration, compilation, idle bias, clock distribution and external input launch.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0011"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "fe8961131b710f37", "width": 128, "family": "2x64 column-tiled real SFG straight", "energy_fj_mac": 14.357195011252662, "rms": 0.11174891171700217, "guides": 128, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "controls128", "id": "57fa4cbfdf339b20", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 71.84149304436735, "rms": 0.6434686008504854, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "c22e5d81877c0048", "width": 128, "family": "Coherently accumulated SFG Hankel sum", "energy_fj_mac": 14.703059483919118, "rms": 0.09109932811118723, "guides": 64, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "hankel256", "id": "65b5fdc5f50038cb", "width": 256, "family": "Full-output Hankel", "energy_fj_mac": 17.363510863119185, "rms": 0.08006827021609181, "guides": 128, "scope": "isolated", "spectral_caps": [516]}, {"worker": "rows128", "id": "2d37feb725aba25c", "width": 128, "family": "4-row SFG iq ring", "energy_fj_mac": 11.953240596371467, "rms": 0.09445260380770536, "guides": 16, "scope": "isolated", "spectral_caps": [516]}, {"wor
+exec
+/bin/bash -lc "sed -n '249,373p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 0ms:
+def final_sfg_controls():
+    rows=[]
+    for seed in range(SEED+500,SEED+516):
+        for b in (1,3):
+            r=group_control(seed,b,5145.)
+            r['role']='final matched wall grouped SFG'
+            rows.append(r)
+    return rows
+
+
+def controls_and_stress(rows):
+    r6=p.archived(6)
+    # Standard serial reference plus its Kerr-enabled intermediate pump operating point.
+    # The 260 pJ/vector point is supplied independently of every operand X.
+    for seed in (SEED+100,SEED+101):
+        for a,b in zip(r6.old.operands(seed,N,3,'signed'),p.input_model.operands(seed,N,3,'signed')):
+            np.testing.assert_array_equal(a,b)
+        targets=[dict(family='stair',role='holdout',seed=seed,B=1,first={'expected_wall_pj_per_vector':260.},
+                      second={'expected_wall_pj_per_vector':260.})]
+        for r in r6.serial_control(seed,targets):
+            r['role']='fresh paired serial reference'
+            r['pitch_GHz']=25
+            r['energy_comparison']='Same brightness, frame throughput, 20 dB gain ceiling and signed W,V,X. Operated below the EO energy ceiling. No inference about an optimal high-power serial controller.'
+            if r['policy']=='matched_partial_budget':
+                r['policy']='Kerr enabled, 260 pJ/vector design budget per layer'
+            rows.append(r)
+    for seed in range(SEED+100,SEED+116):
+        for b in (1,3):
+            rows.append(group_control(seed,b,4748.))
+    save(rows)
+    for seed in range(SEED+300,SEED+308):
+        for position in ('outer','inner'):
+            for phase_std in (0.,.020):
+                rows.append(trial(seed,3,'IQ','tracked','differential pilot phase',position=position,phase_std=phase_std))
+        for name,kwargs in [('lane-dependent drift',dict(lane=.06)),('stale pilot from latency',dict(latency=.060)),
+                            ('insufficient pilot photons',dict(launched=PILOT_PHOTONS))]:
+            rows.append(trial(seed,3,'IQ','tracked',name,**kwargs))
+        for case in ('null','weak_direction'):
+            rows.append(trial(seed,3,case,'tracked','cancellation stress'))
+    for seed in range(SEED+500,SEED+516):
+        for b in (1,3):
+            for pos,mode in [('middle','tracked'),('middle','frozen'),('outer','tracked')]:
+                for case in ('signed','IQ'):
+                    rows.append(trial(seed,b,case,mode,'final locked validation',position=pos,phase_std=.020))
+    rows.extend(final_sfg_controls())
+    for m in (256,512,1024):
+        rows.append(trial(SEED+100,3,'signed','tracked','time-grid refinement',m=m))
+
+
+
+
+SETTINGS.update(
+    workload='W,V independent dense real Normal(0,1/16) entries. X has independent bounded real columns; IQ stress uses independent bounded real/imaginary components. Same W,V for all policies, cases and B within seed. No fit to X, V(WX), or holdout errors. Full first optical waveform enters V. Ideal references are the unscaled complex W X and V W X. Weak-direction stress aligns one column with the smallest right singular vector of W. Row-null stress cancels the first row exactly.',
+    schedule='One 40 ps pilot and one 40 ps data packet per 1 ns vector frame, fired 500 ps apart; each RF waveform lasts 64 ps including guard. Only the two pilot lanes in each bank replay during calibration; all active lanes fire on data. Feed-forward clock command must be ready before data, and the output bank has a local pilot independent of W. One pipeline bank per layer. Every column reissues all W, actuator controls, pilot, LO and data waveforms. B=3 takes three frames. No W reuse or simultaneous-column credit.',
+    matrix_compiler='Sort j=0..15 by finite-gate cyclic Fourier delays. Translate j to mode 8 with |8-j| reset-free phase electrodes; reverse after the spatial mesh. Each fresh W sets two signed Givens meshes and 16 singular-value attenuators through a real SVD of W corrected on both sides for optical insertion and (-1)^(8-j). Divide by spectral norm as necessary, and request one restoring gain from this scale. Cascaded target phases are absolute. Pilot program is fixed by lane indices, independent of W. No weight-pump teeth.',
+    pilot_hardware='Two switched optical test lanes per bank. Inject phase-locked tones at their input frequencies, drive the two real translator lanes, then drop both outputs into matched complex heterodyne receivers. For the inner pair these are modes 7 and 9 in opposite directions to/from carrier 8. The up-bank LOs are at carrier 8 on distinct spatial ports. Down-bank LOs use native teeth on one common coherent reference. Switches on the two monitored data paths each add 0.15 dB. Two switches per monitored lane and two switches per pilot tone in the launch-to-detector loss model. Per bank subtract calibrated static phase difference, estimate delay from the two optical phases divided by slope difference, then adjust the common electrical launch clock on a 5 fs grid over +/-1 ps. Exact stable factory reference template assumed; no run-time oracle. The wider pilot aperture uses modes 0 and 15.',
+    readout_model='Conditional shot-noise-limited coherent receiver: 60% effective detection, independent complex Gaussian noise with total variance 1+signal/LO at each port, independent of signal phase; calibrated differential path, arbitrary common LO phase. Detector/ADC headroom, timing and differential path stability remain unverified. LO is max(100000,32 times launched signal photons) per receiver, 25% wall efficiency for tones and LOs. Assume 0.50 pJ per complex read including front end+ADCs, 0.25 pJ per estimator and clock interpolator each frame. Fixed-rail cost of live/frozen timing control identical. Fixed absolute timing interpolators and sample-hold implementation hypothetical.',
+    drift_model='Factory timing offsets +0.20/-0.20 ps. Each bank and frame independently wanders in either direction by U(0.75,1.25) times 65 fs. RF pilot and data share the bank clock; 5 fs additional Gaussian motion over the 500 ps pilot-to-data interval in the main panel. Exact common drift across lanes in main panel. Separate stresses change independent per-lane skew, intervening jitter, or pilot differential reference phase. They leave the limits visible.',
+    energy='Fresh wall pJ per layer, summed over B frames, divided by 256B. Two layers averaged; two-layer useful count 512B. 50-ohm matched source/load drivers, 40% RF efficiency, 1 fJ per active DAC sample, 1 fJ per real incoming W, separate mesh DAC and capacitor writes, 5 fJ per switch edge. Input launch may be added once, not on the layer-to-layer link. Data ASE assumes phase-insensitive gain with nsp=1.58 over 64 temporal Fourier modes, net efficiency 12.1%, 20 dB limit, 4 pJ output cap. Other frequencies pass at unity. Target link gain 0 dB. No run-time data receiver/writer. Main control frozen at its correct factory skew has the same two pilot pulses, shot noise, estimator and clock electronics. This isolates using the timing information. A pilot-free parent has a smaller absolute bill.',
+    comparison='Common energy and precision test: identical hardware with frozen vs live command, exact same pilot/LO energy, common inputs/noise and <=10% full-field RMS, +/-1 dB projected gain per column in BOTH layers, <=20 dB requested recovery. Report small realized differences in signal recovery. Equal-precision second test: inner vs outer with signal photons scaled by sum(1/transmission)/(slope separation)^2, analytic timing variance matched before holdout tests. Lower pilot RF cost is priced, also the brighter LO. Grouped SFG retuned for 4748 fJ/MAC expected wall cost using isotropic input covariance (and the independently known previous W for stage 2); actual loaded rails and native-only precision recorded. Serial control at archive powers and at 260 pJ/vector expected wall with Kerr using round 6 solver. No claim of equal realized serial expenditure.',
+    inventory_per_layer=dict(modulated_data_guides=30,translation_electrodes=128,real_mesh_mixing_cells=240,mesh_singular_attenuators=16,mesh_sign_controls=32,cyclic_sorter_networks=2,sorter_delay_arms=30,sorter_switches=60,recovery_amplifiers=1,added_pilot_injection_and_drop_switches=8,added_IQ_receivers=4,added_LO_ports=4,added_pilot_launch_ports=4,added_bank_clock_estimator_and_interpolator=2,frame_rate_GHz=1.,useful_GMAC_s_per_installed_translation_guide=256/30,inner_pilot_electrode_visits_per_vector=4,outer_pilot_electrode_visits_per_vector=30,data_electrode_visits_per_vector=128,data_translation_guide_visits_per_vector=30,pilot_guide_visits_per_vector=4,nonlinear_guides=0,outputs_per_vector=16),
+    spectral_budget=dict(native_source_and_output_teeth=16,native_pitch_GHz=25,native_center_span_THz=.375,source_limit_THz=6.5,passes_tooth_ceilings=[64,128,256,516],nonlinear_weight_pump_teeth=0,nonlinear_idler_teeth=0,pilot_and_LO_source_teeth_new=0,common_ideal_output_carrier=8,EO_sideband_accounting='30 intended data translations plus four pilot translations per vector. EO harmonics and packet skirts have no finite hard count. Rows give common-bin count above 1 ppm and zero-padded output spectral leakage at the simulated bandwidth. Pilot reads, harmonics, and out-of-band light earn zero useful MACs.'),
+    omissions='No measured hardware. Unpriced SVD/compile and weight transport beyond the asserted digital interface; finite matrix word encoding, static bias, tuning, cooling, idle rails, electrical/optical clock or comb locks/distribution, timing reference generation, factory reference calibration, excess wiring and optical losses, detector thermal noise/saturation and ADC quantization, dark-port leakage, guard memory, differential LO dispersion and switch-induced phase. Data launch reported separately. No additional per-pulse calibration assumed beyond four billed pilot measurements; unmonitored lane errors can invalidate timing estimates. Bank-level per-column hardware must sustain 1 GHz. Energy and uncertainty conditional on these assumptions.',
+    uncertainty='16 independent unseen matrix pairs, shared across B, input type and policies; one paired ASE and pilot-noise realization per trial. Within each B/case, paired bootstrap over the 16 pairs (5000 draws); do not pool the four overlapping panels. Pass-fraction uncertainty via Wilson interval. Additional stresses use eight further independent pairs. Model parameter uncertainty is separate.')
+
+
+def analysis_panel(rows):
+    paired=[]
+    for case in ('signed','IQ'):
+        for b in (1,3):
+            panel=[r for r in rows if r['role']=='holdout' and r['B']==b and r['case']==case]
+            def values(policy,pos,k):
+                return np.array([r[k] for r in panel if r['policy']==policy and r['position']==pos])
+            inner=values('tracked','inner','cascade_rms')
+            outer=values('tracked','outer','cascade_rms')
+            frozen=values('frozen','inner','cascade_rms')
+            ie=values('tracked','inner','fresh_fj_MAC')
+            fe=values('frozen','inner','fresh_fj_MAC')
+            oe=values('tracked','outer','fresh_fj_MAC')
+            boot=np.random.default_rng(571).integers(len(inner),size=(5000,len(inner)))
+            def ci(x):
+                return np.quantile(x[boot].mean(axis=1),[.025,.975]).tolist()
+            def wilson(count,n):
+                z=1.959964
+                prop=count/n
+                center=(prop+z*z/(2*n))/(1+z*z/n)
+                delta=z*np.sqrt(prop*(1-prop)/n+z*z/(4*n*n))/(1+z*z/n)
+                return [max(0,center-delta),min(1,center+delta)]
+            rr=[r for r in panel if r['position']=='inner' and r['policy']=='tracked']
+            stages=[s for r in rr for s in r['stages']]
+            paired.append(dict(B=b,case=case,pairs=len(rr),inner_passes=sum(r['passing'] for r in rr),
+                inner_pass_fraction_Wilson95=wilson(sum(r['passing'] for r in rr),len(rr)),
+                inner_minus_outer_mean_RMS=float(np.mean(inner-outer)),paired_mean_RMS_difference_inner_outer_CI95=ci(inner-outer),
+                inner_minus_outer_mean_fj_MAC=np.mean(ie-oe),paired_mean_RMS_difference_track_freeze_CI95=ci(inner-frozen),
+                max_abs_paired_cost_difference_frozen_tracked_fJ_MAC=max(abs(ie-fe)),
+                inner_worst_full_column_rms=max(max(s['per_column_rms']) for s in stages),
+                projected_db_min_max=[min(min(s['per_column_projected_gain_db']) for s in stages),max(max(s['per_column_projected_gain_db']) for s in stages)],
+                recovery_db_range=[min(min(s['applied_recovery_db']) for s in stages),max(max(s['applied_recovery_db']) for s in stages)]))
+    stress=[]
+    keys={(r['role'],r.get('position'),r.get('case'),r.get('differential_pilot_phase_rms_rad',0),r.get('B')) for r in rows if r['role'] in ('cancellation stress','differential pilot phase','lane-dependent drift','stale pilot from latency','insufficient pilot photons','matched wall grouped SFG','final matched wall grouped SFG')}
+    for role,pos,case,ph,b in sorted(keys):
+        sub=[r for r in rows if (r['role'],r.get('position'),r.get('case'),r.get('differential_pilot_phase_rms_rad',0),r.get('B'))==(role,pos,case,ph,b)]
+        stress.append(dict(role=role,position=pos,case=case,phase_rms=ph,B=b,n=len(sub),passed=sum(r.get('passing',r.get('passing_native_only',False)) for r in sub),median_rms=np.median([r['cascade_rms'] for r in sub]),max_single_column_rms=max(max(r['stages'][-1]['per_column_rms']) for r in sub)))
+    final=[]
+    for case in ('IQ','signed'):
+        for b in (1,3):
+            sub=[r for r in rows if r['role']=='final locked validation' and r['case']==case and r['B']==b]
+            for pos,mode in [('middle','tracked'),('middle','frozen'),('outer','tracked')]:
+                sel=[r for r in sub if r['position']==pos and r['policy']==mode]
+                mid=[r for r in sub if r['position']=='middle' and r['policy']=='tracked']
+                d=np.array([r['cascade_rms']-t['cascade_rms'] for r,t in zip(mid,sel)])
+                bs=np.random.default_rng(939).choice(d,(5000,len(d))).mean(axis=1)
+                stages=[st for r in sel for st in r['stages']]
+                final.append(dict(case=case,B=b,position=pos,policy=mode,n=len(sel),passed=sum(r['passing'] for r in sel),
+                     median_cascade_rms=np.median([r['cascade_rms'] for r in sel]),median_fj_MAC=np.median([r['fresh_fj_MAC'] for r in sel]),
+                     max_absolute_fj_MAC_difference_vs_middle_tracked=max(abs(r['fresh_fj_MAC']-t['fresh_fj_MAC']) for r,t in zip(mid,sel)),
+                     mean_paired_RMS_difference_middle_tracked_minus_this_95CI=np.quantile(bs,[.025,.975]).tolist(),
+                     gain_db_range=[min(min(t['per_column_projected_gain_db']) for t in stages),max(max(t['per_column_projected_gain_db']) for t in stages)],
+                     applied_recovery_db_range=[min(min(t['applied_recovery_db']) for t in stages),max(max(t['applied_recovery_db']) for t in stages)]))
+    return dict(final_validation=final,paired_comparisons=paired,stress_summary=stress,finding='On 16 unseen matrix pairs, for both B values and both input types, live inner-pilot feedback passed all full-field and gain tests. Injected differential phase then defeated that narrow aperture. See final_validation for the locked intermediate-spacing design on 16 new pairs with 20 mrad reference noise.')
+
+
+SETTINGS['final_design']='After the inner-pair reference-phase stress, lock modes 4 and 12: +/-4 shifts, eight-shift timing lever, 16 electrode visits over the two pilot banks per vector. Set tone photons from the same shot-precision formula. Test on a disjoint panel of 16 pairs at 20 mrad differential pilot noise with B=1,3 in real and IQ. Frozen and tracked middle designs use identical hardware. Outer remains a second precision/energy comparison. All panels share the same data aperture and matrix compiler.'
+if __name__=='__main__':
+    main()
+
+exec
+/bin/bash -lc "tail -c 1750 brief.txt && sed -n '41,95p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 0ms:
+: "stripes256", "id": "ad71ceebc2facd36", "width": 256, "family": "1x128 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 56.47498527223019, "rms": 0.08788843352427461, "guides": 256, "scope": "isolated", "spectral_caps": [128, 256, 516]}].
+Round 12 exploration focus: Revisit a promising program at matched energy AND precision on unseen matrices, and revise its design.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+def ref_overlap(m, direction, position):
+    ends = PORTS[position]
+    _,ideal = basis(m)
+    raw = np.mean(ramp(0.,m)[ends]*ideal[ends].conj(),axis=1)
+    return raw if direction == 1 else raw.conj()
+
+
+def observe(seed, depth, col, direction, m, policy, launched, latency_ps, lane_ps, drift_ps, position, phase_std):
+    ends = PORTS[position]
+    rng = np.random.default_rng([seed,depth,col,int(direction<0),7852])
+    static = direction*.20
+    # Independent signed drift draws for each bank and column. Magnitude is swept externally.
+    drift = rng.choice([-1,1])*rng.uniform(.75,1.25)*drift_ps
+    pre = static+drift
+    latency = rng.normal()*latency_ps
+    lane_offsets = rng.normal(size=N)*lane_ps
+    common_phase = rng.uniform(-np.pi,np.pi)
+    _,ideal = basis(m)
+    pilot = ramp(pre+lane_offsets,m) if lane_ps else ramp(pre,m)
+    overlap = np.mean(pilot[ends]*ideal[ends].conj(),axis=1)
+    if direction == -1:
+        overlap = overlap.conj()
+    template = ref_overlap(m,direction,position)
+    loss = 10**(-(.12*abs(SHIFT[ends])+2*EXTRA_DB)/10)
+    photo = launched*loss*RECEIVER_EFF
+    noise = (rng.normal(size=2)+1j*rng.normal(size=2))*np.sqrt((1.+photo/(lo_photons(launched)*RECEIVER_EFF))/2)
+    # Each LO is mode-matched to the ideal translated tone. A common optical phase is unknown.
+    z = (np.sqrt(photo)*overlap*np.exp(1j*common_phase)+noise)*np.exp(-1j*np.angle(template))
+    differential_phase=np.random.default_rng([seed,depth,col,int(direction<0),852]).normal()*phase_std
+    z[0]*=np.exp(1j*differential_phase)
+    delta = -np.angle(z[0]*z[1].conj())/(direction*(SLOPE[ends[0]]-SLOPE[ends[1]]))
+    command = static if policy=='frozen' else delta
+    command = float(np.clip(np.round(command/DAC_PS)*DAC_PS,-1.,1.))
+    residual = pre+latency-command
+    data = ramp(residual+lane_offsets,m) if lane_ps else ramp(residual,m)
+    if direction == -1:
+        data = data.conj()
+    return data,dict(skew_at_pilot_ps=pre,estimated_ps=delta,command_ps=command,
+                     common_residual_at_data_ps=residual,pilot_detected_photons_at_unit_overlap=photo.tolist(),
+                     lane_residual_rms_ps=float(np.sqrt(np.mean((residual+lane_offsets)**2))))
+
+
+def lo_photons(launched):
+    return max(100000.,32.*launched)
+
+
+def reference_brightness(position):
+    # Var(delta t) scales as sum(1 / detected photons) / (slope difference)^2.
+    def relative_variance(ports):
+        loss_db=.12*abs(SHIFT[ports])+2*EXTRA_DB
+        return np.sum(10**(loss_db/10))/np.ptp(SLOPE[ports])**2
+    return PILOT_PHOTONS*relative_variance(PORTS[position])/relative_variance(PORTS['outer'])
+
+
+def trial(seed,b,case,policy,role,*,position='inner',launched=None,latency=.005,lane=0.,drift=.065,m=512,phase_std=0.):
+
+exec
+/bin/bash -lc "python -c 'import json;d=json.load(open(\"measurements.json\"));print([(k,type(v).__name__,len(v)) for k,v in d.items()]);print(json.dumps(d[\"settings\"],indent=1)[2100:])'" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;d=json.load(open("measurements.json"));print([(k,type(v).__name__,len(v)) for k,v in d.items()]);print(json.dumps(d["settings"],indent=1)[2100:])
+                                                                                  ~~~^^^
+TypeError: object of type 'int' has no len()
+
+exec
+/bin/bash -lc "python - <<'PY'
+import json
+d=json.load(open('measurements.json'));print(list(d))
+for k,v in d['settings'].items():
+ if k not in ['evidence','prior','archive','parent_model','workload','schedule','matrix_compiler','pilot_hardware','readout_model','drift_model','final_design']: print(k,str(v)[:1500])
+for r in d.get('final_validation',[]): print(*(r[k] for k in ('case','B','position','policy','passed','median_cascade_rms','median_fj_MAC','gain_db_range','applied_recovery_db_range')))
+for r in d.get('stress_summary',[]): print(r['role'],r['position'],r['case'],r['phase_rms'],r['passed'],round(r['median_rms'],4))
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 8ms:
+['settings', 'seed', 'summary', 'rows', 'finding', 'final_validation', 'paired_comparisons', 'stress_summary']
+seed 12112673
+pitch_GHz 25
+frame_ps 1000
+packet_ps 40.0
+native_teeth 16
+photons_per_unit 60000
+pilot_launch_photons_per_tone 2400
+clock_step_ps 0.005
+pilot_to_data_ps 500
+amplifier_band_teeth 64
+output_cap_pJ 4
+maximum_gain_db 20
+run OPENBLAS_NUM_THREADS=1 /home/cadmium/miniconda3/envs/decoherence/bin/python -B probe.py
+energy Fresh wall pJ per layer, summed over B frames, divided by 256B. Two layers averaged; two-layer useful count 512B. 50-ohm matched source/load drivers, 40% RF efficiency, 1 fJ per active DAC sample, 1 fJ per real incoming W, separate mesh DAC and capacitor writes, 5 fJ per switch edge. Input launch may be added once, not on the layer-to-layer link. Data ASE assumes phase-insensitive gain with nsp=1.58 over 64 temporal Fourier modes, net efficiency 12.1%, 20 dB limit, 4 pJ output cap. Other frequencies pass at unity. Target link gain 0 dB. No run-time data receiver/writer. Main control frozen at its correct factory skew has the same two pilot pulses, shot noise, estimator and clock electronics. This isolates using the timing information. A pilot-free parent has a smaller absolute bill.
+comparison Common energy and precision test: identical hardware with frozen vs live command, exact same pilot/LO energy, common inputs/noise and <=10% full-field RMS, +/-1 dB projected gain per column in BOTH layers, <=20 dB requested recovery. Report small realized differences in signal recovery. Equal-precision second test: inner vs outer with signal photons scaled by sum(1/transmission)/(slope separation)^2, analytic timing variance matched before holdout tests. Lower pilot RF cost is priced, also the brighter LO. Grouped SFG retuned for 4748 fJ/MAC expected wall cost using isotropic input covariance (and the independently known previous W for stage 2); actual loaded rails and native-only precision recorded. Serial control at archive powers and at 260 pJ/vector expected wall with Kerr using round 6 solver. No claim of equal realized serial expenditure.
+inventory_per_layer {'modulated_data_guides': 30, 'translation_electrodes': 128, 'real_mesh_mixing_cells': 240, 'mesh_singular_attenuators': 16, 'mesh_sign_controls': 32, 'cyclic_sorter_networks': 2, 'sorter_delay_arms': 30, 'sorter_switches': 60, 'recovery_amplifiers': 1, 'added_pilot_injection_and_drop_switches': 8, 'added_IQ_receivers': 4, 'added_LO_ports': 4, 'added_pilot_launch_ports': 4, 'added_bank_clock_estimator_and_interpolator': 2, 'frame_rate_GHz': 1.0, 'useful_GMAC_s_per_installed_translation_guide': 8.533333333333333, 'inner_pilot_electrode_visits_per_vector': 4, 'outer_pilot_electrode_visits_per_vector': 30, 'data_electrode_visits_per_vector': 128, 'data_translation_guide_visits_per_vector': 30, 'pilot_guide_visits_per_vector': 4, 'nonlinear_guides': 0, 'outputs_per_vector': 16}
+spectral_budget {'native_source_and_output_teeth': 16, 'native_pitch_GHz': 25, 'native_center_span_THz': 0.375, 'source_limit_THz': 6.5, 'passes_tooth_ceilings': [64, 128, 256, 516], 'nonlinear_weight_pump_teeth': 0, 'nonlinear_idler_teeth': 0, 'pilot_and_LO_source_teeth_new': 0, 'common_ideal_output_carrier': 8, 'EO_sideband_accounting': '30 intended data translations plus four pilot translations per vector. EO harmonics and packet skirts have no finite hard count. Rows give common-bin count above 1 ppm and zero-padded output spectral leakage at the simulated bandwidth. Pilot reads, harmonics, and out-of-band light earn zero useful MACs.'}
+omissions No measured hardware. Unpriced SVD/compile and weight transport beyond the asserted digital interface; finite matrix word encoding, static bias, tuning, cooling, idle rails, electrical/optical clock or comb locks/distribution, timing reference generation, factory reference calibration, excess wiring and optical losses, detector thermal noise/saturation and ADC quantization, dark-port leakage, guard memory, differential LO dispersion and switch-induced phase. Data launch reported separately. No additional per-pulse calibration assumed beyond four billed pilot measurements; unmonitored lane errors can invalidate timing estimates. Bank-level per-column hardware must sustain 1 GHz. Energy and uncertainty conditional on these assumptions.
+uncertainty 16 independent unseen matrix pairs, shared across B, input type and policies; one paired ASE and pilot-noise realization per trial. Within each B/case, paired bootstrap over the 16 pairs (5000 draws); do not pool the four overlapping panels. Pass-fraction uncertainty via Wilson interval. Additional stresses use eight further independent pairs. Model parameter uncertainty is separate.
+IQ 1 middle tracked 16 0.05213068236614566 5146.087355282789 [-0.18242965398079325, 0.06686378637825449] [8.698162676861502, 11.421274006560278]
+IQ 1 middle frozen 7 0.10296942896517122 5146.108186459159 [-0.33858975871809605, 0.12818069043094898] [8.698162676861502, 11.421274006560278]
+IQ 1 outer tracked 16 0.05053730845975511 5641.852923119372 [-0.14130238449676746, 0.07683342485411601] [8.680945569573838, 11.447880202670227]
+IQ 3 middle tracked 15 0.05872421085210508 5145.675316836921 [-0.25938733738910225, 0.12773459358679276] [8.698162676861502, 11.421274006560278]
+IQ 3 middle frozen 2 0.1041408504372977 5145.644667171973 [-0.38244132154923893, 0.23466731812499647] [8.698162676861502, 11.421274006560278]
+IQ 3 outer tracked 16 0.0559647698075851 5641.407183936778 [-0.20488658510380253, 0.15016674446888637] [8.680945569573838, 11.447880202670227]
+signed 1 middle tracked 15 0.05477535435050114 5145.589825418453 [-0.14648813399152533, 0.0567694781828019] [8.698162676861502, 11.421274006560278]
+signed 1 middle frozen 7 0.11258242961270687 5145.589326543209 [-0.16376845887197525, 0.038295143453140015] [8.698162676861502, 11.421274006560278]
+signed 1 outer tracked 16 0.05273301955929052 5641.247893848711 [-0.10168102783820306, 0.07766909183512899] [8.680945569573838, 11.447880202670227]
+signed 3 middle tracked 14 0.05697128976700472 5145.757895575773 [-0.14648813399152533, 0.09820262737626596] [8.698162676861502, 11.421274006560278]
+signed 3 middle frozen 1 0.10294809032967178 5145.75798436277 [-0.16376845887197328, 0.08327020346920502] [8.698162676861502, 11.421274006560278]
+signed 3 outer tracked 15 0.05316572628035233 5641.50772107377 [-0.15265929175611032, 0.08754479474426391] [8.680945569573838, 11.447880202670227]
+cancellation stress inner null 0.0 8 0.0553
+cancellation stress inner weak_direction 0.0 0 0.0592
+differential pilot phase inner IQ 0.0 8 0.0511
+differential pilot phase inner IQ 0.02 0 0.1077
+differential pilot phase outer IQ 0.0 8 0.0508
+differential pilot phase outer IQ 0.02 8 0.0525
+final matched wall grouped SFG None signed 0 16 0.0261
+final matched wall grouped SFG None signed 0 16 0.0261
+insufficient pilot photons inner IQ 0.0 1 0.1444
+lane-dependent drift inner IQ 0.0 0 0.1261
+matched wall grouped SFG None signed 0 16 0.027
+matched wall grouped SFG None signed 0 16 0.0282
+stale pilot from latency inner IQ 0.0 1 0.1135
+
+exec
+/bin/bash -lc "python - <<'PY'
+import json
+d=json.load(open('measurements.json'))
+for role in ('final locked validation','final matched wall grouped SFG','fresh paired serial reference'):
+ a=[r for r in d['rows'] if r['role']==role]
+ print(role,list(a[0]))
+ if 'serial' in role:
+  for r in a:print({k:r[k] for k in ('policy','B','cascade_rms','fresh_fj_MAC','passing') if k in r})
+ else:print({k:str(v)[:250] for k,v in a[0].items() if 'photon' in k or 'scope' in k or 'energy' in k})
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 6ms:
+final locked validation ['role', 'family', 'position', 'policy', 'seed', 'B', 'case', 'R', 'K', 'unique_W', 'charged_fresh_weights', 'useful_MACs', 'native_outputs', 'data_guide_visits', 'pilot_only_guide_visits', 'installed_modulated_guides', 'photons_per_pilot_tone', 'latency_jitter_rms_ps', 'differential_pilot_phase_rms_rad', 'lane_skew_rms_ps', 'nominal_drift_ps', 'grid', 'stages', 'illuminated_data_electrode_visits', 'pilot_electrode_visits', 'LO_photons_per_IQ_read', 'optional_input_launch_pJ', 'cascade_rms', 'fresh_fj_MAC', 'passing']
+{'photons_per_pilot_tone': '7659.004781018829', 'LO_photons_per_IQ_read': '245088.15299260253'}
+final matched wall grouped SFG ['role', 'family', 'scope', 'seed', 'B', 'R', 'K', 'case', 'pitch_GHz', 'charged_fresh_weights', 'native_outputs', 'useful_MACs', 'guide_visits', 'resources', 'stages', 'target_fj_MAC', 'fresh_fj_MAC', 'cascade_rms', 'passing_native_only']
+{'scope': 'conditional flat weak exchange and ideal native fold; no full continuous field, unpriced fold and translation hardware'}
+fresh paired serial reference ['family', 'policy', 'scalar_kerr', 'seed', 'R', 'K', 'B', 'guide_visits_per_layer', 'installed_guides_per_layer', 'useful_MAC_per_visit', 'GMAC_per_s_per_installed_guide', 'useful_real_MACs_per_layer', 'charged_input_weights_per_layer', 'native_outputs_per_layer', 'unique_programmed_teeth', 'additional_stationary_reference_teeth', 'programmed_span_THz', 'all_tooth_caps', 'raw_idler_teeth', 'native_first_order_triplets_per_layer', 'first_native', 'cascade_full', 'stages', 'pass_precision_and_gain', 'partial_fj_mac', 'scope', 'role', 'pitch_GHz', 'energy_comparison']
+{'policy': 'archive_powers', 'B': 1}
+{'policy': 'archive_powers', 'B': 3}
+{'policy': 'Kerr enabled, 260 pJ/vector design budget per layer', 'B': 1}
+{'policy': 'Kerr enabled, 260 pJ/vector design budget per layer', 'B': 3}
+{'policy': 'archive_powers', 'B': 1}
+{'policy': 'archive_powers', 'B': 3}
+{'policy': 'Kerr enabled, 260 pJ/vector design budget per layer', 'B': 1}
+{'policy': 'Kerr enabled, 260 pJ/vector design budget per layer', 'B': 3}
+
+exec
+/bin/bash -lc "python - <<'PY'
+import json
+d=json.load(open('measurements.json'))
+for r in d['rows']:
+ if r['role']=='fresh paired serial reference':print(r['pass_precision_and_gain'],str(r['cascade_full'])[:160],r['partial_fj_mac'])
+ if r['role']=='final locked validation':print(r['family']);break
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0012
+ succeeded in 0ms:
+False {'rms': 1.2448894983642766, 'i_abs_rms': 1.0259181894059601, 'q_abs_rms': 0.545135399879717, 'gain_re': 0.13595662166104752, 'gain_im': -0.13212336095270785, 'p 711.4000903977235
+False {'rms': 1.4668434744701968, 'i_abs_rms': 1.1459080832933173, 'q_abs_rms': 0.3927743688981813, 'gain_re': 0.3004969986478424, 'gain_im': -0.1098285127309042, 'pr 716.9111243985444
+False {'rms': 6.756536668213796, 'i_abs_rms': 4.3917858507054115, 'q_abs_rms': 4.524333491278808, 'gain_re': 1.894653743669346, 'gain_im': 2.236906454339621, 'project 1170.336983837481
+False {'rms': 8.666538983649271, 'i_abs_rms': 5.190834401992788, 'q_abs_rms': 4.92730183603016, 'gain_re': -1.4628775106207508, 'gain_im': -0.12848555614906962, 'proj 1146.0551019444101
+False {'rms': 1.9395101943037167, 'i_abs_rms': 2.0660643532583873, 'q_abs_rms': 0.2008491254179697, 'gain_re': -0.45874562418038733, 'gain_im': -0.023017901048645845, 807.0479649110132
+False {'rms': 1.6547794719030853, 'i_abs_rms': 1.7005428696513447, 'q_abs_rms': 0.40374061895755214, 'gain_re': -0.21120726966925552, 'gain_im': -0.06209521712647178, 765.4391212273488
+False {'rms': 7.167279458992836, 'i_abs_rms': 6.4943966428056665, 'q_abs_rms': 4.082418579361256, 'gain_re': 0.06634280942550456, 'gain_im': 0.6019584988673653, 'proj 1166.437986234921
+False {'rms': 7.982758761055608, 'i_abs_rms': 6.132808292733512, 'q_abs_rms': 5.786180931735681, 'gain_re': 0.2789355043785587, 'gain_im': 0.30147467519458915, 'proje 1275.179081473268
+two-tone pilot EO mesh
+
+codex
+{
+  "name": "Two-tone clock tracking on modes 4 and 12 for a 16×16 electro-optic mesh",
+  "family": "Reset-free electro-optic frequency translation with a spatial singular-value-decomposition mesh and per-bank optical timing feedback.",
+  "parent": "Round 11’s segmented translator passed 8/8 three-column trials after a one-time trim of opposite 0.20 ps bank offsets. A further 0.05 ps drift reduced that to 2/8.",
+  "construction": "Each layer sorts 16 comb teeth at 25 GHz pitch, translates them to mode 8, applies a fresh dense real matrix with two Givens meshes and 16 singular-value attenuators, then translates back to the native comb. The full optical field from W enters V. In each translation bank, two coherent pilot reads on lanes 4 and 12 estimate common clock skew from their differential phase. The clock correction uses 5 fs steps and must reach the data packet 500 ps later. The selected spacing uses about 7,659 launched photons per tone and adds 16 pilot electrode visits to 128 data visits per layer per vector. Each column occupies one 1 ns frame and incurs a fresh 256-weight charge for 256 useful MACs per layer.",
+  "falsifier": "Every column in both layers must meet ≤10% full-field RMS error, projected gain within ±1 dB and requested recovery ≤20 dB. On eight separate B=3 IQ trials, 20 mrad RMS differential pilot phase drove the original narrow pair (modes 7 and 9) from 8/8 passes to 0/8. Separate narrow-pair stresses gave 0/8 with 60 fs RMS lane-dependent skew and 1/8 with 60 fs RMS pilot-to-data jitter. These stress counts apply to modes 7 and 9; the selected pair was validated at 20 mrad with common bank drift and 5 fs intervening jitter.",
+  "finding": "Conditional finite-packet simulation on 16 new matrix pairs, shared across all four panels. For B=1 and B=3 respectively, tracking on modes 4 and 12 passed 16/16 and 15/16 with IQ inputs (median cascade RMS 5.21% and 5.87%), and 15/16 and 14/16 with signed real inputs (5.48% and 5.70%). At essentially the same fresh wall energy, about 5,146 fJ/useful MAC, freezing the clock command passed only 7/16 and 2/16 for IQ, and 7/16 and 1/16 for signed inputs. Tracked projected gain spanned −0.26 to +0.13 dB with 8.70–11.42 dB recovery. Outer pilots on modes 0 and 15 passed 16/16 in every panel except signed B=3 (15/16), at about 5,642 fJ/MAC. Grouped SFG at a 5,145 fJ/MAC target passed 16/16 signed pairs at both B values with 2.61% median RMS under native-only scoring and an ideal, unpriced fold. The serial Hankel reference failed all eight lower-budget trials on two other pairs. No device was measured. EO energy excludes input launch, compilation, clock distribution, idle bias and factory calibration.",
+  "next_test": "Measure residual timing on unmonitored lanes with the modes 4 and 12 pilot loop running at 1 GHz. Verify the 500 ps correction deadline, then repeat the matched live/frozen B=3 test using the measured lane skew, differential phase noise and pilot-to-data jitter."
+}
+tokens used
+16,597
+{
+  "name": "Two-tone clock tracking on modes 4 and 12 for a 16×16 electro-optic mesh",
+  "family": "Reset-free electro-optic frequency translation with a spatial singular-value-decomposition mesh and per-bank optical timing feedback.",
+  "parent": "Round 11’s segmented translator passed 8/8 three-column trials after a one-time trim of opposite 0.20 ps bank offsets. A further 0.05 ps drift reduced that to 2/8.",
+  "construction": "Each layer sorts 16 comb teeth at 25 GHz pitch, translates them to mode 8, applies a fresh dense real matrix with two Givens meshes and 16 singular-value attenuators, then translates back to the native comb. The full optical field from W enters V. In each translation bank, two coherent pilot reads on lanes 4 and 12 estimate common clock skew from their differential phase. The clock correction uses 5 fs steps and must reach the data packet 500 ps later. The selected spacing uses about 7,659 launched photons per tone and adds 16 pilot electrode visits to 128 data visits per layer per vector. Each column occupies one 1 ns frame and incurs a fresh 256-weight charge for 256 useful MACs per layer.",
+  "falsifier": "Every column in both layers must meet ≤10% full-field RMS error, projected gain within ±1 dB and requested recovery ≤20 dB. On eight separate B=3 IQ trials, 20 mrad RMS differential pilot phase drove the original narrow pair (modes 7 and 9) from 8/8 passes to 0/8. Separate narrow-pair stresses gave 0/8 with 60 fs RMS lane-dependent skew and 1/8 with 60 fs RMS pilot-to-data jitter. These stress counts apply to modes 7 and 9; the selected pair was validated at 20 mrad with common bank drift and 5 fs intervening jitter.",
+  "finding": "Conditional finite-packet simulation on 16 new matrix pairs, shared across all four panels. For B=1 and B=3 respectively, tracking on modes 4 and 12 passed 16/16 and 15/16 with IQ inputs (median cascade RMS 5.21% and 5.87%), and 15/16 and 14/16 with signed real inputs (5.48% and 5.70%). At essentially the same fresh wall energy, about 5,146 fJ/useful MAC, freezing the clock command passed only 7/16 and 2/16 for IQ, and 7/16 and 1/16 for signed inputs. Tracked projected gain spanned −0.26 to +0.13 dB with 8.70–11.42 dB recovery. Outer pilots on modes 0 and 15 passed 16/16 in every panel except signed B=3 (15/16), at about 5,642 fJ/MAC. Grouped SFG at a 5,145 fJ/MAC target passed 16/16 signed pairs at both B values with 2.61% median RMS under native-only scoring and an ideal, unpriced fold. The serial Hankel reference failed all eight lower-budget trials on two other pairs. No device was measured. EO energy excludes input launch, compilation, clock distribution, idle bias and factory calibration.",
+  "next_test": "Measure residual timing on unmonitored lanes with the modes 4 and 12 pilot loop running at 1 GHz. Verify the 500 ps correction deadline, then repeat the matched live/frozen B=3 test using the measured lane skew, differential phase noise and pilot-to-data jitter."
+}

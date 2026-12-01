@@ -1,0 +1,122 @@
+{
+  "id": "sfg-045",
+  "date_utc": "2026-11-26T08:39:15.251639+00:00",
+  "name": "reverse-and-coprime-chronological-shears",
+  "parent": "sfg-005, sfg-011, sfg-026",
+  "construction": "Change the physical chronological order of noncommuting nonlinear reads by advancing or retarding the idler against data, a fixed coprime number of native beat intervals per hop. Reverse the guard to the input suffix when using a negative shear. Allow opposite orders across branches. Optionally set the input/output splitter powers proportional to the cube root of each branch\u2019s baseline pump energy.",
+  "falsifier": "Can reordering strong rotations and reallocating passive split fractions improve hard W without introducing more controls or extra live pump teeth?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. The q=1 reversal exchanges which field is delayed and keeps the same guard width. A q>1 relative delay lengthens both required guard and pump pulse. The panel enforces an actual complete width and checks 1 GHz duty separately.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "In the first N48 candidate, selecting reverse order gave a correlated W pair around 34.9% RMS and a generic dense pair around 9.1%. The finite strong solver still fails on high-correlation matrices. The ability to change ordering keeps the weak arbitrary-W identity exact but cannot supply the missing gain or precision by itself.",
+  "source": [
+    "signed_shears.py",
+    "signed-shear-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "seed": 101,
+      "profile": "dense",
+      "shear_stride": 1,
+      "chronological_start": 0,
+      "orientation": "forward",
+      "allocated": false,
+      "splitter_power": [
+        0.5,
+        0.5
+      ],
+      "fit": [
+        1.901517581194406e-06,
+        1.3359365614779821e-06
+      ],
+      "pair_noisy": 0.0920696618492288,
+      "fresh_W_fj": 18.249181713755476,
+      "same17_fj": 8.03302152804989,
+      "relative_hop_delay_ps": 0.8333333333333334,
+      "guarded_frame_ps": 49.16666666666667,
+      "possible_at_1g_by_temporal_duty": true
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "seed": 101,
+      "profile": "dense",
+      "shear_stride": 1,
+      "chronological_start": 16,
+      "orientation": "reverse",
+      "allocated": false,
+      "splitter_power": [
+        0.5,
+        0.5
+      ],
+      "fit": [
+        1.5279254158761736e-06,
+        1.9767580895639103e-06
+      ],
+      "pair_noisy": 0.09141647673833789,
+      "fresh_W_fj": 18.156531027726267,
+      "same17_fj": 8.012175876530645,
+      "relative_hop_delay_ps": 0.8333333333333334,
+      "guarded_frame_ps": 49.16666666666667,
+      "possible_at_1g_by_temporal_duty": true
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "seed": 101,
+      "profile": "correlated",
+      "shear_stride": 1,
+      "chronological_start": 0,
+      "orientation": "forward",
+      "allocated": false,
+      "splitter_power": [
+        0.5,
+        0.5
+      ],
+      "fit": [
+        0.2584950163996168,
+        0.3274787946176149
+      ],
+      "pair_noisy": 0.5900946710705198,
+      "fresh_W_fj": 21.670126371424278,
+      "same17_fj": 8.802706278985351,
+      "relative_hop_delay_ps": 0.8333333333333334,
+      "guarded_frame_ps": 49.16666666666667,
+      "possible_at_1g_by_temporal_duty": true
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "seed": 101,
+      "profile": "correlated",
+      "shear_stride": 1,
+      "chronological_start": 0,
+      "orientation": "reverse",
+      "allocated": true,
+      "splitter_power": [
+        0.5253458588145954,
+        0.47465414118540455
+      ],
+      "fit": [
+        0.27107336138617827,
+        0.3316372591962904
+      ],
+      "pair_noisy": 0.34878947754990686,
+      "fresh_W_fj": 21.852004923872407,
+      "same17_fj": 8.8436274754238,
+      "relative_hop_delay_ps": 0.8333333333333334,
+      "guarded_frame_ps": 49.16666666666667,
+      "possible_at_1g_by_temporal_duty": true
+    }
+  ]
+}

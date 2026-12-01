@@ -1,0 +1,66 @@
+{
+  "id": "sfg-019",
+  "date_utc": "2026-11-26T07:10:04.645997+00:00",
+  "name": "detuned-packed-pump-return",
+  "parent": "sfg-007, sfg-015",
+  "construction": "Return the actual depleted multi-band pulse through a dispersive finite delay, matched or over-coupled coherent injection, and a projector onto all programmed tones over the actual T+guard frame. The tones are nonorthogonal on this interval; solve the Gram system before reinjection. Propagate two matrix banks for 17 sequential new columns per stream. Model common phase, arrival-time offset and GDD and price the exact injected template energy rather than an assumed retention scalar.",
+  "falsifier": "Does the apparent 17-call energy saving survive coherent interference between returned pump and its input source over a multi-THz program?",
+  "selected": [
+    {
+      "field_coupler": "matched",
+      "group_delay_error_ps": 0,
+      "gdd_error_ps2": 0,
+      "energy_weighted_pair": 0.10900054790944343,
+      "same17_fj": 15.143260554444412,
+      "fresh_W_shared_terminal_fj": 40.24224525055118
+    },
+    {
+      "field_coupler": "matched",
+      "group_delay_error_ps": 0.005,
+      "gdd_error_ps2": 0,
+      "energy_weighted_pair": 0.22198585861158132,
+      "same17_fj": 15.143260554444412,
+      "fresh_W_shared_terminal_fj": 40.24224525055118
+    },
+    {
+      "field_coupler": "matched",
+      "group_delay_error_ps": 0.02,
+      "gdd_error_ps2": 0,
+      "energy_weighted_pair": 0.6506288185714715,
+      "same17_fj": 15.143260554444412,
+      "fresh_W_shared_terminal_fj": 40.24224525055118
+    },
+    {
+      "field_coupler": ".65",
+      "group_delay_error_ps": 0,
+      "gdd_error_ps2": 0,
+      "energy_weighted_pair": 0.0981370602109411,
+      "same17_fj": 18.730353930514312,
+      "fresh_W_shared_terminal_fj": 40.24224525055118
+    },
+    {
+      "field_coupler": ".65",
+      "group_delay_error_ps": 0.005,
+      "gdd_error_ps2": 0,
+      "energy_weighted_pair": 0.12280652675468044,
+      "same17_fj": 18.730353930514312,
+      "fresh_W_shared_terminal_fj": 40.24224525055118
+    },
+    {
+      "field_coupler": ".65",
+      "group_delay_error_ps": 0.02,
+      "gdd_error_ps2": 0,
+      "energy_weighted_pair": 0.2936139628393282,
+      "same17_fj": 18.730353930514312,
+      "fresh_W_shared_terminal_fj": 40.24224525055118
+    }
+  ],
+  "parts": "Same 2 SFG plus serial DFG and one phase-stable pump storage path per separately retained W program. 96 active teeth in the N48 example; phase regularity over the complete 3.575 THz occupied span matters.",
+  "native_port": "Native carrier, 25 GHz spacing, same T=40 ps packet and phase convention. M/N tooth counts follow output/input dimensions. Nominal external gain is calibrated; hardware loaded gain and application-independent accuracy are unverified.",
+  "energy": "The electrical estimate covers delivered compute and terminal DFG pumps at 25%, and signal-amplifier incremental light at 12.1%. Fresh W with terminal shared is 17 distinct W over one fixed native converter program. Same17 is 17 eligible reads of the same W; W and fixed pumps are separate. Compiler, controller, bias, locking and active routing power are additional.",
+  "outcome": "On the N48/L2 serial system, a fixed 5 fs offset raises matched-coupler 17-column pair error from 10.9% to 22.2%. Overcoupling improves those values to 9.8% and 12.3% but raises computed resident energy from 15.14 to 18.73 fJ/MAC. Lower loop loss alone no longer implies better energy at fixed precision.",
+  "source": [
+    "packed_reservoir.py",
+    "packed-reservoir-panel.jsonl"
+  ]
+}

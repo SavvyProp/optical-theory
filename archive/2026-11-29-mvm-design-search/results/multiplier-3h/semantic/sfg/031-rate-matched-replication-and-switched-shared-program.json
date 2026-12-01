@@ -1,0 +1,116 @@
+{
+  "id": "sfg-031",
+  "date_utc": "2026-11-26T07:57:59.181415+00:00",
+  "name": "rate-matched-replication-and-switched-shared-program",
+  "parent": "sfg-015, sfg-026, sfg-029",
+  "construction": "Schedule the actual sequential optical visits at 320 ps with one output vector each ns. Compare parallel copies having separate returning W and fixed DFG pumps with one shared W train routed across all stage replicas. Lock the latter slot pitch to a rational fraction of 1 ns with coprime numerator and number of slots, and check full finite-pulse temporal separation.",
+  "falsifier": "Can the single-bank 17-column reuse quote coexist with the desired sustained rate and installed-guide count?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. At N48 install eight SFG and two DFG with separate stores, or ten SFG and five DFG for the tested coprime shared-bus schedule. Both include all interleaved columns.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Separate stores distribute 17 calls across four W programs. A tuned 4 ns complete loop is assigned 0.8 dB in the favorable case. A fixed 1 ns loop taking four trips pays 3.2 dB. The switched train pays both router passages. Shutter and switch electronics remain unpriced.",
+  "outcome": "At N48 the 8.13 single-bank estimate runs at 0.260 Gvector/s. At 1 Gvector/s the 10-guide estimate gives 10.49 same17 and 19.07 fresh-W fJ/MAC with tuned long returns, rising to 15.71 shared on cycling short returns. A lossless shared bus would restore 8.13 but takes 15 guides. With 0.15/0.30 dB per router passage the bus gives 9.24/10.28 before electronics.",
+  "source": [
+    "rate_schedule.py",
+    "rate-panel.jsonl",
+    "live_rate_search.py",
+    "rate-adaptive.jsonl"
+  ],
+  "representatives": {
+    "width": 48,
+    "k": 2,
+    "lanes": 2,
+    "db": 25,
+    "pump_span_thz": 5.95,
+    "selected_pair": 0.09493956057069174,
+    "one_bank_nominal_same17_fj": 8.131770157641593,
+    "rate_schedule": {
+      "rate_gvec_s": 1.0,
+      "area_only_no_replication_gvec_s": 0.2604166666666667,
+      "native_frame_ps": 40,
+      "reference_guide_visit_ps": 320.0,
+      "core_depth": 12,
+      "terminal_depth": 6,
+      "installed_with_separate_reservoirs": {
+        "compute_core_replicas": 4,
+        "compute_guides": 8,
+        "terminal_replicas": 2,
+        "total_guides": 10,
+        "sustainable_gmac_s_per_installed_guide": 230.4,
+        "mean_reads_per_cold_weight_program": 4.25,
+        "mean_reads_per_cold_terminal": 8.5,
+        "tuned_long_return": {
+          "freshW_shared_terminal": 19.070225462514216,
+          "same17": 10.493223421373953,
+          "cold_everything": 24.802401968398808
+        },
+        "one_ns_loop_multiple_trips": {
+          "freshW_shared_terminal": 20.649807178039005,
+          "same17": 15.714257660944583,
+          "cold_everything": 24.802401968398808
+        },
+        "full_W_return_gap_ns": 4.0,
+        "full_terminal_return_gap_ns": 2.0
+      },
+      "shared_1ns_program_bus": {
+        "compute_bank": {
+          "replicas": 5,
+          "locked_visit_ps": 416.6666666666667,
+          "min_pulse_spacing_ps": 83.3333333333328,
+          "pulse_width_ps": 49.16666666666667,
+          "feasible_no_time_overlap": true,
+          "minimum_parallel_train_paths_by_duty": 1
+        },
+        "terminal_bank": {
+          "replicas": 5,
+          "locked_visit_ps": 833.3333333333334,
+          "min_pulse_spacing_ps": 166.66666666666652,
+          "pulse_width_ps": 40.0,
+          "feasible_no_time_overlap": true,
+          "minimum_parallel_train_paths_by_duty": 1
+        },
+        "installed_guides": 15,
+        "independent_compute_train_sources": 2,
+        "dedicated_terminal_train_sources": 1,
+        "loss_sensitivity": {
+          "0.0": {
+            "partial": {
+              "freshW_shared_terminal": 18.688080362121912,
+              "same17": 8.131770157641586,
+              "cold_everything": 24.802401968398808
+            },
+            "number_of_switch_passages_per_vector": 60,
+            "allowed_electrical_fj_per_passage_for_10": 71.74002594656308
+          },
+          "0.15": {
+            "partial": {
+              "freshW_shared_terminal": 19.09618503288493,
+              "same17": 9.2444631340065,
+              "cold_everything": 24.802401968398808
+            },
+            "number_of_switch_passages_per_vector": 60,
+            "allowed_electrical_fj_per_passage_for_10": 29.01261565415041
+          },
+          "0.3": {
+            "partial": {
+              "freshW_shared_terminal": 19.477050472049854,
+              "same17": 10.282888639665659,
+              "cold_everything": 24.802401968398808
+            },
+            "number_of_switch_passages_per_vector": 60,
+            "allowed_electrical_fj_per_passage_for_10": -10.862923763161302
+          },
+          "0.6": {
+            "partial": {
+              "freshW_shared_terminal": 20.16421471136074,
+              "same17": 12.156434515190224,
+              "cold_everything": 24.802401968398808
+            },
+            "number_of_switch_passages_per_vector": 60,
+            "allowed_electrical_fj_per_passage_for_10": -82.8070853833046
+          }
+        },
+        "assumption": "One synchronized pulse slot for each distinct logical mask. Broadband programmable router connects each circulating temporal slot to the currently active replicated guide and back to the train. Extra payload/electrical routing, retiming and calibration must be charged. Logical return paths are evaluated only if both pulse-separation feasibility flags are true."
+      }
+    }
+  }
+}

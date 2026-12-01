@@ -1,0 +1,78 @@
+{
+  "id": "sfg-011",
+  "date_utc": "2026-11-26T06:48:59.069760+00:00",
+  "name": "phase-preconditioning-for-correlated-rows",
+  "parent": "sfg-009, sfg-010",
+  "construction": "Compile Uout\u2020 W Uin\u2020 for eight reproducible pre/post basis pairs. Physically use Uin and Uout to recover the same signed input and output encoding. Compare diagonal fixed-tooth phases with chirped discrete Fourier transforms. Select the pair minimizing the peak nominal pump Rabi angle without using test vectors; apply fit to two independent matrix programs and whole complex noisy columns.",
+  "falsifier": "Will spreading highly correlated rows remove the strong-pump reachability floor without decomposing the dense core into small matrix tiles?",
+  "paired_error": {
+    "dense": {
+      "baseline": {
+        "count": 3,
+        "min": 0.09016162080386889,
+        "median": 0.09156786115517752,
+        "max": 0.09271460972237894
+      },
+      "diagonal": {
+        "count": 3,
+        "min": 0.09006494459186996,
+        "median": 0.09156786115517752,
+        "max": 0.09230625651566529
+      },
+      "fourier": {
+        "count": 3,
+        "min": 0.090448720286879,
+        "median": 0.09102972440460454,
+        "max": 0.0919671273035763
+      }
+    },
+    "correlated": {
+      "baseline": {
+        "count": 3,
+        "min": 0.49952602145387426,
+        "median": 0.6100345511501777,
+        "max": 0.7191363323552447
+      },
+      "diagonal": {
+        "count": 3,
+        "min": 0.14297987150528974,
+        "median": 0.18474903049898153,
+        "max": 0.39588239669673236
+      },
+      "fourier": {
+        "count": 3,
+        "min": 0.12497653183289605,
+        "median": 0.25227887960577006,
+        "max": 0.35787902714284003
+      }
+    },
+    "identical": {
+      "baseline": {
+        "count": 3,
+        "min": 0.7999536134758304,
+        "median": 0.8515664567784087,
+        "max": 0.857743741464464
+      },
+      "diagonal": {
+        "count": 3,
+        "min": 0.22059969237747765,
+        "median": 0.386443642947399,
+        "max": 0.4073415205511783
+      },
+      "fourier": {
+        "count": 3,
+        "min": 0.1811050579489417,
+        "median": 0.3790629317895813,
+        "max": 0.8404068897770723
+      }
+    }
+  },
+  "parts": "Same SFG core, 144 active pump teeth at N48, plus two selectable N-line phase or Fourier devices (insertion and programming unpriced).",
+  "native_port": "Native carrier, N signed complex tooth amplitudes, 25 GHz spacing and T=40 ps at both ports; axis, scaling and native gain preserved algebraically. Real amplifier energy saturation, wall costs of packaging, control, phase lock, user-supplied weight compilation and throughput closure are additional conditions.",
+  "terminal_pricing": "Fresh W means new programmed matrix comb per column. Same17 means 17 columns of the same W. Weight pump wall conversion .25, data restoration .121, 0.8 dB complete intercall program return and 99% usable weight mode. No discount across different weight settings.Core pump and amplifier only.",
+  "outcome": "Encoding changes materially help some correlated examples. The held-out hard-matrix panel still misses target on most such inputs; a universal, low-loss phase setting or low-cost W-adaptive basis selector is unresolved.",
+  "source": [
+    "phase_codes.py",
+    "phase-code-panel.jsonl"
+  ]
+}

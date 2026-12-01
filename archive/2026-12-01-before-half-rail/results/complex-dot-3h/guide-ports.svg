@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="519" viewBox="0 0 1200 519" role="img" aria-labelledby="title desc">
+  <title id="title">Inside one 128-term DFG guide</title>
+  <desc id="desc">On step one, the guide in physical row two on input rail two receives the surviving input comb from row one, the partial result from rail one, and its own row-two weight packet. Optical couplers bring the three fields into the same 8.5 millimeter poled waveguide. The native comb continues to row three. The updated row-two partial result continues to rail three. The residual weight comb recirculates through off-chip fiber and a coherent refill coupler. On step two the same guide takes the weights for row 130.</desc>
+  <metadata>Matrix guide shared by the operating points in design-512-lowest-energy.json and design-1024-lowest-energy.json. The coupler outlines show the required band and mode routing.</metadata>
+  <defs>
+    <pattern id="poling" width="11" height="30" patternUnits="userSpaceOnUse">
+      <rect width="11" height="30" fill="#edf6f1"/>
+      <rect width="4.2" height="30" fill="#9bc5ad"/>
+    </pattern>
+    <marker id="blue-arrow" viewBox="0 0 8 8" refX="7.1" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#185a86"/></marker>
+    <marker id="green-arrow" viewBox="0 0 8 8" refX="7.1" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#0a6957"/></marker>
+    <marker id="purple-arrow" viewBox="0 0 8 8" refX="7.1" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#793d82"/></marker>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,"DejaVu Sans",sans-serif;fill:#152f39}
+    .title{font-size:34px;font-weight:700}.lead{font-size:19px}.heading{font-size:18px;font-weight:700}
+    .caption{font-size:16px}.small{font-size:14px}.muted{fill:#465f67}
+    .blue-text{fill:#185a86}.green-text{fill:#0a6957}.purple-text{fill:#793d82}
+    .signal,.partial,.weight,.track,.rule{fill:none;stroke-linejoin:round;stroke-linecap:round}
+    .signal{stroke:#185a86;stroke-width:3}.partial{stroke:#0a6957;stroke-width:3}
+    .weight{stroke:#793d82;stroke-width:2.8}.track{stroke:#435c61;stroke-width:5}
+    .rule{stroke:#cedbdc;stroke-width:1}.coupler{fill:#f1f5f3;stroke:#a0b4ad;stroke-width:1.4}
+  </style>
+  <rect width="1200" height="519" fill="white"/>
+  <text x="32" y="48" class="title">Inside one 128-term DFG guide</text>
+  <text x="32" y="79" class="lead">Step 1, row 2, input rail 2. Three fields travel together through one nonlinear waveguide.</text>
+  <path d="M32 101H1168" class="rule"/>
+
+  <g id="band-and-mode-couplers">
+    <text x="395" y="136" text-anchor="middle" class="small muted">Input couplers</text>
+    <text x="790" y="136" text-anchor="middle" class="small muted">Output couplers</text>
+    <path class="coupler" d="M375 196C411 206 438 222 463 225V237C436 240 410 255 375 266V254C406 245 426 236 438 231C424 225 402 214 375 208Z"/>
+    <path class="coupler" d="M811 196C775 206 748 222 723 225V237C750 240 776 255 811 266V254C780 245 760 236 748 231C762 225 784 214 811 208Z"/>
+  </g>
+  <g id="native-input">
+    <text x="32" y="150" class="heading blue-text">Input from row 1</text>
+    <text x="32" y="174" class="caption">Rail 2 · coordinates 129–256</text>
+    <path d="M269 155H303C335 155 344 190 377 202S438 230 457 231" class="signal"/>
+    <path d="M270 155h34" class="signal" marker-end="url(#blue-arrow)"/>
+  </g>
+  <g id="incoming-partial-sum">
+    <text x="32" y="225" class="heading green-text">Incoming partial sum</text>
+    <text x="32" y="249" class="caption">Row 2 · columns 1–128</text>
+    <path d="M269 231H458" class="partial"/>
+    <path d="M279 231h27" class="partial" marker-end="url(#green-arrow)"/>
+  </g>
+  <g id="weighted-guide">
+    <path d="M457 231H489M697 231H729" class="track"/>
+    <rect x="489" y="217" width="208" height="28" rx="4" fill="url(#poling)" stroke="#27624e" stroke-width="2.5"/>
+    <text x="593" y="185" text-anchor="middle" class="heading">8.5 mm poled DFG guide</text>
+    <text x="593" y="276" text-anchor="middle" class="caption">The 128 matched products add</text>
+    <text x="593" y="297" text-anchor="middle" class="caption">at one difference frequency.</text>
+  </g>
+  <g id="next-use-of-input">
+    <path d="M729 231C751 229 779 214 808 202S850 155 884 155H906" class="signal" marker-end="url(#blue-arrow)"/>
+    <text x="921" y="150" class="heading blue-text">Input continues to row 3</text>
+    <text x="921" y="174" class="caption">Rail 2 · same 128 coordinates</text>
+  </g>
+  <g id="next-row-partial">
+    <path d="M729 231H906" class="partial" marker-end="url(#green-arrow)"/>
+    <text x="921" y="225" class="heading green-text">Partial sum goes to rail 3</text>
+    <text x="921" y="249" class="caption">Row 2 · columns 1–256</text>
+  </g>
+  <g id="closed-weight-memory">
+    <text x="32" y="313" class="heading purple-text">Weight packet for this guide</text>
+    <text x="32" y="337" class="caption">Row 2 · columns 129–256</text>
+    <path d="M634 390H585C567 390 564 386 549 386H484C465 386 463 379 446 379H351Q319 379 319 347V327C319 301 351 274 377 261S439 231 457 231" class="weight"/>
+    <path d="M319 349v-24" class="weight" marker-end="url(#purple-arrow)"/>
+    <path d="M729 231C751 233 783 249 808 261S850 309 881 309H1045Q1063 309 1063 328V372Q1063 390 1045 390H910" class="weight"/>
+    <path d="M904 309h31" class="weight" marker-end="url(#purple-arrow)"/>
+    <text x="946" y="294" class="caption purple-text">Residual weight pump</text>
+    <g id="fiber-storage">
+      <rect x="634" y="344" width="276" height="72" rx="8" fill="#fbf6fb" stroke="#a97dae" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text x="772" y="367" text-anchor="middle" class="heading purple-text">Off-chip fiber storage</text>
+      <path d="M910 390H882q-4 0-4 4v6q0 4-4 4h-22q-4 0-4-4v-6q0-4-4-4h-22q-4 0-4 4v6q0 4-4 4h-22q-4 0-4-4v-6q0-4-4-4h-22q-4 0-4 4v6q0 4-4 4h-22q-4 0-4-4v-6q0-4-4-4H634" class="weight"/>
+      <path d="M685 390h-28" class="weight" marker-end="url(#purple-arrow)"/>
+    </g>
+    <g id="coherent-refill">
+      <path d="M590 413H578C560 413 563 392 546 392H493C474 392 474 411 459 411" class="weight" style="stroke-width:2"/>
+      <path d="M590 413h31m-28 0v-6m5 6v-12m5 12v-16m5 16v-9m5 9v-13m5 13v-6" class="weight" style="stroke-width:1.7"/>
+      <text x="451" y="437" text-anchor="middle" class="small purple-text">Coherent refill coupler</text>
+      <text x="604" y="437" text-anchor="middle" class="small purple-text">Refill comb</text>
+    </g>
+  </g>
+  <path d="M32 458H1168" class="rule"/>
+  <text x="32" y="491" class="lead">On step 2, this guide receives the same input coordinates and the weights of matrix row 130.</text>
+</svg>

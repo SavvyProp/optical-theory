@@ -1,0 +1,2508 @@
+{
+  "sequence": 36,
+  "timestamp_utc": "2026-11-26T07:19:23.385598+00:00",
+  "parent": "010/032/033",
+  "name": "Factor-stationary full W\u00d7X on one physical shaped pump, with cross-column memory and data holding loss",
+  "construction": "Instead of N dedicated pump waveform stores, load one new QR reflector mask, circulate its SAME physical 2N-tooth pulse across k identical microvisits for each of K independent packed input pairs in order, then switch to the next factor. Between factors, store each of the K two-color data vectors; scalar bright-state idlers reset at factor boundaries. This computes 2K useful columns of the same dense W. New unrelated W always incurs one cold fill per changed factor. A single pair is a separate cold comparison.",
+  "hypothesis": "A stable matrix over columns permits genuine residual pump reuse without a bank of N stored weight masks. It costs K buffered optical vectors and can introduce chronological crosstalk if the preceding vector imprints the pump.",
+  "falsifier": "Keep the actual complex pump after every prior input, restore only its total returned power, compare fresh resets, forward versus reverse input order and a bright adversarial first column. Send the resulting data into an independently supplied second W. Vary waiting loss and phase, log pump shape and output difference caused by reuse itself.",
+  "assumptions": "0.32ns single-pulse round trip, no hidden per-tooth pulse copies or sub-round-trip pump reuse. Waiting for other vectors takes (K\u22121)k laps per reflector; K packed two-color delay slots and same-wavelength routing are physical requirements. Conditional short and lossy stores incur 0.2 or 1dB complete insertion per factor plus 0/0.01rad RMS differential color phase, independent of length; path length is given explicitly for hardware verification. 9-bit weights, 3% satellite rows, 0.3% reciprocal error, .8dB pump return, 0.5dB computational pass, 12.1% gain and 60k photons/unit. Actual eight pairs are an experiment, not guaranteed data statistics. Native boundary converter/hybrids separately examined in 029/033, not included in these partial core figures. No cross-matrix pulse reuse is credited.",
+  "rows": [
+    {
+      "width": 16,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 128,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.01332741246311037,
+      "noise": 0.019099256033581345,
+      "rss_pair": 0.023289514894006765,
+      "mean_partial_fj_mac": 1668.5031351708963,
+      "stages": [
+        {
+          "main_pump": 1312.653426037147,
+          "inline": 315.34564362948794,
+          "store_gain": 0.0,
+          "terminal": 9.57891344255546,
+          "partial": 1637.5779831091904,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.4709674544847,
+          "inline": 375.68171240625776,
+          "store_gain": 0.0,
+          "terminal": 12.275607371859907,
+          "partial": 1699.4282872326023,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_pulse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 128,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.01332741246311037,
+      "noise": 0.019099256033581345,
+      "rss_pair": 0.023289514894006765,
+      "mean_partial_fj_mac": 1668.5031351708963,
+      "stages": [
+        {
+          "main_pump": 1312.653426037147,
+          "inline": 315.34564362948794,
+          "store_gain": 0.0,
+          "terminal": 9.57891344255546,
+          "partial": 1637.5779831091904,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.4709674544847,
+          "inline": 375.68171240625776,
+          "store_gain": 0.0,
+          "terminal": 12.275607371859907,
+          "partial": 1699.4282872326023,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_reverse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 128,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.01332741246311037,
+      "noise": 0.019099256033581345,
+      "rss_pair": 0.023289514894006765,
+      "mean_partial_fj_mac": 1668.5031351708963,
+      "stages": [
+        {
+          "main_pump": 1312.653426037147,
+          "inline": 315.34564362948794,
+          "store_gain": 0.0,
+          "terminal": 9.57891344255546,
+          "partial": 1637.5779831091904,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.4709674544847,
+          "inline": 375.68171240625776,
+          "store_gain": 0.0,
+          "terminal": 12.275607371859907,
+          "partial": 1699.4282872326023,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 128,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.01332741246311037,
+      "noise": 0.019099256033581345,
+      "rss_pair": 0.023289514894006765,
+      "mean_partial_fj_mac": 1668.5031351708963,
+      "stages": [
+        {
+          "main_pump": 1312.653426037147,
+          "inline": 315.34564362948794,
+          "store_gain": 0.0,
+          "terminal": 9.57891344255546,
+          "partial": 1637.5779831091904,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.4709674544847,
+          "inline": 375.68171240625776,
+          "store_gain": 0.0,
+          "terminal": 12.275607371859907,
+          "partial": 1699.4282872326023,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.014749337150916766,
+      "noise": 0.02541993188181525,
+      "rss_pair": 0.029389043592256296,
+      "mean_partial_fj_mac": 1526.7209419785775,
+      "stages": [
+        {
+          "main_pump": 1312.6531801625583,
+          "inline": 199.27146341093174,
+          "store_gain": 0.0,
+          "terminal": 5.548726202987123,
+          "partial": 1517.4733697764773,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.471652552929,
+          "inline": 217.56458544427647,
+          "store_gain": 0.0,
+          "terminal": 6.9322761834722515,
+          "partial": 1535.9685141806776,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_pulse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0010626982807754647,
+      "loaded_pair": 0.014762889160437767,
+      "noise": 0.025965517666113738,
+      "rss_pair": 0.029868896933643793,
+      "mean_partial_fj_mac": 1286.2479370773963,
+      "stages": [
+        {
+          "main_pump": 1061.966232618219,
+          "inline": 199.27144425848786,
+          "store_gain": 9.662556941511843,
+          "terminal": 5.548491371681784,
+          "partial": 1276.4487251899006,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008609016915875325
+        },
+        {
+          "main_pump": 1061.0109996227327,
+          "inline": 217.55545616269728,
+          "store_gain": 10.549346642640174,
+          "terminal": 6.931346536821639,
+          "partial": 1296.0471489648917,
+          "worst_returned_pump_fidelity": 0.9999981520130491,
+          "max_shape_distortion": 0.0013594082457040497,
+          "noise_var": 0.0008848058544129858
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_reverse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0004575976344019099,
+      "loaded_pair": 0.014697933167856664,
+      "noise": 0.025965517666113738,
+      "rss_pair": 0.029836845461208624,
+      "mean_partial_fj_mac": 1286.2513484356293,
+      "stages": [
+        {
+          "main_pump": 1061.966505035967,
+          "inline": 199.27145317959557,
+          "store_gain": 9.662557384468393,
+          "terminal": 5.54864135702434,
+          "partial": 1276.449156957055,
+          "worst_returned_pump_fidelity": 0.999999692781481,
+          "max_shape_distortion": 0.0005550399267607016,
+          "noise_var": 0.0008609016915875325
+        },
+        {
+          "main_pump": 1061.0103162959856,
+          "inline": 217.5612879803243,
+          "store_gain": 10.549629364381873,
+          "terminal": 6.932306273511834,
+          "partial": 1296.0535399142036,
+          "worst_returned_pump_fidelity": 0.9999981519897795,
+          "max_shape_distortion": 0.0013594205688493735,
+          "noise_var": 0.0008848058544129858
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.03987208494884719,
+      "loaded_pair": 0.04081265215239227,
+      "noise": 0.028287786419133334,
+      "rss_pair": 0.0496575415844026,
+      "mean_partial_fj_mac": 1322.323464315809,
+      "stages": [
+        {
+          "main_pump": 1061.9662326182188,
+          "inline": 199.2714442584878,
+          "store_gain": 44.155283931318536,
+          "terminal": 5.548491371681782,
+          "partial": 1310.941452179707,
+          "worst_returned_pump_fidelity": 0.9999996405107217,
+          "max_shape_distortion": 0.0006002824662437487,
+          "noise_var": 0.0010218221339126123
+        },
+        {
+          "main_pump": 1061.0109996227327,
+          "inline": 217.55545616269708,
+          "store_gain": 48.207674129659104,
+          "terminal": 6.931346536821638,
+          "partial": 1333.7054764519105,
+          "worst_returned_pump_fidelity": 0.9999981520130491,
+          "max_shape_distortion": 0.0013594082457041756,
+          "noise_var": 0.0010501096230272396
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.014672710243519193,
+      "noise": 0.029277174312155076,
+      "rss_pair": 0.032748150506472666,
+      "mean_partial_fj_mac": 1476.1028979931534,
+      "stages": [
+        {
+          "main_pump": 1312.6525500039509,
+          "inline": 156.11870821183084,
+          "store_gain": 0.0,
+          "terminal": 4.147542037350428,
+          "partial": 1472.918800253132,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.4719939298202,
+          "inline": 162.58706441504046,
+          "store_gain": 0.0,
+          "terminal": 5.227937388314443,
+          "partial": 1479.286995733175,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_pulse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0014884693459148858,
+      "loaded_pair": 0.014790834049533335,
+      "noise": 0.029905547754830092,
+      "rss_pair": 0.033363311562212436,
+      "mean_partial_fj_mac": 1107.9740613105928,
+      "stages": [
+        {
+          "main_pump": 936.6225291805675,
+          "inline": 156.11870268325805,
+          "store_gain": 7.570044118684907,
+          "terminal": 4.147774744895057,
+          "partial": 1104.4590507274056,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008609016915875325
+        },
+        {
+          "main_pump": 935.7803930554971,
+          "inline": 162.59635721601083,
+          "store_gain": 7.884221707251713,
+          "terminal": 5.228099915020267,
+          "partial": 1111.48907189378,
+          "worst_returned_pump_fidelity": 0.9999979333600689,
+          "max_shape_distortion": 0.0014376030348576747,
+          "noise_var": 0.0008848058544129858
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_reverse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0007356405861786327,
+      "loaded_pair": 0.014602798315563346,
+      "noise": 0.029905547754830092,
+      "rss_pair": 0.033280377178773725,
+      "mean_partial_fj_mac": 1107.959786612987,
+      "stages": [
+        {
+          "main_pump": 936.6230390992873,
+          "inline": 156.11869059762114,
+          "store_gain": 7.570043479110963,
+          "terminal": 4.147112545026257,
+          "partial": 1104.4588857210456,
+          "worst_returned_pump_fidelity": 0.9999996763779796,
+          "max_shape_distortion": 0.0005688779258141599,
+          "noise_var": 0.0008609016915875325
+        },
+        {
+          "main_pump": 935.7799672064666,
+          "inline": 162.57041413326104,
+          "store_gain": 7.88296363999655,
+          "terminal": 5.227342525204253,
+          "partial": 1111.4606875049285,
+          "worst_returned_pump_fidelity": 0.9999979353387389,
+          "max_shape_distortion": 0.0014368981141095294,
+          "noise_var": 0.0008848058544129858
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.025518354816981014,
+      "loaded_pair": 0.029037113321265955,
+      "noise": 0.03258019957521768,
+      "rss_pair": 0.043641990724450866,
+      "mean_partial_fj_mac": 1135.5578455608993,
+      "stages": [
+        {
+          "main_pump": 936.6225291805675,
+          "inline": 156.11870268325808,
+          "store_gain": 34.593063663833966,
+          "terminal": 4.147774744895056,
+          "partial": 1131.4820702725547,
+          "worst_returned_pump_fidelity": 0.9999996405107219,
+          "max_shape_distortion": 0.0006002824662437818,
+          "noise_var": 0.0010218221339126123
+        },
+        {
+          "main_pump": 935.7803930554973,
+          "inline": 162.59635721601072,
+          "store_gain": 36.028770662715964,
+          "terminal": 5.228099915020265,
+          "partial": 1139.6336208492442,
+          "worst_returned_pump_fidelity": 0.9999979333600689,
+          "max_shape_distortion": 0.001437603034857768,
+          "noise_var": 0.0010501096230272396
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.016660678153791946,
+      "noise": 0.03384657101122303,
+      "rss_pair": 0.037724906438081504,
+      "mean_partial_fj_mac": 1444.034295794066,
+      "stages": [
+        {
+          "main_pump": 1312.6526270421245,
+          "inline": 129.450666216139,
+          "store_gain": 0.0,
+          "terminal": 3.2486718773988694,
+          "partial": 1445.3519651356626,
+          "worst_returned_pump_fidelity": 0.9999996405107218,
+          "max_shape_distortion": 0.0006002824662438121,
+          "noise_var": 0.0008250940471094606
+        },
+        {
+          "main_pump": 1311.471867474199,
+          "inline": 127.33456866949867,
+          "store_gain": 0.0,
+          "terminal": 3.9101903087724503,
+          "partial": 1442.7166264524699,
+          "worst_returned_pump_fidelity": 0.9999984141169412,
+          "max_shape_distortion": 0.0012593236648759027,
+          "noise_var": 0.0008480228423114704
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_pulse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.0017142386634983625,
+      "loaded_pair": 0.016817194594734547,
+      "noise": 0.034573017017326714,
+      "rss_pair": 0.03844621619506309,
+      "mean_partial_fj_mac": 1011.7540822258488,
+      "stages": [
+        {
+          "main_pump": 873.9512866307282,
+          "inline": 129.4506680329488,
+          "store_gain": 6.2769532295073125,
+          "terminal": 3.248582722929688,
+          "partial": 1012.9274906161139,
+          "worst_returned_pump_fidelity": 0.9999995467705187,
+          "max_shape_distortion": 0.0006732232068416633,
+          "noise_var": 0.0008609016915875325
+        },
+        {
+          "main_pump": 873.1648913732533,
+          "inline": 127.33120050226138,
+          "store_gain": 6.174183422053311,
+          "terminal": 3.910398538015843,
+          "partial": 1010.5806738355839,
+          "worst_returned_pump_fidelity": 0.999997560272289,
+          "max_shape_distortion": 0.0015619646084062877,
+          "noise_var": 0.0008848058544129858
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_reverse",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.0010087989137569514,
+      "loaded_pair": 0.01674064898058478,
+      "noise": 0.034573017017326714,
+      "rss_pair": 0.03841279518560862,
+      "mean_partial_fj_mac": 1011.749181484642,
+      "stages": [
+        {
+          "main_pump": 873.9513077918979,
+          "inline": 129.45064023434247,
+          "store_gain": 6.276951789964233,
+          "terminal": 3.2483837202621264,
+          "partial": 1012.9272835364667,
+          "worst_returned_pump_fidelity": 0.9999995467776319,
+          "max_shape_distortion": 0.0006732179517197021,
+          "noise_var": 0.0008609016915875325
+        },
+        {
+          "main_pump": 873.1647940577849,
+          "inline": 127.32335479206183,
+          "store_gain": 6.173802762656358,
+          "terminal": 3.909127820314159,
+          "partial": 1010.5710794328173,
+          "worst_returned_pump_fidelity": 0.9999976015718196,
+          "max_shape_distortion": 0.0015486911523664836,
+          "noise_var": 0.0008848058544129858
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 32,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.0387420513137052,
+      "loaded_pair": 0.041398717874921824,
+      "noise": 0.037665111623309946,
+      "rss_pair": 0.05596887059146155,
+      "mean_partial_fj_mac": 1033.9776851414483,
+      "stages": [
+        {
+          "main_pump": 873.951286630728,
+          "inline": 129.4506680329488,
+          "store_gain": 28.683986417899085,
+          "terminal": 3.2485827229296866,
+          "partial": 1035.3345238045056,
+          "worst_returned_pump_fidelity": 0.9999995467705189,
+          "max_shape_distortion": 0.0006732232068416638,
+          "noise_var": 0.0010218221339126123
+        },
+        {
+          "main_pump": 873.1648913732535,
+          "inline": 127.33120050226141,
+          "store_gain": 28.21435606486042,
+          "terminal": 3.9103985380158446,
+          "partial": 1032.620846478391,
+          "worst_returned_pump_fidelity": 0.9999975602722887,
+          "max_shape_distortion": 0.0015619646084063079,
+          "noise_var": 0.0010501096230272396
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.02822403379509775,
+      "noise": 0.03309198502750054,
+      "rss_pair": 0.04349339670257015,
+      "mean_partial_fj_mac": 1061.8005578835227,
+      "stages": [
+        {
+          "main_pump": 656.2793633848181,
+          "inline": 315.16160280117,
+          "store_gain": 0.0,
+          "terminal": 6.38234301816411,
+          "partial": 977.8233092041522,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8668175910688,
+          "inline": 485.5845299187472,
+          "store_gain": 0.0,
+          "terminal": 4.326459053077428,
+          "partial": 1145.7778065628934,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_pulse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.02822403379509775,
+      "noise": 0.03309198502750054,
+      "rss_pair": 0.04349339670257015,
+      "mean_partial_fj_mac": 1061.8005578835227,
+      "stages": [
+        {
+          "main_pump": 656.2793633848181,
+          "inline": 315.16160280117,
+          "store_gain": 0.0,
+          "terminal": 6.38234301816411,
+          "partial": 977.8233092041522,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8668175910688,
+          "inline": 485.5845299187472,
+          "store_gain": 0.0,
+          "terminal": 4.326459053077428,
+          "partial": 1145.7778065628934,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_reverse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.02822403379509775,
+      "noise": 0.03309198502750054,
+      "rss_pair": 0.04349339670257015,
+      "mean_partial_fj_mac": 1061.8005578835227,
+      "stages": [
+        {
+          "main_pump": 656.2793633848181,
+          "inline": 315.16160280117,
+          "store_gain": 0.0,
+          "terminal": 6.38234301816411,
+          "partial": 977.8233092041522,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8668175910688,
+          "inline": 485.5845299187472,
+          "store_gain": 0.0,
+          "terminal": 4.326459053077428,
+          "partial": 1145.7778065628934,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 256,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.02822403379509775,
+      "noise": 0.03309198502750054,
+      "rss_pair": 0.04349339670257015,
+      "mean_partial_fj_mac": 1061.8005578835227,
+      "stages": [
+        {
+          "main_pump": 656.2793633848181,
+          "inline": 315.16160280117,
+          "store_gain": 0.0,
+          "terminal": 6.38234301816411,
+          "partial": 977.8233092041522,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8668175910688,
+          "inline": 485.5845299187472,
+          "store_gain": 0.0,
+          "terminal": 4.326459053077428,
+          "partial": 1145.7778065628934,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.029317720916820483,
+      "noise": 0.041542883261844306,
+      "rss_pair": 0.05084623790865748,
+      "mean_partial_fj_mac": 915.6327978012315,
+      "stages": [
+        {
+          "main_pump": 656.2790019416236,
+          "inline": 213.4560271716331,
+          "store_gain": 0.0,
+          "terminal": 3.9304621844160184,
+          "partial": 873.6654912976727,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8665361569982,
+          "inline": 298.9920535756128,
+          "store_gain": 0.0,
+          "terminal": 2.741514572179268,
+          "partial": 957.6001043047903,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_pulse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0023396350293230722,
+      "loaded_pair": 0.02953285237933944,
+      "noise": 0.04248266958938037,
+      "rss_pair": 0.05173941036676316,
+      "mean_partial_fj_mac": 803.1778026863456,
+      "stages": [
+        {
+          "main_pump": 530.9445679534516,
+          "inline": 213.4560403964588,
+          "store_gain": 10.696294673273673,
+          "terminal": 3.9304902527995305,
+          "partial": 759.0273932759836,
+          "worst_returned_pump_fidelity": 0.9999984868430072,
+          "max_shape_distortion": 0.0012301100247082343,
+          "noise_var": 0.001802117654080835
+        },
+        {
+          "main_pump": 530.610875303765,
+          "inline": 298.9940702976006,
+          "store_gain": 14.982857157960913,
+          "terminal": 2.7404093373810072,
+          "partial": 847.3282120967076,
+          "worst_returned_pump_fidelity": 0.9999949649261078,
+          "max_shape_distortion": 0.002243904874207278,
+          "noise_var": 0.0018263083912603045
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_reverse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0012682401576163264,
+      "loaded_pair": 0.029364257231399654,
+      "noise": 0.04248266958938037,
+      "rss_pair": 0.05164336180180634,
+      "mean_partial_fj_mac": 803.1834632763736,
+      "stages": [
+        {
+          "main_pump": 530.9449555265893,
+          "inline": 213.45602418892517,
+          "store_gain": 10.696293836763067,
+          "terminal": 3.9306046111678903,
+          "partial": 759.0278781634454,
+          "worst_returned_pump_fidelity": 0.999998486675243,
+          "max_shape_distortion": 0.0012329727919368043,
+          "noise_var": 0.001802117654080835
+        },
+        {
+          "main_pump": 530.6111695575139,
+          "inline": 299.00272914162935,
+          "store_gain": 14.983290940548855,
+          "terminal": 2.741858749609772,
+          "partial": 847.3390483893018,
+          "worst_returned_pump_fidelity": 0.9999949645005186,
+          "max_shape_distortion": 0.002246382885481718,
+          "noise_var": 0.0018263083912603045
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.08214852340519524,
+      "loaded_pair": 0.08495092063091964,
+      "noise": 0.04647206336314783,
+      "rss_pair": 0.09683135643617327,
+      "mean_partial_fj_mac": 849.0116321171083,
+      "stages": [
+        {
+          "main_pump": 530.9445679534515,
+          "inline": 213.45604039645877,
+          "store_gain": 48.8791870692512,
+          "terminal": 3.9304902527995322,
+          "partial": 797.2102856719611,
+          "worst_returned_pump_fidelity": 0.9999984868430072,
+          "max_shape_distortion": 0.0012301100247082736,
+          "noise_var": 0.002156491809328948
+        },
+        {
+          "main_pump": 530.610875303765,
+          "inline": 298.9940702976009,
+          "store_gain": 68.46762362350853,
+          "terminal": 2.740409337381008,
+          "partial": 900.8129785622555,
+          "worst_returned_pump_fidelity": 0.9999949649261071,
+          "max_shape_distortion": 0.002243904874207235,
+          "noise_var": 0.0021853958992435456
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.028572688073487146,
+      "noise": 0.047577371973434375,
+      "rss_pair": 0.05549779119607674,
+      "mean_partial_fj_mac": 845.522220349707,
+      "stages": [
+        {
+          "main_pump": 656.2788322380791,
+          "inline": 160.37733914639696,
+          "store_gain": 0.0,
+          "terminal": 2.8087791957945205,
+          "partial": 819.4649505802705,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8662439876017,
+          "inline": 213.62104278754006,
+          "store_gain": 0.0,
+          "terminal": 2.092203344001762,
+          "partial": 871.5794901191435,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_pulse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.00391149761093952,
+      "loaded_pair": 0.02873204753710655,
+      "noise": 0.048653670972685546,
+      "rss_pair": 0.05650407290446322,
+      "mean_partial_fj_mac": 666.9459238794234,
+      "stages": [
+        {
+          "main_pump": 468.2775346192944,
+          "inline": 160.37734048792606,
+          "store_gain": 8.036548335574944,
+          "terminal": 2.8086789960230965,
+          "partial": 639.5001024388185,
+          "worst_returned_pump_fidelity": 0.9999982911156916,
+          "max_shape_distortion": 0.0013072767506502575,
+          "noise_var": 0.001802117654080835
+        },
+        {
+          "main_pump": 467.98310408612394,
+          "inline": 213.6132914920923,
+          "store_gain": 10.70428887544302,
+          "terminal": 2.0910608663687986,
+          "partial": 694.3917453200281,
+          "worst_returned_pump_fidelity": 0.9999940542851556,
+          "max_shape_distortion": 0.002438544997567485,
+          "noise_var": 0.0018263083912603045
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_reverse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0021041181187097914,
+      "loaded_pair": 0.02882059210379672,
+      "noise": 0.048653670972685546,
+      "rss_pair": 0.05654914878520961,
+      "mean_partial_fj_mac": 666.9448003067612,
+      "stages": [
+        {
+          "main_pump": 468.2777529726549,
+          "inline": 160.37735804941687,
+          "store_gain": 8.036549236091409,
+          "terminal": 2.8086368705207265,
+          "partial": 639.5002971286839,
+          "worst_returned_pump_fidelity": 0.999998291394759,
+          "max_shape_distortion": 0.0013097780342419781,
+          "noise_var": 0.001802117654080835
+        },
+        {
+          "main_pump": 467.9833579360622,
+          "inline": 213.61005413793984,
+          "store_gain": 10.704126497769522,
+          "terminal": 2.0917649130671134,
+          "partial": 694.3893034848386,
+          "worst_returned_pump_fidelity": 0.9999941163545091,
+          "max_shape_distortion": 0.002427847899647736,
+          "noise_var": 0.0018263083912603045
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.10688375276965338,
+      "loaded_pair": 0.11000519071949075,
+      "noise": 0.05322256115603415,
+      "rss_pair": 0.12220385837296353,
+      "mean_partial_fj_mac": 700.3957956573023,
+      "stages": [
+        {
+          "main_pump": 468.27753461929433,
+          "inline": 160.37734048792603,
+          "store_gain": 36.72486234575864,
+          "terminal": 2.8086789960230965,
+          "partial": 668.1884164490021,
+          "worst_returned_pump_fidelity": 0.9999982911156916,
+          "max_shape_distortion": 0.0013072767506503615,
+          "noise_var": 0.002156491809328948
+        },
+        {
+          "main_pump": 467.9831040861239,
+          "inline": 213.61329149209232,
+          "store_gain": 48.91571842101746,
+          "terminal": 2.0910608663687973,
+          "partial": 732.6031748656025,
+          "worst_returned_pump_fidelity": 0.9999940542851553,
+          "max_shape_distortion": 0.0024385449975675827,
+          "noise_var": 0.0021853958992435456
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.027139845443694792,
+      "noise": 0.0527555563114891,
+      "rss_pair": 0.059327227580954246,
+      "mean_partial_fj_mac": 802.1240130624992,
+      "stages": [
+        {
+          "main_pump": 656.2787789873074,
+          "inline": 131.40910956177783,
+          "store_gain": 0.0,
+          "terminal": 2.063182326866407,
+          "partial": 789.7510708759517,
+          "worst_returned_pump_fidelity": 0.9999985256171733,
+          "max_shape_distortion": 0.0012170770437028187,
+          "noise_var": 0.001723263137028816
+        },
+        {
+          "main_pump": 655.8659966756989,
+          "inline": 156.92751922611896,
+          "store_gain": 0.0,
+          "terminal": 1.7034393472290985,
+          "partial": 814.4969552490469,
+          "worst_returned_pump_fidelity": 0.999995477344259,
+          "max_shape_distortion": 0.0021291639661635826,
+          "noise_var": 0.0017464050698637248
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_pulse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.004252493366266018,
+      "loaded_pair": 0.027213893906488144,
+      "noise": 0.05394899659849568,
+      "rss_pair": 0.060424252213313254,
+      "mean_partial_fj_mac": 590.0789353909056,
+      "stages": [
+        {
+          "main_pump": 436.94404759540237,
+          "inline": 131.40910997448245,
+          "store_gain": 6.58496231321352,
+          "terminal": 2.063103121785755,
+          "partial": 577.0012230048841,
+          "worst_returned_pump_fidelity": 0.999998193606718,
+          "max_shape_distortion": 0.0013440548901296737,
+          "noise_var": 0.001802117654080835
+        },
+        {
+          "main_pump": 436.6692916557923,
+          "inline": 156.9214328399813,
+          "store_gain": 7.86344621082261,
+          "terminal": 1.7024770703310397,
+          "partial": 603.1566477769272,
+          "worst_returned_pump_fidelity": 0.9999939788934747,
+          "max_shape_distortion": 0.002453799373608833,
+          "noise_var": 0.0018263083912603045
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_reverse",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.0026987629433960305,
+      "loaded_pair": 0.02746554619213362,
+      "noise": 0.05394899659849568,
+      "rss_pair": 0.06053800840477595,
+      "mean_partial_fj_mac": 590.0810331726534,
+      "stages": [
+        {
+          "main_pump": 436.9441499266695,
+          "inline": 131.40910532597812,
+          "store_gain": 6.5849620714689845,
+          "terminal": 2.063142860186916,
+          "partial": 577.0013601843035,
+          "worst_returned_pump_fidelity": 0.9999981930685184,
+          "max_shape_distortion": 0.0013467970416901377,
+          "noise_var": 0.001802117654080835
+        },
+        {
+          "main_pump": 436.66944795876185,
+          "inline": 156.92441765612412,
+          "store_gain": 7.863595620891032,
+          "terminal": 1.7032449252263726,
+          "partial": 603.1607061610034,
+          "worst_returned_pump_fidelity": 0.999994041683161,
+          "max_shape_distortion": 0.0024431811493703486,
+          "noise_var": 0.0018263083912603045
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 64,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.04737321488672667,
+      "loaded_pair": 0.05447965307126048,
+      "noise": 0.059015151649750776,
+      "rss_pair": 0.0803170014567774,
+      "mean_partial_fj_mac": 615.8673997525344,
+      "stages": [
+        {
+          "main_pump": 436.94404759540237,
+          "inline": 131.40910997448245,
+          "store_gain": 30.091505010213314,
+          "terminal": 2.063103121785756,
+          "partial": 600.5077657018838,
+          "worst_returned_pump_fidelity": 0.999998193606718,
+          "max_shape_distortion": 0.0013440548901297435,
+          "noise_var": 0.002156491809328948
+        },
+        {
+          "main_pump": 436.66929165579216,
+          "inline": 156.92143283998135,
+          "store_gain": 35.933832237080395,
+          "terminal": 1.70247707033104,
+          "partial": 631.227033803185,
+          "worst_returned_pump_fidelity": 0.9999939788934751,
+          "max_shape_distortion": 0.0024537993736088717,
+          "noise_var": 0.0021853958992435456
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 384,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03238394094949329,
+      "noise": 0.04245326162901818,
+      "rss_pair": 0.05339474744169257,
+      "mean_partial_fj_mac": 758.8041223454877,
+      "stages": [
+        {
+          "main_pump": 437.29244611675654,
+          "inline": 315.2057378725056,
+          "store_gain": 0.0,
+          "terminal": 2.9609188000810223,
+          "partial": 755.4591027893431,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.1336261391754,
+          "inline": 322.02641851834574,
+          "store_gain": 0.0,
+          "terminal": 2.9890972441111905,
+          "partial": 762.1491419016324,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_pulse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 384,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03238394094949329,
+      "noise": 0.04245326162901818,
+      "rss_pair": 0.05339474744169257,
+      "mean_partial_fj_mac": 758.8041223454877,
+      "stages": [
+        {
+          "main_pump": 437.29244611675654,
+          "inline": 315.2057378725056,
+          "store_gain": 0.0,
+          "terminal": 2.9609188000810223,
+          "partial": 755.4591027893431,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.1336261391754,
+          "inline": 322.02641851834574,
+          "store_gain": 0.0,
+          "terminal": 2.9890972441111905,
+          "partial": 762.1491419016324,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_reverse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 384,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03238394094949329,
+      "noise": 0.04245326162901818,
+      "rss_pair": 0.05339474744169257,
+      "mean_partial_fj_mac": 758.8041223454877,
+      "stages": [
+        {
+          "main_pump": 437.29244611675654,
+          "inline": 315.2057378725056,
+          "store_gain": 0.0,
+          "terminal": 2.9609188000810223,
+          "partial": 755.4591027893431,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.1336261391754,
+          "inline": 322.02641851834574,
+          "store_gain": 0.0,
+          "terminal": 2.9890972441111905,
+          "partial": 762.1491419016324,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 384,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03238394094949329,
+      "noise": 0.04245326162901818,
+      "rss_pair": 0.05339474744169257,
+      "mean_partial_fj_mac": 758.8041223454877,
+      "stages": [
+        {
+          "main_pump": 437.29244611675654,
+          "inline": 315.2057378725056,
+          "store_gain": 0.0,
+          "terminal": 2.9609188000810223,
+          "partial": 755.4591027893431,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.1336261391754,
+          "inline": 322.02641851834574,
+          "store_gain": 0.0,
+          "terminal": 2.9890972441111905,
+          "partial": 762.1491419016324,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 768,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03397621731986062,
+      "noise": 0.05494940077112323,
+      "rss_pair": 0.06460510806795322,
+      "mean_partial_fj_mac": 641.0764722924464,
+      "stages": [
+        {
+          "main_pump": 437.2927495999475,
+          "inline": 201.67981315642623,
+          "store_gain": 0.0,
+          "terminal": 1.8612632885512115,
+          "partial": 640.833826044925,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.1337142203972,
+          "inline": 202.39371704468914,
+          "store_gain": 0.0,
+          "terminal": 1.7916872748812258,
+          "partial": 641.3191185399677,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_pulse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 768,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0023502581945918735,
+      "loaded_pair": 0.03389011631037769,
+      "noise": 0.05621394674781077,
+      "rss_pair": 0.06563952919161313,
+      "mean_partial_fj_mac": 567.7978261149502,
+      "stages": [
+        {
+          "main_pump": 353.78007760898424,
+          "inline": 201.67978415186994,
+          "store_gain": 10.215309452908274,
+          "terminal": 1.861014215679651,
+          "partial": 567.5361854294422,
+          "worst_returned_pump_fidelity": 0.9999976024741237,
+          "max_shape_distortion": 0.001548394686963966,
+          "noise_var": 0.003026000360098067
+        },
+        {
+          "main_pump": 353.65125871447765,
+          "inline": 202.36649613277382,
+          "store_gain": 10.250270144819153,
+          "terminal": 1.791441808387492,
+          "partial": 568.0594668004583,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.0029770008468888625
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_reverse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 768,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0010045268613841686,
+      "loaded_pair": 0.034043067569440616,
+      "noise": 0.05621394674781077,
+      "rss_pair": 0.06571862946306173,
+      "mean_partial_fj_mac": 567.8117267380799,
+      "stages": [
+        {
+          "main_pump": 353.77979354031606,
+          "inline": 201.67981484559718,
+          "store_gain": 10.215311043269507,
+          "terminal": 1.8612518161807112,
+          "partial": 567.5361712453636,
+          "worst_returned_pump_fidelity": 0.9999976022824402,
+          "max_shape_distortion": 0.0015488678622155045,
+          "noise_var": 0.003026000360098067
+        },
+        {
+          "main_pump": 353.65119395806556,
+          "inline": 202.3923646459999,
+          "store_gain": 10.251580439865476,
+          "terminal": 1.7921431868651632,
+          "partial": 568.0872822307961,
+          "worst_returned_pump_fidelity": 0.9999845109070861,
+          "max_shape_distortion": 0.003936074881093777,
+          "noise_var": 0.0029770008468888625
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 768,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.06564625322418884,
+      "loaded_pair": 0.07299229814275664,
+      "noise": 0.06157709075266222,
+      "rss_pair": 0.0954966684954123,
+      "mean_partial_fj_mac": 604.3261308910832,
+      "stages": [
+        {
+          "main_pump": 353.78007760898424,
+          "inline": 201.67978415186997,
+          "store_gain": 46.68121409992668,
+          "terminal": 1.8610142156796494,
+          "partial": 604.0020900764606,
+          "worst_returned_pump_fidelity": 0.9999976024741237,
+          "max_shape_distortion": 0.0015483946869639482,
+          "noise_var": 0.0036309136240685225
+        },
+        {
+          "main_pump": 353.6512587144777,
+          "inline": 202.36649613277356,
+          "store_gain": 46.84097505006689,
+          "terminal": 1.791441808387489,
+          "partial": 604.6501717057057,
+          "worst_returned_pump_fidelity": 0.9999843920723307,
+          "max_shape_distortion": 0.003951140759110039,
+          "noise_var": 0.003572172507454275
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 1536,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03371709903374526,
+      "noise": 0.06488606271210288,
+      "rss_pair": 0.07312348392637165,
+      "mean_partial_fj_mac": 590.2270583425361,
+      "stages": [
+        {
+          "main_pump": 437.29279498137225,
+          "inline": 153.87974020863055,
+          "store_gain": 0.0,
+          "terminal": 1.3752778435609196,
+          "partial": 592.5478130335637,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.13387330432863,
+          "inline": 149.48649430846322,
+          "store_gain": 0.0,
+          "terminal": 1.285936038716708,
+          "partial": 587.9063036515087,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_pulse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 1536,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0026390149933913695,
+      "loaded_pair": 0.03377884094440851,
+      "noise": 0.06637928026123409,
+      "rss_pair": 0.07447965456114247,
+      "mean_partial_fj_mac": 472.65050531948043,
+      "stages": [
+        {
+          "main_pump": 312.0235361667319,
+          "inline": 153.87973004197235,
+          "store_gain": 7.794196149798402,
+          "terminal": 1.3750532127446735,
+          "partial": 475.0725155712473,
+          "worst_returned_pump_fidelity": 0.9999974889055203,
+          "max_shape_distortion": 0.0015846433304918296,
+          "noise_var": 0.003026000360098067
+        },
+        {
+          "main_pump": 311.910094261072,
+          "inline": 149.4620333524903,
+          "store_gain": 7.5704981323620775,
+          "terminal": 1.2858693217891763,
+          "partial": 470.22849506771354,
+          "worst_returned_pump_fidelity": 0.9999842630428895,
+          "max_shape_distortion": 0.0039669912621643575,
+          "noise_var": 0.0029770008468888625
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_reverse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 1536,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0015424964659466632,
+      "loaded_pair": 0.0338843537641008,
+      "noise": 0.06637928026123409,
+      "rss_pair": 0.07452756723528679,
+      "mean_partial_fj_mac": 472.65932435264176,
+      "stages": [
+        {
+          "main_pump": 312.0234610224726,
+          "inline": 153.87977577932276,
+          "store_gain": 7.794198516514927,
+          "terminal": 1.375203141491454,
+          "partial": 475.0726384598017,
+          "worst_returned_pump_fidelity": 0.9999974892749952,
+          "max_shape_distortion": 0.0015849275935462851,
+          "noise_var": 0.003026000360098067
+        },
+        {
+          "main_pump": 311.90997981019274,
+          "inline": 149.478407276497,
+          "store_gain": 7.571327607881061,
+          "terminal": 1.2862955509110008,
+          "partial": 470.24601024548184,
+          "worst_returned_pump_fidelity": 0.9999842794612244,
+          "max_shape_distortion": 0.003965364772428593,
+          "noise_var": 0.0029770008468888625
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 1536,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.18611275740883398,
+      "loaded_pair": 0.18797303444578975,
+      "noise": 0.07271225738836058,
+      "rss_pair": 0.20154635708260582,
+      "mean_partial_fj_mac": 500.07441642108404,
+      "stages": [
+        {
+          "main_pump": 312.0235361667321,
+          "inline": 153.87973004197232,
+          "store_gain": 35.61737810125548,
+          "terminal": 1.3750532127446737,
+          "partial": 502.89569752270455,
+          "worst_returned_pump_fidelity": 0.9999974889055203,
+          "max_shape_distortion": 0.0015846433304918227,
+          "noise_var": 0.0036309136240685225
+        },
+        {
+          "main_pump": 311.91009426107206,
+          "inline": 149.4620333524903,
+          "store_gain": 34.595138384111976,
+          "terminal": 1.2858693217891757,
+          "partial": 497.2531353194635,
+          "worst_returned_pump_fidelity": 0.9999842630428893,
+          "max_shape_distortion": 0.00396699126216449,
+          "noise_var": 0.003572172507454275
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 3072,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03397890597804312,
+      "noise": 0.06893945015258861,
+      "rss_pair": 0.0768584012246283,
+      "mean_partial_fj_mac": 568.2005262134896,
+      "stages": [
+        {
+          "main_pump": 437.2928787251454,
+          "inline": 129.25993870478928,
+          "store_gain": 0.0,
+          "terminal": 1.1995844240385607,
+          "partial": 567.7524018539733,
+          "worst_returned_pump_fidelity": 0.9999976271738888,
+          "max_shape_distortion": 0.001540811725475109,
+          "noise_var": 0.002891396460286711
+        },
+        {
+          "main_pump": 437.13384543873724,
+          "inline": 130.3756454663874,
+          "store_gain": 0.0,
+          "terminal": 1.139159667881377,
+          "partial": 568.648650573006,
+          "worst_returned_pump_fidelity": 0.9999843920723309,
+          "max_shape_distortion": 0.003951140759110086,
+          "noise_var": 0.002844564626126446
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_pulse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 3072,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.003954954170306009,
+      "loaded_pair": 0.03414267746610284,
+      "noise": 0.07052594796879993,
+      "rss_pair": 0.07835580234706427,
+      "mean_partial_fj_mac": 428.6429814646119,
+      "stages": [
+        {
+          "main_pump": 291.14537024000276,
+          "inline": 129.25991245488888,
+          "store_gain": 6.547174013165136,
+          "terminal": 1.1993804100349958,
+          "partial": 428.15183711809186,
+          "worst_returned_pump_fidelity": 0.9999972446518063,
+          "max_shape_distortion": 0.0016599241703231502,
+          "noise_var": 0.003026000360098067
+        },
+        {
+          "main_pump": 291.0393587411816,
+          "inline": 130.35333719372986,
+          "store_gain": 6.602605744983633,
+          "terminal": 1.1388241312367744,
+          "partial": 429.1341258111319,
+          "worst_returned_pump_fidelity": 0.9999829834754321,
+          "max_shape_distortion": 0.004125114245943109,
+          "noise_var": 0.0029770008468888625
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_reverse",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 3072,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.0029200558446813843,
+      "loaded_pair": 0.034197002508570634,
+      "noise": 0.07052594796879993,
+      "rss_pair": 0.07837948913758663,
+      "mean_partial_fj_mac": 428.6522801102418,
+      "stages": [
+        {
+          "main_pump": 291.1452975465022,
+          "inline": 129.25992902564568,
+          "store_gain": 6.547174869988377,
+          "terminal": 1.1995370711203472,
+          "partial": 428.15193851325665,
+          "worst_returned_pump_fidelity": 0.9999972432870143,
+          "max_shape_distortion": 0.0016607155815285474,
+          "noise_var": 0.003026000360098067
+        },
+        {
+          "main_pump": 291.03937162210264,
+          "inline": 130.3705682501478,
+          "store_gain": 6.603478687297055,
+          "terminal": 1.139203147679317,
+          "partial": 429.1526217072269,
+          "worst_returned_pump_fidelity": 0.9999829913500148,
+          "max_shape_distortion": 0.0041245796057580095,
+          "noise_var": 0.0029770008468888625
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 96,
+      "main_guide_visits_for_whole_WX": 3072,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.14893333428735284,
+      "loaded_pair": 0.15184398632941062,
+      "noise": 0.0772545417950298,
+      "rss_pair": 0.1703668407066535,
+      "mean_partial_fj_mac": 452.1135682833708,
+      "stages": [
+        {
+          "main_pump": 291.1453702400027,
+          "inline": 129.25991245488888,
+          "store_gain": 29.91882265211511,
+          "terminal": 1.1993804100349956,
+          "partial": 451.5234857570417,
+          "worst_returned_pump_fidelity": 0.9999972446518063,
+          "max_shape_distortion": 0.0016599241703231177,
+          "noise_var": 0.0036309136240685225
+        },
+        {
+          "main_pump": 291.0393587411816,
+          "inline": 130.3533371937298,
+          "store_gain": 30.172130743551563,
+          "terminal": 1.1388241312367728,
+          "partial": 452.7036508096998,
+          "worst_returned_pump_fidelity": 0.999982983475432,
+          "max_shape_distortion": 0.004125114245942856,
+          "noise_var": 0.003572172507454275
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.0370972402752961,
+      "noise": 0.04566425531035701,
+      "rss_pair": 0.05883391410651275,
+      "mean_partial_fj_mac": 720.9612170003084,
+      "stages": [
+        {
+          "main_pump": 327.86125533480674,
+          "inline": 315.2264009485335,
+          "store_gain": 0.0,
+          "terminal": 3.2881483370774394,
+          "partial": 646.3758046204177,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.04334074203194,
+          "inline": 464.5031992648377,
+          "store_gain": 0.0,
+          "terminal": 3.0000893733292853,
+          "partial": 795.546629380199,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_pulse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.0370972402752961,
+      "noise": 0.04566425531035701,
+      "rss_pair": 0.05883391410651275,
+      "mean_partial_fj_mac": 720.9612170003084,
+      "stages": [
+        {
+          "main_pump": 327.86125533480674,
+          "inline": 315.2264009485335,
+          "store_gain": 0.0,
+          "terminal": 3.2881483370774394,
+          "partial": 646.3758046204177,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.04334074203194,
+          "inline": 464.5031992648377,
+          "store_gain": 0.0,
+          "terminal": 3.0000893733292853,
+          "partial": 795.546629380199,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_reverse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.0370972402752961,
+      "noise": 0.04566425531035701,
+      "rss_pair": 0.05883391410651275,
+      "mean_partial_fj_mac": 720.9612170003084,
+      "stages": [
+        {
+          "main_pump": 327.86125533480674,
+          "inline": 315.2264009485335,
+          "store_gain": 0.0,
+          "terminal": 3.2881483370774394,
+          "partial": 646.3758046204177,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.04334074203194,
+          "inline": 464.5031992648377,
+          "store_gain": 0.0,
+          "terminal": 3.0000893733292853,
+          "partial": 795.546629380199,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 1,
+      "actual_matrix_columns": 2,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 512,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.0370972402752961,
+      "noise": 0.04566425531035701,
+      "rss_pair": 0.05883391410651275,
+      "mean_partial_fj_mac": 720.9612170003084,
+      "stages": [
+        {
+          "main_pump": 327.86125533480674,
+          "inline": 315.2264009485335,
+          "store_gain": 0.0,
+          "terminal": 3.2881483370774394,
+          "partial": 646.3758046204177,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.04334074203194,
+          "inline": 464.5031992648377,
+          "store_gain": 0.0,
+          "terminal": 3.0000893733292853,
+          "partial": 795.546629380199,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.037056109761258615,
+      "noise": 0.0581647730191509,
+      "rss_pair": 0.06896590527940448,
+      "mean_partial_fj_mac": 577.3100888155286,
+      "stages": [
+        {
+          "main_pump": 327.8614448348073,
+          "inline": 212.34070506900423,
+          "store_gain": 0.0,
+          "terminal": 2.000451524326084,
+          "partial": 542.2026014281375,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.0434330980678,
+          "inline": 282.5297254020076,
+          "store_gain": 0.0,
+          "terminal": 1.8444177028443722,
+          "partial": 612.4175762029197,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_pulse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0032466994248468296,
+      "loaded_pair": 0.036948133007912685,
+      "noise": 0.059514892966852306,
+      "rss_pair": 0.07005131702991953,
+      "mean_partial_fj_mac": 527.2937589992107,
+      "stages": [
+        {
+          "main_pump": 265.2476555977671,
+          "inline": 212.34064975660183,
+          "store_gain": 10.812761842860807,
+          "terminal": 2.0006492268392986,
+          "partial": 490.40171642406904,
+          "worst_returned_pump_fidelity": 0.9999965792704866,
+          "max_shape_distortion": 0.0018495225744589632,
+          "noise_var": 0.004319524603698814
+        },
+        {
+          "main_pump": 265.3947410136652,
+          "inline": 282.5574499729832,
+          "store_gain": 14.388394105330512,
+          "terminal": 1.845216482373473,
+          "partial": 564.1858015743524,
+          "worst_returned_pump_fidelity": 0.9999686262026518,
+          "max_shape_distortion": 0.005601253970535293,
+          "noise_var": 0.004468765339887711
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_reverse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.0010064787587287648,
+      "loaded_pair": 0.03690610989585533,
+      "noise": 0.059514892966852306,
+      "rss_pair": 0.07002916130085264,
+      "mean_partial_fj_mac": 527.2856664588992,
+      "stages": [
+        {
+          "main_pump": 265.24748073758946,
+          "inline": 212.34074803285156,
+          "store_gain": 10.812766920437994,
+          "terminal": 2.000542901707245,
+          "partial": 490.40153859258623,
+          "worst_returned_pump_fidelity": 0.9999965792339586,
+          "max_shape_distortion": 0.0018496251758744306,
+          "noise_var": 0.004319524603698814
+        },
+        {
+          "main_pump": 265.3946650541816,
+          "inline": 282.54256948922773,
+          "store_gain": 14.387636483860241,
+          "terminal": 1.8449232979425412,
+          "partial": 564.169794325212,
+          "worst_returned_pump_fidelity": 0.9999686476937674,
+          "max_shape_distortion": 0.005600090447002872,
+          "noise_var": 0.004468765339887711
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 2,
+      "actual_matrix_columns": 4,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 1024,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 2,
+      "worst_wait_per_completed_factor_ns": 2.56,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.5116457949866667,
+      "order_or_reuse_effect": 0.044890138922577996,
+      "loaded_pair": 0.05653113124547674,
+      "noise": 0.06523833708313446,
+      "rss_pair": 0.08632386359093291,
+      "mean_partial_fj_mac": 572.274430120229,
+      "stages": [
+        {
+          "main_pump": 265.2476555977671,
+          "inline": 212.34064975660198,
+          "store_gain": 49.41141067972261,
+          "terminal": 2.0006492268393012,
+          "partial": 529.000365260931,
+          "worst_returned_pump_fidelity": 0.9999965792704867,
+          "max_shape_distortion": 0.0018495225744590144,
+          "noise_var": 0.005190332246295395
+        },
+        {
+          "main_pump": 265.39474101366534,
+          "inline": 282.5574499729836,
+          "store_gain": 65.7510875105047,
+          "terminal": 1.8452164823734822,
+          "partial": 615.5484949795272,
+          "worst_returned_pump_fidelity": 0.9999686262026517,
+          "max_shape_distortion": 0.005601253970534604,
+          "noise_var": 0.0053695439790471524
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.03879664532288683,
+      "noise": 0.06920711051986982,
+      "rss_pair": 0.07933979981585126,
+      "mean_partial_fj_mac": 508.44257015562624,
+      "stages": [
+        {
+          "main_pump": 327.8616227575516,
+          "inline": 160.2132903898573,
+          "store_gain": 0.0,
+          "terminal": 1.402611162547478,
+          "partial": 489.4775243099564,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.0433971687488,
+          "inline": 198.0650683029061,
+          "store_gain": 0.0,
+          "terminal": 1.2991505296411936,
+          "partial": 527.4076160012961,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_pulse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0052277728726437996,
+      "loaded_pair": 0.038896736446669,
+      "noise": 0.07081354506066803,
+      "rss_pair": 0.08079303355030612,
+      "mean_partial_fj_mac": 423.62713842811223,
+      "stages": [
+        {
+          "main_pump": 233.94071059751406,
+          "inline": 160.21329806570012,
+          "store_gain": 8.158343664693223,
+          "terminal": 1.402728590964177,
+          "partial": 403.7150809188716,
+          "worst_returned_pump_fidelity": 0.9999962950042713,
+          "max_shape_distortion": 0.0019248375162181787,
+          "noise_var": 0.004319524603698814
+        },
+        {
+          "main_pump": 234.07030754258497,
+          "inline": 198.08139784471817,
+          "store_gain": 10.086675880689986,
+          "terminal": 1.3008146693597635,
+          "partial": 443.5391959373529,
+          "worst_returned_pump_fidelity": 0.999965691510715,
+          "max_shape_distortion": 0.005857374531045848,
+          "noise_var": 0.004468765339887711
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_reverse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.0025539655786311526,
+      "loaded_pair": 0.038926640311982036,
+      "noise": 0.07081354506066803,
+      "rss_pair": 0.08080743462106495,
+      "mean_partial_fj_mac": 423.6145680806311,
+      "stages": [
+        {
+          "main_pump": 233.94059516935056,
+          "inline": 160.21332494597235,
+          "store_gain": 8.15834505279925,
+          "terminal": 1.4025691025082807,
+          "partial": 403.7148342706304,
+          "worst_returned_pump_fidelity": 0.9999962968141862,
+          "max_shape_distortion": 0.001924457830243816,
+          "noise_var": 0.004319524603698814
+        },
+        {
+          "main_pump": 234.0703190642758,
+          "inline": 198.05891309888696,
+          "store_gain": 10.085530966603363,
+          "terminal": 1.2995387608657483,
+          "partial": 443.5143018906319,
+          "worst_returned_pump_fidelity": 0.9999657421075069,
+          "max_shape_distortion": 0.005853788520661862,
+          "noise_var": 0.004468765339887711
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 4,
+      "actual_matrix_columns": 8,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 2048,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 4,
+      "worst_wait_per_completed_factor_ns": 7.68,
+      "illustrative_fiber_path_m_at_ng_1p5": 1.53493738496,
+      "order_or_reuse_effect": 0.07506193527110747,
+      "loaded_pair": 0.08317671137875801,
+      "noise": 0.07762356096805273,
+      "rss_pair": 0.11377074550668204,
+      "mean_partial_fj_mac": 456.19204241325366,
+      "stages": [
+        {
+          "main_pump": 233.94071059751406,
+          "inline": 160.21329806570012,
+          "store_gain": 37.28143421087456,
+          "terminal": 1.402728590964177,
+          "partial": 432.83817146505294,
+          "worst_returned_pump_fidelity": 0.9999962950042715,
+          "max_shape_distortion": 0.0019248375162181947,
+          "noise_var": 0.005190332246295395
+        },
+        {
+          "main_pump": 234.07030754258497,
+          "inline": 198.08139784471814,
+          "store_gain": 46.09339330479155,
+          "terminal": 1.3008146693597644,
+          "partial": 479.5459133614544,
+          "worst_returned_pump_fidelity": 0.999965691510715,
+          "max_shape_distortion": 0.00585737453104549,
+          "noise_var": 0.0053695439790471524
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "fresh_each_pair",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 4096,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 1,
+      "worst_wait_per_completed_factor_ns": 0.0,
+      "illustrative_fiber_path_m_at_ng_1p5": 0.0,
+      "order_or_reuse_effect": 0.0,
+      "loaded_pair": 0.038699453841360115,
+      "noise": 0.07569528853050352,
+      "rss_pair": 0.08501426017637123,
+      "mean_partial_fj_mac": 476.1383227185956,
+      "stages": [
+        {
+          "main_pump": 327.861677252512,
+          "inline": 135.37097924780937,
+          "store_gain": 0.0,
+          "terminal": 1.124625677858447,
+          "partial": 464.3572821781798,
+          "worst_returned_pump_fidelity": 0.9999966567788853,
+          "max_shape_distortion": 0.0018285422841134847,
+          "noise_var": 0.004125754501999147
+        },
+        {
+          "main_pump": 328.04340797606363,
+          "inline": 158.79188927165782,
+          "store_gain": 0.0,
+          "terminal": 1.0840660112899827,
+          "partial": 487.9193632590114,
+          "worst_returned_pump_fidelity": 0.9999688197625002,
+          "max_shape_distortion": 0.005584705430302852,
+          "noise_var": 0.004268326161381702
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_pulse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 4096,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.00659700593508301,
+      "loaded_pair": 0.03916525653486339,
+      "noise": 0.0774523265741042,
+      "rss_pair": 0.08679159067089015,
+      "mean_partial_fj_mac": 374.02952550863654,
+      "stages": [
+        {
+          "main_pump": 218.2871997788979,
+          "inline": 135.37096385583507,
+          "store_gain": 6.893329175823856,
+          "terminal": 1.1247047458154251,
+          "partial": 361.6761975563723,
+          "worst_returned_pump_fidelity": 0.9999960573329936,
+          "max_shape_distortion": 0.0019856170344373174,
+          "noise_var": 0.004319524603698814
+        },
+        {
+          "main_pump": 218.40817078489488,
+          "inline": 158.80297326939385,
+          "store_gain": 8.086534303150637,
+          "terminal": 1.0851751034614507,
+          "partial": 386.38285346090083,
+          "worst_returned_pump_fidelity": 0.9999614620413456,
+          "max_shape_distortion": 0.006207925011143059,
+          "noise_var": 0.004468765339887711
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_reverse",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 4096,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.003622079429212472,
+      "loaded_pair": 0.03906639912269668,
+      "noise": 0.0774523265741042,
+      "rss_pair": 0.08674702549456968,
+      "mean_partial_fj_mac": 374.0236638010769,
+      "stages": [
+        {
+          "main_pump": 218.28715248696412,
+          "inline": 135.3710290424693,
+          "store_gain": 6.893332542582513,
+          "terminal": 1.1246343831371197,
+          "partial": 361.67614845515305,
+          "worst_returned_pump_fidelity": 0.9999961192399941,
+          "max_shape_distortion": 0.0019700546020208947,
+          "noise_var": 0.004319524603698814
+        },
+        {
+          "main_pump": 218.4081497724438,
+          "inline": 158.79306165618002,
+          "store_gain": 8.086029590584301,
+          "terminal": 1.0839381277926345,
+          "partial": 386.37117914700076,
+          "worst_returned_pump_fidelity": 0.9999615523547168,
+          "max_shape_distortion": 0.006201369160720274,
+          "noise_var": 0.004468765339887711
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "packed_pairs": 8,
+      "actual_matrix_columns": 16,
+      "scheme": "same_1dB_random_phase",
+      "source_teeth": 128,
+      "main_guide_visits_for_whole_WX": 4096,
+      "physical_pump_memories": 1,
+      "stored_two_color_vector_pairs": 8,
+      "worst_wait_per_completed_factor_ns": 17.92,
+      "illustrative_fiber_path_m_at_ng_1p5": 3.581520564906668,
+      "order_or_reuse_effect": 0.16373419630730787,
+      "loaded_pair": 0.16598951110367444,
+      "noise": 0.08490078259451272,
+      "rss_pair": 0.18644211080546577,
+      "mean_partial_fj_mac": 400.7665654273891,
+      "stages": [
+        {
+          "main_pump": 218.28719977889787,
+          "inline": 135.37096385583504,
+          "store_gain": 31.50065855580048,
+          "terminal": 1.1247047458154251,
+          "partial": 386.28352693634884,
+          "worst_returned_pump_fidelity": 0.9999960573329935,
+          "max_shape_distortion": 0.0019856170344373487,
+          "noise_var": 0.005190332246295395
+        },
+        {
+          "main_pump": 218.40817078489488,
+          "inline": 158.80297326939385,
+          "store_gain": 36.95328476067908,
+          "terminal": 1.08517510346145,
+          "partial": 415.2496039184293,
+          "worst_returned_pump_fidelity": 0.9999614620413458,
+          "max_shape_distortion": 0.0062079250111429715,
+          "noise_var": 0.0053695439790471524
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,829 @@
+{
+  "sequence": 6,
+  "timestamp_utc": "2026-11-26T06:17:19.262573+00:00",
+  "parent": "proposal-005",
+  "name": "Fit only the physically collected block of the coherent two-band Hankel cascade",
+  "construction": "A spectrally confined 2N-mode SFG frequency converter and N\u00d7N programmed symmetric Hankel interaction H share one guide. Reverse the auxiliary register's bin labels for pump indexing. Circulate both bands between visits; their real block transfer is [cos H,-sin H;sin H,cos H]. A pi/2 gauge on the auxiliary band fixes the sine signs. Launch data x on the original N teeth and auxiliary vacuum; project onto the original data BAND at extraction. Complex optical x is accepted without quadrature projection. For any real target W/s=V S T*, W/s is the real operator block of U=V(S+i sqrt(I-S\u00b2))T*. Antidiagonal controls J_k, their commutators with |0><0|, and subsequent commutators span u(N) through the star couplings 0\u2194k. Controllability ensures an unrestricted-depth ideal solution, without promising any particular learned depth.",
+  "hypothesis": "The discarded register can take any valid completion, so minimizing the actual native-block residual should ease finite-depth compiler convergence.",
+  "falsifier": "Fit two independently supplied row-normalized matrices, propagate full bases and their cascade, repeat with finite pump precision, relative rail phase and freedom of frequency bins outside the target in each pass. Blind tests use unseen target matrices in subsequent proposals.",
+  "assumptions": "Electrical pump estimates conditional on undepleted 4\u00d7 .008/pJ conversion at loaded 25 GHz, data and idler pass loss equalized to 0.5 dB per visit, 60k native photons/unit, ideal uniform gain along both band paths at 12.1% wall conversion. Costs omit shapers, controls, band confinements, extra photon energy for the auxiliary band and ASE over unused modes. 17-column same-W program holds each mask in its own return memory; one 0.8 dB return and 99% usable mode sensitivity. Generic unrelated matrices incur full fresh pump. No physical loaded operating point qualified.",
+  "tested_weight_atom": "block",
+  "rows": [
+    {
+      "width": 4,
+      "visits": 3,
+      "program_1": {
+        "width": 4,
+        "depth": 3,
+        "ideal_relative_error": 1.0299839876583282e-07,
+        "scale": 1.3585749040950763,
+        "dense_macs_per_visit": 5.333333333333333,
+        "pump_teeth": 7,
+        "fresh_pump_only_fj_mac": 91517.22993355968,
+        "signal_replacement_fj_mac": 5.216853898029094,
+        "final_restoration_fj_mac": 7.326967894180282,
+        "restored_partial_fj_mac": 91529.7737553519,
+        "restored_partial_shared_17_columns_fj_mac": 20603.17692946599,
+        "nominal_gain_needed_no_inline_db": 4.1616717588452214,
+        "conditional_1gvec_s_replica_guides": 1,
+        "signed_quadrature_noise_upper_proxy": 0.0035606221209836504,
+        "iterations": 145,
+        "evaluations": 152,
+        "objective": 1.0608670148325511e-14
+      },
+      "program_2": {
+        "width": 4,
+        "depth": 3,
+        "ideal_relative_error": 6.781590765845464e-08,
+        "scale": 1.7261511391225266,
+        "dense_macs_per_visit": 5.333333333333333,
+        "pump_teeth": 7,
+        "fresh_pump_only_fj_mac": 180698.90378353905,
+        "signal_replacement_fj_mac": 5.216853898029094,
+        "final_restoration_fj_mac": 10.623832492883395,
+        "restored_partial_fj_mac": 180714.74446992995,
+        "restored_partial_shared_17_columns_fj_mac": 40671.62576059914,
+        "nominal_gain_needed_no_inline_db": 6.241576383936184,
+        "conditional_1gvec_s_replica_guides": 1,
+        "signed_quadrature_noise_upper_proxy": 0.00505824038298605,
+        "iterations": 191,
+        "evaluations": 203,
+        "objective": 4.598997331540047e-15
+      },
+      "stress": {
+        "ideal": {
+          "single": 1.0299839876583282e-07,
+          "two_stage": 1.1695451315188842e-07
+        },
+        "six_pump_bits": {
+          "single": 0.04784031474365832,
+          "two_stage": 0.12669893035526467
+        },
+        "eight_pump_bits": {
+          "single": 0.010436344987919274,
+          "two_stage": 0.020647260429996556
+        },
+        "one_degree_aux_drift": {
+          "single": 0.026567253003166886,
+          "two_stage": 0.05174635109397979
+        },
+        "outer_row_0.1": {
+          "single": 0.03020481151091633,
+          "two_stage": 0.0786781453799673
+        },
+        "outer_row_1": {
+          "single": 1.0535139638742013,
+          "two_stage": 1.008400312487719
+        }
+      }
+    },
+    {
+      "width": 4,
+      "visits": 4,
+      "program_1": {
+        "width": 4,
+        "depth": 4,
+        "ideal_relative_error": 5.508388876159675e-08,
+        "scale": 1.3585749040950763,
+        "dense_macs_per_visit": 4.0,
+        "pump_teeth": 7,
+        "fresh_pump_only_fj_mac": 63507.82103537001,
+        "signal_replacement_fj_mac": 6.9558051973721255,
+        "final_restoration_fj_mac": 7.326967894180282,
+        "restored_partial_fj_mac": 63522.103808461565,
+        "restored_partial_shared_17_columns_fj_mac": 14303.026470387242,
+        "nominal_gain_needed_no_inline_db": 4.6616717588452214,
+        "conditional_1gvec_s_replica_guides": 2,
+        "signed_quadrature_noise_upper_proxy": 0.0038150755695199783,
+        "iterations": 92,
+        "evaluations": 98,
+        "objective": 3.0342348010999647e-15
+      },
+      "program_2": {
+        "width": 4,
+        "depth": 4,
+        "ideal_relative_error": 3.753815124431144e-08,
+        "scale": 1.7261511391225266,
+        "dense_macs_per_visit": 4.0,
+        "pump_teeth": 7,
+        "fresh_pump_only_fj_mac": 75873.21125740008,
+        "signal_replacement_fj_mac": 6.9558051973721255,
+        "final_restoration_fj_mac": 10.623832492883395,
+        "restored_partial_fj_mac": 75890.79089509034,
+        "restored_partial_shared_17_columns_fj_mac": 17088.435659407067,
+        "nominal_gain_needed_no_inline_db": 6.741576383936184,
+        "conditional_1gvec_s_replica_guides": 2,
+        "signed_quadrature_noise_upper_proxy": 0.005349346848889337,
+        "iterations": 101,
+        "evaluations": 112,
+        "objective": 1.4091127988408005e-15
+      },
+      "stress": {
+        "ideal": {
+          "single": 5.508388876159675e-08,
+          "two_stage": 6.21155818827205e-08
+        },
+        "six_pump_bits": {
+          "single": 0.01954880342435812,
+          "two_stage": 0.056955834508656246
+        },
+        "eight_pump_bits": {
+          "single": 0.007370776176826497,
+          "two_stage": 0.01422162706304282
+        },
+        "one_degree_aux_drift": {
+          "single": 0.028900300993605573,
+          "two_stage": 0.06592920490866827
+        },
+        "outer_row_0.1": {
+          "single": 0.01761263704946865,
+          "two_stage": 0.02779779336608392
+        },
+        "outer_row_1": {
+          "single": 0.821305644828451,
+          "two_stage": 0.94808411413669
+        }
+      }
+    },
+    {
+      "width": 4,
+      "visits": 8,
+      "program_1": {
+        "width": 4,
+        "depth": 8,
+        "ideal_relative_error": 3.3603054213902935e-08,
+        "scale": 1.3585749040950763,
+        "dense_macs_per_visit": 2.0,
+        "pump_teeth": 7,
+        "fresh_pump_only_fj_mac": 89754.0340915083,
+        "signal_replacement_fj_mac": 13.911610394744251,
+        "final_restoration_fj_mac": 7.326967894180282,
+        "restored_partial_fj_mac": 89775.27266979724,
+        "restored_partial_shared_17_columns_fj_mac": 20215.166948428443,
+        "nominal_gain_needed_no_inline_db": 6.6616717588452214,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.004697008457730142,
+        "iterations": 67,
+        "evaluations": 74,
+        "objective": 1.1291652525025e-15
+      },
+      "program_2": {
+        "width": 4,
+        "depth": 8,
+        "ideal_relative_error": 3.7232370139519215e-08,
+        "scale": 1.7261511391225266,
+        "dense_macs_per_visit": 2.0,
+        "pump_teeth": 7,
+        "fresh_pump_only_fj_mac": 111128.28415681954,
+        "signal_replacement_fj_mac": 13.911610394744251,
+        "final_restoration_fj_mac": 10.623832492883395,
+        "restored_partial_fj_mac": 111152.81959970717,
+        "restored_partial_shared_17_columns_fj_mac": 25027.496400289783,
+        "nominal_gain_needed_no_inline_db": 8.741576383936184,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.006382348741672451,
+        "iterations": 96,
+        "evaluations": 107,
+        "objective": 1.3862493862061621e-15
+      },
+      "stress": {
+        "ideal": {
+          "single": 3.3603054213902935e-08,
+          "two_stage": 6.523369203189493e-08
+        },
+        "six_pump_bits": {
+          "single": 0.06377436708043654,
+          "two_stage": 0.08538237943027628
+        },
+        "eight_pump_bits": {
+          "single": 0.01486946875941185,
+          "two_stage": 0.023144229972597515
+        },
+        "one_degree_aux_drift": {
+          "single": 0.07478988765381424,
+          "two_stage": 0.13756705902298613
+        },
+        "outer_row_0.1": {
+          "single": 0.023165639324664727,
+          "two_stage": 0.04152662478491802
+        },
+        "outer_row_1": {
+          "single": 0.9117094194924298,
+          "two_stage": 0.9843176083935419
+        }
+      }
+    },
+    {
+      "width": 8,
+      "visits": 5,
+      "program_1": {
+        "width": 8,
+        "depth": 5,
+        "ideal_relative_error": 0.013090605576637892,
+        "scale": 1.8886802478475868,
+        "dense_macs_per_visit": 12.8,
+        "pump_teeth": 15,
+        "fresh_pump_only_fj_mac": 125175.8442999748,
+        "signal_replacement_fj_mac": 4.347378248357579,
+        "final_restoration_fj_mac": 5.753869756719378,
+        "restored_partial_fj_mac": 125185.94554797988,
+        "restored_partial_shared_17_columns_fj_mac": 28173.649093533993,
+        "nominal_gain_needed_no_inline_db": 8.023168768286203,
+        "conditional_1gvec_s_replica_guides": 2,
+        "signed_quadrature_noise_upper_proxy": 0.006287143760266489,
+        "iterations": 450,
+        "evaluations": 462,
+        "objective": 0.00017136395436310314
+      },
+      "program_2": {
+        "width": 8,
+        "depth": 5,
+        "ideal_relative_error": 0.008122327068732586,
+        "scale": 1.7027885821833226,
+        "dense_macs_per_visit": 12.8,
+        "pump_teeth": 15,
+        "fresh_pump_only_fj_mac": 83268.81379767958,
+        "signal_replacement_fj_mac": 4.347378248357579,
+        "final_restoration_fj_mac": 5.237779583974922,
+        "restored_partial_fj_mac": 83278.39895551192,
+        "restored_partial_shared_17_columns_fj_mac": 18744.391657810218,
+        "nominal_gain_needed_no_inline_db": 7.12321458824852,
+        "conditional_1gvec_s_replica_guides": 2,
+        "signed_quadrature_noise_upper_proxy": 0.0055290481088233695,
+        "iterations": 450,
+        "evaluations": 467,
+        "objective": 6.597219701146607e-05
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.013090605576637892,
+          "two_stage": 0.017081925962423073
+        },
+        "six_pump_bits": {
+          "single": 0.14974310212664632,
+          "two_stage": 0.18988437152300652
+        },
+        "eight_pump_bits": {
+          "single": 0.047591049659173885,
+          "two_stage": 0.048188231767066214
+        },
+        "one_degree_aux_drift": {
+          "single": 0.0437980155936227,
+          "two_stage": 0.07309538436140466
+        },
+        "outer_row_0.1": {
+          "single": 0.09387872323991854,
+          "two_stage": 0.12956949868952372
+        },
+        "outer_row_1": {
+          "single": 1.006038139930357,
+          "two_stage": 1.0077423186081411
+        }
+      }
+    },
+    {
+      "width": 8,
+      "visits": 8,
+      "program_1": {
+        "width": 8,
+        "depth": 8,
+        "ideal_relative_error": 0.006455462088057118,
+        "scale": 1.8886802478475868,
+        "dense_macs_per_visit": 8.0,
+        "pump_teeth": 15,
+        "fresh_pump_only_fj_mac": 57720.436014699364,
+        "signal_replacement_fj_mac": 6.9558051973721255,
+        "final_restoration_fj_mac": 5.753869756719378,
+        "restored_partial_fj_mac": 57733.14568965346,
+        "restored_partial_shared_17_columns_fj_mac": 12999.33876825675,
+        "nominal_gain_needed_no_inline_db": 9.523168768286203,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.00709996600460625,
+        "iterations": 450,
+        "evaluations": 457,
+        "objective": 4.167299077034278e-05
+      },
+      "program_2": {
+        "width": 8,
+        "depth": 8,
+        "ideal_relative_error": 5.3973705350664405e-05,
+        "scale": 1.7027885821833226,
+        "dense_macs_per_visit": 8.0,
+        "pump_teeth": 15,
+        "fresh_pump_only_fj_mac": 41093.876871074026,
+        "signal_replacement_fj_mac": 6.9558051973721255,
+        "final_restoration_fj_mac": 5.237779583974922,
+        "restored_partial_fj_mac": 41106.07045585538,
+        "restored_partial_shared_17_columns_fj_mac": 9257.9819706241,
+        "nominal_gain_needed_no_inline_db": 8.62321458824852,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.006278148772163957,
+        "iterations": 450,
+        "evaluations": 463,
+        "objective": 2.9131608692803395e-09
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.006455462088057118,
+          "two_stage": 0.006571394972191697
+        },
+        "six_pump_bits": {
+          "single": 0.1332224902540876,
+          "two_stage": 0.150272943464127
+        },
+        "eight_pump_bits": {
+          "single": 0.036218028222512196,
+          "two_stage": 0.03200371664754215
+        },
+        "one_degree_aux_drift": {
+          "single": 0.0594137899776656,
+          "two_stage": 0.12698027477557106
+        },
+        "outer_row_0.1": {
+          "single": 0.049407846785173445,
+          "two_stage": 0.07644507004607223
+        },
+        "outer_row_1": {
+          "single": 0.9816270704910693,
+          "two_stage": 0.9988344411242771
+        }
+      }
+    },
+    {
+      "width": 8,
+      "visits": 16,
+      "program_1": {
+        "width": 8,
+        "depth": 16,
+        "ideal_relative_error": 0.0004978465929355663,
+        "scale": 1.8886802478475868,
+        "dense_macs_per_visit": 4.0,
+        "pump_teeth": 15,
+        "fresh_pump_only_fj_mac": 57167.79458035275,
+        "signal_replacement_fj_mac": 13.911610394744251,
+        "final_restoration_fj_mac": 5.753869756719378,
+        "restored_partial_fj_mac": 57187.460060504214,
+        "restored_partial_shared_17_columns_fj_mac": 12881.954741239018,
+        "nominal_gain_needed_no_inline_db": 13.523168768286203,
+        "conditional_1gvec_s_replica_guides": 6,
+        "signed_quadrature_noise_upper_proxy": 0.008912150444461505,
+        "iterations": 450,
+        "evaluations": 458,
+        "objective": 2.478512300975516e-07
+      },
+      "program_2": {
+        "width": 8,
+        "depth": 16,
+        "ideal_relative_error": 1.2009535025973515e-07,
+        "scale": 1.7027885821833226,
+        "dense_macs_per_visit": 4.0,
+        "pump_teeth": 15,
+        "fresh_pump_only_fj_mac": 50572.26704653165,
+        "signal_replacement_fj_mac": 13.911610394744251,
+        "final_restoration_fj_mac": 5.237779583974922,
+        "restored_partial_fj_mac": 50591.41643651037,
+        "restored_partial_shared_17_columns_fj_mac": 11397.498548212809,
+        "nominal_gain_needed_no_inline_db": 12.62321458824852,
+        "conditional_1gvec_s_replica_guides": 6,
+        "signed_quadrature_noise_upper_proxy": 0.007937331376522708,
+        "iterations": 436,
+        "evaluations": 448,
+        "objective": 1.4422893154008472e-14
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.0004978465929355663,
+          "two_stage": 0.0005120595808892356
+        },
+        "six_pump_bits": {
+          "single": 0.129424102860922,
+          "two_stage": 0.13509652699478783
+        },
+        "eight_pump_bits": {
+          "single": 0.029198329573380005,
+          "two_stage": 0.04185873336999942
+        },
+        "one_degree_aux_drift": {
+          "single": 0.13126189734960822,
+          "two_stage": 0.25338529804359783
+        },
+        "outer_row_0.1": {
+          "single": 0.04278060058443014,
+          "two_stage": 0.07729617133435349
+        },
+        "outer_row_1": {
+          "single": 0.9706715355905985,
+          "two_stage": 1.000041579006086
+        }
+      }
+    },
+    {
+      "width": 12,
+      "visits": 7,
+      "program_1": {
+        "width": 12,
+        "depth": 7,
+        "ideal_relative_error": 0.02396149437896323,
+        "scale": 1.7491634132377798,
+        "dense_macs_per_visit": 20.571428571428573,
+        "pump_teeth": 23,
+        "fresh_pump_only_fj_mac": 70674.57065085597,
+        "signal_replacement_fj_mac": 4.057553031800407,
+        "final_restoration_fj_mac": 3.5880376475709093,
+        "restored_partial_fj_mac": 70682.21624153534,
+        "restored_partial_shared_17_columns_fj_mac": 15908.849717712344,
+        "nominal_gain_needed_no_inline_db": 8.356607695030604,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.0062402209643136275,
+        "iterations": 450,
+        "evaluations": 461,
+        "objective": 0.0005741532128730863
+      },
+      "program_2": {
+        "width": 12,
+        "depth": 7,
+        "ideal_relative_error": 0.02683055661986858,
+        "scale": 1.6603574826520526,
+        "dense_macs_per_visit": 20.571428571428573,
+        "pump_teeth": 23,
+        "fresh_pump_only_fj_mac": 45518.03970572917,
+        "signal_replacement_fj_mac": 4.057553031800407,
+        "final_restoration_fj_mac": 3.396694904976971,
+        "restored_partial_fj_mac": 45525.49395366595,
+        "restored_partial_shared_17_columns_fj_mac": 10248.643322842396,
+        "nominal_gain_needed_no_inline_db": 7.904032074399245,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.005853374500236804,
+        "iterations": 450,
+        "evaluations": 462,
+        "objective": 0.0007198787685319735
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.02396149437896323,
+          "two_stage": 0.03934760383415355
+        },
+        "six_pump_bits": {
+          "single": 0.21945743181887267,
+          "two_stage": 0.2789169115091047
+        },
+        "eight_pump_bits": {
+          "single": 0.05816269680318854,
+          "two_stage": 0.08805132882945711
+        },
+        "one_degree_aux_drift": {
+          "single": 0.06580497522432303,
+          "two_stage": 0.11835682474337708
+        },
+        "outer_row_0.1": {
+          "single": 0.09303138443186856,
+          "two_stage": 0.1360038667859229
+        },
+        "outer_row_1": {
+          "single": 1.0421877556806032,
+          "two_stage": 0.9960291073435366
+        }
+      }
+    },
+    {
+      "width": 12,
+      "visits": 12,
+      "program_1": {
+        "width": 12,
+        "depth": 12,
+        "ideal_relative_error": 0.009488183509952263,
+        "scale": 1.7491634132377798,
+        "dense_macs_per_visit": 12.0,
+        "pump_teeth": 23,
+        "fresh_pump_only_fj_mac": 38690.65662397793,
+        "signal_replacement_fj_mac": 6.955805197372126,
+        "final_restoration_fj_mac": 3.5880376475709093,
+        "restored_partial_fj_mac": 38701.20046682287,
+        "restored_partial_shared_17_columns_fj_mac": 8715.627200565521,
+        "nominal_gain_needed_no_inline_db": 10.856607695030604,
+        "conditional_1gvec_s_replica_guides": 4,
+        "signed_quadrature_noise_upper_proxy": 0.007382109312153751,
+        "iterations": 450,
+        "evaluations": 464,
+        "objective": 9.002562631853006e-05
+      },
+      "program_2": {
+        "width": 12,
+        "depth": 12,
+        "ideal_relative_error": 0.01185357226965225,
+        "scale": 1.6603574826520526,
+        "dense_macs_per_visit": 12.0,
+        "pump_teeth": 23,
+        "fresh_pump_only_fj_mac": 36831.092756787824,
+        "signal_replacement_fj_mac": 6.955805197372126,
+        "final_restoration_fj_mac": 3.396694904976971,
+        "restored_partial_fj_mac": 36841.445256890176,
+        "restored_partial_shared_17_columns_fj_mac": 8297.04909767518,
+        "nominal_gain_needed_no_inline_db": 10.404032074399245,
+        "conditional_1gvec_s_replica_guides": 4,
+        "signed_quadrature_noise_upper_proxy": 0.0069482213488536405,
+        "iterations": 450,
+        "evaluations": 460,
+        "objective": 0.0001405071755518688
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.009488183509952263,
+          "two_stage": 0.015962169495540565
+        },
+        "six_pump_bits": {
+          "single": 0.14959165865724441,
+          "two_stage": 0.2338084892810313
+        },
+        "eight_pump_bits": {
+          "single": 0.043787582090970306,
+          "two_stage": 0.050091998369768354
+        },
+        "one_degree_aux_drift": {
+          "single": 0.09638084320081744,
+          "two_stage": 0.198752851832962
+        },
+        "outer_row_0.1": {
+          "single": 0.048966883804750165,
+          "two_stage": 0.08705034546212195
+        },
+        "outer_row_1": {
+          "single": 0.978116267864427,
+          "two_stage": 1.0000484139604857
+        }
+      }
+    },
+    {
+      "width": 12,
+      "visits": 24,
+      "program_1": {
+        "width": 12,
+        "depth": 24,
+        "ideal_relative_error": 0.010380923501678333,
+        "scale": 1.7491634132377798,
+        "dense_macs_per_visit": 6.0,
+        "pump_teeth": 23,
+        "fresh_pump_only_fj_mac": 34707.62793084698,
+        "signal_replacement_fj_mac": 13.911610394744253,
+        "final_restoration_fj_mac": 3.5880376475709093,
+        "restored_partial_fj_mac": 34725.127578889296,
+        "restored_partial_shared_17_columns_fj_mac": 7826.433914087619,
+        "nominal_gain_needed_no_inline_db": 16.856607695030604,
+        "conditional_1gvec_s_replica_guides": 8,
+        "signed_quadrature_noise_upper_proxy": 0.009582691188183721,
+        "iterations": 450,
+        "evaluations": 460,
+        "objective": 0.00010776357274769751
+      },
+      "program_2": {
+        "width": 12,
+        "depth": 24,
+        "ideal_relative_error": 0.0034603955622671276,
+        "scale": 1.6603574826520526,
+        "dense_macs_per_visit": 6.0,
+        "pump_teeth": 23,
+        "fresh_pump_only_fj_mac": 33812.940747870685,
+        "signal_replacement_fj_mac": 13.911610394744253,
+        "final_restoration_fj_mac": 3.396694904976971,
+        "restored_partial_fj_mac": 33830.24905317041,
+        "restored_partial_shared_17_columns_fj_mac": 7624.945224996393,
+        "nominal_gain_needed_no_inline_db": 16.404032074399247,
+        "conditional_1gvec_s_replica_guides": 8,
+        "signed_quadrature_noise_upper_proxy": 0.009050727507057587,
+        "iterations": 450,
+        "evaluations": 458,
+        "objective": 1.1974337447358026e-05
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.010380923501678333,
+          "two_stage": 0.011691563950938162
+        },
+        "six_pump_bits": {
+          "single": 0.13804672151439365,
+          "two_stage": 0.21461203637006007
+        },
+        "eight_pump_bits": {
+          "single": 0.039541749773533544,
+          "two_stage": 0.0542213874652369
+        },
+        "one_degree_aux_drift": {
+          "single": 0.2177551386876901,
+          "two_stage": 0.4184212611551773
+        },
+        "outer_row_0.1": {
+          "single": 0.04437031296704894,
+          "two_stage": 0.08038505885820442
+        },
+        "outer_row_1": {
+          "single": 0.9779953249138277,
+          "two_stage": 0.9993985299860252
+        }
+      }
+    },
+    {
+      "width": 16,
+      "visits": 9,
+      "program_1": {
+        "width": 16,
+        "depth": 9,
+        "ideal_relative_error": 0.05887894054364971,
+        "scale": 1.7781811980193716,
+        "dense_macs_per_visit": 28.444444444444443,
+        "pump_teeth": 31,
+        "fresh_pump_only_fj_mac": 33487.95003722231,
+        "signal_replacement_fj_mac": 3.9126404235218213,
+        "final_restoration_fj_mac": 2.733324426635026,
+        "restored_partial_fj_mac": 33494.59600207247,
+        "restored_partial_shared_17_columns_fj_mac": 7541.162615377614,
+        "nominal_gain_needed_no_inline_db": 9.499520276557408,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.006852159566614158,
+        "iterations": 450,
+        "evaluations": 459,
+        "objective": 0.0034667296395426363
+      },
+      "program_2": {
+        "width": 16,
+        "depth": 9,
+        "ideal_relative_error": 0.06482365683776056,
+        "scale": 1.8022365055992855,
+        "dense_macs_per_visit": 28.444444444444443,
+        "pump_teeth": 31,
+        "fresh_pump_only_fj_mac": 50516.17277669376,
+        "signal_replacement_fj_mac": 3.9126404235218213,
+        "final_restoration_fj_mac": 2.76684959184302,
+        "restored_partial_fj_mac": 50522.852266709124,
+        "restored_partial_shared_17_columns_fj_mac": 11372.407893332447,
+        "nominal_gain_needed_no_inline_db": 9.616235647810381,
+        "conditional_1gvec_s_replica_guides": 3,
+        "signed_quadrature_noise_upper_proxy": 0.006961179162040221,
+        "iterations": 450,
+        "evaluations": 454,
+        "objective": 0.004202106485819741
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.05887894054364971,
+          "two_stage": 0.08642694415578303
+        },
+        "six_pump_bits": {
+          "single": 0.1909685185953612,
+          "two_stage": 0.30978825082412725
+        },
+        "eight_pump_bits": {
+          "single": 0.07306330141253671,
+          "two_stage": 0.1154313787518706
+        },
+        "one_degree_aux_drift": {
+          "single": 0.09550852795337444,
+          "two_stage": 0.1707233193610572
+        },
+        "outer_row_0.1": {
+          "single": 0.07955329677861717,
+          "two_stage": 0.1605589456281619
+        },
+        "outer_row_1": {
+          "single": 1.02580404913881,
+          "two_stage": 1.0000509690128891
+        }
+      }
+    },
+    {
+      "width": 16,
+      "visits": 16,
+      "program_1": {
+        "width": 16,
+        "depth": 16,
+        "ideal_relative_error": 0.02512565108384146,
+        "scale": 1.7781811980193716,
+        "dense_macs_per_visit": 16.0,
+        "pump_teeth": 31,
+        "fresh_pump_only_fj_mac": 30531.231821179357,
+        "signal_replacement_fj_mac": 6.9558051973721255,
+        "final_restoration_fj_mac": 2.733324426635026,
+        "restored_partial_fj_mac": 30540.920950803364,
+        "restored_partial_shared_17_columns_fj_mac": 6878.968206488942,
+        "nominal_gain_needed_no_inline_db": 12.999520276557408,
+        "conditional_1gvec_s_replica_guides": 6,
+        "signed_quadrature_noise_upper_proxy": 0.008334139715632035,
+        "iterations": 450,
+        "evaluations": 461,
+        "objective": 0.0006312983423869434
+      },
+      "program_2": {
+        "width": 16,
+        "depth": 16,
+        "ideal_relative_error": 0.02226537641167862,
+        "scale": 1.8022365055992855,
+        "dense_macs_per_visit": 16.0,
+        "pump_teeth": 31,
+        "fresh_pump_only_fj_mac": 30973.30714579178,
+        "signal_replacement_fj_mac": 6.9558051973721255,
+        "final_restoration_fj_mac": 2.76684959184302,
+        "restored_partial_fj_mac": 30983.029800580996,
+        "restored_partial_shared_17_columns_fj_mac": 6978.465087588968,
+        "nominal_gain_needed_no_inline_db": 13.116235647810381,
+        "conditional_1gvec_s_replica_guides": 6,
+        "signed_quadrature_noise_upper_proxy": 0.008460310084893848,
+        "iterations": 450,
+        "evaluations": 459,
+        "objective": 0.0004957469867537346
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.02512565108384146,
+          "two_stage": 0.03265317150550591
+        },
+        "six_pump_bits": {
+          "single": 0.17904702847394283,
+          "two_stage": 0.3066336828925503
+        },
+        "eight_pump_bits": {
+          "single": 0.055756258540916974,
+          "two_stage": 0.08153662499046936
+        },
+        "one_degree_aux_drift": {
+          "single": 0.13255239562998192,
+          "two_stage": 0.2738417910035572
+        },
+        "outer_row_0.1": {
+          "single": 0.05917007671069581,
+          "two_stage": 0.10231498493884539
+        },
+        "outer_row_1": {
+          "single": 0.9945483413914796,
+          "two_stage": 1.0001039997151797
+        }
+      }
+    },
+    {
+      "width": 16,
+      "visits": 32,
+      "program_1": {
+        "width": 16,
+        "depth": 32,
+        "ideal_relative_error": 0.005949887521235641,
+        "scale": 1.7781811980193716,
+        "dense_macs_per_visit": 8.0,
+        "pump_teeth": 31,
+        "fresh_pump_only_fj_mac": 25972.577295415413,
+        "signal_replacement_fj_mac": 13.911610394744251,
+        "final_restoration_fj_mac": 2.733324426635026,
+        "restored_partial_fj_mac": 25989.22223023679,
+        "restored_partial_shared_17_columns_fj_mac": 5860.263784942268,
+        "nominal_gain_needed_no_inline_db": 20.99952027655741,
+        "conditional_1gvec_s_replica_guides": 11,
+        "signed_quadrature_noise_upper_proxy": 0.01099543995592887,
+        "iterations": 450,
+        "evaluations": 459,
+        "objective": 3.540116151535559e-05
+      },
+      "program_2": {
+        "width": 16,
+        "depth": 32,
+        "ideal_relative_error": 0.0167872851753118,
+        "scale": 1.8022365055992855,
+        "dense_macs_per_visit": 8.0,
+        "pump_teeth": 31,
+        "fresh_pump_only_fj_mac": 25205.545951602715,
+        "signal_replacement_fj_mac": 13.911610394744251,
+        "final_restoration_fj_mac": 2.76684959184302,
+        "restored_partial_fj_mac": 25222.224411589305,
+        "restored_partial_shared_17_columns_fj_mac": 5687.721490297379,
+        "nominal_gain_needed_no_inline_db": 21.11623564781038,
+        "conditional_1gvec_s_replica_guides": 11,
+        "signed_quadrature_noise_upper_proxy": 0.011154366407263588,
+        "iterations": 450,
+        "evaluations": 461,
+        "objective": 0.0002818129435572433
+      },
+      "stress": {
+        "ideal": {
+          "single": 0.005949887521235641,
+          "two_stage": 0.015302557380592989
+        },
+        "six_pump_bits": {
+          "single": 0.18931731543919086,
+          "two_stage": 0.25120154434179803
+        },
+        "eight_pump_bits": {
+          "single": 0.04555276893172487,
+          "two_stage": 0.06279895482803743
+        },
+        "one_degree_aux_drift": {
+          "single": 0.26840558650138907,
+          "two_stage": 0.5423316934259453
+        },
+        "outer_row_0.1": {
+          "single": 0.04346645884848041,
+          "two_stage": 0.08474254015942746
+        },
+        "outer_row_1": {
+          "single": 0.9798379201167821,
+          "two_stage": 0.9994611682358138
+        }
+      }
+    }
+  ]
+}

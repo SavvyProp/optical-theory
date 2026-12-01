@@ -1,0 +1,143 @@
+{
+  "id": "sfg-030",
+  "date_utc": "2026-11-26T07:57:59.180964+00:00",
+  "name": "loaded-gain-percentile-checkpoints",
+  "parent": "sfg-018, sfg-026",
+  "construction": "Calibrate each of eight independent matrix stages against 30 calibration vectors, bias its final phase-insensitive amplifier until the second-percentile projected native field gain is unity, and test 45 held-out columns across the whole chain. Integrate pulse-dependent Frantz\u2013Nodvik saturation, incomplete between-column gain recovery, and two-quadrature ASE.",
+  "falsifier": "Does increasing nominal amplifier bias actually provide nonnegative useful gain and bounded error on held-out legal optical inputs through eight independently programmed stages?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Each stage has a separate final pumped amplifier. The model reports emitted-energy charge but omits idle inversion maintenance and recovery drive.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. Report projected gain against each intended matrix output, not the norm of signal plus noise. Dense W may physically contract or expand the vector. Native gain is relative to the calibrated intended linear transfer.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "For a 3 pJ saturation, nominal +25 dB, maximum 27 dB example with orthogonal W, one held-out run reaches 7.28% stage-one complex RMS and 22.10% stage-eight RMS. The fraction of columns above unity useful projected gain goes from 97.8% to 35.6%. This rules out interpreting nominal 0 dB restoration as an unlimited precision chain.",
+  "source": [
+    "cascade_gain.py",
+    "cascade-gain-panel.jsonl",
+    "loaded_amplifier.py"
+  ],
+  "representatives": {
+    "width": 48,
+    "k": 2,
+    "lanes": 2,
+    "db": 25,
+    "seed": 101,
+    "sat_pj": 3.0,
+    "maximum_small_signal_db": 27.0,
+    "retained_log_gain_between_columns": 0.35,
+    "noise_figure_db": 3.01,
+    "profile": "orthogonal",
+    "stages": [
+      {
+        "stage": 1,
+        "native_complex_cascade_rms": 0.07282383999787716,
+        "fraction_meeting_unit_projection": 0.9777777777777777,
+        "native_gain_db_quantiles": [
+          -0.02267669545465145,
+          0.0633413679584739,
+          0.08099324001104928,
+          0.18892274487202398,
+          0.3288969855941814,
+          0.4073777354592526
+        ],
+        "partial_shared_wall_fj_mac": 8.347974498503195
+      },
+      {
+        "stage": 2,
+        "native_complex_cascade_rms": 0.10502921593414986,
+        "fraction_meeting_unit_projection": 0.9555555555555556,
+        "native_gain_db_quantiles": [
+          -0.044108738697036305,
+          -0.010316533986212132,
+          0.016845407211944573,
+          0.12928263645162147,
+          0.2499139455773446,
+          0.2936906806697289
+        ],
+        "partial_shared_wall_fj_mac": 8.419088002741386
+      },
+      {
+        "stage": 3,
+        "native_complex_cascade_rms": 0.1331638043815654,
+        "fraction_meeting_unit_projection": 0.9333333333333333,
+        "native_gain_db_quantiles": [
+          -0.08527376327799917,
+          -0.013893272216890701,
+          -0.00018657992322285697,
+          0.096722033386888,
+          0.20210947921447783,
+          0.24763710389970048
+        ],
+        "partial_shared_wall_fj_mac": 8.478173531102208
+      },
+      {
+        "stage": 4,
+        "native_complex_cascade_rms": 0.15404733732812947,
+        "fraction_meeting_unit_projection": 0.9555555555555556,
+        "native_gain_db_quantiles": [
+          -0.07791209758068551,
+          -0.014928551710367591,
+          0.0007976715445360278,
+          0.0724418931610494,
+          0.1741183419078892,
+          0.1977370497389685
+        ],
+        "partial_shared_wall_fj_mac": 8.533562593310105
+      },
+      {
+        "stage": 5,
+        "native_complex_cascade_rms": 0.1757368116181094,
+        "fraction_meeting_unit_projection": 0.7555555555555555,
+        "native_gain_db_quantiles": [
+          -0.06374079540356603,
+          -0.03803046415429498,
+          -0.0173625009831642,
+          0.03403575342596346,
+          0.1194802170195899,
+          0.17765888294903057
+        ],
+        "partial_shared_wall_fj_mac": 8.546627341123404
+      },
+      {
+        "stage": 6,
+        "native_complex_cascade_rms": 0.1958961231313763,
+        "fraction_meeting_unit_projection": 0.9111111111111111,
+        "native_gain_db_quantiles": [
+          -0.04170162735927952,
+          -0.026190311283108215,
+          -0.012769535763540446,
+          0.061858820768448924,
+          0.14467701206442624,
+          0.15661338971273636
+        ],
+        "partial_shared_wall_fj_mac": 8.606530421003413
+      },
+      {
+        "stage": 7,
+        "native_complex_cascade_rms": 0.20741555919134375,
+        "fraction_meeting_unit_projection": 0.2,
+        "native_gain_db_quantiles": [
+          -0.12225046680826712,
+          -0.1051142437749362,
+          -0.10062509031643249,
+          -0.04300172934521163,
+          0.04251372169014459,
+          0.06331988978267267
+        ],
+        "partial_shared_wall_fj_mac": 8.585321463080362
+      },
+      {
+        "stage": 8,
+        "native_complex_cascade_rms": 0.22097944008715903,
+        "fraction_meeting_unit_projection": 0.35555555555555557,
+        "native_gain_db_quantiles": [
+          -0.09727454207992439,
+          -0.09350614524187748,
+          -0.08297657183951823,
+          -0.020197920031488854,
+          0.04265789095626454,
+          0.06373348771419952
+        ],
+        "partial_shared_wall_fj_mac": 8.591372831603316
+      }
+    ]
+  }
+}

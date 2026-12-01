@@ -1,0 +1,1510 @@
+2026-11-27T14:42:35.508939Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a21d75-46b4-7ed2-8ab2-d82b9fe117f2
+--------
+user
+You are the live architecture proposer in a time-bounded optical multiplier campaign ending 2026-11-27T15:21:38+00:00.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-area-1h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0025.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0024.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0023.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0022.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0021.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0020.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0019.json", "/home/cadmium/projects/optical-theory/results/multiplier-area-1h/semantic/compact-fourier/trial-0018.json"].
+Recent verified-or-failed proposer rounds: [{"round": 1, "name": "Time-folded eight-branch Toeplitz sum", "finding": "At width 64 the compensated weak-field model preserves both quadratures to numerical precision with about 2.27 times the fresh pump energy. This first test establishes algebraic transfer only.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0001"}, {"round": 2, "name": "Serial double-DFG row reader with bounded-rate cavity capture", "finding": "At 64 by 64 the corrected undepleted model gives two-stage field RMS below 5e-10 on eight independent columns. The selected mode takes only 1.39% of first-guide idler energy. Raw link gain is -51.37 dB, leaving a 21.37 dB deficit at the 30 dB amplifier cap. The design fails the loaded gain requirement even before amplifier noise.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0002"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "f26f343c21ed7cda", "width": 128, "family": "2-row uniform-QPM selective iq SFG ring dual window one complex idler", "energy_fj_mac": 85.75300877192646, "rms": 0.061034782145074414, "guides": 32, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "controls128", "id": "52c628dc4d1555d3", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 129.5668586834598, "rms": 0.3604075649376469, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "aeb70968e17c3dad", "width": 128, "family": "Coherently accumulated SFG Hankel sum", "energy_fj_mac": 16.8751728701869, "rms": 0.10741036568284269, "guides": 32, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "hankel256", "id": "ab5ad4a4a7d036ab", "width": 256, "family": "Two interleaved circular SFG programs", "energy_fj_mac": 4.260974158361304, "rms": 0.16207587437103305, "guides": 32, "scope": "isolated", "spectral_caps": [516]}, {"worker": "rows128", "id": "0a9d3e95aab5cba8", "width": 128, "family": "2-row SFG iq ring with split I/Q idler", "energy_fj_mac": 58.86392629714642, "rms": 0.10169798795698043, "guides": 32, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "rows256", "id": "2ad3e9733f20e8f2", "width": 256, "family": "2-row SFG real ring", "energy_fj_mac": 14.952635537983872, "rms": 0.10155071838398051, "guides": 32, "scope": "isolated", "spectral_caps": [516]}, {"worker": "stripes128", "id": "c47acc8362894184", "width": 128, "family": "2x64 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 30.68820733627752, "rms": 0.09167785109901379, "guides": 32, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "stripes256", "id": "440f40320086935e", "width": 256, "family": "2x128 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 15.921115383530008, "rms": 0.09313357729697858, "guides": 64, "scope": "isolated", "spectral_caps": [256, 516]}].
+Round 3 exploration focus: Multi-output or multi-column SFG; test the useful independent products on a shared guide.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Minimize complete optical assembly area per multiplier from supplied comb ports to the native output.
+The required nominal area is strictly <100 mm², preferably <50 mm²; smaller remains better within
+either tier. Estimate device sites (including gain dies), all optical delays/buffers, and routing and
+clearance using the repo's nominal Fourier site conventions or document explicit replacements.
+List external drive/package separately. Retain area lower bounds and unknowns without claiming
+they meet a threshold. Compare useful MAC/s per mm² as well as absolute area, matched in width,
+precision and gain when evidence permits. Use the 8-branch and 2-branch Fourier controls in
+design/fourier-mvm-64.md and results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json.
+Apply the README's sublinear physical part-count requirement. Give the count law for each device family,
+including internal couplers and any per-tooth hardware, and the reuse policy and resulting rate and bandwidth.
+The prepared weight-comb source is external to the multiplier footprint and part count. Treat linear
+replication inside the multiplier as a failed scaling choice and unknown on-stage counts as unverified.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Within the first few minutes implement a short probe.py in your round directory and RUN it inside
+your sandbox, writing measurements.json with a rows list of numerical results and settings/seed.
+Keep the first experiment bounded, then improve it if time allows. For each distinct layout include
+area_mm2 (null if unknown), area_kind ("assembly", "lower_bound", or "unknown"), an itemized area
+ledger or a specific reference to one, and physical scope of the estimate. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Write conclusion.json immediately after the probe, with the seven nonempty string fields
+name, family, parent, construction, falsifier, finding, next_test. End with this same JSON object.
+A concrete failure with a tested physical cause is useful. One bounded result is sufficient.
+
+codex
+I’ll read the footprint controls and prior measurements, then run a bounded shared-guide SFG test with independent input columns.
+exec
+/bin/bash -lc 'p=/home/cadmium/projects/optical-theory
+cat "$p/results/multiplier-area-1h/research-brief.md" "$p/design/fourier-mvm-64.md"
+cat "$p/results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json"
+ls "$p/results/multiplier-area-1h"' in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 0ms:
+# One-hour search for compact optical multipliers
+
+Minimize nominal area per complete optical stage, with a strict ceiling of 100 mm² and a preference for less than 50 mm². Use the same prepared optical input, weight and output port boundary for every candidate. Include all gates, filters, couplers, nonlinear guides, local weight and data storage, gain dies, interconnect, delay routes and clearance. Report external electronics separately. The supplied weight-comb source takes no area inside the stage. Charge the photons it supplies and distinguish energy spent locally. An uncounted layout is unverified. A priced subset provides an engineering lower bound under the stated geometry assumptions. Rank lower area even after a candidate meets the preferred target. Include independent variations of dimensions or routing for the best layouts.
+
+Seek a general family for arbitrary dense signed matrices. Score $N^2$ useful real MACs per completed native-width MVM and test fresh weights and reuse across independent inputs separately. Compare at matched widths, including 64 where practical. Record native output grid, phase, bandwidth, tooth limits, physical component counts, committed area, vector rate, port brightness, electrical core energy, uncovered rails and loaded precision/gain. A candidate needs a complete second optical stage with independent weights, approximately 10% or lower two-stage field RMS and at least 0 dB loaded gain to support a cascade claim. Preserve the sublinear physical part-count requirement at growing native width. Model limits and assumptions are in the [project README](../../README.md).
+
+Start from the [three-hour comparison](../multiplier-3h/comparison.md), [two- and eight-branch Fourier layouts](../../design/fourier-mvm-64.md#two-branch-layout), and [archived repeated-Hankel designs](../../archive/2026-11-25-mvm/notes/scattering_multipliers.md). Explore repeated Hankel products, sums, compact SFG/DFG, FWM, frequency-domain dot products and other controls. Stress candidates at the same comb caps, with the 6.5 THz pump span, practical precision, real routing and restoration. Preserve failures with the constraints they violate. Use feedback from measured candidates to change the architectures over the hour. [Campaign timing](campaign.json)
+# 64 × 64 Fourier MVM multiplier
+
+[Four-page optical layout, PDF](fourier-mvm-64-layout.pdf) · [Complete multiplier, editable SVG](fourier-mvm-64-layout.svg) · [SFG and weight store](fourier-mvm-64-layout-sfg.svg) · [DFG readout](fourier-mvm-64-layout-dfg.svg) · [Branch phase register](fourier-mvm-64-layout-register.svg)
+
+![All eight SFG branches between the input fan-out and coherent idler combiner, followed by the shared DFG readout.](fourier-mvm-64-layout.png)
+
+The multiplier accepts a new 64-tooth vector on each 1 ns issue cycle. Eight folded sum-frequency-generation (SFG) guides apply 64 independently programmed Fourier masks. A single difference-frequency-generation (DFG) guide converts the result back to the 64 input carriers. One matrix–vector product earns 4,096 useful real MACs irrespective of how long the weights stay in memory. A 256-vector run with the same matrix earns **1,048,576 MACs**. At the 1 Gvector/s benchmark this is 4.096 TMAC/s per stage, or 0.455 TMAC/s per installed nonlinear guide. The three simulated input streams are independent trials of the same chip.
+
+| Implementation estimate | Result per 64 × 64 MVM stage |
+|---|---:|
+| Optical footprint, including bare amplifier dies | 195 mm² nominal (69–408 mm² geometric sensitivity) |
+| 256-vector run, 25% work tap, four mask-bank loads | 9.49–9.82 core fJ/MAC |
+| 256-vector run, 25% work tap, three loads spaced 86 vectors apart | 9.72–10.04 core fJ/MAC |
+| Same run with a 5.92 pJ/vector control and standby allowance | 10.94–11.26 fJ/MAC |
+| 256-vector run, 10% work tap, one mask-bank load | 14.02 core fJ/MAC |
+
+The energy figures use simulated, calibrated components and a 0.1 dB common pump-return target. The 25% and 10% rows are separately tuned operating points on matrix pairs 101 and 159, respectively. Each listed run has nonnegative sampled gain and at most 10% aggregate two-stage output RMS. The area and energy assumptions have yet to be demonstrated together.
+
+## Following one vector and its weights
+
+1. **Input and distribution.** The incoming field has 64 teeth at 25 GHz spacing near 1540 nm in a 40 ps window. A gated tap and 40 ps delay copy a 4.375 ps guard onto the internal packet. Seven balanced couplers distribute it across eight branches. Each branch processes the full input vector.
+2. **Shared nonlinear calculation.** Branch $b$ applies masks $8b$ through $8b+7$. Each 127-tooth pump near 860 nm encodes complex coefficients along the matrix diagonals. The data and the raw 190-tooth idler return through different gated paths. The idler advances 0.625 ps relative to the data on each lap. The resulting tooth-dependent phases and the eight branch registrations allow Fourier inversion to recover an arbitrary programmed matrix. The SFG bank performs 64 visits per vector, averaging 64 useful MACs per encounter. [Programming rule and basis checks](fourier-mvm-128.md#how-the-masks-produce-an-arbitrary-matrix) · [Width-64 ideal basis verification](../results/multiplier-3h/post-window-width/fourier64_basis.json)
+3. **Weight memory.** Each branch has a 1 ns pump circuit with eight distinct mask packets in eight positions of a 17-slot timing grid. A 25:75 coupler sends working light through the SFG guide. The separated, filtered residual returns to a matching coupler. The other arm applies calibrated gain and phase before recombination. A load/hold switch admits the original masks or a refresh of the same matrix. The chip thus stores 64 distinct mask packets in eight physical loops. A hundred independent vectors can use the same loops.
+4. **Coherent accumulation.** A cyclic time register aligns each branch's Fourier phases while keeping its 40 ps output window coincident with the others. Seven balanced combiners sum the fields. One band selector passes the middle 64 useful idler teeth near 552 nm and rejects the sidebands. The filters need controlled complex transfer across the selected band and rejection at the neighboring 25 GHz teeth.
+5. **Return to the input format.** The DFG guide sees the selected idler, one fixed read tone and the developing native output on five visits. A wavelength separator and timed gates recirculate all three fields on visits 1–4, then release the native output to its gain stage. The resulting signed field has the input's carrier grid, order, 25 GHz spacing, phase convention and 40 ps window. Only the weight bank carries the matrix.
+
+Both nonlinear loops have a 352.94 ps lap. At group index 2.2 this is 48.1 mm total path, with the SFG idler taking an 85 µm shorter equivalent route per lap. The time from the first to last SFG encounter is 2.471 ns, and from first to last DFG encounter is 1.412 ns. The terminal therefore holds **two read-tone packets in the same guide circuit**. The final residual takes a 588.24 ps return (80.2 mm equivalent optical route at that group index) and meets vector $n+2$. This corrects the earlier energy model's reuse of vector $n$'s final DFG pump on vector $n+1$. The energy accounting below includes both initial tone fills. Total internal loop waiting is 3.882 ns per vector before straight-through propagation and registration. Independent vectors overlap in flight.
+
+## Passing hundreds of independent vectors
+
+Matrix lifetime and optical-packet lifetime are separate. The same matrix can stay programmed for all 256 inputs while its optical masks are restored partway through. In the following controlled comparison the circuit uses one pair of dense signed matrices, two cascaded stages, three independent input streams, 25% work taps, nominal 28 dB output gain and 0.1 dB common SFG storage loss. The DFG hold loss is 0.8 dB. These first three rows use the exact mathematical branch phase operation to isolate the effect of weight reuse.
+
+| Vectors per stream | Optical mask-bank loads | Electrical core fJ/MAC, stage 1 / 2 | Two-stage field RMS | Weakest stage gain |
+|---|---:|---:|---:|---:|
+| 64 | 1 | 7.35 / 7.45 | 9.83% | +0.008 dB |
+| 256 | 1 | 6.55 / 6.61 | 11.84% | −0.456 dB |
+| 256 | 4, one every 64 vectors | 7.30 / 7.48 | 9.83% | −0.086 dB |
+
+The 256-vector single-fill run first crossed the separate 5% weight-field error criterion on read 106 in stage 2 and read 160 in stage 1. Its final-quarter output RMS was about 14.3%. With four loads the worst mask errors were below 3.5% in both stages. At the 64-vector point the SFG initial-fill contribution alone was about 0.96–1.00 fJ/MAC. Amortizing the same fill over 256 inputs lowers it to about 0.24–0.25 fJ/MAC. The bypass amplifier, read tone and native output gain still consume energy on every vector. [Long input sequences and first threshold crossings](../results/multiplier-3h/post-window-width/fourier64-long-residency.json)
+
+With the explicit finite registers and the **same 25% tap**, a full optical refresh every **86 vectors** required three loads over 256 inputs. At 25.5 dB nominal gain with +0.207/+0.307 dB stage margins, it cost **9.72 / 10.04 fJ/MAC** with **9.67%** two-stage field error and **+0.005 dB** weakest gain. Peak mask errors were 3.18% and 4.20%. Extending the interval to **96 vectors** at 25 dB nominal gain cost **10.48 / 10.90 fJ/MAC**, with +0.028 dB minimum gain and 10.34% two-stage output error. The acceptable refresh interval depends on output precision as well as the stored masks. [86-vector refresh interval](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n256-wloss0.1-tap0.25-reseed86-gain25.5-trim0.207-0.307.json) · [96-vector refresh interval](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n256-wloss0.1-tap0.25-reseed96-gain25-trim0.22-0.41.json)
+
+**A full 256 vectors from one weight fill is possible in the model.** I changed the two matched SFG pump couplers to a 10% work tap and 90% bypass. On matrix pair 159, the finite-register circuit completed the entire sequence with peak mask errors of **3.08% and 4.42%**. The output had **9.9975%** aggregate two-stage RMS and **+0.0086 dB** minimum sampled gain. The two stages each cost about **14.02 fJ/MAC**, or **57.4 pJ/vector**, before control overhead. A 10% tap stores ten working pulses' worth of light per mask, so the amplifier spends more maintaining it. This operating point gives hundreds of reads per optical fill with very little precision margin. [256-vector single-fill finite-register run](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed159-n256-wloss0.1-tap0.1-reseed0-gain26-trim0.21-0.39.json)
+
+## Optical connections for the phase register
+
+![Two electro-optic switches route the packet head and tail through different optical delays and recombine them into one output window.](fourier-mvm-64-layout-register.png)
+
+The compiler's branch endpoint is $e=8b+7$. A circular shift of $s=e(40/64)$ ps on a 40 ps packet supplies precisely the phase factor $\exp(-2\pi i k e/64)$ on tooth $k$. Use a timed optical demultiplexer and multiplexer. Send the head of length $40-s$ through a path with delay $s+40$ ps, and send the tail of length $s$ through a path with delay $s$ ps. The tail arrives at the start of the common output window, followed by the head. Align the optical carrier phase of both paths and trim each branch to the common combiner. All eight branches have the same nominal 40 ps added window latency, plus common switch and routing flight.
+
+This connection introduces a bandwidth requirement. The shortest head or tail is **0.625 ps**. A 12 ps transition spreads across the full shortest segment. The register model includes the finite field transmission of the two switches on the accepted temporal window and lets the mask compiler compensate reproducible attenuation. It assumes the raw packet is isolated at release and that rejected time slots stay out of the DFG input. The input guard also assumes a 1.5 ps control edge. With a 12 ps register edge, recompiling the masks and using 27 dB nominal output gain gave 9.34–9.52 fJ/MAC, 9.22% two-stage error and +0.010 dB minimum gain on 64 vectors. This is a test of the accepted window under the assumed isolation and calibrated transfer. A representative programmable lithium-niobate MZI measured 0.15 dB insertion loss and 160/120 ps rise/fall times. The multiplier assumes substantially faster edges and lower loss across different optical bands. [Finite-window register model](../results/multiplier-3h/post-window-width/fourier64_register.py) · [12 ps register sensitivity](../results/multiplier-3h/post-window-width/fourier64-reg-edge12-loss0.03-er40-seed101-n64-wloss0.1-tap0.25-reseed64-gain27-trim0.13-0.18.json) · [Measured MZI array](https://doi.org/10.1103/PhysRevResearch.5.033206)
+
+## Electrical energy boundary
+
+**For the 25% circuit as drawn**, a 256-vector run with a full optical refresh every 64 vectors gave **9.49 and 9.82 fJ/MAC**, or **38.88 and 40.21 pJ/vector**, in the two stages. The finite 1.5 ps register edges, 0.03 dB per register gate, 40 dB extinction and two interleaved DFG pump histories are included. At nominal 26 dB native gain with +0.19/+0.30 dB margins, the two-stage output error was **9.77%** and the minimum sampled stage gain was **+0.017 dB**. Both banks stayed below 3.4% mask error. The first stage spent 1.68 fJ/MAC on weight seeds, 3.30 on bypass gain, 1.02 on the DFG tone and 3.49 on native output gain. It leaves 2.08 pJ/vector for all additional electrical overhead before reaching 10 fJ/MAC. The second stage leaves 0.75 pJ/vector. [256-vector finite-register simulation](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n256-wloss0.1-tap0.25-reseed64-gain26-trim0.19-0.3.json)
+
+The core energy includes the cold optical weight fills, stimulated and in-band spontaneous light added by the bypass amplifiers, fixed-tone launch and refill, and the native output amplifier under load. The estimate assumes prepared optical inputs and weights, 4× the archived useful nonlinear conversion slope, a 25% source efficiency, 20% incremental pump-amplifier efficiency, ideal work-arm mode recovery, phase-matched returns, and calibrated gains per resident matrix. It excludes fixed amplifier bias and standby above the incremental model, electrical clocks and drivers, phase locking, input synthesis, external matrix preparation and calibration. The gain figures are the minimum sampled projection onto the desired field, across two stages. The precision figures are aggregate two-stage field RMS on normalized dense inputs. Gain and trim choices use these sample sets. Other matrices and longer cascades require separate verification.
+
+**Control with the same finite registers.** Feeding a weak, clean replica into each returned SFG mask every vector, with the same 0.1 dB return and independently tuned native gain, gave **7.55 / 7.80 fJ/MAC** on the same 256 vectors. Two-stage RMS was 9.79% and minimum sampled stage gain was +0.034 dB. This control pays for the optical replenishment at the assumed source efficiency. Against the 25% circuit refreshed every 64 vectors, bypass storage would need to eliminate roughly **8.0–8.2 pJ/vector** in additional electrical waveform generation or delivery, net of its own additional controls, to become the lower-energy implementation on these settings. Both can reuse a digital matrix program until the matrix changes. [Matched coherent-refill control](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n256-wloss0.1-coherent0.8-gain26.5-trim0.165-0.24.json)
+
+The component drawing makes the missing power budget countable. For one explicit clock waveform, the SFG signal gates use 192 electrical transitions per vector, the DFG signal and pump gates use 36, the input guard uses two and the cyclic registers use 32. Pulsing one seed selector per mask adds 128 transitions per full bank load. The eight bypass trims have a total of 64 complex slot settings per vector. Correlated gates can share clock signals. The energy per driven load and any power to hold it remain physical costs. At 1 Gvector/s, every **additional 1 mW per stage adds 1 pJ/vector, or 0.244 fJ/MAC**.
+
+**Return loss dominates the tapped storage budget.** Holding the same 64 vectors, matrix pair, 25% tap, 1.5 ps register edges and output gain settings fixed, changing the common weight-return loss from **0.1 to 0.3 to 0.8 dB** moved the core from **7.50–7.59 to 11.40–11.61 to 22.10–22.62 fJ/MAC**. A lower-loss common path benefits every stored photon on every cycle. A 25% power tap needs four times the optical working energy in the reservoir. [0.3 dB return](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n64-wloss0.3-tap0.25-reseed64-gain28-trim0.1-0.16.json) · [0.8 dB return](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n64-wloss0.8-tap0.25-reseed64-gain28-trim0.1-0.16.json)
+
+For example, the 64-vector register run with 1.5 ps control edges and 0.03 dB insertion loss per register switch uses **7.50 / 7.59 fJ/MAC**. Its SFG seed, SFG amplifier, DFG tone and output amplifier in stage 1 cost 1.02, 1.99, 1.06 and 3.43 fJ/MAC respectively. Its 9.82% two-stage error and +0.006 dB minimum sampled gain include the finite register transmission. An illustrative allowance of **10 fJ per binary transition, 20 fJ per complete complex slot command and 2 mW total additional fixed power** brings this point to **8.95 / 9.04 fJ/MAC**. At 50 fJ, 100 fJ and 10 mW, it costs **14.73 / 14.82 fJ/MAC**. For the 256-vector, 25%-tap result above, the first allowance adds 5.92 pJ/vector and gives **10.94–11.26 fJ/MAC**. Both examples assume an already programmed mask source. A measured mask-loading cost can be charged per bank load, and a separate matrix-programming cost once per new matrix. These examples specify the electronics required to make a design competitive. Actual wall energy needs measurements of those rails and the optical losses on the assembled circuit. [Energy calculator](../results/multiplier-3h/post-window-width/fourier64_layout_energy.py) · [Finite-register results and electrical ledgers](../results/multiplier-3h/post-window-width/fourier64-layout-performance.json) · [64-vector finite-edge run](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n64-wloss0.1-tap0.25-reseed64-gain28-trim0.1-0.16.json)
+
+## Footprint per multiplier
+
+| Layout allocation | Nominal area |
+|---|---:|
+| Nine periodically poled guides, 63 switching functions, nine gain dies, eight bypass trims, eight branch carrier trims, wavelength filters, couplers and monitoring sites | 106.6 mm² |
+| Folded optical delays, including the 1 ns weight stores and the two arms of each branch register | 43.7 mm² |
+| Interconnect, access and clearance allowance | 45.1 mm² |
+| **Total optical assembly including bare gain dies** | **195.4 mm²** |
+
+The 195.4 mm² estimate allocates **63 mm² to 63 physical switch sites** before routing clearance. Each SFG branch uses four data/idler routing switches, one weight load/hold switch and two phase-register switches. Six DFG switches and one input guard are shared. With $B$ branches the drawing uses $7B+7$ switches and $B+1$ nonlinear guides.
+
+Holding eight visits per branch would require 16 branches and 119 switches at width 128. That scaling choice violates the sublinear part-count requirement. Holding eight branches gives eight visits per branch at width 64 and sixteen at width 128, with 63 switch sites in both cases. Each balanced optical tree also stays at seven couplers. The design still requires $N$ distinct mask packets with $2N-1$ teeth each. Their bandwidth and timing constrain the supported width and vector rate. Longer optical delays can also increase area. The quoted footprint applies to width 64. The broadband filters inside the multiplier still require an internal device count. The weight-comb source is external to this boundary. [Part-count requirement](../README.md#scaling-a-full-width-design)
+
+The nominal allocation is approximately **14 × 14 mm** in equivalent square area. It uses 5 mm nonlinear sections, 4 mm × 0.25 mm sites for the EO switch functions, 15 µm delay-track pitch, 250 µm minimum bend radius and 30% routing clearance. At assumed group index 2.2 the full 1 ns weight loop is 136 mm long. Time-multiplexing eight weights in each loop keeps the eight storage delays independent of the number of input vectors. The ledger counts about **1.82 m** of folded passive waveguide across the complete stage. Geometry sensitivity is **69–408 mm²**. Adding a separate example bare driver die for each of the 63 switch functions raises the nominal side-by-side allocation to about **341 mm²**, before clock distribution, cooling, packaging or external light and weight-preparation sources. Shared drivers and co-packaging would change this figure. The size estimates come from component sites and optical delays. Foundry routing remains to be verified. [Area calculator](../results/multiplier-3h/post-window-width/fourier64_footprint.py) · [Complete part, path and source ledger](../results/multiplier-3h/post-window-width/fourier64-footprint.json)
+
+The area and loss assumptions need to hold on the **same** chip. The 0.1 dB target covers a whole 860 nm pump return. Chauhan et al. inferred 2 dB/m propagation loss at 802 nm on a different low-loss platform with millimeter-scale bends. Using the illustrative weak-confinement group index and that loss density gives approximately 0.37 dB for one 186 mm common delay, before its couplers and interfaces. A co-wound large-radius version of the eight common weight delays raises the area estimate to roughly 399 mm². Ekici et al. measured 0.89 dB per 103 ps and 1.29 dB per 198 ps in active telecom buffers. The assembled circuit still needs loss, bend and timing measurements at the operating wavelengths. [Low-loss near-visible routing](https://doi.org/10.1364/OE.448938) · [Active telecom buffer](https://doi.org/10.1002/qute.202300195)
+
+## Two-branch layout
+
+![Two 32-visit SFG branches, their tapped pump stores, coherent combining and the five-visit DFG loop that produces the native output comb.](fourier-mvm-64-two-branch.png)
+
+Both branches receive all 64 input teeth. Branch A applies Fourier masks 0–31 and branch B applies masks 32–63. Each 127-tooth weight packet programs one SFG visit. Each guide accumulates a partial result spanning **all 64 outputs**. Two phase registers shift the 40 ps packets by 19.375 and 39.375 ps, with matched output arrival times. One balanced coupler adds the fields. A filter selects the middle 64 idler teeth and one five-visit DFG guide returns them to the 64 native carriers. A native-band output amplifier supplies gain before handoff. The weak-conversion calculation reproduced every matrix column with relative field error below $3.5\times10^{-14}$ for a dense signed-real matrix and a dense complex matrix. [Editable circuit drawing](fourier-mvm-64-two-branch.svg) · [Basis and phase checks](../results/multiplier-3h/post-window-width/fourier64-two-branch-basis.json)
+
+| Per 64 × 64 stage | Eight branches, resident masks | Two branches, resident masks | Two branches, masks supplied every visit |
+|---|---:|---:|---:|
+| SFG visits per guide per vector | 8 | 32 | 32 |
+| SFG + DFG guides | 8 + 1 | 2 + 1 | 2 + 1 |
+| Physical switches / gain dies | 63 / 9 | 21 / 3 | 19 / 1 |
+| Device sites | 106.6 mm² | 36.1 mm² | 28.9 mm² |
+| Folded delays | 43.7 mm² | 23.6 mm² | 10.5 mm² |
+| Interconnect and clearance | 45.1 mm² | 17.9 mm² | 11.8 mm² |
+| **Nominal optical footprint** | **195.4 mm²** | **77.5 mm²** | **51.3 mm²** |
+| Scheduled vector rate | 1.0 Gvector/s | 0.4 Gvector/s | 0.4 Gvector/s |
+| Scheduled useful MAC/s | 4.096 T | 1.638 T | 1.638 T |
+
+With resident masks, the two branches save **60.3% of the nominal area**. They also give up 60% of the scheduled throughput, leaving about 21 GMAC/s/mm² in both layouts before imposing a precision threshold. Each mask bank still holds 32 packets and its entire circuit takes 2.5 ns. The nominal length of the common passive return is 329 mm per branch. The two common returns occupy 13.1 mm² before clearance. Meeting the assumed 0.1 dB whole-loop loss would require less than 0.304 dB/m propagation loss if any budget is needed for other components. The eight-branch device dimensions, bend radii, pitch and routing allowances were used throughout. The compact and loose geometry assumptions give 28.9 and 159.5 mm² for the two-branch resident layout. These are footprint reservations before driver electronics, packaging and external sources. [Footprint, parts and timing ledger](../results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json) · [Area calculator](../results/multiplier-3h/post-window-width/fourier64_two_branch_footprint.py)
+
+The 51.3 mm² option assumes two working masks arrive on their optical ports at every scheduled pair of SFG visits, averaging 12.8 billion mask packets/s per branch. The separated spent pumps go to dumps, so the two long weight stores, their load/hold switches, bypass amplifiers, trims, filters and tap/return couplers can all be removed. At the same 28 dB nominal gain, this variant gave 20.36% two-stage field RMS and −0.082 dB minimum projected gain. The local DFG tone and native output amplifier cost 4.50–4.72 core fJ/MAC together. The arriving SFG masks supplied a separate 12.75–13.60 **optical** fJ/MAC. Pricing their optical power at the same 25% source efficiency gives **55.74–58.90 electrical fJ/MAC** including those masks, before controls and fixed amplifier bias. [Directly supplied mask test and energy breakdown](../results/multiplier-3h/post-window-width/fourier64-two-branch-direct-masks.json)
+
+The 400 Mvector/s operating point comes from allowing time for 32 mask encounters plus clearing. The native and idler returns differ by 0.625 ps per lap. After 31 returns the required guard is 19.375 ps, giving 59.375 ps per guarded packet. With 12 ps gate settling and 34 slots in 2.5 ns, the modeled timing margin is 2.15 ps. SFG visits span 11.40 ns and the five DFG visits span another 1.28 ns. Independent vectors overlap in flight. The DFG tone can serve the next vector after a 1.218 ns hold. [Collision-checked calendar](../results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json)
+
+At the matched 28 dB amplifier setting, the two-branch circuit gave **21.46% two-stage field RMS**, **−0.163 dB** minimum sampled projected gain and **14.57 / 14.11 core fJ/MAC** in stages 1 and 2. The eight-branch baseline gave **9.82%**, **+0.006 dB** and **7.50 / 7.59 core fJ/MAC**. The runs used the same dense matrix pair, 64 independent input vectors per stream, three streams, 25% pump tap, 0.1 dB complete weight return and 4× archived conversion slope. Each two-branch signal return costs about 0.48 dB on the data or 0.58 dB on the idler. That gives about 14.9 dB over the 31 data returns and 18.0 dB on an idler contribution from the first visit. Later idler contributions see fewer returns. Both energy estimates exclude control electronics, fixed amplifier bias and calibration. [Loaded two-branch run](../results/multiplier-3h/post-window-width/fourier64-two-branch-loaded.json) · [Matched eight-branch run](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n64-wloss0.1-tap0.25-reseed64-gain28-trim0.1-0.16.json)
+
+Across five resident-mask amplifier settings on this matrix pair, the lowest two-stage field RMS was **14.47%** at 29.5 dB nominal gain, with **11.34–11.43 core fJ/MAC** and **−0.442 dB** minimum sampled gain. Setting nominal gain to the 30 dB amplifier cap gave **9.68–9.96 core fJ/MAC**, **16.86%** RMS and **−0.762 dB** minimum gain. The two-branch resident circuit has yet to meet the 10% precision and 0 dB gain criteria together. [Gain sensitivity and energy breakdown](../results/multiplier-3h/post-window-width/fourier64-two-branch-gain-sensitivity.json)
+
+## Reproducing the layout and estimates
+
+Run the following from the post-window-width results directory. The numerical runner uses NumPy and SciPy. The SVG renderer uses Python, and the PNG and four-page PDF export also use librsvg, GObject and Cairo.
+
+~~~sh
+python draw_fourier64.py
+python draw_fourier64_register.py --pdf
+OPENBLAS_NUM_THREADS=1 python fourier64_register.py --calls 256 --gain-db 26 --margins .19 .30 --edge-ps 1.5 --reseed 64
+OPENBLAS_NUM_THREADS=1 python fourier64_register.py --calls 256 --seed 159 --tap .10 --reseed 0 --gain-db 26 --margins .21 .39 --edge-ps 1.5
+python fourier64_layout_energy.py --panel --edge-fj 10 --trim-fj 20 --fixed-mw 2
+python draw_fourier64_two_branch.py
+OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_footprint.py
+OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_performance.py --basis --out /tmp/fourier64-two-branch-basis.json
+OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_performance.py --gain-db 28 --out /tmp/fourier64-two-branch-loaded.json
+OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_performance.py --gain-db 28 --direct-masks --out /tmp/fourier64-two-branch-direct-masks.json
+~~~
+{
+  "scope": "One forward stage at prepared optical ports. Timed registers, 25% tapped weight stores, five-visit DFG, bare gain dies and routing included. Sources, control electronics and package excluded.",
+  "timing": {
+    "width": 64,
+    "branches": 2,
+    "issue_ps": 2500.0,
+    "vector_rate_per_second": 400000000.0,
+    "group_index_assumed": 2.2,
+    "sfg_lap_ps": 367.6470588235294,
+    "dfg_lap_ps": 320.5128205128205,
+    "allow_idler_advance_ps": 0.625,
+    "weight_slots_per_branch": 32,
+    "frame_grid_slots": 34,
+    "arrival_spacing_ps": 73.52941176469903,
+    "dfg_first_to_fifth_ps": 1282.051282051282,
+    "dfg_pump_histories": 1,
+    "dfg_last_to_next_first_ps": 1217.948717948718,
+    "minimum_issue_ps_from_sfg_occupancy": 2355.375,
+    "internal_wait_excluding_straight_flight_ps": 12679.110105580692,
+    "sfg_calendar": {
+      "depth": 32,
+      "grid_slots": 34,
+      "clearing_slots": 2,
+      "pipeline_periods": 5,
+      "roundtrip_ps": 367.6470588235294,
+      "arrival_separation_ps": 73.52941176469903,
+      "guarded_packet_ps": 59.375,
+      "gate_settling_ps": 12.0,
+      "net_slack_ps": 2.1544117646990344,
+      "event_count": 6528,
+      "visit_phases_ps": [
+        0.0,
+        367.6470588235294,
+        735.2941176470588,
+        1102.9411764705883,
+        1470.5882352941176,
+        1838.2352941176468,
+        2205.8823529411766,
+        73.52941176470586,
+        441.17647058823513,
+        808.8235294117644,
+        1176.4705882352937,
+        1544.1176470588234,
+        1911.7647058823532,
+        2279.411764705882,
+        147.0588235294117,
+        514.7058823529405,
+        882.3529411764703,
+        1250.0,
+        1617.6470588235288,
+        1985.2941176470586,
+        2352.9411764705874,
+        220.5882352941171,
+        588.2352941176468,
+        955.8823529411766,
+        1323.5294117647063,
+        1691.1764705882342,
+        2058.823529411764,
+        2426.4705882352937,
+        294.1176470588234,
+        661.7647058823532,
+        1029.411764705881,
+        1397.0588235294108
+      ],
+      "extra_propagation_cm": 0.6492831309625665,
+      "extra_db_per_trip": 0.06492831309625666,
+      "delay_ps": 11397.05882352941,
+      "installed_traveling_guides": 1
+    },
+    "dfg_calendar": {
+      "depth": 5,
+      "grid_slots": 39,
+      "clearing_slots": 34,
+      "pipeline_periods": 5,
+      "roundtrip_ps": 320.5128205128205,
+      "arrival_separation_ps": 64.10256410256261,
+      "guarded_packet_ps": 40.0,
+      "gate_settling_ps": 12.0,
+      "net_slack_ps": 12.10256410256261,
+      "event_count": 7488,
+      "visit_phases_ps": [
+        0.0,
+        320.5128205128205,
+        641.025641025641,
+        961.5384615384614,
+        1282.051282051282
+      ],
+      "extra_propagation_cm": 0.006988169184148965,
+      "extra_db_per_trip": 0.0006988169184148965,
+      "delay_ps": 1282.051282051282,
+      "installed_traveling_guides": 1
+    }
+  },
+  "floorplans": {
+    "compact": {
+      "assumptions": {
+        "nonlinear_length_mm": 3,
+        "nonlinear_site_width_mm": 0.15,
+        "gate_length_mm": 2,
+        "gate_site_width_mm": 0.16,
+        "delay_track_pitch_mm": 0.008,
+        "delay_inner_radius_mm": 0.12,
+        "soa_site_mm2": 0.5,
+        "complex_trim_site_mm2": 0.4,
+        "wdm_site_mm2": 0.12,
+        "filter_site_mm2": 0.25,
+        "registration_site_mm2": 0.07,
+        "tree_site_mm2": 0.25,
+        "local_coupler_site_mm2": 0.01,
+        "monitor_dump_guard_site_mm2": 0.6,
+        "routing_multiplier": 1.15
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 43.09900701871657,
+          "all_sites_mm2": 0.9932057612007723
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 43.01383870678475,
+          "all_sites_mm2": 0.9914707265974134
+        },
+        "sfg_weight_store": {
+          "copies": 2,
+          "passive_mm_each": 332.67324772727267,
+          "all_sites_mm2": 6.892363751709451
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 36.67605740093239,
+          "all_sites_mm2": 0.8623585060455017
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 36.67605740093239,
+          "all_sites_mm2": 0.43117925302275084
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 158.9690181235431,
+          "all_sites_mm2": 1.676845122100927
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 0.38933546733070434
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 0.44999999999999996,
+          "all_sites_mm2": 1.3499999999999999
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 21,
+          "site_mm2_each": 0.32,
+          "all_sites_mm2": 6.72
+        },
+        "gain_die": {
+          "count": 3,
+          "site_mm2_each": 0.5,
+          "all_sites_mm2": 1.5
+        },
+        "bypass_complex_trim": {
+          "count": 2,
+          "site_mm2_each": 0.4,
+          "all_sites_mm2": 0.8
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.12,
+          "all_sites_mm2": 0.72
+        },
+        "mode_and_band_filter": {
+          "count": 4,
+          "site_mm2_each": 0.25,
+          "all_sites_mm2": 1.0
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.023333333333333334,
+          "all_sites_mm2": 0.04666666666666667
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.03571428571428571,
+          "all_sites_mm2": 0.07142857142857142
+        },
+        "local_couplers": {
+          "count": 5,
+          "site_mm2_each": 0.01,
+          "all_sites_mm2": 0.05
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 0.6,
+          "all_sites_mm2": 0.6
+        }
+      },
+      "passive_routed_length_mm": 1133.4825638023428,
+      "long_delay_rail_length_mm": 1106.5693772318882,
+      "passive_delay_sites_mm2": 12.23675858800752,
+      "device_sites_mm2": 12.85809523809524,
+      "access_routing_and_separation_mm2": 3.76422807391541,
+      "photonic_allocation_including_bare_gain_dies_mm2": 28.85908190001817,
+      "equivalent_square_side_mm": 5.372064956794377
+    },
+    "nominal": {
+      "assumptions": {
+        "nonlinear_length_mm": 5,
+        "nonlinear_site_width_mm": 0.25,
+        "gate_length_mm": 4,
+        "gate_site_width_mm": 0.25,
+        "delay_track_pitch_mm": 0.015,
+        "delay_inner_radius_mm": 0.25,
+        "soa_site_mm2": 0.75,
+        "complex_trim_site_mm2": 1.0,
+        "wdm_site_mm2": 0.35,
+        "filter_site_mm2": 0.75,
+        "registration_site_mm2": 0.18,
+        "tree_site_mm2": 0.6,
+        "local_coupler_site_mm2": 0.035,
+        "monitor_dump_guard_site_mm2": 1.5,
+        "routing_multiplier": 1.3
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 37.09900701871657,
+          "all_sites_mm2": 1.9170776841991188
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 37.01383870678475,
+          "all_sites_mm2": 1.9138244943178206
+        },
+        "sfg_weight_store": {
+          "copies": 2,
+          "passive_mm_each": 328.67324772727267,
+          "all_sites_mm2": 13.054393289086999
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 1.6717390807829864
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 0.8358695403914932
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 152.9690181235431,
+          "all_sites_mm2": 3.171493044913073
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 1.0140040012450706
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 1.25,
+          "all_sites_mm2": 3.75
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 21,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 21.0
+        },
+        "gain_die": {
+          "count": 3,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 2.25
+        },
+        "bypass_complex_trim": {
+          "count": 2,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 2.0
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.35,
+          "all_sites_mm2": 2.0999999999999996
+        },
+        "mode_and_band_filter": {
+          "count": 4,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 3.0
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.06,
+          "all_sites_mm2": 0.12
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.0857142857142857,
+          "all_sites_mm2": 0.1714285714285714
+        },
+        "local_couplers": {
+          "count": 5,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.17500000000000002
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 1.5,
+          "all_sites_mm2": 1.5
+        }
+      },
+      "passive_routed_length_mm": 1077.4825638023428,
+      "long_delay_rail_length_mm": 1050.5693772318882,
+      "passive_delay_sites_mm2": 23.578401134936563,
+      "device_sites_mm2": 36.06642857142857,
+      "access_routing_and_separation_mm2": 17.893448911909545,
+      "photonic_allocation_including_bare_gain_dies_mm2": 77.53827861827467,
+      "equivalent_square_side_mm": 8.805582241866501
+    },
+    "loose": {
+      "assumptions": {
+        "nonlinear_length_mm": 8,
+        "nonlinear_site_width_mm": 0.35,
+        "gate_length_mm": 5,
+        "gate_site_width_mm": 0.32,
+        "delay_track_pitch_mm": 0.025,
+        "delay_inner_radius_mm": 0.5,
+        "soa_site_mm2": 1.2,
+        "complex_trim_site_mm2": 1.8,
+        "wdm_site_mm2": 0.8,
+        "filter_site_mm2": 1.8,
+        "registration_site_mm2": 0.45,
+        "tree_site_mm2": 1.1,
+        "local_coupler_site_mm2": 0.08,
+        "monitor_dump_guard_site_mm2": 3.0,
+        "routing_multiplier": 1.45
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 32.09900701871657,
+          "all_sites_mm2": 4.043486254148074
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 32.01383870678475,
+          "all_sites_mm2": 4.038064271012578
+        },
+        "sfg_weight_store": {
+          "copies": 2,
+          "passive_mm_each": 324.67324772727267,
+          "all_sites_mm2": 22.669340906197966
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 25.676057400932393,
+          "all_sites_mm2": 3.6345885817878534
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 25.676057400932393,
+          "all_sites_mm2": 1.8172942908939267
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 147.9690181235431,
+          "all_sites_mm2": 5.710000131763227
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 2.856673335408451
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 2.8,
+          "all_sites_mm2": 8.399999999999999
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 21,
+          "site_mm2_each": 1.6,
+          "all_sites_mm2": 33.6
+        },
+        "gain_die": {
+          "count": 3,
+          "site_mm2_each": 1.2,
+          "all_sites_mm2": 3.5999999999999996
+        },
+        "bypass_complex_trim": {
+          "count": 2,
+          "site_mm2_each": 1.8,
+          "all_sites_mm2": 3.6
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.8,
+          "all_sites_mm2": 4.800000000000001
+        },
+        "mode_and_band_filter": {
+          "count": 4,
+          "site_mm2_each": 1.8,
+          "all_sites_mm2": 7.2
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.15,
+          "all_sites_mm2": 0.3
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.15714285714285714,
+          "all_sites_mm2": 0.3142857142857143
+        },
+        "local_couplers": {
+          "count": 5,
+          "site_mm2_each": 0.08,
+          "all_sites_mm2": 0.4
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 3.0,
+          "all_sites_mm2": 3.0
+        }
+      },
+      "passive_routed_length_mm": 1029.4825638023428,
+      "long_delay_rail_length_mm": 1002.5693772318882,
+      "passive_delay_sites_mm2": 44.76944777121208,
+      "device_sites_mm2": 65.21428571428572,
+      "access_routing_and_separation_mm2": 49.49268006847401,
+      "photonic_allocation_including_bare_gain_dies_mm2": 159.4764135539718,
+      "equivalent_square_side_mm": 12.628397109450265
+    }
+  },
+  "nominal_with_masks_supplied_on_every_visit": {
+    "change": "Deliver a fresh working mask to each SFG visit and dump its spent pump. Both SFG triplexer pairs, phase registers and shared DFG tone circuit remain. The monitor/dump allowance covers termination. Local SFG pump recirculation and its energy credit are lost.",
+    "floorplan": {
+      "assumptions": {
+        "nonlinear_length_mm": 5,
+        "nonlinear_site_width_mm": 0.25,
+        "gate_length_mm": 4,
+        "gate_site_width_mm": 0.25,
+        "delay_track_pitch_mm": 0.015,
+        "delay_inner_radius_mm": 0.25,
+        "soa_site_mm2": 0.75,
+        "complex_trim_site_mm2": 1.0,
+        "wdm_site_mm2": 0.35,
+        "filter_site_mm2": 0.75,
+        "registration_site_mm2": 0.18,
+        "tree_site_mm2": 0.6,
+        "local_coupler_site_mm2": 0.035,
+        "monitor_dump_guard_site_mm2": 1.5,
+        "routing_multiplier": 1.3
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 37.09900701871657,
+          "all_sites_mm2": 1.9170776841991188
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 37.01383870678475,
+          "all_sites_mm2": 1.9138244943178206
+        },
+        "sfg_weight_store": {
+          "copies": 0,
+          "passive_mm_each": 328.67324772727267,
+          "all_sites_mm2": 0.0
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 1.6717390807829864
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 0.8358695403914932
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 152.9690181235431,
+          "all_sites_mm2": 3.171493044913073
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 1.0140040012450706
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 1.25,
+          "all_sites_mm2": 3.75
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 19,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 19.0
+        },
+        "gain_die": {
+          "count": 1,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 0.75
+        },
+        "bypass_complex_trim": {
+          "count": 0,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 0.0
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.35,
+          "all_sites_mm2": 2.0999999999999996
+        },
+        "mode_and_band_filter": {
+          "count": 2,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 1.5
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.06,
+          "all_sites_mm2": 0.12
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.0857142857142857,
+          "all_sites_mm2": 0.1714285714285714
+        },
+        "local_couplers": {
+          "count": 1,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.035
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 1.5,
+          "all_sites_mm2": 1.5
+        }
+      },
+      "passive_routed_length_mm": 420.1360683477975,
+      "long_delay_rail_length_mm": 393.22288177734293,
+      "passive_delay_sites_mm2": 10.524007845849564,
+      "device_sites_mm2": 28.926428571428573,
+      "access_routing_and_separation_mm2": 11.835130925183446,
+      "photonic_allocation_including_bare_gain_dies_mm2": 51.28556734246158,
+      "equivalent_square_side_mm": 7.1613942317443735
+    }
+  },
+  "reference_8_branch": {
+    "ledger": "fourier64-footprint.json",
+    "issue_ps": 1000.0,
+    "matched_all_historical_geometry_rows": true,
+    "nominal_photonic_mm2": 195.40343272605747,
+    "nominal_area_reduction_percent": 60.3188759089109
+  },
+  "weight_store": {
+    "passive_common_mm_each_nominal": 328.67324772727267,
+    "propagation_db_m_allowed_for_total_0p1db_before_other_loss": 0.30425354266428845
+  },
+  "assumptions": [
+    "Retain the eight-branch component functions in each remaining branch and the same SFG/DFG active footprints. The input coupler and output combiner are allocated one seventh of a seven-coupler tree each.",
+    "Two mask loops each store 32 distinct time slots per 2.5 ns issue period. Model counts a common delay once per loop and distinct data/idler returns. Each phase register retains two timed selectors and two optical delay arms.",
+    "Geometry sensitivity uses the archived compact, nominal and loose reservations. It does not validate loss, gain, optical precision, electrode speed or foundry routing."
+  ]
+}
+README.md
+agent-rounds
+campaign.json
+first-numeric-audit.log
+native-holdout.log
+native-numerical
+native-supervisor.log
+numerical
+numerical-supervisor.log
+packed-numerical
+packed-numerical.log
+repeated-hankel-control.json
+research-brief.md
+semantic
+
+exec
+/bin/bash -lc 'p=/home/cadmium/projects/optical-theory
+head -c 3500 "$p/results/multiplier-area-1h/repeated-hankel-control.json"
+rg -n '"'sublinear|quadrature' \""'$p/README.md" | head
+head -c 2400 "$p/results/multiplier-area-1h/semantic/compact-fourier/trial-0025.json"
+head -60 "$p/archive/2026-11-25-mvm/notes/scattering_multipliers.md"
+cat ../round-0002/probe.py | head -150' in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 0ms:
+{
+  "experiment": "repeated-hankel-product",
+  "status": "serial-product control",
+  "architecture": "One reusable conjugating guide, independent Hankel pump on every visit",
+  "target_provenance": "Per-width tests use two independent 5%-perturbed archived factor programs. The separate width-eight test inverse-programs supplied dense matrices.",
+  "ideal_port": "Alternating A/B data bands at equal pitch. Even depth returns to A. The ideal field check grants common unity gain and ideal filtering on every visit.",
+  "reused_nonlinear_data_guides": 1,
+  "signal_receivers_in_core": 0,
+  "reference": "A and B swap each visit. DFG uses the same programmed pump band in both directions (f_h = f_A + f_B). FWM uses the same programmed pump band plus one fixed optical reference (f_R + f_h = f_A + f_B). The factors are independently programmed every visit. The tooth cap counts programmable weight teeth; the FWM reference is one additional optical line.",
+  "balanced_fwm_assumptions": {
+    "source": "archive/2026-11-25-mvm/notes/hankel_product_energy.py",
+    "in_guide_reference_mw": 75.0,
+    "in_guide_total_weight_mw": 33.333333333333336,
+    "reference_source_efficiency": 0.4,
+    "net_weight_delivery_efficiency": 0.09501255528725866,
+    "added_signal_efficiency": 0.121,
+    "dc_efficiency": 0.95,
+    "native_input_and_output_pj_per_tooth": 0.0625,
+    "circulating_pj_per_tooth": 0.008,
+    "pulse_scaling": "The 20 ps data and weight packets and 24 ps reference are scaled by the native packet duration divided by 20 ps, at fixed control-beam powers. Assumes unchanged weak transfer, ideal phase matching and ideal filtering. The external port returns to its input energy for a unitary target.",
+    "normalization": "These energy and noise numbers use equal-power weight teeth with a balanced unitary factor on every visit. At fixed total pump power a general target factor H(h) becomes sqrt(eta) H(h)/||h||_2, requiring factor-specific restoration. The supplied fits use uncalibrated taps.",
+    "comparison": "This FWM point uses a different pump power, source efficiency, pulse normalization and packet energy from the stored circular SFG stress test. It excludes input encoding, fixed bias, extra routing loss, switching, trimming and cooling. Noise excludes extraction, pump noise and distortion. Neither the fitted factors nor a loaded native interface are priced."
+  },
+  "seed": 271126,
+  "tooth_cap": 516,
+  "pump_pitch_ghz": 25.0,
+  "pump_span_limit_thz": 6.5,
+  "widths": [
+    {
+      "width": 8,
+      "guide_visits": 6,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "retained_teeth_per_visit": 8,
+      "raw_first_order_idler_teeth": 22,
+      "useful_dense_macs_per_guide_traversal": 10.666666666666666,
+      "selected_cross_terms_per_guide_traversal": 64,
+      "conditional_balanced_fwm": {
+        "model": "Balanced factors only, archive partial electrical ledger",
+        "packet_ps": 40.0,
+        "weight_pulse_ps": 40.0,
+        "reference_pulse_ps": 48.0,
+        "native_input_pj": 0.5,
+        "nominal_native_output_pj": 0.5,
+        "circulating_pj": 0.064,
+        "nominal_net_gain_db": 0.0,
+        "balanced_selected_power_fraction": 0.24960000000000002,
+        "nominal_restoration_db_per_visit": 6.0275541898961364,
+        "rail_energy_pj_before_dc": {
+          "reference": 53.99999999999999,
+          "programmed_weights": 84.1993984459527,
+          "signal_restoration": 2.3814347107438016,
+          "extraction": 3.60330578511:**The number of fabricated parts in each component family must grow sublinearly with native matrix width $N$.** Give the physical count as a function of width and state what stays fixed when width doubles. Include switches, couplers inside trees, guides, amplifiers, filters, tuners, receivers, drivers and any per-tooth hardware the multiplier requires. A linear or faster count in any family disqualifies that scaling choice. An unresolved device count inside the stage leaves eligibility open. The multiplier boundary starts at the prepared optical ports. The external weight-comb source is outside its part count and footprint. Include any local mask storage, routing and amplification. Track optical teeth, stored weight values, visits, delay length, footprint and achievable vector rate alongside the device counts.
+33:An identical stage must accept the emitted comb directly as its data operand. For a signed coordinate of +1, the emitter must deliver the same field amplitude and phase on the same ordered optical tooth, in the same polarization, spatial mode and pulse envelope that the input calls +1. A value of −1 reverses that phase. The packet may arrive after a known stage latency. State the operating range and carry clipping, unwanted quadrature, gain error and noise into the next stage. The separate weight-comb port can use its own encoding.
+122:- **Use the native complex pump when the source already supplies both quadratures efficiently.** At 25% wall-to-shaped-pump efficiency, the eight-guide loop costs 7.59 fJ/MAC and the straight 16-guide bank costs 7.39. The loop halves the number of guides and balanced receivers at the same throughput. Forming the pump by passively combining separate real row combs costs 3 dB, raising the loop to 9.72 and the straight bank to 9.43. With only two physical guides at 0.25 Gvector/s the native-pump design costs 9.43 and gives 9.92% pooled RMS, reaching 10.14% on one test matrix. Separate row combs raise its cost to 11.93 at the same slope. [Straight-bank comparison](design/quadrature-tiles.md) · [Return loops, throughput and buffering](design/multipass-schedule.md)
+129:**Two rows using both quadratures of a weight comb.** With real input amplitudes, one complex pump tooth can carry two independent real weights. Use 129 complex tones and two adjacent selected idlers. Read the real quadrature of the first idler and the imaginary quadrature of the second. One guide then completes **two independently programmable 128-term rows, or 256 useful real MACs per pass**, in a 20 ps symbol. This trades weight bandwidth for I/Q control, phase stability and signed regeneration. The model charges the 3 dB incurred when two incoming real weight combs are combined into one complex weight beam. The matched control packs the same two rows onto one idler with a dual-quadrature receiver. Both perform 256 MACs per pass; the experiment measures which delivers them more efficiently at the required precision. [Quadrature encoding, matched control and phase-error tests](design/coded-multirow.md)
+136:| Two rows × 128 inputs, two idler quadratures in one pass | **256** | **64** | **64** | **9.27** at 10× useful slope, 6.40 THz pump span |
+144:**Where the estimates fail.** On one dense held-out matrix, the four-row 128-input point produced 9.83% regenerated-field RMS error. Across eight independent dense matrices, the mean was 9.85% and individual errors ranged from 9.49% to 10.42%. The two-row quadrature point produced 9.65% with a scalar gain calibrated on a different matrix, 9.78% at 1° readout phase error and 10.91% at 3°. All use a finite field range. The all-positive aligned case demands 11.31 output units and exceeds the ±3 modulator range. Real phase matching, pump efficiency, off-target idlers, loss and downstream field restoration must be measured together. Sub-10 fJ/MAC at uniform accuracy over all matrices or at INT8 accuracy remains open. [Four-row stress tests](design/multirow-energy.md) · [Quadrature propagation tests](design/coded-multirow.md)
+148:Single-guide nonlinear MVM and multi-output frequency conversion have prior art. Ko et al. demonstrated programmable MVM in one nonlinear guide with serialized outputs. Folge et al. described independent input–output pump addresses and their bandwidth tradeoff. Serino et al. demonstrated simultaneous frequency-bin mode projections. The work here tests specific ways to spend the available pump bandwidth and quadratures, their independent coefficient count, and whether the complete comb interface preserves the energy saving. [Single-guide MVM](https://doi.org/10.1364/OL.563017) · [Multi-output pump addressing](https://doi.org/10.1103/PRXQuantum.5.040329) · [Frequency-bin mode projections](https://doi.org/10.1364/OE.544206)
+154:Start with **two independent eight-term rows in one physical SFG guide on one pass**. Use the same guide, input photons, useful pump bandwidth and pulse duration for one real row, a single complex idler with dual-quadrature readout, and two separately read idlers. Perturb each of the 16 signed coefficients and measure the full optical transfer on basis inputs. Verify rank 16 and conditioning, then measure held-out signed accuracy, phase-error leakage, useful conversion per pump joule and the energy to regenerate the two answers on the original grid. Scale to four unrelated 128-term rows. Measure the four complex idlers and the surviving data under simultaneous loading, then circulate the same data for four laps with new weights on every encounter. Record the signed regenerated comb, switching power and hold error at the intended packet rate. For the weight-return option, repeat with three independent vectors sharing the pump and measure the returned pump phase. [Experiment and counting rules](design/guide-utilization.md)
+160:OPENBLAS_NUM_THREADS=1 python3 models/quadrature_tiles.py --native-pump --slope 8 --propagate
+{
+ "settings": {
+  "width": 48,
+  "branches": 3,
+  "period": 1175,
+  "gain": 26,
+  "brightness": 220000,
+  "eta": 0.7,
+  "slope": 4.0,
+  "seed": 101,
+  "weight_loss": 0.3,
+  "tone_loss": 0.8,
+  "coupler": 0,
+  "margins": [
+   0.14,
+   0.22
+  ],
+  "calls": 17,
+  "streams": 3,
+  "profile": "dense",
+  "inputs": "signed_real",
+  "fresh": false
+ },
+ "nominal": {
+  "area_mm2": 50.5008835663135,
+  "area_lower_bound_mm2": null,
+  "area_status": "within_limit",
+  "area_basis": "nominal_component_floorplan",
+  "area_complete": true,
+  "device_sites_mm2": 29.16785714285714,
+  "passive_delay_sites_mm2": 9.678976369691703,
+  "access_routing_and_separation_mm2": 11.654050053764655,
+  "ledger": {
+   "devices": {
+    "SFG_and_DFG_guides": {
+     "count": 4,
+     "site_mm2_each": 1.25,
+     "all_sites_mm2": 5.0
+    },
+    "switches_SFG_and_registers_guard_and_weight_flush": {
+     "count": 17,
+     "site_mm2_each": 1.0,
+     "all_sites_mm2": 17.0
+    },
+    "native_output_gain_die": {
+     "count": 1,
+     "site_mm2_each": 0.75,
+     "all_sites_mm2": 0.75
+    },
+    "triplexers": {
+     "count": 8,
+     "site_mm2_each": 0.35,
+     "all_sites_mm2": 2.8
+    },
+    "weight_mode_idler_and_read_tone_filters": {
+     "count": 2,
+     "site_mm2_each": 0.75,
+     "all_sites_mm2": 1.5
+    },
+    "phase_trims_branch_and_return_circuits": {
+     "count": 4,
+     "site_mm2_each": 0.06,
+     "all_sites_mm2": 0.24
+    },
+    "splitter_and_combiner_couplers": {
+     "count": 4,
+     "site_mm2_each": 0.08571428571428572,
+     "all_sites_mm2": 0.34285714285714286
+    },
+    "coherent_input_couplers": {
+     "count": 1,
+     "site_mm2_each": 0.035,
+     "all_sites_mm2": 0.035
+    },
+    "guard_monitors_terminations": {
+     "count": 1,
+     "site_mm2_each": 1.5,
+     "all_sites_mm2": 1.5
+    }
+   },
+   "passive_delays": {
+    "native": {
+     "copies": 3,
+     "passive_mm_each": 31.47678511994949,
+     "all_sites_mm2": 2.5534869400132965
+    },
+    "idler": {
+     "copies": 3,
+     "passive_mm_each": 31.363227370707065,
+     "all_sites_mm2": 2.5469805602507005
+    },
+    "dfg_tone": {
+     "copies": 1,
+     "passive_mm_each": 152.11642643181816,
+     "all_sites_mm2": 3.1552097430518202
+    },
+    "register_or_matched_bypass_0": {
+     "copies": 1,
+     "passive_mm_each": 9.084619939393939,
+     "all_sites_mm2": 0.4235034603358888
+    },
+    "register_or_matched_bypass_1": {
+     "copies": 1,
+# Four-wave mixing with output amplification
+
+The feed-forward design uses frequency-multiplexed four-wave mixing (FWM). Products from several input and weight teeth add as optical fields at each selected idler frequency. A separate amplifier applies a common gain to the selected idlers before the next layer. The simulation question is how accurately the amplified fields represent the target matrix–vector product at the required output power. The recurrent investigation prioritizes optical inputs and optical weights. [Spatial and recirculating multiplier footprints](#footprint-of-a-64-channel-optical-multiplier) · [Earlier electronically addressed memory](#recurrent-memory-with-two-optical-waveguides)
+
+The working target is above −10 dB from one full-scale input tooth to its intended full-scale output. Report gain before and after the amplifier, total useful output power, and vector field error at the same pump power. The 64-input Hankel example below is a structured test case. Its −24.3 dB per selected idler is a waveguide estimate with one lit input tooth, a 50 mW reference, and 50 mW spread across the weight comb.
+
+## Four-wave mixing
+
+Bragg-scattering FWM acts as a tunable beam splitter between optical frequencies. An optical weight and a fixed pump control the fraction of input light sent to a new frequency. With one data input and undepleted pumps, the output power equals that fraction times the data power. Calibrating the fraction gives a multiply even at high conversion. If only two tones may enter, degenerate FWM is the alternative. At weak conversion its idler power scales as data power times **squared** pump power, so a square-root encoding of a positive weight recovers the product. [Bragg-scattering theory](https://journals.aps.org/prresearch/pdf/10.1103/PhysRevResearch.7.023108) · [Measured quadratic pump dependence, Fig. 4](https://doi.org/10.1063/5.0239950)
+
+**Single-pass length and power.** For weak, phase-matched degenerate FWM, idler conversion scales approximately as `(γ P L_eff)²`, where γ is waveguide nonlinearity, P is pump power, and L_eff is the effective interaction length. Lei et al. measured peak on-chip conversion of **−14.5 dB at 0.71 cm** and **−7.3 dB at 2.12 cm** in nonresonant AlGaAs-on-insulator spirals at the same **≈63 mW CW pump**. Their gain metric is output idler power divided by input signal power. The 2.12 cm result leaves 2.7 dB for other losses before reaching −10 dB. Fiber coupling in that experiment was about 3.2 dB per facet. [Lei et al., Fig. 2 and Eq. 2](https://doi.org/10.1021/acsphotonics.4c02447)
+
+**Resonant conversion.** Zhao et al.'s **71% on-chip transfer to one telecom idler (−1.5 dB)** used a silicon nitride microring, two pumps at **138 and 148 mW**, and a **21 µW signal**. Repeated circulation, resonance tuning, and gratings that suppressed unwanted idlers enabled that operating point. The 71% measures signal transfer. Pump consumption is a separate cost. A different silicon experiment with unequal pumps and a 55 mW peak control gave **5% total conversion (−13 dB)**. [Zhao et al., experimental details](https://par.nsf.gov/servlets/purl/10347252) · [Unequal-pump measurement](https://opg.optica.org/ol/abstract.cfm?uri=ol-41-15-3651)
+
+**Frequency multiplexing.** A high-Q ring can serve several comb teeth if each carrier and its modulation sidebands fit a resonance. Ye et al. enhanced only the pump, letting the signal and idler pass once. They measured −20 dB at 25 mW on-chip pump power. In a nonresonant guide, Kaminski et al. converted seven simultaneous 25 GHz-spaced channels with a shared 100 mW pump. The center channel’s signal-to-noise ratio peaked near 20 mW **total** signal input. Interchannel mixing lowered the optimum power per channel as more channels were added. [Ye et al., Fig. 5](https://doi.org/10.1063/5.0239950) · [Kaminski et al., Figs. 10–11](https://backend.orbit.dtu.dk/ws/files/192313703/HKKR_jlt_2933226_pp.pdf)
+
+**Which matrices.** On a uniform, broadly phase-matched grid, a Bragg-scattering pump pair couples signal teeth a fixed frequency interval apart. The coupling matrix has shared diagonals (Toeplitz). In the weak-conversion limit, the generated field in a separate output band is a convolution. With a strong reference and independently set weight tones, a single selected output can collect a dot product, one distinct pump offset per input. Adjacent output rows reuse those offsets. At strong conversion the full transfer follows the coupled-mode equations. [Wang et al., Eqs. 1–2](https://doi.org/10.1038/s41377-020-0299-7) · [Basani et al., Sec. II](https://doi.org/10.1103/PhysRevApplied.22.014009)
+
+**Independently programmable rows.** For data on frequencies fₖ, choose the weight tone for column k at fᵣ + fₒ − fₖ. With a fixed reference R at fᵣ, the phase-matched products xₖwₖR* add as fields at one idler fₒ. Paquot et al. demonstrated a field dot product with up to three channels at 40 Gb/s. For a 64 × 64 design, hold or replay the vector across 64 row slots and load 64 new weight values per slot, or distribute the same vector to 64 separately weighted mixers. A fully spectral alternative in weak conversion spaces selected output idlers by 64 input-tooth spacings. The required weight offsets then have distinct indices 64i − k for all 4,096 entries. This construction assumes sufficient phase-matching bandwidth, suppression of other FWM products, and adequate power per tone. [Paquot et al.](https://doi.org/10.1364/OE.22.002609) · [Bragg-scattering frequency rule](https://doi.org/10.1038/s41377-020-0299-7)
+
+For two dense matrices, hold A and present the columns of B as successive vectors. Gu, Campbell and Yeh also demonstrated a spatial 4 × 4 matrix–matrix product in a photorefractive crystal. Their geometry makes all terms for one output pixel write the same grating, so they sum before optical readout. [Gu et al., Figs. 1–5](https://doi.org/10.1364/OL.18.000146)
+
+**Hankel read.** Use a fixed reference tone R and a shaped weight comb h. For equally spaced input, weight and idler bands, choose the origins so `f_R + f_h[0] = f_x[0] + f_y[0]`. The phase-conjugating FWM term at `f_y[j] = f_R + f_h[i+j] − f_x[i]` gives `y_j ∝ R Σ_i h[i+j] conj(x_i)` in weak conversion. This reproduces one archived Hankel factor, with 127 programmable anti-diagonals and 64 selected outputs. The 4,096 paths need sufficiently uniform complex coupling along each anti-diagonal and isolation from other mixing products. [Classical FWM field equation, Eq. S5](https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.7.023108/Supplemental_Material.pdf) · [Multi-pump sum-index coupling, Eq. 1](https://arxiv.org/html/2406.10715)
+
+**Example carrier placement.** The data and weight values are the coherent field amplitudes on two separate combs. The sum of the reference frequency and each weight frequency plays the role of the old DFG pump frequency. An illustrative 10 GHz grid uses `f_x[i] = 199.20 + 0.010i` THz for 64 input teeth, `f_h[s] = 197.20 + 0.010s` THz for 127 weight teeth, and a single reference at 195.00 THz. Select the 64 idlers at `f_y[j] = 193.00 + 0.010j` THz. With only weight tooth 63 active, its 197.83 THz field couples each input i to output 63−i. [Dual-pump idler field, Eq. 16](https://pmc.ncbi.nlm.nih.gov/articles/PMC6115365/#Sec2)
+
+Counting first-order products of the launched carrier centers gives 64 intended contributions per selected idler. The closest product from a different mixing family is 110 GHz from the selected band. The closest discarded idler from the intended family is 10 GHz away. These are frequency separations. Efficient operation also depends on phase matching across the occupied bands and filtering at the chosen modulation bandwidth. At the archived 100 GHz spacing, the 64 data teeth span 6.3 THz and the 127 weights span 12.6 THz, so that case needs its own band placement.
+
+**Power retained by the filter.** For one lit input tooth, flat weak conversion, and fixed reference and total weight powers, split the weight power equally across the active tones. The Hankel read collects 64/127 (50.4%) of the generated idler power, with 1/127 per useful tooth. A single row collects 1/64 (1.56%). The fully spectral design with independent weights collects 64/4,096 (1.56%). For the same total generated idler energy, the Hankel read therefore delivers 15.1 dB more across all useful outputs and 3.0 dB less per output than the single row. With all 64 data teeth active, the row and Hankel reads have up to 127 and 190 idler positions, respectively. Both exclude 126 positions, whose power depends on interference. The [archived dense-unitary comparison](../archive/README.md) includes both conversions and the time sum needed for that arbitrary-matrix reader.
+
+**Absolute gain for one Hankel stage.** Let η be the signal-generated power in the modeled idler family divided by the power of one lit input tooth, at the waveguide facets. In first-order co-polarized FWM, the dual-pump estimate scales from a single-pump measurement at power P₀ by `4 P_reference P_weights,total / P₀²`, assuming the same coupling and phase matching across the comb. An equal split of 63.1 mW therefore gives the measured single-pump peak as the estimate for η. Lei et al. measured −7.3 dB at 2.12 cm and a best peak of −5.47 dB in their length sweep. With 127 equal-power weight tones these imply −28.3 and −26.5 dB per useful tooth and −10.3 and −8.4 dB summed across 64 useful teeth. At 50 + 50 mW, quadratic extrapolation from the 2.12 cm result gives −24.3 and −6.3 dB, respectively. All comb values are model estimates before external losses. With only the central weight tone, each input maps to one reversed output and collects the full η on that path. [Lei et al., Fig. 2e–f](https://doi.org/10.1021/acsphotonics.4c02447) · [Dual-pump coupling, Eq. 1](https://doi.org/10.1364/OE.19.006648)
+
+At 50 mW reference plus 50 mW across 127 equal-power weight teeth (394 µW each), one 200 µW data tooth gives an estimated 0.74 µW per useful output and 47 µW summed over 64 outputs. If all 64 data teeth carry 200 µW and the programmed field matrix is proportional to a unitary with equal-magnitude entries, the useful total is about 3.0 mW, or 47 µW per output on average. Individual output powers depend on the coherent field sums.
+
+The [archived dense reader](../archive/README.md) also needs the second filtered factor and a coherent sum over 64 slots. A direct, uniformly phase-matched `b conj(a) x` term would have coefficients `Σ_l b[l+j−i] conj(a[l])`, with zero padding. These depend only on `j−i`. In the two-factor product the inner sum `Σ_{r=0}^{63} b[j+r] conj(a[i+r])` is restricted by the intermediate filter, allowing more general matrices. A useful first gain and fidelity test is `h[63]` alone, which reverses all 64 data teeth. Then enable multiple anti-diagonals at the same total weight power.
+
+Hu et al. measured about +9 dB idler conversion for eight wavelength channels in nonlinear fiber using two CW pumps totaling about 0.59 W. Each input generated its own conjugate at the mirror frequency, corresponding to one anti-diagonal. With many programmed weights, strong parametric gain can amplify different superpositions of input teeth by different factors. To establish the maximum gain at a specified matrix error, fit a single field gain to the simulated transfer matrix across a pump sweep and track the residual. [Eight-channel phase conjugation](https://doi.org/10.1109/JLT.2014.2370038) · [Multimode parametric transfer](https://doi.org/10.1364/OE.21.001374) · [Broadband on-chip parametric amplifier](https://doi.org/10.1038/s41586-025-08666-z)
+
+Oliver et al. demonstrated three-way frequency mixing in **100 m of dispersion-shifted fiber**, sweeping the pumps up to a few watts peak. Their equal-pump field map is `y_i = x_i + q(x_1 + x_2 + x_3)` up to a common phase. It can be dense and full rank with one adjustable mixing strength. Successive independently controlled interactions can theoretically realize any unitary. For an arbitrary real matrix `W = U Σ Vᵀ`, orthogonal mixers implement U and Vᵀ, and independently set mode transmissions implement Σ after normalization. [Oliver et al., Eq. 2 and Discussion](https://journals.aps.org/prresearch/pdf/10.1103/PhysRevResearch.7.023108) · [Miller, optical singular-value decomposition](https://www-ee.stanford.edu/~dabm/430.pdf) · [FWM optical multiplication experiment](https://opg.optica.org/abstract.cfm?uri=ofc-2025-W1D.5)
+
+These MVMs add **fields**. Direct detection measures the squared magnitude. If independent input phases average out, the mean output powers instead obey a nonnegative matrix with entries `|U_ij|²`. For a lossless frequency mixer at nearby wavelengths, one input spread equally over N outputs gives `1/N` power per tooth. That is −6.0 dB for 4 outputs, −9.0 dB for 8, and −18.1 dB for 64, before device losses. Total useful output power and power at one tooth answer different questions. [Derived from Oliver et al., Eq. 1](https://journals.aps.org/prresearch/pdf/10.1103/PhysRevResearch.7.023108)
+
+**Square MVM energy.** For a specified nonzero real field matrix `W`, the largest passive common scale is `1/σmax(W)`. An orthogonal transform preserves the total signal photon flux for every input. For general `W` at that scale, the mean ideal fraction in useful outputs, averaged over equal-power single-tooth tests, is `sum(σ_i²)/(N σmax²)`. Pump energy is an additional cost. [Optical singular-value implementation](https://www-ee.stanford.edu/~dabm/430.pdf)
+
+For a balanced 64 × 64 map, demanding −10 dB at each output from one illuminated tooth requires `64 × 0.1 = 6.4` times the input power across the useful outputs (+8.06 dB net at nearby wavelengths). For a multilayer analog simulation, set the target matrix normalization first, then fit `y = g W x + e`. Report the common power gain `|g|²`, the output error on the full-scale signal range, and energy per completed vector. This separates intentional small weights and cancellations from device attenuation and noise.
+
+One candidate derived from Oliver’s selectively phase-matched model uses N equal-power pump tones with signs `s_i = ±1`. A π phase shift on the collective mode `s/√N` implements the reflection `y = x − (2/N) s (sᵀx)` in one interaction. At N = 4 every coefficient has magnitude 1/2. At N = 64 a single reflection sends only 1/1024 of a basis input to each other tooth. A balanced 64 × 64 transform can instead use three layers of four-mode reflections on different groups of teeth (16 blocks per layer). Both examples have tied weights. [Oliver et al., Supplement Secs. 5.2.1–5.2.3](https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.7.023108/Supplemental_Material.pdf)
+
+**On-chip pump estimate for simulation.** Combining that model with Lei’s measured `γ ≈ 437 W⁻¹m⁻¹` and `0.8 dB/cm` loss gives `φ = 2γ P_total L_eff`, where `L_eff = (1 − exp(−αL))/α` and `α = 18.4 m⁻¹`. In a 4 cm guide, a balanced 2 × 2 needs `φ = π/2`, about 64 mW total pump and −6.2 dB signal transfer per coefficient. The balanced 4 × 4 needs `φ = π`, about 127 mW total (32 mW per tone) and −9.2 dB per coefficient. With a continuous pump at R vectors/s, launched optical pump energy per vector is `P_total/R`. These estimates assume undepleted pumps, equal linear loss and selective coupling among the intended modes. Coupling, pump preparation, parasitic mixing and electrical power are outside the calculation. Lei measured single-probe conversion and Oliver demonstrated three modes in fiber. [Lei et al., Fig. 2](https://doi.org/10.1021/acsphotonics.4c02447) · [Oliver et al., Eqs. S91–S96](https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.7.023108/Supplemental_Material.pdf)
+
+### Repeated Hankel multiplication in a data loop
+
+One comb-vector packet can visit the same FWM waveguide on successive laps. Select the 64 generated idlers, switch in a new 127-tooth weight comb on each visit, and extract the packet after the last visit. This eliminates the temporal summation lattice. The archived 64-slot reader sent each contribution through two conversions. The circulating packet experiences every conversion, filter and loop traversal in series. Output duration depends on pulse shaping and dispersion. Latency grows by one round trip per additional visit. [Editable recirculating Hankel cell schematic](../figures/recirculating_hankel_cell.svg)
+
+For one fixed Hankel matrix H, two ideal visits give `H conj(H) x = H H† x` up to common gain, since H is symmetric. Repeating the pair takes powers of the same matrix. With independently programmable factors, Ye and Lim prove that a generic complex 64 × 64 matrix is a product of **33 Hankel matrices**. Their upper bounds are **66 for every invertible matrix** and **133 for every matrix including singular ones**. The factors can be complex even when the target is real. The 33-factor family is dense, so any target can also be approximated with unrestricted coefficients. On the phase-conjugating cell, leave the final factor as written and conjugate every other factor working backwards. An odd number of visits leaves the input conjugated, which is immaterial for real input. For an ordinary complex input and output, even depths **34, 66 and 134** suffice in the three cases. To add a visit, factor `J A` and append the Hankel reversal J, for which `J² = I`. The theorem assumes unrestricted factor coefficients and gives no optical power or conditioning guarantee. [Ye and Lim, Theorem 4.3, Corollary 5.3 and Theorem 5.5](https://arxiv.org/pdf/1307.5132#page=9)
+
+**Factor order matters.** On teeth 0 through 63, program J with only weight tooth 63 lit and K with weight teeth 0 and 64 lit equally. Under H[i,j] = h[i+j], both unscaled factors are real orthogonal permutations. J then K shifts every input tooth up by one modulo 64, while K then J shifts it down by one. Normalizing the two pump combs multiplies both orders by the same scalar. For real factors, replaying the stored factors in reverse implements the transpose because each Hankel is symmetric. For two ideal FWM passes with complex programmed combs A followed by B, the forward map is B conj(A). Swapping the same combs yields A conj(B), its Hermitian adjoint. Thus arbitrary forward products cannot be reordered to simplify adjoint replay. A pairwise-commuting restriction on real Hankel factors would make every realizable product symmetric.
+
+**Returning the idlers.** The relation `f_R + f_h[i+j] = f_A[i] + f_B[j]` allows the two data bands to exchange roles on alternate laps. In the one-way example above, the products H+H−H and H+H−R from the pumps alone together hit all 64 selected carrier centers on the return visit, even with data off. A two-way example at 10 GHz spacing uses 64-tooth data bands starting at **194.50 and 192.00 THz**, a reference at **199.00 THz** and 127 weight teeth starting at **187.50 THz**. Enumerating all first-order products of the launched carriers gives 64 intended contributions per output in both directions. The nearest other mixing family is 610 GHz away going from the higher data band to the lower and 110 GHz away on return. The nearest discarded idler from the intended family is 10 GHz away in both directions. The coupling, filter response, and loop gain across both data bands still need physical simulation. [Dual-pump mixing processes, Fig. 1 and Eq. 16](https://pmc.ncbi.nlm.nih.gov/articles/PMC6115365/)
+
+"""Serial double-DFG row reader with a bounded-rate temporal-mode cavity."""
+import json
+from pathlib import Path
+import numpy as np
+
+N, M, seed = 64, 2048, 271102
+T, tau, slot = 40., 5., 400.
+r0, r2, lap_db = .65, .8, .15
+rng = np.random.default_rng(seed)
+t = (np.arange(M)+.5)*T/M
+f = np.fft.fftfreq(M)*M
+rows = []
+
+def capture(kind):
+    if kind == 'clipped':
+        k = 1/np.maximum(t,tau)
+        integral = np.where(t<tau,(tau-t)/tau+np.log(T/tau),np.log(T/t))
+    else:
+        k = 1/(t+tau)
+        integral = np.log((T+tau)/(t+tau))
+    return np.sqrt(T*k)*np.exp(-integral/2)
+
+def response(h):
+    p = np.fft.ifft(h,n=M,axis=-1)*M
+    a = abs(p)
+    return p*np.sinh(a)/np.maximum(a,1e-100)
+
+def transfer(w, kind, compile_mask):
+    c = capture(kind)
+    h = r0*w.astype(complex)
+    for _ in range(90 if compile_mask else 0):
+        y = np.fft.fft(response(h)*c,axis=-1)[:,:N]/(M*c.mean())
+        err = r0*w-y
+        if abs(err).max()<1e-10:
+            break
+        h += .22*err
+    g = response(h)
+    selected = np.fft.fft(g*c,axis=-1)[:,:N]/M
+    # DFG2 conjugates the captured scalar. Time-reversed release envelope.
+    release = np.fft.fft(c[::-1])/M
+    i,j = np.indices((N,N))
+    synthesis = release[(i-j)%M]
+    scale = 10**(-lap_db*(N-1)/20)/N*np.sinh(r2)
+    raw = scale*synthesis@selected.conj()
+    nominal = scale*r0*c.mean()**2
+    # Sum powers for a white simultaneous input, first-guide output before capture.
+    useful_fraction = np.linalg.norm(selected)**2/(N*np.sum(np.mean(abs(g)**2,axis=1)))
+    return raw/nominal, np.sum(abs(h)**2), useful_fraction, nominal
+
+W = rng.normal(size=(2,N,N))/np.sqrt(N)
+X = (rng.normal(size=(N,8))+1j*rng.normal(size=(N,8)))/np.sqrt(2)
+def rms(a,b):
+    return float(np.linalg.norm(a-b)/np.linalg.norm(b))
+
+for kind,compiled in [('clipped',False),('clipped',True),('offset',True)]:
+    (a,p,frac,g),(b,q,_,_) = [transfer(w,kind,compiled) for w in W]
+    for B in [1,8]:
+        x=X[:,:B]
+        y=W[0]@x
+        z=W[1]@y
+        rows.append(dict(layout='serial cavity double DFG',capture=kind,compiled=compiled,B=B,
+            useful_macs_each_stage=N*N*B,area_mm2=None,area_kind='unknown',area_ledger='see ledger below',
+            physical_scope='prepared data and pumps to native port including gain die',
+            complex_pair_rms=rms(b@a@x,z),real_pair_rms=rms(b@a@x.real,z.real),
+            single_stage_rms=rms(a@x,y),min_projected_stage_gain_db=min(
+            20*np.log10((np.sum(u.conj()*v,axis=0)/np.sum(abs(u)**2,axis=0)).real.min())
+            for u,v in [(y,a@x),(W[1]@(a@x),b@(a@x))]),
+            capture_fraction_first_guide=frac,unrestored_gain_db=20*np.log10(g),
+            pump_optical_pj_per_stage=[(e+N*r2**2)/10 for e in (p,q)],
+            fresh_pump_wall_fj_mac=[1000*(e+N*r2**2)/10/.25/N**2 for e in (p,q)]))
+Path('measurements.json').write_text(json.dumps(dict(settings=dict(seed=seed,N=N,M=M,slot_ps=slot,
+    pitch_GHz=25,window_ps=T,cap_lifetime_ps=tau,row_strength=r0,read_strength=r2,
+    loss_db_each_return=lap_db,assumed_r_squared_per_pJ=10),rows=rows),indent=2)+'\n')
+
+exec
+/bin/bash -lc "pwd
+date -u
+python - <<'PY'
+import json
+f=json.load(open('../../repeated-hankel-control.json'))
+for r in f['widths']:
+ if r['width']==64: print(str(r)[:4000])
+PY
+ls -a" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 0ms:
+/home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+Fri Nov 27 14:43:27 UTC 2026
+{'width': 64, 'guide_visits': 34, 'pump_teeth': 127, 'pump_span_thz': 3.15, 'retained_teeth_per_visit': 64, 'raw_first_order_idler_teeth': 190, 'useful_dense_macs_per_guide_traversal': 120.47058823529412, 'selected_cross_terms_per_guide_traversal': 4096, 'conditional_balanced_fwm': {'model': 'Balanced factors only, archive partial electrical ledger', 'packet_ps': 40.0, 'weight_pulse_ps': 40.0, 'reference_pulse_ps': 48.0, 'native_input_pj': 4.0, 'nominal_native_output_pj': 4.0, 'circulating_pj': 0.512, 'nominal_net_gain_db': 0.0, 'balanced_selected_power_fraction': 0.2358425196850394, 'nominal_restoration_db_per_visit': 6.273778938979456, 'rail_energy_pj_before_dc': {'reference': 305.99999999999994, 'programmed_weights': 477.12992452706527, 'signal_restoration': 109.93763154812261, 'extraction': 28.826446280991735}, 'conditional_partial_electrical_pj_per_vector': 970.4147393222943, 'conditional_partial_fj_per_dense_mac': 236.917660967357, 'balanced_added_field_rms_before_extraction': 0.0626412331174277}, 'within_pump_budget': True, 'single_stage_factor_product_relative_error': 2.2414354914132838e-15, 'cascade_factor_product_relative_error': 3.668286107990636e-15, 'factor_product_complex_field_pass': True, 'target_provenance': 'factor-generated for the factor_product errors', 'independently_supplied_dense_matrices_tested': 0, 'native_gain': {'experiment': 'repeated-hankel-product', 'width': 64, 'target_net_gain_db': 0.0, 'status': 'unverified', 'meets_gain_budget': False, 'source': None, 'required_restoration_db': None, 'gain_margin_db': None, 'linear_output_margin_db': None, 'restoration_fj_per_mac': None, 'operating_net_gain_db': None, 'identity_depth_at_10pct_rms': None}, 'passes_field_spectrum_and_gain': False}
+.
+..
+.agents
+.aws
+.codex
+.git
+brief.txt
+client.log
+response.json
+
+codex
+I’ll test four independent 64-term rows in one SFG visit. The four selected idlers sit 64 teeth apart. A shared DFG guide then uses four read tones to place them on adjacent native teeth. I’ll measure errors from the other mixing products and include the loss of distributing and recombining the input copies.
+exec
+/bin/bash -lc "cat > probe.py <<'PY'
+\"\"\"Undepleted two-band frequency conversion on a periodic flat-top packet.\"\"\"
+import json
+from pathlib import Path
+import numpy as np
+
+N, Q, M, seed = 64, 4, 2048, 271103
+G, slot = N//Q, 400
+rng = np.random.default_rng(seed)
+W = rng.normal(size=(2,N,N))/np.sqrt(N)
+X = (rng.normal(size=(N,8))+1j*rng.normal(size=(N,8)))/np.sqrt(2)
+k = np.arange(N)
+freq = np.fft.fftfreq(M)*M
+rows = []
+def temporal(h):
+    return np.fft.ifft(h)*M
+
+def convert(h):
+    # Solution of lossless undepleted frequency conversion at each time sample.
+    p = temporal(h)
+    return p*np.sinc(abs(p)/np.pi)
+
+def rms(a,b):
+    return float(np.linalg.norm(a-b)/np.linalg.norm(b))
+
+def transfer(w, spacing, strength, read_strength):
+    sel = N-1+spacing*np.arange(Q)
+    period = 2**int(np.log2(spacing))
+    selector = np.ones(M,dtype=complex)
+    for j in range(int(np.log2(period))):
+        selector *= (1+np.exp(-2j*np.pi*(freq-sel[0])*2**j/period))/2
+    out = np.zeros_like(w,dtype=complex)
+    pump = 0.
+    for g in range(G):
+        h = np.zeros(M,complex)
+        r = np.zeros(M,complex)
+        for j,s in enumerate(sel):
+            h[s-k] += w[Q*g+j]*strength
+            r[(s-Q*g-j)%M] = read_strength
+        pump += np.sum(abs(h)**2)
+        first = np.fft.fft(convert(h))/M
+        second = np.fft.fft(convert(r).conj())/M
+        # Circular index implements the periodic temporal model, not wrap at native N.
+        idlers = first[(np.arange(M)[:,None]-k)%M]*selector[:,None]
+        out += second[(k[:,None]-np.arange(M))%M]@idlers
+    # Passive equal fanout then equal combiner. 3 dB more for 2-window guard.
+    return out/(G*np.sqrt(2)), pump
+
+def delay_area(length):
+    return 1.28*length*.015+np.pi*.25**2
+tree_depth = int(np.log2(G))
+def ledger(slot_ps):
+    mmps = .299792458/2.2
+    # Two binary time trees, each level a 3dB coupler plus timed 2x2 MZI.
+    d = {'nonlinear_guides':2*1.25,'gain_die':.75,'triplexers':4*.35,
+         'binary_tree_switches_and_guard_switch':2*tree_depth+1.,
+         'binary_tree_and_guard_splitters':(2*tree_depth+1)*.035,
+         'interleaver_couplers_and_trims':6*(2*.035+.06),
+         'native_band_filter':.75,'monitor_dump_and_access_taps':1.5,
+         'tree_delays':2*sum(delay_area(mmps*slot_ps*2**j) for j in range(tree_depth)),
+         'interleaver_delays':sum(delay_area(mmps*40*2**j/N) for j in range(6)),
+         'guard_delay':delay_area(mmps*40)}
+    return dict(d,routing_clearance=.30*sum(d.values()))
+area = ledger(slot)
+for spacing,s,t in [(32,.015,.015),(64,.015,.015),(64,.16,.3),(64,.32,.45)]:
+    (a,p),(b,q)=[transfer(w,spacing,s,t) for w in W]
+    gain=s*t/(G*np.sqrt(2))
+    for B in [1,8]:
+        x=X[:,:B]
+        y=W[0]@x
+        z=W[1]@y
+        # Diagnostic gain fit over all basis inputs independently in each stage.
+        fits=[float(np.vdot(w,m).real/np.vdot(w,w).real) for w,m in zip(W,[a,b])]
+        v=b@a@x
+        wall=[1000*(2*e+G*Q*t*t)/10/.25/N**2 for e in (p,q)]
+        rows.append(dict(spacing=spacing,s=s,t=t,B=B,macs=N*N*B,
+            visits_each_guide=G*B,selected_rows_per_visit=Q,
+            area_mm2=sum(area.values()) if spacing==64 else None,
+            area_kind='lower_bound' if spacing==64 else 'unknown',
+            area_ledger='settings.area_ledger_400ps; spacing 32 changes to five interferometers' ,
+            physical_scope='prepared ports through bare native gain die; native filter and monitor internals unspecified',
+            pair_rms_nominal=rms(v/gain**2,z),
+            pair_rms_after_scalar_fit=rms(v/np.prod(fits),z),
+            signed_real_pair_rms=rms(b@a@x.real/np.prod(fits),z.real),
+            raw_gain_db=[20*np.log10(f) for f in fits],
+            min_projected_gain_db_after_30db=min(30+20*np.log10(np.min(
+                (np.sum(u.conj()*pred,axis=0)/np.sum(abs(u)**2,axis=0)).real))
+                for u,pred in [(y,a@x),(W[1]@(a@x),v)]),
+            pump_only_wall_fj_mac=wall,incoming_optical_pj_per_vector=[v*4096*.25/1000 for v in wall]))
+Path('measurements.json').write_text(json.dumps(dict(settings=dict(seed=seed,N=N,Q=Q,M=M,
+    weight='iid normal variance 1/N, two independent stages',input='independent complex Gaussian; real projection also tested',
+    pitch_GHz=25,packet_ps=40,slot_ps=slot,area_ledger_400ps=area,
+    area_200ps_mm2=sum(ledger(200).values()),pump_slope_angle_squared_per_pj=10,
+    source_efficiency=.25,energy='double-duration SFG masks, single-window DFG reads; optical joules derived from assumed slope',
+    idealizations='periodic interior, no walkoff, ideal 40 ps DFG read gate, ideal native passband, noiseless amplifier'),rows=rows),indent=2)+'\\n')
+PY
+OPENBLAS_NUM_THREADS=1 /home/cadmium/miniconda3/envs/decoherence/bin/python -B probe.py
+python - <<'PY'
+import json
+for r in json.load(open('measurements.json'))['rows'][1::2]:
+ print([r[k] for k in ['spacing','s','pair_rms_after_scalar_fit','min_projected_gain_db_after_30db','area_mm2','pump_only_wall_fj_mac']])
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 864ms:
+[32, 0.015, 3.058644637262366, -72.83968369486587, None, [0.004319531134240884, 0.004330967420718196]]
+[64, 0.015, 0.00027635224748093874, -70.05587303725532, 67.00767324563056, [0.004311832963700509, 0.004313873263217364]]
+[64, 0.16, 0.04448573622148771, -25.342529071252137, 67.00767324563056, [0.8930907727588135, 0.8933229135038422]]
+[64, 0.32, 0.1482786334230958, -18.87915447887324, 67.00767324563056, [2.587988091035254, 2.588916654015369]]
+
+exec
+/bin/bash -lc "cat > conclusion.json <<'JSON'
+{
+  \"name\": \"Four-row SFG with periodic idler selection and multitone native readout\",
+  \"family\": \"Shared-guide multi-output SFG followed by coherent DFG\",
+  \"parent\": \"Serial double-DFG row reader and the archived frequency-addressed SFG controls\",
+  \"construction\": \"Program four reversed 64-tooth rows in one fresh 256-tooth mask. Six delay interferometers select every 64th idler. Four read tones translate the four projections onto adjacent native teeth. Two binary time trees distribute and recombine 16 packets.\",
+  \"falsifier\": \"Test two independent dense stages on signed real and complex inputs. Require at most 10% two-stage field RMS and nonnegative projected gain with at most 30 dB amplification per stage.\",
+  \"finding\": \"At 25 GHz, overlapping row masks spaced by 32 teeth gave 306% two-stage RMS after scalar calibration. Spacing by 64 teeth gave 4.45% across eight independent complex columns at moderate drive, but the weakest projected stage remained 25.34 dB below unity after amplification. The 400 ps layout subtotal with routing is 67.01 mm². Loaded cascade and area targets remain unverified.\",
+  \"next_test\": \"Replace the passive time-tree recombiner with a timed frequency-selective add/drop accumulator and measure native insertion loss, finite-window leakage and pump conversion on four independently weighted rows.\"
+}
+JSON" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 0ms:
+exec
+/bin/bash -lc "python - <<'PY'
+import json
+x=json.load(open('measurements.json'))
+for r in x['rows'][4:6]:print(r)
+print(x['settings'])
+PY
+p=/home/cadmium/projects/optical-theory
+rg -n '2.5 ns|2-branch|two-branch' \""'$p/design/fourier-mvm-64.md" | tail -9
+rg -n -i '"'photon|slope|output' \""'$p/results/multiplier-area-1h/agent-rounds/round-0002"/{conclusion.json,*.md} | head' in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 0ms:
+{'spacing': 64, 's': 0.16, 't': 0.3, 'B': 1, 'macs': 4096, 'visits_each_guide': 16, 'selected_rows_per_visit': 4, 'area_mm2': 67.00767324563056, 'area_kind': 'lower_bound', 'area_ledger': 'settings.area_ledger_400ps; spacing 32 changes to five interferometers', 'physical_scope': 'prepared ports through bare native gain die; native filter and monitor internals unspecified', 'pair_rms_nominal': 0.33656113487921563, 'pair_rms_after_scalar_fit': 0.05404214080265475, 'signed_real_pair_rms': 0.04728655204592555, 'raw_gain_db': [-55.24751287173113, -55.23921677504056], 'min_projected_gain_db_after_30db': -25.260946233777346, 'pump_only_wall_fj_mac': [0.8930907727588135, 0.8933229135038422], 'incoming_optical_pj_per_vector': [0.9145249513050251, 0.9147626634279344]}
+{'spacing': 64, 's': 0.16, 't': 0.3, 'B': 8, 'macs': 32768, 'visits_each_guide': 128, 'selected_rows_per_visit': 4, 'area_mm2': 67.00767324563056, 'area_kind': 'lower_bound', 'area_ledger': 'settings.area_ledger_400ps; spacing 32 changes to five interferometers', 'physical_scope': 'prepared ports through bare native gain die; native filter and monitor internals unspecified', 'pair_rms_nominal': 0.33837677966203783, 'pair_rms_after_scalar_fit': 0.04448573622148771, 'signed_real_pair_rms': 0.04360156336767479, 'raw_gain_db': [-55.24751287173113, -55.23921677504056], 'min_projected_gain_db_after_30db': -25.342529071252137, 'pump_only_wall_fj_mac': [0.8930907727588135, 0.8933229135038422], 'incoming_optical_pj_per_vector': [0.9145249513050251, 0.9147626634279344]}
+{'seed': 271103, 'N': 64, 'Q': 4, 'M': 2048, 'weight': 'iid normal variance 1/N, two independent stages', 'input': 'independent complex Gaussian; real projection also tested', 'pitch_GHz': 25, 'packet_ps': 40, 'slot_ps': 400, 'area_ledger_400ps': {'nonlinear_guides': 2.5, 'gain_die': 0.75, 'triplexers': 1.4, 'binary_tree_switches_and_guard_switch': 9.0, 'binary_tree_and_guard_splitters': 0.31500000000000006, 'interleaver_couplers_and_trims': 0.78, 'native_band_filter': 0.75, 'monitor_dump_and_access_taps': 1.5, 'tree_delays': 32.96724283734035, 'interleaver_delays': 1.2811168352088997, 'guard_delay': 0.30100436255118024, 'routing_clearance': 15.463309210530127}, 'area_200ps_mm2': 46.59998301377601, 'pump_slope_angle_squared_per_pj': 10, 'source_efficiency': 0.25, 'energy': 'double-duration SFG masks, single-window DFG reads; optical joules derived from assumed slope', 'idealizations': 'periodic interior, no walkoff, ideal 40 ps DFG read gate, ideal native passband, noiseless amplifier'}
+88:Both branches receive all 64 input teeth. Branch A applies Fourier masks 0–31 and branch B applies masks 32–63. Each 127-tooth weight packet programs one SFG visit. Each guide accumulates a partial result spanning **all 64 outputs**. Two phase registers shift the 40 ps packets by 19.375 and 39.375 ps, with matched output arrival times. One balanced coupler adds the fields. A filter selects the middle 64 idler teeth and one five-visit DFG guide returns them to the 64 native carriers. A native-band output amplifier supplies gain before handoff. The weak-conversion calculation reproduced every matrix column with relative field error below $3.5\times10^{-14}$ for a dense signed-real matrix and a dense complex matrix. [Editable circuit drawing](fourier-mvm-64-two-branch.svg) · [Basis and phase checks](../results/multiplier-3h/post-window-width/fourier64-two-branch-basis.json)
+102:With resident masks, the two branches save **60.3% of the nominal area**. They also give up 60% of the scheduled throughput, leaving about 21 GMAC/s/mm² in both layouts before imposing a precision threshold. Each mask bank still holds 32 packets and its entire circuit takes 2.5 ns. The nominal length of the common passive return is 329 mm per branch. The two common returns occupy 13.1 mm² before clearance. Meeting the assumed 0.1 dB whole-loop loss would require less than 0.304 dB/m propagation loss if any budget is needed for other components. The eight-branch device dimensions, bend radii, pitch and routing allowances were used throughout. The compact and loose geometry assumptions give 28.9 and 159.5 mm² for the two-branch resident layout. These are footprint reservations before driver electronics, packaging and external sources. [Footprint, parts and timing ledger](../results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json) · [Area calculator](../results/multiplier-3h/post-window-width/fourier64_two_branch_footprint.py)
+104:The 51.3 mm² option assumes two working masks arrive on their optical ports at every scheduled pair of SFG visits, averaging 12.8 billion mask packets/s per branch. The separated spent pumps go to dumps, so the two long weight stores, their load/hold switches, bypass amplifiers, trims, filters and tap/return couplers can all be removed. At the same 28 dB nominal gain, this variant gave 20.36% two-stage field RMS and −0.082 dB minimum projected gain. The local DFG tone and native output amplifier cost 4.50–4.72 core fJ/MAC together. The arriving SFG masks supplied a separate 12.75–13.60 **optical** fJ/MAC. Pricing their optical power at the same 25% source efficiency gives **55.74–58.90 electrical fJ/MAC** including those masks, before controls and fixed amplifier bias. [Directly supplied mask test and energy breakdown](../results/multiplier-3h/post-window-width/fourier64-two-branch-direct-masks.json)
+106:The 400 Mvector/s operating point comes from allowing time for 32 mask encounters plus clearing. The native and idler returns differ by 0.625 ps per lap. After 31 returns the required guard is 19.375 ps, giving 59.375 ps per guarded packet. With 12 ps gate settling and 34 slots in 2.5 ns, the modeled timing margin is 2.15 ps. SFG visits span 11.40 ns and the five DFG visits span another 1.28 ns. Independent vectors overlap in flight. The DFG tone can serve the next vector after a 1.218 ns hold. [Collision-checked calendar](../results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json)
+108:At the matched 28 dB amplifier setting, the two-branch circuit gave **21.46% two-stage field RMS**, **−0.163 dB** minimum sampled projected gain and **14.57 / 14.11 core fJ/MAC** in stages 1 and 2. The eight-branch baseline gave **9.82%**, **+0.006 dB** and **7.50 / 7.59 core fJ/MAC**. The runs used the same dense matrix pair, 64 independent input vectors per stream, three streams, 25% pump tap, 0.1 dB complete weight return and 4× archived conversion slope. Each two-branch signal return costs about 0.48 dB on the data or 0.58 dB on the idler. That gives about 14.9 dB over the 31 data returns and 18.0 dB on an idler contribution from the first visit. Later idler contributions see fewer returns. Both energy estimates exclude control electronics, fixed amplifier bias and calibration. [Loaded two-branch run](../results/multiplier-3h/post-window-width/fourier64-two-branch-loaded.json) · [Matched eight-branch run](../results/multiplier-3h/post-window-width/fourier64-reg-edge1.5-loss0.03-er40-seed101-n64-wloss0.1-tap0.25-reseed64-gain28-trim0.1-0.16.json)
+110:Across five resident-mask amplifier settings on this matrix pair, the lowest two-stage field RMS was **14.47%** at 29.5 dB nominal gain, with **11.34–11.43 core fJ/MAC** and **−0.442 dB** minimum sampled gain. Setting nominal gain to the 30 dB amplifier cap gave **9.68–9.96 core fJ/MAC**, **16.86%** RMS and **−0.762 dB** minimum gain. The two-branch resident circuit has yet to meet the 10% precision and 0 dB gain criteria together. [Gain sensitivity and energy breakdown](../results/multiplier-3h/post-window-width/fourier64-two-branch-gain-sensitivity.json)
+124:OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_performance.py --basis --out /tmp/fourier64-two-branch-basis.json
+125:OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_performance.py --gain-db 28 --out /tmp/fourier64-two-branch-loaded.json
+126:OPENBLAS_NUM_THREADS=1 python fourier64_two_branch_performance.py --gain-db 28 --direct-masks --out /tmp/fourier64-two-branch-direct-masks.json
+rg: /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0002/*.md: No such file or directory (os error 2)
+/home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0002/conclusion.json:6:  "falsifier": "Measure raw native-port gain and two-stage complex field error with all 64 input teeth present, finite pump energy, cavity reset, and the output amplifier capped at 30 dB.",
+/home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0002/conclusion.json:8:  "next_test": "Measure the two-guide transfer and cavity capture efficiency against input brightness and pump depletion before considering a higher-gain output chain."
+
+codex
+The 64-tooth spacing recovered the four rows, but the moderate-drive test still missed unity gain by 25.34 dB. I also found a way to bound gain for this layout at any pump strength. I’ll check that bound against both dense matrices to see whether further pump tuning could change the result.
+exec
+/bin/bash -lc "python - <<'PY'
+p='probe.py'
+s=open(p).read().replace('pair_rms_nominal=rms(v/gain**2,z),','pair_rms_nominal=rms(v/gain**2,z),\\n            pair_rms_after_30db_each=rms(1000*v,z),')
+pos=s.index(\"Path('measurements.json')\")
+s=s[:pos]+'''bounds = []
+for w in W:
+    nuclear = np.linalg.svd(w,compute_uv=False).sum()
+    cap = 10**1.5/np.sqrt(2)
+    bounds.append(dict(target_nuclear_norm=nuclear,
+        exact_target_max_loaded_gain_db=20*np.log10(cap/nuclear),
+        min_unit_scale_relative_basis_rms=(nuclear-cap)/(np.sqrt(N)*np.linalg.norm(w))))
+# Direct check of the sampled coefficient-address rank before nonlinear conversion.
+address_tests = []
+for d in [32,64]:
+    address = (N-1+d*np.arange(Q)[:,None]-k).ravel()
+    rank = len(np.unique(address))
+    address_tests.append(dict(spacing=d,requested_weights=Q*N,distinct_addresses=rank,
+        raw_first_order_SFG_teeth=int(address.max()+N),first_order_wanted_idlers=Q))
+''' +s[pos:]
+s=s.replace('weight=\\'iid normal','nuclear_bound=bounds,address_tests=address_tests,weight=\\'iid normal')
+open(p,'w').write(s)
+PY
+OPENBLAS_NUM_THREADS=1 /home/cadmium/miniconda3/envs/decoherence/bin/python -B probe.py
+python - <<'PY'
+import json
+x=json.load(open('measurements.json'))
+print(x['settings']['nuclear_bound'], x['settings']['address_tests'])
+print(x['rows'][5]['pair_rms_after_30db_each'])
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 644ms:
+[{'target_nuclear_norm': 55.04725185499794, 'exact_target_max_loaded_gain_db': -7.8250128046294645, 'min_unit_scale_relative_basis_rms': 0.5024802874095889}, {'target_nuclear_norm': 55.536700107987755, 'exact_target_max_loaded_gain_db': -7.901901380132433, 'min_unit_scale_relative_basis_rms': 0.509825451665308}] [{'spacing': 32, 'requested_weights': 256, 'distinct_addresses': 160, 'raw_first_order_SFG_teeth': 223, 'first_order_wanted_idlers': 4}, {'spacing': 64, 'requested_weights': 256, 'distinct_addresses': 256, 'raw_first_order_SFG_teeth': 319, 'first_order_wanted_idlers': 4}]
+0.9970168993210112
+
+exec
+/bin/bash -lc "cat > round-notes.md <<'EOF'
+# Four simultaneous rows from one SFG guide
+
+The tested stage fails the unity-gain requirement. At width 64 and 25 GHz, one guide programs four arbitrary signed rows per encounter. A second guide converts four scalar projections back to the native grid in one encounter. Both guides see all four rows simultaneously. Eight independent columns run serially through the same pair. This test establishes a lower bound on the loss of this particular architecture even with perfect frequency selection.
+
+## Addressing and readout
+
+Index the 64 native teeth by k. For group g, place row 4g+j on pump teeth 63+64j−k in reversed order. The convolution at selected idler s_j=63+64j equals that row's dot product. The pump has 256 independent complex addresses, a 6.375 THz span. Changing one weak-field address changes one coefficient of the four desired rows. At a 32-tooth offset there are only 160 distinct addresses for 256 weights. Adding the conflicting weights and processing the actual convolution gives 306% calibrated two-stage RMS at low drive. The rank defect also rules out exact arbitrary-row programming with a different linear mask compiler at this offset.
+
+Cascade six balanced delay interferometers with differential delays 40 ps times 1, 2, 4, 8, 16, 32 divided by 64. Carrier phase trims pass residue 63 modulo 64. A switched split-and-delay input guard extends the 40 ps packet through two identical periods, each at half power. The 80 ps weight guard is supplied externally. The last complete 40 ps interval after the selector settles is read. In group g the four fixed-phase tones at relative indices s_j−(4g+j) translate the selected idlers to outputs 4g+j. Cross terms appear at 4g+j+64(l−j), outside the native passband for l≠j. DFG is driven with the conjugated *read* field and remains linear in the data. Both optical quadratures, relative tooth order and the original 40 ps window are preserved in the periodic interior model. A common carrier and phase reference, matched polarization, mode, window alignment and a flat native output filter are assumed.
+
+One weak-field encounter generates 319 raw SFG frequencies and selects four. The four-idler DFG step produces 16 first-order frequencies, four useful. Only 256 independent real MACs are credited per paired encounter, or 128 per nonlinear traversal counting both guides. One column costs 16 SFG and 16 DFG visits for 4,096 MACs, and eight columns cost 128 of each for 32,768 MACs. Higher harmonics are included by evolving the fields on a 2,048-point periodic grid. A 256-tooth pump cap is just sufficient. If the same cap applies to the full first-order idler path, 516 is the first supplied cap that accommodates it. The 128 cap fails even on programmable weights. The four-tone read spans 4.725 THz in one shot. Its first frequency shifts by up to 1.5 THz across groups.
+
+## Precision and pump-independent gain bound
+
+The probe propagates two independent Gaussian real matrices of entry variance 1/64 and real and complex inputs. The lossless undepleted, dispersionless two-band conversion field is p sinc(|p|/π), with NumPy's normalized sinc. The constant SFG and DFG carrier phases cancel by choice of read phase. A fitted real scalar per stage uses the full basis, independently of test columns. With angle coefficients 0.16 and 0.30 the normalized two-stage complex RMS is 5.40% for B=1 and 4.45% for B=8. For signed real columns it is 4.73% and 4.36%. With only the allowed 30 dB gain per stage, complex RMS for B=8 becomes 99.70%. Raising the coefficients to 0.32 and 0.45 leaves an 18.88 dB deficit and pushes shape error to 14.83%. These are two specific matrices and one seed.
+
+There is also an all-pump-strength obstruction in this model. Let A map the native N inputs into *all* idlers that pass the ideal comb selector. Its entries are Fourier coefficients of the pointwise SFG conversion field indexed by s−k. For spacing N those differences are unique over passed s and native k, including modulo the periodic grid. Parseval and pointwise conversion modulus at most one imply Frobenius norm at most one for A. The same argument gives Frobenius norm at most one for the map D from passed idlers to all N native outputs. It follows that the nuclear norm (sum of singular values) of DA is at most one. The passive distribution and recombination trees give coefficient 1/G per group, where G=N/4. Summing group matrices and including the 3 dB guard bounds the whole raw nuclear norm by 1/√2. This bound allows arbitrary conversion waveforms, including nonlinear mixing sidebands.
+
+A noiseless 30 dB gain die raises that bound to 22.36. The target nuclear norms were 55.05 and 55.54. An exact common-scale realization therefore misses unity by at least 7.83 and 7.90 dB respectively. Allowing arbitrary shape error at unit scale instead gives at least 50.25% and 50.98% single-stage relative Frobenius error, since the nuclear norm of the error is at most √N times its Frobenius norm. The bound applies to dense basis transfer, independent of how eight random test vectors happen to project. It assumes the ideal selector and passive conversions of this design. Removing the guard penalty alone buys only 3 dB.
+
+## Schedule, costs and footprint
+
+For power-of-two N and four rows per mask, let L=log2(N/4), H=log2(N). Binary split/delay stages with a timed merger produce 2"'^L equal-amplitude copies in slots. The inverse tree sends disjoint input slots through complementary delays before coherent addition, dumping the other combiner ports. Each of the two trees uses L switches, L passive 3 dB couplers and L differential delays. The input guard adds one switch, one splitter and one delay. The interleaver adds H phase trims, 2H couplers and H differential delays. Each of the 2L+1 timed MZI switches also contains two couplers included in its site. Total explicit couplers are 3(2L+1)+2H before wavelength routing, trim implementation and monitoring. The two nonlinear guides, one native gain die, four triplexers, one band filter and one monitor/dump allocation are fixed site counts. A pair of cascaded dichroic splitters per triplexer would add eight wavelength-routing elements. Binary switch drive channels scale as 2L+1, interferometer trim channels as H, with one gain supply. No data receiver, tooth-resolved tuner, on-stage weight store or per-tooth drive is specified. The monitor and native filter realizations and internal counts still require verification. The prepared source sits outside the multiplier. At fixed pitch and four rows, the required pump span grows as (4N−1) times pitch. Doubling width exceeds the 6.5 THz mask budget for this unmodified design even though the explicit part counts grow only logarithmically.
+
+At 400 ps per slot, 16 groups take 6.4 ns per vector. The source delivers 2.5 billion 256-tooth masks/s, or 640 billion coefficient slots/s, and 10 billion read-tone slots/s. Reusing W across columns replays identical masks with fresh photons. Every vector accepts 64 data teeth and emits one 64-tooth packet. The 4 pJ/vector native input convention would mean 0.625 mW time-average input at this schedule. Absolute compression, achievable native output brightness and saturation at that input have not been simulated. A 200 ps slot doubles the scheduled rate and requires twice the fresh program bandwidth. The total tree delay length grows as 2(G−1) slots times group velocity, even with logarithmic device counts.
+
+At moderate drive the assumed angle-squared slope of 10/pJ and 25% source efficiency give 0.915 pJ arriving optical energy per vector across both pumps. Of this, 0.576 pJ is the read and about 0.339 pJ is the double-duration row program. The pump-only electrical subtotal is 0.893 fJ/MAC. Halving the conversion slope doubles this estimate at the same transfer. The eight-column case consumes eight fresh copies of both pump sequences. Output gain energy, ASE, input launch, amplifier bias, switching, phase stabilization, clocking, weight preparation, cooling and package loss are omitted. No complete energy point is obtained. Guide depletion, phase mismatch, finite bandwidth and losses could change the measured operating point.
+
+The nominal site ledger in measurements.json uses the Fourier allocations, a folded delay reservation of 1.28 times length times 15 µm track pitch plus one 0.25 mm radius disk per differential delay, and 30% routing and clearance. Two 400 ps trees reserve 32.97 mm² for approximately 1.64 m of passive differential routes in total. The six selector delays and the guard add 1.58 mm². The total including gain die and clearance is a **67.01 mm² lower-bound estimate** under those conventions. Shortening only the slot to 200 ps gives 46.60 mm² on the same basis. Native filter group-delay compensation, finite-window band isolation and its internal structure are unresolved, so neither subtotal establishes an assembly threshold. The control with 32-tooth spacing uses five selector interferometers and has unknown complete area. External electronics, mask source, read synthesis, RF launches and package are separate.
+
+## Width-64 controls at 25 GHz
+
+| Stage | Area mm² and scope | Scheduled useful GMAC/s/mm² | Precision and gain evidence |
+|---|---:|---:|---|
+| Four-row, 400 ps slot | ≥67.01, nominal site subtotal | ≤9.55 | 99.70% two-stage RMS at the 30 dB cap |
+| Four-row, 200 ps slot | ≥46.60, shortened tree sensitivity | ≤27.47 | Timing estimate, same ideal conversion deficit |
+| Eight-branch Fourier | 195.40, nominal assembly | 20.96 | 9.82% two-stage RMS and +0.006 dB, resident programs |
+| Two-branch Fourier | 77.54, nominal resident assembly | 21.13 | 21.46% and −0.163 dB at matched 28 dB nominal gain |
+| Two-branch Fourier, fresh | 51.29, nominal assembly | 31.95 | 20.36% and −0.082 dB, 55.74–58.90 electrical fJ/MAC |
+| Serial repeated Hankel | Unknown, no complete site or delay ledger | Unknown | 34 visits, 127 pump teeth, 120.47 useful MACs/visit. Width-64 targets were factor-generated. Loaded gain unverified |
+
+The candidate rates count scheduled arithmetic before the gain test. No competitive density at matched usable gain and precision follows. The Hankel control'"'s 236.92 fJ/MAC uses balanced-factor restoration assumptions. The prior double-DFG row reader gave a −21.37 dB margin at the same gain cap. The Fourier comparisons use different seeds and inclinations of the input fields. Sources are design/fourier-mvm-64.md, results/multiplier-3h/post-window-width/fourier64-two-branch-footprint.json, results/multiplier-area-1h/repeated-hankel-control.json and the preceding round's measurements.json.
+EOF
+sed -i 's/different seeds and inclinations of the input fields/different seeds and signed-real input ensembles/' round-notes.md
+python - <<'PY'
+import json
+from pathlib import Path
+p=Path('conclusion.json')
+d=json.loads(p.read_text())
+d['finding']='Four independent 64-term rows fit in one 256-tooth SFG mask. Across eight complex columns, two-stage RMS fell from 306% with overlapping addresses to 4.45% with disjoint addresses and scalar calibration. At the 30 dB gain cap, RMS was 99.70%. A pump-independent bound leaves even exact conversion at least 7.83 dB short of unity on the tested matrices. The 400 ps layout has a 67.01 mm² area lower bound.'
+p.write_text(json.dumps(d,indent=2)+'\\n')
+PY
+cat conclusion.json" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 0ms:
+{
+  "name": "Four-row SFG with periodic idler selection and multitone native readout",
+  "family": "Shared-guide multi-output SFG followed by coherent DFG",
+  "parent": "Serial double-DFG row reader and the archived frequency-addressed SFG controls",
+  "construction": "Program four reversed 64-tooth rows in one fresh 256-tooth mask. Six delay interferometers select every 64th idler. Four read tones translate the four projections onto adjacent native teeth. Two binary time trees distribute and recombine 16 packets.",
+  "falsifier": "Test two independent dense stages on signed real and complex inputs. Require at most 10% two-stage field RMS and nonnegative projected gain with at most 30 dB amplification per stage.",
+  "finding": "Four independent 64-term rows fit in one 256-tooth SFG mask. Across eight complex columns, two-stage RMS fell from 306% with overlapping addresses to 4.45% with disjoint addresses and scalar calibration. At the 30 dB gain cap, RMS was 99.70%. A pump-independent bound leaves even exact conversion at least 7.83 dB short of unity on the tested matrices. The 400 ps layout has a 67.01 mm\u00b2 area lower bound.",
+  "next_test": "Replace the passive time-tree recombiner with a timed frequency-selective add/drop accumulator and measure native insertion loss, finite-window leakage and pump conversion on four independently weighted rows."
+}
+
+exec
+/bin/bash -lc "python - <<'PY'
+p='probe.py'
+s=open(p).read()
+i=s.index('bounds = []')
+s=s[:i]+'''# Independently replace both matrices for each column as well as refreshing photons.
+fresh_z, fresh_est, fresh_loaded, gains, energies = [], [], [], [], []
+for x in X.T:
+    pair = rng.normal(size=(2,N,N))/np.sqrt(N)
+    u, v = x.copy(), x.copy()
+    overall_fit = 1.
+    for w in pair:
+        a, p = transfer(w,N,.16,.30)
+        target = w@v
+        overall_fit *= np.vdot(w,a).real/np.vdot(w,w).real
+        u, v = w@u, a@v
+        gains.append(30+20*np.log10((np.vdot(target,v)/np.vdot(target,target)).real))
+        energies.append((2*p+G*Q*.30**2)/10)
+    fresh_z.append(u)
+    fresh_est.append(v/overall_fit)
+    fresh_loaded.append(v*1000)
+rows.append(dict(layout='four-row periodic selector',program='independent new W pair for every column',
+    B=8,macs=N*N*8,visits_each_guide=G*8,area_mm2=sum(area.values()),area_kind='lower_bound',
+    area_ledger='settings.area_ledger_400ps',physical_scope='prepared ports through bare native gain die',
+    pair_rms_after_scalar_fit=rms(np.array(fresh_est),np.array(fresh_z)),
+    pair_rms_after_30db_each=rms(np.array(fresh_loaded),np.array(fresh_z)),
+    min_projected_gain_db_after_30db=min(gains),optical_pj_range_per_stage_vector=[min(energies),max(energies)]))
+''' +s[i:]
+open(p,'w').write(s)
+PY
+OPENBLAS_NUM_THREADS=1 /home/cadmium/miniconda3/envs/decoherence/bin/python -B probe.py
+python - <<'PY'
+import json
+r=json.load(open('measurements.json'))['rows'][-1]
+print(r)
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 2128ms:
+{'layout': 'four-row periodic selector', 'program': 'independent new W pair for every column', 'B': 8, 'macs': 32768, 'visits_each_guide': 128, 'area_mm2': 67.00767324563056, 'area_kind': 'lower_bound', 'area_ledger': 'settings.area_ledger_400ps', 'physical_scope': 'prepared ports through bare native gain die', 'pair_rms_after_scalar_fit': 0.04366606628807808, 'pair_rms_after_30db_each': 0.9970074638941866, 'min_projected_gain_db_after_30db': -25.311781376833615, 'optical_pj_range_per_stage_vector': [0.8873558332921905, 0.9181051372500271]}
+
+exec
+/bin/bash -lc "python - <<'PY'
+from pathlib import Path
+import json
+p=Path('round-notes.md')
+s=p.read_text().replace('These are two specific matrices and one seed.', 'With a fresh independent matrix in each stage for every one of eight columns, the calibrated complex RMS was 4.37%, the capped RMS was 99.70%, and the weakest stage was 25.31 dB short. The fresh optical energy ranged from 0.887 to 0.918 pJ per stage-vector. These runs use one seed.')
+p.write_text(s)
+p=Path('conclusion.json')
+d=json.loads(p.read_text())
+d['finding']='Four independent 64-term rows fit in one 256-tooth SFG mask. At weak drive, separating the row addresses reduced calibrated two-stage RMS from 306% to 0.028%. At moderate drive with fresh matrices for each of eight independent columns, RMS was 4.37% after scalar calibration and 99.70% at the 30 dB gain cap. A pump-independent bound on the original matrix pair leaves at least a 7.83 dB deficit for exact transfer. The 400 ps layout has a 67.01 mm² area lower bound.'
+p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\\n')
+PY
+cat conclusion.json" in /home/cadmium/projects/optical-theory/results/multiplier-area-1h/agent-rounds/round-0003
+ succeeded in 25ms:
+{
+  "name": "Four-row SFG with periodic idler selection and multitone native readout",
+  "family": "Shared-guide multi-output SFG followed by coherent DFG",
+  "parent": "Serial double-DFG row reader and the archived frequency-addressed SFG controls",
+  "construction": "Program four reversed 64-tooth rows in one fresh 256-tooth mask. Six delay interferometers select every 64th idler. Four read tones translate the four projections onto adjacent native teeth. Two binary time trees distribute and recombine 16 packets.",
+  "falsifier": "Test two independent dense stages on signed real and complex inputs. Require at most 10% two-stage field RMS and nonnegative projected gain with at most 30 dB amplification per stage.",
+  "finding": "Four independent 64-term rows fit in one 256-tooth SFG mask. At weak drive, separating the row addresses reduced calibrated two-stage RMS from 306% to 0.028%. At moderate drive with fresh matrices for each of eight independent columns, RMS was 4.37% after scalar calibration and 99.70% at the 30 dB gain cap. A pump-independent bound on the original matrix pair leaves at least a 7.83 dB deficit for exact transfer. The 400 ps layout has a 67.01 mm² area lower bound.",
+  "next_test": "Replace the passive time-tree recombiner with a timed frequency-selective add/drop accumulator and measure native insertion loss, finite-window leakage and pump conversion on four independently weighted rows."
+}
+
+codex
+{
+  "name": "Four-row SFG with periodic idler selection and multitone native readout",
+  "family": "Shared-guide multi-output SFG followed by coherent DFG",
+  "parent": "Serial double-DFG row reader and the archived frequency-addressed SFG controls",
+  "construction": "Program four reversed 64-tooth rows in one fresh 256-tooth mask. Six delay interferometers select every 64th idler. Four read tones translate the four projections onto adjacent native teeth. Two binary time trees distribute and recombine 16 packets.",
+  "falsifier": "Test two independent dense stages on signed real and complex inputs. Require at most 10% two-stage field RMS and nonnegative projected gain with at most 30 dB amplification per stage.",
+  "finding": "Four independent 64-term rows fit in one 256-tooth SFG mask. At weak drive, separating the row addresses reduced calibrated two-stage RMS from 306% to 0.028%. At moderate drive with fresh matrices for each of eight independent columns, RMS was 4.37% after scalar calibration and 99.70% at the 30 dB gain cap. A pump-independent bound on the original matrix pair leaves at least a 7.83 dB deficit for exact transfer. The 400 ps layout has a 67.01 mm² area lower bound.",
+  "next_test": "Replace the passive time-tree recombiner with a timed frequency-selective add/drop accumulator and measure native insertion loss, finite-window leakage and pump conversion on four independently weighted rows."
+}
+tokens used
+36,791
+{
+  "name": "Four-row SFG with periodic idler selection and multitone native readout",
+  "family": "Shared-guide multi-output SFG followed by coherent DFG",
+  "parent": "Serial double-DFG row reader and the archived frequency-addressed SFG controls",
+  "construction": "Program four reversed 64-tooth rows in one fresh 256-tooth mask. Six delay interferometers select every 64th idler. Four read tones translate the four projections onto adjacent native teeth. Two binary time trees distribute and recombine 16 packets.",
+  "falsifier": "Test two independent dense stages on signed real and complex inputs. Require at most 10% two-stage field RMS and nonnegative projected gain with at most 30 dB amplification per stage.",
+  "finding": "Four independent 64-term rows fit in one 256-tooth SFG mask. At weak drive, separating the row addresses reduced calibrated two-stage RMS from 306% to 0.028%. At moderate drive with fresh matrices for each of eight independent columns, RMS was 4.37% after scalar calibration and 99.70% at the 30 dB gain cap. A pump-independent bound on the original matrix pair leaves at least a 7.83 dB deficit for exact transfer. The 400 ps layout has a 67.01 mm² area lower bound.",
+  "next_test": "Replace the passive time-tree recombiner with a timed frequency-selective add/drop accumulator and measure native insertion loss, finite-window leakage and pump conversion on four independently weighted rows."
+}

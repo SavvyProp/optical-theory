@@ -1,0 +1,1441 @@
+{
+  "assumptions": {
+    "viability_target_fj_mac": 10.0,
+    "native_photons_per_unit": 60000,
+    "nominal_native_wavelength_nm": 1540,
+    "pitch_ghz": 25.0,
+    "pump_span_thz": 6.5,
+    "native_packet_ps": 40.0,
+    "quantum_limited_amp_noise_allowance": 0.1,
+    "available_output_gain_db_assumed": 20.0,
+    "noise_only_max_gain_db": 30.79543007402906,
+    "wall_to_delivered_pump": 0.25,
+    "wall_to_added_coherent_output": 0.121,
+    "sfg_reference_slope_per_pj": 0.008,
+    "sfg_data_and_idler_hop_db": [
+      0.4,
+      0.5
+    ],
+    "fwm_signal_return_loss_db": 0.4,
+    "fwm_controls": {
+      "reference_mw": 45.64354645876384,
+      "total_weight_mw": 54.772255750516614,
+      "programmed_packet_ps": 40.0,
+      "reference_packet_ps": 48.0,
+      "both_pump_rails_wall_pj_per_visit": 17.527121840165318
+    },
+    "nominal_vector_rate_gvec_s": 1.0,
+    "independent_dense_weights": true,
+    "end_to_end_energy_fj_mac": null,
+    "loaded_native_gain_verified": false
+  },
+  "interpretation": [
+    "All costs are partial electrical estimates for one useful N\u00b2-MAC vector. The SFG cases use a tight worst-case pump normalization over unit-row matrices, expected unit mean square output per coordinate, a common terminal amplifier and the same fixed brightness. Energy variance from the weight source, fixed bias, timing, phase locks, routing excess, translation/folding, source encoding and full-comb saturation are unpriced.",
+    "No electrical threshold censors operating points. Rows require unit nominal gain and fit the declared amplifier-only noise allowance in the linear model. Precision under loaded nonlinear propagation and device saturation are independent checks. A lower bound below 10 fJ/MAC would leave the complete-stage energy open.",
+    "The FWM width sweep is for balanced unitary factors and calibrated fixed pump product. Its two pump powers are rebalanced for matched 25% wall delivery, a shared gain medium restores the circulating native brightness each visit including the common signal return loss on inter-visit boundaries, and the archived balanced accumulated noise estimate includes spontaneous light and a 5 dB noise figure. Arbitrary fitted factors need different gains, noise and power. Only the N=8 two-program panel prices fitted factors.",
+    "One non-interleaved packet per core, matched max(320 ps, 2T+160 ps) per traversal and whole core replication at 1 Gvector/s. Throughput per installed compute guide is conditional on this schedule. Guide counts exclude auxiliary frequency translators. Parallel branches use the same spectral addresses, and require independently shaped simultaneous pump combs.",
+    "Cap summaries search every admitted integer width, use 4x SFG slope and count independently programmable source teeth. FWM also requires a fixed optical reference. Raw idler spans are reported separately. Energy ratios across native widths describe size scaling. Matched-width ratios between the two SFG schedules isolate the effect of the architecture."
+  ],
+  "first_width_where_parallel_sfg_uses_less_pump": 27,
+  "width_normalized_scaling": {
+    "branch_length_search_max": 261,
+    "best_visits_per_branch": 19,
+    "minimum_power_denominator_per_dense_mac": 0.1442218809304231,
+    "20db_4x_pump_only_fj_mac": 180.27735116302884,
+    "noise_limited_4x_pump_only_fj_mac": 15.010603760452025,
+    "balanced_fwm_large_width_restoration_only_fj_mac": 25.1559093253211,
+    "analysis": "For K equal branches of length L=N/K, the SFG power denominator divided by N\u00b2 is 8 B_L/L\u00b2, where B_L is the mean over local positions of their inverse data/idler power transmission. Choosing more equal-length branches leaves this quantity unchanged. For unequal lengths the bound follows from K\u00b2 sum(L_i\u00b3) >= N\u00b3. It applies to all admitted integer widths. The FWM balanced-control pump scales with factor visits, approximately N/2. Its circulating unit-brightness signal replacement scales as N times visits. The quoted large-width restoration asymptote alone assumes those balanced gains can continue indefinitely; balanced noise variance also grows with visits."
+  },
+  "widths": [
+    {
+      "width": 8,
+      "useful_dense_macs": 64,
+      "energy_optimal_sfg_branches": 1,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 83.23681167383069,
+          "electrical_fj_mac": 1300.5751824036045,
+          "pump_wall_pj": 82.73023280116934,
+          "coherent_gain_wall_pj": 0.506578872661356,
+          "delivered_pump_pj": 20.682558200292334,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 21.18913707295369,
+          "electrical_fj_mac": 331.0802667649014,
+          "pump_wall_pj": 20.682558200292334,
+          "coherent_gain_wall_pj": 0.506578872661356,
+          "delivered_pump_pj": 5.1706395500730835,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 83.23681167383069,
+          "electrical_fj_mac": 1300.5751824036045,
+          "pump_wall_pj": 82.73023280116934,
+          "coherent_gain_wall_pj": 0.506578872661356,
+          "delivered_pump_pj": 20.682558200292334,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 21.18913707295369,
+          "electrical_fj_mac": 331.0802667649014,
+          "pump_wall_pj": 20.682558200292334,
+          "coherent_gain_wall_pj": 0.506578872661356,
+          "delivered_pump_pj": 5.1706395500730835,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 8,
+        "distinct_pump_teeth": 8,
+        "concurrent_guide_pump_tooth_pairs": 8,
+        "pump_span_thz": 0.175,
+        "raw_idler_teeth_per_guide": 15,
+        "raw_idler_span_thz": 0.35,
+        "useful_macs_per_guide_visit": 8.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.390625,
+        "installed_guides_at_1gvec_s": 3,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 21.333333333333332
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 8,
+        "distinct_pump_teeth": 8,
+        "concurrent_guide_pump_tooth_pairs": 8,
+        "pump_span_thz": 0.175,
+        "raw_idler_teeth_per_guide": 15,
+        "raw_idler_span_thz": 0.35,
+        "useful_macs_per_guide_visit": 8.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.390625,
+        "installed_guides_at_1gvec_s": 3,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 21.333333333333332
+      },
+      "stored_over_grouped_partial_energy_4x": 1.0,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 0.0,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 3,
+          "partial_fj_mac": 331.0802667649014
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 2.2333811966648742,
+        "electrical_fj_mac": 34.89658119788866,
+        "pump_wall_pj": 1.72211142383783,
+        "coherent_gain_wall_pj": 0.5112697728270442,
+        "delivered_pump_pj": 0.4305278559594575,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 107.52277991132297,
+        "electrical_fj_mac": 1680.0434361144214,
+        "pump_wall_pj": 105.1627310409919,
+        "coherent_gain_wall_pj": 2.3600488703310667,
+        "restoration_db_per_visit_with_return": 6.427554189896135,
+        "restoration_db_final_visit": 6.0275541898961364,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.02709979786943933,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 6,
+          "distinct_pump_teeth": 15,
+          "concurrent_guide_pump_tooth_pairs": 15,
+          "pump_span_thz": 0.35,
+          "raw_idler_teeth_per_guide": 22,
+          "raw_idler_span_thz": 0.525,
+          "useful_macs_per_guide_visit": 10.666666666666666,
+          "useful_macs_per_programmed_tooth_visit": 0.7111111111111111,
+          "simple_core_rate_gvec_s": 0.5208333333333334,
+          "installed_guides_at_1gvec_s": 2,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 32.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "useful_dense_macs": 256,
+      "energy_optimal_sfg_branches": 1,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 191.3416100178342,
+          "electrical_fj_mac": 747.4281641321649,
+          "pump_wall_pj": 190.3284522725115,
+          "coherent_gain_wall_pj": 1.013157745322712,
+          "delivered_pump_pj": 47.582113068127875,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 48.59527081345059,
+          "electrical_fj_mac": 189.82527661504136,
+          "pump_wall_pj": 47.582113068127875,
+          "coherent_gain_wall_pj": 1.013157745322712,
+          "delivered_pump_pj": 11.895528267031969,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 191.3416100178342,
+          "electrical_fj_mac": 747.4281641321649,
+          "pump_wall_pj": 190.3284522725115,
+          "coherent_gain_wall_pj": 1.013157745322712,
+          "delivered_pump_pj": 47.582113068127875,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 48.59527081345059,
+          "electrical_fj_mac": 189.82527661504136,
+          "pump_wall_pj": 47.582113068127875,
+          "coherent_gain_wall_pj": 1.013157745322712,
+          "delivered_pump_pj": 11.895528267031969,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 16,
+        "distinct_pump_teeth": 16,
+        "concurrent_guide_pump_tooth_pairs": 16,
+        "pump_span_thz": 0.375,
+        "raw_idler_teeth_per_guide": 31,
+        "raw_idler_span_thz": 0.75,
+        "useful_macs_per_guide_visit": 16.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.1953125,
+        "installed_guides_at_1gvec_s": 6,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 42.666666666666664
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 16,
+        "distinct_pump_teeth": 16,
+        "concurrent_guide_pump_tooth_pairs": 16,
+        "pump_span_thz": 0.375,
+        "raw_idler_teeth_per_guide": 31,
+        "raw_idler_span_thz": 0.75,
+        "useful_macs_per_guide_visit": 16.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.1953125,
+        "installed_guides_at_1gvec_s": 6,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 42.666666666666664
+      },
+      "stored_over_grouped_partial_energy_4x": 1.0,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 0.0,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 6,
+          "partial_fj_mac": 189.82527661504136
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 4.984414072558991,
+        "electrical_fj_mac": 19.47036747093356,
+        "pump_wall_pj": 3.9618745269049027,
+        "coherent_gain_wall_pj": 1.0225395456540884,
+        "delivered_pump_pj": 0.9904686317262257,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 183.2289061481133,
+        "electrical_fj_mac": 715.7379146410676,
+        "pump_wall_pj": 175.2712184016532,
+        "coherent_gain_wall_pj": 7.957687746460113,
+        "restoration_db_per_visit_with_return": 6.569958581042238,
+        "restoration_db_final_visit": 6.169958581042239,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.03562355391782807,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 10,
+          "distinct_pump_teeth": 31,
+          "concurrent_guide_pump_tooth_pairs": 31,
+          "pump_span_thz": 0.75,
+          "raw_idler_teeth_per_guide": 46,
+          "raw_idler_span_thz": 1.125,
+          "useful_macs_per_guide_visit": 25.6,
+          "useful_macs_per_programmed_tooth_visit": 0.8258064516129032,
+          "simple_core_rate_gvec_s": 0.3125,
+          "installed_guides_at_1gvec_s": 4,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 64.0
+        }
+      }
+    },
+    {
+      "width": 24,
+      "useful_dense_macs": 576,
+      "energy_optimal_sfg_branches": 1,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 440.6188958890947,
+          "electrical_fj_mac": 764.9633609185671,
+          "pump_wall_pj": 439.09915927111064,
+          "coherent_gain_wall_pj": 1.5197366179840681,
+          "delivered_pump_pj": 109.77478981777766,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 111.29452643576172,
+          "electrical_fj_mac": 193.21966395097522,
+          "pump_wall_pj": 109.77478981777766,
+          "coherent_gain_wall_pj": 1.5197366179840681,
+          "delivered_pump_pj": 27.443697454444415,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 440.6188958890947,
+          "electrical_fj_mac": 764.9633609185671,
+          "pump_wall_pj": 439.09915927111064,
+          "coherent_gain_wall_pj": 1.5197366179840681,
+          "delivered_pump_pj": 109.77478981777766,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 111.29452643576172,
+          "electrical_fj_mac": 193.21966395097522,
+          "pump_wall_pj": 109.77478981777766,
+          "coherent_gain_wall_pj": 1.5197366179840681,
+          "delivered_pump_pj": 27.443697454444415,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 24,
+        "distinct_pump_teeth": 24,
+        "concurrent_guide_pump_tooth_pairs": 24,
+        "pump_span_thz": 0.575,
+        "raw_idler_teeth_per_guide": 47,
+        "raw_idler_span_thz": 1.15,
+        "useful_macs_per_guide_visit": 24.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.13020833333333334,
+        "installed_guides_at_1gvec_s": 8,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 72.0
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 24,
+        "distinct_pump_teeth": 24,
+        "concurrent_guide_pump_tooth_pairs": 24,
+        "pump_span_thz": 0.575,
+        "raw_idler_teeth_per_guide": 47,
+        "raw_idler_span_thz": 1.15,
+        "useful_macs_per_guide_visit": 24.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.13020833333333334,
+        "installed_guides_at_1gvec_s": 8,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 72.0
+      },
+      "stored_over_grouped_partial_energy_4x": 1.0,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 0.0,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 8,
+          "partial_fj_mac": 193.21966395097522
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 10.674091568087933,
+        "electrical_fj_mac": 18.531408972374884,
+        "pump_wall_pj": 9.1402822496068,
+        "coherent_gain_wall_pj": 1.5338093184811326,
+        "delivered_pump_pj": 2.2850705624017,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 262.1546135953073,
+        "electrical_fj_mac": 455.12953749185294,
+        "pump_wall_pj": 245.37970576231444,
+        "coherent_gain_wall_pj": 16.77490783299288,
+        "restoration_db_per_visit_with_return": 6.616407631499873,
+        "restoration_db_final_visit": 6.216407631499874,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.04241176044385704,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 14,
+          "distinct_pump_teeth": 47,
+          "concurrent_guide_pump_tooth_pairs": 47,
+          "pump_span_thz": 1.15,
+          "raw_idler_teeth_per_guide": 70,
+          "raw_idler_span_thz": 1.725,
+          "useful_macs_per_guide_visit": 41.142857142857146,
+          "useful_macs_per_programmed_tooth_visit": 0.8753799392097265,
+          "simple_core_rate_gvec_s": 0.22321428571428573,
+          "installed_guides_at_1gvec_s": 5,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 115.2
+        }
+      }
+    },
+    {
+      "width": 32,
+      "useful_dense_macs": 1024,
+      "energy_optimal_sfg_branches": 2,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 1017.8789033286811,
+          "electrical_fj_mac": 994.0223665319152,
+          "pump_wall_pj": 1015.8525878380357,
+          "coherent_gain_wall_pj": 2.026315490645424,
+          "delivered_pump_pj": 253.96314695950892,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 255.98946245015435,
+          "electrical_fj_mac": 249.98970942397887,
+          "pump_wall_pj": 253.96314695950892,
+          "coherent_gain_wall_pj": 2.026315490645424,
+          "delivered_pump_pj": 63.49078673987723,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 763.3401245806914,
+          "electrical_fj_mac": 745.4493404108315,
+          "pump_wall_pj": 761.313809090046,
+          "coherent_gain_wall_pj": 2.026315490645424,
+          "delivered_pump_pj": 190.3284522725115,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 192.35476776315693,
+          "electrical_fj_mac": 187.84645289370795,
+          "pump_wall_pj": 190.3284522725115,
+          "coherent_gain_wall_pj": 2.026315490645424,
+          "delivered_pump_pj": 47.582113068127875,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 2,
+        "total_guide_visits": 32,
+        "distinct_pump_teeth": 32,
+        "concurrent_guide_pump_tooth_pairs": 64,
+        "pump_span_thz": 0.775,
+        "raw_idler_teeth_per_guide": 63,
+        "raw_idler_span_thz": 1.55,
+        "useful_macs_per_guide_visit": 32.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.1953125,
+        "installed_guides_at_1gvec_s": 12,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 85.33333333333333
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 32,
+        "distinct_pump_teeth": 32,
+        "concurrent_guide_pump_tooth_pairs": 32,
+        "pump_span_thz": 0.775,
+        "raw_idler_teeth_per_guide": 63,
+        "raw_idler_span_thz": 1.55,
+        "useful_macs_per_guide_visit": 32.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.09765625,
+        "installed_guides_at_1gvec_s": 11,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 93.0909090909091
+      },
+      "stored_over_grouped_partial_energy_4x": 1.3308194303005252,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 1.2526698396629554,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 11,
+          "partial_fj_mac": 249.98970942397887
+        },
+        {
+          "compute_guides_per_core": 2,
+          "installed_guides_at_1gvec_s": 12,
+          "partial_fj_mac": 187.84645289370795
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 17.89257719892779,
+        "electrical_fj_mac": 17.47321992082792,
+        "pump_wall_pj": 15.84749810761961,
+        "coherent_gain_wall_pj": 2.045079091308177,
+        "delivered_pump_pj": 3.9618745269049027,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 344.3001881068002,
+        "electrical_fj_mac": 336.23065244804707,
+        "pump_wall_pj": 315.4881931229757,
+        "coherent_gain_wall_pj": 28.811994983824512,
+        "restoration_db_per_visit_with_return": 6.639447180595516,
+        "restoration_db_final_visit": 6.2394471805955165,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.048241554436165554,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 18,
+          "distinct_pump_teeth": 63,
+          "concurrent_guide_pump_tooth_pairs": 63,
+          "pump_span_thz": 1.55,
+          "raw_idler_teeth_per_guide": 94,
+          "raw_idler_span_thz": 2.325,
+          "useful_macs_per_guide_visit": 56.888888888888886,
+          "useful_macs_per_programmed_tooth_visit": 0.9029982363315696,
+          "simple_core_rate_gvec_s": 0.1736111111111111,
+          "installed_guides_at_1gvec_s": 6,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 170.66666666666666
+        }
+      }
+    },
+    {
+      "width": 48,
+      "useful_dense_macs": 2304,
+      "energy_optimal_sfg_branches": 3,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 5484.981778993475,
+          "electrical_fj_mac": 2380.6344526881403,
+          "pump_wall_pj": 5481.942305757507,
+          "coherent_gain_wall_pj": 3.0394732359681362,
+          "delivered_pump_pj": 1370.4855764393767,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 1373.525049675345,
+          "electrical_fj_mac": 596.1480250327018,
+          "pump_wall_pj": 1370.4855764393767,
+          "coherent_gain_wall_pj": 3.0394732359681362,
+          "delivered_pump_pj": 342.6213941098442,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 1715.995543688572,
+          "electrical_fj_mac": 744.7897325037205,
+          "pump_wall_pj": 1712.9560704526039,
+          "coherent_gain_wall_pj": 3.0394732359681362,
+          "delivered_pump_pj": 428.23901761315096,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 431.2784908491191,
+          "electrical_fj_mac": 187.18684498659684,
+          "pump_wall_pj": 428.23901761315096,
+          "coherent_gain_wall_pj": 3.0394732359681362,
+          "delivered_pump_pj": 107.05975440328774,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 3,
+        "total_guide_visits": 48,
+        "distinct_pump_teeth": 48,
+        "concurrent_guide_pump_tooth_pairs": 144,
+        "pump_span_thz": 1.175,
+        "raw_idler_teeth_per_guide": 95,
+        "raw_idler_span_thz": 2.35,
+        "useful_macs_per_guide_visit": 48.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.1953125,
+        "installed_guides_at_1gvec_s": 18,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 128.0
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 48,
+        "distinct_pump_teeth": 48,
+        "concurrent_guide_pump_tooth_pairs": 48,
+        "pump_span_thz": 1.175,
+        "raw_idler_teeth_per_guide": 95,
+        "raw_idler_span_thz": 2.35,
+        "useful_macs_per_guide_visit": 48.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.06510416666666667,
+        "installed_guides_at_1gvec_s": 16,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 144.0
+      },
+      "stored_over_grouped_partial_energy_4x": 3.184775217913352,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 5.051882351053402,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 2,
+          "installed_guides_at_1gvec_s": 16,
+          "partial_fj_mac": 191.90044813675297
+        },
+        {
+          "compute_guides_per_core": 3,
+          "installed_guides_at_1gvec_s": 18,
+          "partial_fj_mac": 187.18684498659684
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 38.724489379106394,
+        "electrical_fj_mac": 16.807504070792707,
+        "pump_wall_pj": 35.65687074214413,
+        "coherent_gain_wall_pj": 3.067618636962265,
+        "delivered_pump_pj": 8.914217685536032,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 518.2511188619849,
+        "electrical_fj_mac": 224.93538145051426,
+        "pump_wall_pj": 455.7051678442983,
+        "coherent_gain_wall_pj": 62.54595101768658,
+        "restoration_db_per_visit_with_return": 6.662365148391364,
+        "restoration_db_final_visit": 6.262365148391364,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.058163546965586906,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 26,
+          "distinct_pump_teeth": 95,
+          "concurrent_guide_pump_tooth_pairs": 95,
+          "pump_span_thz": 2.35,
+          "raw_idler_teeth_per_guide": 142,
+          "raw_idler_span_thz": 3.525,
+          "useful_macs_per_guide_visit": 88.61538461538461,
+          "useful_macs_per_programmed_tooth_visit": 0.9327935222672065,
+          "simple_core_rate_gvec_s": 0.1201923076923077,
+          "installed_guides_at_1gvec_s": 9,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 256.0
+        }
+      }
+    },
+    {
+      "width": 64,
+      "useful_dense_macs": 4096,
+      "energy_optimal_sfg_branches": 3,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 29903.298609997142,
+          "electrical_fj_mac": 7300.6100122063335,
+          "pump_wall_pj": 29899.24597901585,
+          "coherent_gain_wall_pj": 4.052630981290848,
+          "delivered_pump_pj": 7474.8114947539625,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 7478.864125735254,
+          "electrical_fj_mac": 1825.8945619470835,
+          "pump_wall_pj": 7474.8114947539625,
+          "coherent_gain_wall_pj": 4.052630981290848,
+          "delivered_pump_pj": 1868.7028736884906,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 3000.9157489178306,
+          "electrical_fj_mac": 732.6454465131422,
+          "pump_wall_pj": 2996.8631179365398,
+          "coherent_gain_wall_pj": 4.052630981290848,
+          "delivered_pump_pj": 749.2157794841349,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 753.2684104654257,
+          "electrical_fj_mac": 183.90342052378557,
+          "pump_wall_pj": 749.2157794841349,
+          "coherent_gain_wall_pj": 4.052630981290848,
+          "delivered_pump_pj": 187.30394487103374,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 3,
+        "total_guide_visits": 64,
+        "distinct_pump_teeth": 64,
+        "concurrent_guide_pump_tooth_pairs": 192,
+        "pump_span_thz": 1.575,
+        "raw_idler_teeth_per_guide": 127,
+        "raw_idler_span_thz": 3.15,
+        "useful_macs_per_guide_visit": 64.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.14204545454545456,
+        "installed_guides_at_1gvec_s": 24,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 170.66666666666666
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 64,
+        "distinct_pump_teeth": 64,
+        "concurrent_guide_pump_tooth_pairs": 64,
+        "pump_span_thz": 1.575,
+        "raw_idler_teeth_per_guide": 127,
+        "raw_idler_span_thz": 3.15,
+        "useful_macs_per_guide_visit": 64.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.048828125,
+        "installed_guides_at_1gvec_s": 21,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 195.04761904761904
+      },
+      "stored_over_grouped_partial_energy_4x": 9.928551392609508,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 9.989933291588128,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 21,
+          "partial_fj_mac": 1825.8945619470835
+        },
+        {
+          "compute_guides_per_core": 2,
+          "installed_guides_at_1gvec_s": 22,
+          "partial_fj_mac": 249.00029756331213
+        },
+        {
+          "compute_guides_per_core": 3,
+          "installed_guides_at_1gvec_s": 24,
+          "partial_fj_mac": 183.90342052378557
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 66.47282092067923,
+        "electrical_fj_mac": 16.2287160450877,
+        "pump_wall_pj": 62.382662738062876,
+        "coherent_gain_wall_pj": 4.090158182616354,
+        "delivered_pump_pj": 15.595665684515719,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 705.0818320411821,
+        "electrical_fj_mac": 172.13911915067922,
+        "pump_wall_pj": 595.9221425656208,
+        "coherent_gain_wall_pj": 109.15968947556134,
+        "restoration_db_per_visit_with_return": 6.673778938979456,
+        "restoration_db_final_visit": 6.273778938979456,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.0666193213486027,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 34,
+          "distinct_pump_teeth": 127,
+          "concurrent_guide_pump_tooth_pairs": 127,
+          "pump_span_thz": 3.15,
+          "raw_idler_teeth_per_guide": 190,
+          "raw_idler_span_thz": 4.725,
+          "useful_macs_per_guide_visit": 120.47058823529412,
+          "useful_macs_per_programmed_tooth_visit": 0.9485873089393237,
+          "simple_core_rate_gvec_s": 0.09191176470588236,
+          "installed_guides_at_1gvec_s": 11,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 372.3636363636364
+        }
+      }
+    },
+    {
+      "width": 96,
+      "useful_dense_macs": 9216,
+      "energy_optimal_sfg_branches": 5,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 916490.9540142098,
+          "electrical_fj_mac": 99445.63303105574,
+          "pump_wall_pj": 916484.8750677379,
+          "coherent_gain_wall_pj": 6.0789464719362725,
+          "delivered_pump_pj": 229121.21876693447,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 229127.2977134064,
+          "electrical_fj_mac": 24861.902963694272,
+          "pump_wall_pj": 229121.21876693447,
+          "coherent_gain_wall_pj": 6.0789464719362725,
+          "delivered_pump_pj": 57280.30469173362,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 6663.406340143992,
+          "electrical_fj_mac": 723.025861560763,
+          "pump_wall_pj": 6657.327393672055,
+          "coherent_gain_wall_pj": 6.0789464719362725,
+          "delivered_pump_pj": 1664.3318484180138,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 1670.41079488995,
+          "electrical_fj_mac": 181.2511713205241,
+          "pump_wall_pj": 1664.3318484180138,
+          "coherent_gain_wall_pj": 6.0789464719362725,
+          "delivered_pump_pj": 416.08296210450345,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 5,
+        "total_guide_visits": 96,
+        "distinct_pump_teeth": 96,
+        "concurrent_guide_pump_tooth_pairs": 480,
+        "pump_span_thz": 2.375,
+        "raw_idler_teeth_per_guide": 191,
+        "raw_idler_span_thz": 4.75,
+        "useful_macs_per_guide_visit": 96.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.15625,
+        "installed_guides_at_1gvec_s": 35,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 263.3142857142857
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 96,
+        "distinct_pump_teeth": 96,
+        "concurrent_guide_pump_tooth_pairs": 96,
+        "pump_span_thz": 2.375,
+        "raw_idler_teeth_per_guide": 191,
+        "raw_idler_span_thz": 4.75,
+        "useful_macs_per_guide_visit": 96.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.032552083333333336,
+        "installed_guides_at_1gvec_s": 31,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 297.2903225806452
+      },
+      "stored_over_grouped_partial_energy_4x": 137.16823335573676,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 21.388253869226705,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 31,
+          "partial_fj_mac": 24861.902963694272
+        },
+        {
+          "compute_guides_per_core": 4,
+          "installed_guides_at_1gvec_s": 32,
+          "partial_fj_mac": 191.24084022964178
+        },
+        {
+          "compute_guides_per_core": 5,
+          "installed_guides_at_1gvec_s": 35,
+          "partial_fj_mac": 181.2511713205241
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 144.71407561014553,
+        "electrical_fj_mac": 15.702482162559193,
+        "pump_wall_pj": 138.578838336221,
+        "coherent_gain_wall_pj": 6.13523727392453,
+        "delivered_pump_pj": 34.64470958405525,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 1117.3826924245566,
+        "electrical_fj_mac": 121.24378173009511,
+        "pump_wall_pj": 876.3560920082659,
+        "coherent_gain_wall_pj": 241.02660041629056,
+        "restoration_db_per_visit_with_return": 6.6851628113403505,
+        "restoration_db_final_visit": 6.28516281134035,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.08091842002745081,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 50,
+          "distinct_pump_teeth": 191,
+          "concurrent_guide_pump_tooth_pairs": 191,
+          "pump_span_thz": 4.75,
+          "raw_idler_teeth_per_guide": 286,
+          "raw_idler_span_thz": 7.125,
+          "useful_macs_per_guide_visit": 184.32,
+          "useful_macs_per_programmed_tooth_visit": 0.9650261780104712,
+          "simple_core_rate_gvec_s": 0.0625,
+          "installed_guides_at_1gvec_s": 16,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 576.0
+        }
+      }
+    },
+    {
+      "width": 128,
+      "useful_dense_macs": 16384,
+      "energy_optimal_sfg_branches": 7,
+      "sfg_stored": {
+        "1": {
+          "electrical_pj_vector": 29121443.84577016,
+          "electrical_fj_mac": 1777431.8753521827,
+          "pump_wall_pj": 29121435.7405082,
+          "coherent_gain_wall_pj": 8.105261962581697,
+          "delivered_pump_pj": 7280358.93512705,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 7280367.040389013,
+          "electrical_fj_mac": 444358.3398674934,
+          "pump_wall_pj": 7280358.93512705,
+          "coherent_gain_wall_pj": 8.105261962581697,
+          "delivered_pump_pj": 1820089.7337817624,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped": {
+        "1": {
+          "electrical_pj_vector": 11874.428619654782,
+          "electrical_fj_mac": 724.7576061801014,
+          "pump_wall_pj": 11866.3233576922,
+          "coherent_gain_wall_pj": 8.105261962581697,
+          "delivered_pump_pj": 2966.58083942305,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        },
+        "4": {
+          "electrical_pj_vector": 2974.6861013856314,
+          "electrical_fj_mac": 181.56043099277537,
+          "pump_wall_pj": 2966.58083942305,
+          "coherent_gain_wall_pj": 8.105261962581697,
+          "delivered_pump_pj": 741.6452098557625,
+          "gain_db": 20.0,
+          "nominal_net_gain_db": 0.0,
+          "amplifier_only_field_rms": 0.028722813232690145
+        }
+      },
+      "sfg_grouped_resources": {
+        "compute_guides_per_core": 7,
+        "total_guide_visits": 128,
+        "distinct_pump_teeth": 128,
+        "concurrent_guide_pump_tooth_pairs": 896,
+        "pump_span_thz": 3.175,
+        "raw_idler_teeth_per_guide": 255,
+        "raw_idler_span_thz": 6.35,
+        "useful_macs_per_guide_visit": 128.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.16447368421052633,
+        "installed_guides_at_1gvec_s": 49,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 334.3673469387755
+      },
+      "sfg_stored_resources": {
+        "compute_guides_per_core": 1,
+        "total_guide_visits": 128,
+        "distinct_pump_teeth": 128,
+        "concurrent_guide_pump_tooth_pairs": 128,
+        "pump_span_thz": 3.175,
+        "raw_idler_teeth_per_guide": 255,
+        "raw_idler_span_thz": 6.35,
+        "useful_macs_per_guide_visit": 128.0,
+        "useful_macs_per_programmed_tooth_visit": 1.0,
+        "simple_core_rate_gvec_s": 0.0244140625,
+        "installed_guides_at_1gvec_s": 41,
+        "useful_gmac_s_per_installed_guide_at_1gvec_s": 399.609756097561
+      },
+      "stored_over_grouped_partial_energy_4x": 2447.4404331259566,
+      "extra_uniform_group_path_loss_to_erase_pump_advantage_db": 33.8989660398677,
+      "installed_guide_energy_pareto_4x": [
+        {
+          "compute_guides_per_core": 1,
+          "installed_guides_at_1gvec_s": 41,
+          "partial_fj_mac": 444358.3398674934
+        },
+        {
+          "compute_guides_per_core": 3,
+          "installed_guides_at_1gvec_s": 42,
+          "partial_fj_mac": 429.93878548452466
+        },
+        {
+          "compute_guides_per_core": 11,
+          "installed_guides_at_1gvec_s": 44,
+          "partial_fj_mac": 224.2210670806266
+        },
+        {
+          "compute_guides_per_core": 9,
+          "installed_guides_at_1gvec_s": 45,
+          "partial_fj_mac": 196.3690616284
+        },
+        {
+          "compute_guides_per_core": 6,
+          "installed_guides_at_1gvec_s": 48,
+          "partial_fj_mac": 183.40871459345223
+        },
+        {
+          "compute_guides_per_core": 7,
+          "installed_guides_at_1gvec_s": 49,
+          "partial_fj_mac": 181.56043099277537
+        }
+      ],
+      "sfg_grouped_noise_limited_gain_4x": {
+        "electrical_pj_vector": 255.18954529304708,
+        "electrical_fj_mac": 15.57553377032758,
+        "pump_wall_pj": 247.00922892781438,
+        "coherent_gain_wall_pj": 8.180316365232708,
+        "delivered_pump_pj": 61.752307231953594,
+        "gain_db": 30.79543007402906,
+        "nominal_net_gain_db": 0.0,
+        "amplifier_only_field_rms": 0.09999999999999999
+      },
+      "serial_fwm_balanced": {
+        "electrical_pj_vector": 1581.20283389637,
+        "electrical_fj_mac": 96.50896202980775,
+        "pump_wall_pj": 1156.790041450911,
+        "coherent_gain_wall_pj": 424.41279244545893,
+        "restoration_db_per_visit_with_return": 6.690843577119628,
+        "restoration_db_final_visit": 6.290843577119628,
+        "nominal_net_gain_db": 0.0,
+        "balanced_added_field_rms": 0.09304375316266232,
+        "within_noise_allowance": true,
+        "resources": {
+          "compute_guides_per_core": 1,
+          "total_guide_visits": 66,
+          "distinct_pump_teeth": 255,
+          "concurrent_guide_pump_tooth_pairs": 255,
+          "pump_span_thz": 6.35,
+          "raw_idler_teeth_per_guide": 382,
+          "raw_idler_span_thz": 9.525,
+          "useful_macs_per_guide_visit": 248.24242424242425,
+          "useful_macs_per_programmed_tooth_visit": 0.9734997029114676,
+          "simple_core_rate_gvec_s": 0.04734848484848485,
+          "installed_guides_at_1gvec_s": 22,
+          "useful_gmac_s_per_installed_guide_at_1gvec_s": 744.7272727272727
+        }
+      }
+    }
+  ],
+  "doubling": [
+    {
+      "width": 8,
+      "doubled_width": 16,
+      "families": {
+        "sfg_stored": {
+          "vector_energy_ratio": 2.293404901112218,
+          "fj_mac_ratio": 0.5733512252780545,
+          "local_vector_energy_scaling_exponent": 1.1974910855152237
+        },
+        "sfg_grouped": {
+          "vector_energy_ratio": 2.293404901112218,
+          "fj_mac_ratio": 0.5733512252780545,
+          "local_vector_energy_scaling_exponent": 1.1974910855152237
+        },
+        "serial_fwm_balanced": {
+          "vector_energy_ratio": 1.7040938329461655,
+          "fj_mac_ratio": 0.42602345823654136,
+          "local_vector_energy_scaling_exponent": 0.7690047772298406
+        }
+      }
+    },
+    {
+      "width": 16,
+      "doubled_width": 32,
+      "families": {
+        "sfg_stored": {
+          "vector_energy_ratio": 5.2677854895151555,
+          "fj_mac_ratio": 1.3169463723787889,
+          "local_vector_energy_scaling_exponent": 2.397196598534124
+        },
+        "sfg_grouped": {
+          "vector_energy_ratio": 3.9583022080806147,
+          "fj_mac_ratio": 0.9895755520201537,
+          "local_vector_energy_scaling_exponent": 1.9848817633341815
+        },
+        "serial_fwm_balanced": {
+          "vector_energy_ratio": 1.8790713503931782,
+          "fj_mac_ratio": 0.46976783759829455,
+          "local_vector_energy_scaling_exponent": 0.910019848505742
+        }
+      }
+    },
+    {
+      "width": 24,
+      "doubled_width": 48,
+      "families": {
+        "sfg_stored": {
+          "vector_energy_ratio": 12.34135310749655,
+          "fj_mac_ratio": 3.0853382768741375,
+          "local_vector_energy_scaling_exponent": 3.625428675311138
+        },
+        "sfg_grouped": {
+          "vector_energy_ratio": 3.8751096272290577,
+          "fj_mac_ratio": 0.9687774068072644,
+          "local_vector_energy_scaling_exponent": 1.9542371249475268
+        },
+        "serial_fwm_balanced": {
+          "vector_energy_ratio": 1.9768910863495932,
+          "fj_mac_ratio": 0.4942227715873983,
+          "local_vector_energy_scaling_exponent": 0.9832333902822762
+        }
+      }
+    },
+    {
+      "width": 32,
+      "doubled_width": 64,
+      "families": {
+        "sfg_stored": {
+          "vector_energy_ratio": 29.215515569089177,
+          "fj_mac_ratio": 7.303878892272294,
+          "local_vector_energy_scaling_exponent": 4.868662843776856
+        },
+        "sfg_grouped": {
+          "vector_energy_ratio": 3.916037118419191,
+          "fj_mac_ratio": 0.9790092796047978,
+          "local_vector_energy_scaling_exponent": 1.96939443968765
+        },
+        "serial_fwm_balanced": {
+          "vector_energy_ratio": 2.047869436023861,
+          "fj_mac_ratio": 0.5119673590059652,
+          "local_vector_energy_scaling_exponent": 1.0341237377961965
+        }
+      }
+    },
+    {
+      "width": 48,
+      "doubled_width": 96,
+      "families": {
+        "sfg_stored": {
+          "vector_energy_ratio": 166.8169777956102,
+          "fj_mac_ratio": 41.70424444890255,
+          "local_vector_energy_scaling_exponent": 7.382122316297485
+        },
+        "sfg_grouped": {
+          "vector_energy_ratio": 3.8731604527765238,
+          "fj_mac_ratio": 0.9682901131941309,
+          "local_vector_energy_scaling_exponent": 1.9535112688927478
+        },
+        "serial_fwm_balanced": {
+          "vector_energy_ratio": 2.1560642162783754,
+          "fj_mac_ratio": 0.5390160540695939,
+          "local_vector_energy_scaling_exponent": 1.1084001480007522
+        }
+      }
+    },
+    {
+      "width": 64,
+      "doubled_width": 128,
+      "families": {
+        "sfg_stored": {
+          "vector_energy_ratio": 973.4589261137664,
+          "fj_mac_ratio": 243.3647315284416,
+          "local_vector_energy_scaling_exponent": 9.926976297285162
+        },
+        "sfg_grouped": {
+          "vector_energy_ratio": 3.9490386959777686,
+          "fj_mac_ratio": 0.9872596739944421,
+          "local_vector_energy_scaling_exponent": 1.9815015045978845
+        },
+        "serial_fwm_balanced": {
+          "vector_energy_ratio": 2.242580594253655,
+          "fj_mac_ratio": 0.5606451485634137,
+          "local_vector_energy_scaling_exponent": 1.1651598339029439
+        }
+      }
+    }
+  ],
+  "pump_caps": [
+    {
+      "pump_tooth_cap": 64,
+      "common_max_native_width": 32,
+      "families": {
+        "stored_sfg": {
+          "max_native_width": 64,
+          "widths_within_modeled_noise": 63,
+          "best_width": 19,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 183.61010690422202,
+          "at_max_width_partial_fj_mac": 1825.8945619470835,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 66.28324859242414
+        },
+        "grouped_sfg": {
+          "max_native_width": 64,
+          "widths_within_modeled_noise": 63,
+          "best_width": 57,
+          "best_branches": 3,
+          "lowest_partial_fj_mac": 181.3882697434266,
+          "at_max_width_partial_fj_mac": 183.90342052378557,
+          "at_max_width_branches": 3,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 589.330488396393
+        },
+        "serial_fwm_balanced": {
+          "max_native_width": 32,
+          "widths_within_modeled_noise": 31,
+          "best_width": 31,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 317.6234396802598,
+          "at_max_width_partial_fj_mac": 336.23065244804707,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 305.23612553272966
+        }
+      }
+    },
+    {
+      "pump_tooth_cap": 128,
+      "common_max_native_width": 64,
+      "families": {
+        "stored_sfg": {
+          "max_native_width": 128,
+          "widths_within_modeled_noise": 127,
+          "best_width": 19,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 183.61010690422202,
+          "at_max_width_partial_fj_mac": 444358.3398674934,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 66.28324859242414
+        },
+        "grouped_sfg": {
+          "max_native_width": 128,
+          "widths_within_modeled_noise": 127,
+          "best_width": 114,
+          "best_branches": 6,
+          "lowest_partial_fj_mac": 180.83281045322772,
+          "at_max_width_partial_fj_mac": 181.56043099277537,
+          "at_max_width_branches": 7,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 2350.1032046501473
+        },
+        "serial_fwm_balanced": {
+          "max_native_width": 64,
+          "widths_within_modeled_noise": 63,
+          "best_width": 63,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 166.79081490630904,
+          "at_max_width_partial_fj_mac": 172.13911915067922,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 661.9927443631406
+        }
+      }
+    },
+    {
+      "pump_tooth_cap": 256,
+      "common_max_native_width": 128,
+      "families": {
+        "stored_sfg": {
+          "max_native_width": 256,
+          "widths_within_modeled_noise": 255,
+          "best_width": 19,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 183.61010690422202,
+          "at_max_width_partial_fj_mac": 146844276796.201,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 66.28324859242414
+        },
+        "grouped_sfg": {
+          "max_native_width": 256,
+          "widths_within_modeled_noise": 255,
+          "best_width": 247,
+          "best_branches": 13,
+          "lowest_partial_fj_mac": 180.5337169892745,
+          "at_max_width_partial_fj_mac": 181.06700084621014,
+          "at_max_width_branches": 13,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 11014.181539798647
+        },
+        "serial_fwm_balanced": {
+          "max_native_width": 128,
+          "widths_within_modeled_noise": 127,
+          "best_width": 127,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 94.86414627809044,
+          "at_max_width_partial_fj_mac": 96.50896202980775,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 1530.0638153193208
+        }
+      }
+    },
+    {
+      "pump_tooth_cap": 516,
+      "common_max_native_width": 131,
+      "families": {
+        "stored_sfg": {
+          "max_native_width": 261,
+          "widths_within_modeled_noise": 260,
+          "best_width": 19,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 183.61010690422202,
+          "at_max_width_partial_fj_mac": 246482345540.5649,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 66.28324859242414
+        },
+        "grouped_sfg": {
+          "max_native_width": 261,
+          "widths_within_modeled_noise": 260,
+          "best_width": 247,
+          "best_branches": 13,
+          "lowest_partial_fj_mac": 180.5337169892745,
+          "at_max_width_partial_fj_mac": 181.06821911149567,
+          "at_max_width_branches": 13,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 11014.181539798647
+        },
+        "serial_fwm_balanced": {
+          "max_native_width": 131,
+          "widths_within_modeled_noise": 130,
+          "best_width": 131,
+          "best_branches": 1,
+          "lowest_partial_fj_mac": 92.71957717085539,
+          "at_max_width_partial_fj_mac": 92.71957717085539,
+          "at_max_width_branches": 1,
+          "at_max_width_within_modeled_noise": true,
+          "best_electrical_pj_vector": 1591.1606638290493
+        }
+      }
+    }
+  ],
+  "matched_supplied_dense_fwm": {
+    "width": 8,
+    "seed": 261126,
+    "matrices": [
+      {
+        "fit_relative_error": 3.6000704198736285e-15,
+        "fwm_nominal_net_gain_db": 0.0,
+        "fwm_within_available_gain": true,
+        "fwm_electrical_pj_vector": 109.14311874437773,
+        "fwm_electrical_fj_mac": 1705.361230380902,
+        "fwm_pump_wall_pj": 105.1627310409919,
+        "fwm_coherent_gain_wall_pj": 3.980387703385824,
+        "fwm_gain_db_range": [
+          8.810187135783673,
+          10.478625101405834
+        ],
+        "fwm_amp_only_rms_floor": 0.039687899538204015,
+        "sfg_branches": 1,
+        "sfg_at_actual_program": {
+          "1": {
+            "electrical_pj_vector": 82.1658579861879,
+            "electrical_fj_mac": 1283.841531034186,
+            "pump_wall_pj": 81.65927911352655,
+            "coherent_gain_wall_pj": 0.506578872661356,
+            "delivered_pump_pj": 20.414819778381638,
+            "gain_db": 20.0,
+            "nominal_net_gain_db": 0.0,
+            "amplifier_only_field_rms": 0.028722813232690145
+          },
+          "4": {
+            "electrical_pj_vector": 20.921398651042995,
+            "electrical_fj_mac": 326.8968539225468,
+            "pump_wall_pj": 20.414819778381638,
+            "coherent_gain_wall_pj": 0.506578872661356,
+            "delivered_pump_pj": 5.1037049445954095,
+            "gain_db": 20.0,
+            "nominal_net_gain_db": 0.0,
+            "amplifier_only_field_rms": 0.028722813232690145
+          }
+        }
+      },
+      {
+        "fit_relative_error": 1.3001308251061495e-14,
+        "fwm_nominal_net_gain_db": 0.0,
+        "fwm_within_available_gain": true,
+        "fwm_electrical_pj_vector": 114.31404868803409,
+        "fwm_electrical_fj_mac": 1786.1570107505327,
+        "fwm_pump_wall_pj": 105.1627310409919,
+        "fwm_coherent_gain_wall_pj": 9.151317647042186,
+        "fwm_gain_db_range": [
+          8.242377274535095,
+          9.88561318772251
+        ],
+        "fwm_amp_only_rms_floor": 0.022433347378506732,
+        "sfg_branches": 1,
+        "sfg_at_actual_program": {
+          "1": {
+            "electrical_pj_vector": 82.4748358663588,
+            "electrical_fj_mac": 1288.6693104118563,
+            "pump_wall_pj": 81.96825699369745,
+            "coherent_gain_wall_pj": 0.506578872661356,
+            "delivered_pump_pj": 20.492064248424363,
+            "gain_db": 20.0,
+            "nominal_net_gain_db": 0.0,
+            "amplifier_only_field_rms": 0.028722813232690145
+          },
+          "4": {
+            "electrical_pj_vector": 20.99864312108572,
+            "electrical_fj_mac": 328.10379876696436,
+            "pump_wall_pj": 20.492064248424363,
+            "coherent_gain_wall_pj": 0.506578872661356,
+            "delivered_pump_pj": 5.123016062106091,
+            "gain_db": 20.0,
+            "nominal_net_gain_db": 0.0,
+            "amplifier_only_field_rms": 0.028722813232690145
+          }
+        }
+      }
+    ],
+    "source": "Same row-normalized matrices and factor programs as the round's supplied-dense serial control. Mean signal energy uses isotropic unit-RMS inputs. The FWM estimate applies calibrated weak flat conversion to each fitted factor and propagates quantum-limited phase-insensitive amplifier noise through the remaining factors. It omits spontaneous conjugation noise, depletion, compression and bias."
+  }
+}

@@ -1,0 +1,1380 @@
+{
+  "sequence": 45,
+  "timestamp_utc": "2026-11-26T07:36:45.258594+00:00",
+  "parent": "043",
+  "name": "Synthesize orthogonal-row Hankel pumps from quantized phase-only controls before a fixed optical Fourier encoder",
+  "construction": "Drive M equal-amplitude controls exp(i phi_l), apply a fixed DFT to obtain the coherent M cyclic pump coefficients and a fixed spectral duplication to provide all 2M\u22121 nonwrapped physical taps. Digitizing phi rather than global real/imaginary values of h preserves unit singular values exactly. Optional discrete coordinate descent computes exact rank-two native operator changes for plus/minus one phase quantum, and chooses only W-dependent reductions in the retained endpoint error.",
+  "hypothesis": "A physically structure-preserving pump source can improve high-rank Hankel precision at the same numerical bit depth, while exposing the added source/DFT Fourier-routing parts that raw IQ coding avoids.",
+  "falsifier": "Reconstruct each optimized operator independently from its SFG Hankel rows and SVD, verify it against the Fourier phase formula, and compare 5/6/8-bit direct rounding with two actual discrete optimization sweeps. Retain two separate dense targets and their native cascade.",
+  "assumptions": "IQ and phase-bit depths represent different source interfaces. A static optical DFT plus spectral duplication has nonzero insertion/control and potentially O(M log M) fixed interferometric couplers; an equal-amplitude temporal pulse-train source instead requires 40/M ps phase slots at 25GHz, which may be infeasible. Actual phase drift, pulse shape, gain and finite pump effects remain open; fresh main pump-only slope .032/pJ and source 25% wall as in 043, with both physical copies of wrapped taps counted. No cross-column reuse credit.",
+  "rows": [
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 1,
+      "subset": "one",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.15008655059222678,
+      "pair_error": 0.23437947698391748,
+      "fresh_pump_fj_mac": 2354480.984182918,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 1,
+      "subset": "one",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        23,
+        24
+      ],
+      "single_error": 0.06884400050097142,
+      "pair_error": 0.1396245582558725,
+      "fresh_pump_fj_mac": 2353234.4388248273,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 1,
+      "subset": "one",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.0870281411481806,
+      "pair_error": 0.12491710448048397,
+      "fresh_pump_fj_mac": 2355575.9548535463,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 1,
+      "subset": "one",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        25,
+        17
+      ],
+      "single_error": 0.04185328695034199,
+      "pair_error": 0.0432384558543385,
+      "fresh_pump_fj_mac": 2353118.2738340544,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 1,
+      "subset": "one",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.026744282259918012,
+      "pair_error": 0.04423301758622612,
+      "fresh_pump_fj_mac": 2352965.2522467715,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 1,
+      "subset": "one",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        29,
+        19
+      ],
+      "single_error": 0.008810419363853562,
+      "pair_error": 0.014913378258449734,
+      "fresh_pump_fj_mac": 2353411.524164555,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 3,
+      "subset": "half_minus",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.2856253476129157,
+      "pair_error": 0.4244647535445444,
+      "fresh_pump_fj_mac": 2323515.582501419,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 3,
+      "subset": "half_minus",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        20,
+        28
+      ],
+      "single_error": 0.10123065085486989,
+      "pair_error": 0.12113402225921081,
+      "fresh_pump_fj_mac": 2322954.038798712,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 3,
+      "subset": "half_minus",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.10628278800987884,
+      "pair_error": 0.20017629003366122,
+      "fresh_pump_fj_mac": 2325742.0704655307,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 3,
+      "subset": "half_minus",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        20,
+        20
+      ],
+      "single_error": 0.05140087440525837,
+      "pair_error": 0.08145459802966373,
+      "fresh_pump_fj_mac": 2323566.5460397294,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 3,
+      "subset": "half_minus",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.03867788237300191,
+      "pair_error": 0.055734280587238075,
+      "fresh_pump_fj_mac": 2322127.0528203268,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 3,
+      "subset": "half_minus",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        28,
+        22
+      ],
+      "single_error": 0.014321863624835979,
+      "pair_error": 0.025473226848693322,
+      "fresh_pump_fj_mac": 2322722.2567743324,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 4,
+      "subset": "irregular",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.29069102920356377,
+      "pair_error": 0.5240297751000009,
+      "fresh_pump_fj_mac": 2334494.9327739533,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 4,
+      "subset": "irregular",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        19,
+        24
+      ],
+      "single_error": 0.08977136531290122,
+      "pair_error": 0.16314171394891328,
+      "fresh_pump_fj_mac": 2333527.773763094,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 4,
+      "subset": "irregular",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.12133507380768661,
+      "pair_error": 0.20543555767010577,
+      "fresh_pump_fj_mac": 2330580.8366089836,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 4,
+      "subset": "irregular",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        19,
+        28
+      ],
+      "single_error": 0.05453422298206769,
+      "pair_error": 0.08839883735076322,
+      "fresh_pump_fj_mac": 2331852.439441803,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 4,
+      "subset": "irregular",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.029842043681014216,
+      "pair_error": 0.04450254723188707,
+      "fresh_pump_fj_mac": 2329825.832150272,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 4,
+      "internal_width": 8,
+      "rank": 4,
+      "subset": "irregular",
+      "depth": 16,
+      "independently_coded_phase_modes": 8,
+      "physical_injected_pump_teeth": 15,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        25,
+        13
+      ],
+      "single_error": 0.011955791313448207,
+      "pair_error": 0.02011560793984605,
+      "fresh_pump_fj_mac": 2330076.3161199274,
+      "phase_slot_ps_at25GHz": 5.0
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 1,
+      "subset": "one",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.2847144080152985,
+      "pair_error": 0.3256415544899093,
+      "fresh_pump_fj_mac": 1200637.4571725896,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 1,
+      "subset": "one",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        93,
+        118
+      ],
+      "single_error": 0.1089419270334956,
+      "pair_error": 0.1329154540879554,
+      "fresh_pump_fj_mac": 1201762.01225819,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 1,
+      "subset": "one",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.1461377843048752,
+      "pair_error": 0.20029795484967736,
+      "fresh_pump_fj_mac": 1200900.02329569,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 1,
+      "subset": "one",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        94,
+        99
+      ],
+      "single_error": 0.05151601802487238,
+      "pair_error": 0.06600497081146371,
+      "fresh_pump_fj_mac": 1200782.8193634707,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 1,
+      "subset": "one",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.0380714435288359,
+      "pair_error": 0.050272985920991047,
+      "fresh_pump_fj_mac": 1200566.9217107233,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 1,
+      "subset": "one",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        95,
+        100
+      ],
+      "single_error": 0.014956998383052415,
+      "pair_error": 0.01694490880756046,
+      "fresh_pump_fj_mac": 1200563.9845171743,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 7,
+      "subset": "half_minus",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.6700495300768099,
+      "pair_error": 0.7850494389519198,
+      "fresh_pump_fj_mac": 1201610.8529998697,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 7,
+      "subset": "half_minus",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        118,
+        75
+      ],
+      "single_error": 0.24948135035577243,
+      "pair_error": 0.3079794172144651,
+      "fresh_pump_fj_mac": 1200492.064059947,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 7,
+      "subset": "half_minus",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.5076718593952362,
+      "pair_error": 0.5279214974188627,
+      "fresh_pump_fj_mac": 1201374.35218427,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 7,
+      "subset": "half_minus",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        215,
+        121
+      ],
+      "single_error": 0.1368448642145373,
+      "pair_error": 0.16033539274908556,
+      "fresh_pump_fj_mac": 1200703.3297167832,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 7,
+      "subset": "half_minus",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.3988550888270497,
+      "pair_error": 0.41443119036567505,
+      "fresh_pump_fj_mac": 1201670.8669517827,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 7,
+      "subset": "half_minus",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        594,
+        132
+      ],
+      "single_error": 0.07401508135322228,
+      "pair_error": 0.06996767024369764,
+      "fresh_pump_fj_mac": 1201534.683602792,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 8,
+      "subset": "irregular",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.6644553381580942,
+      "pair_error": 0.869826412986338,
+      "fresh_pump_fj_mac": 1197248.813711681,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 8,
+      "subset": "irregular",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        112,
+        121
+      ],
+      "single_error": 0.2591681818545085,
+      "pair_error": 0.3657582183204601,
+      "fresh_pump_fj_mac": 1197172.3251546335,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 8,
+      "subset": "irregular",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.28508052723003957,
+      "pair_error": 0.3874723495623757,
+      "fresh_pump_fj_mac": 1197161.045406616,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 8,
+      "subset": "irregular",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        94,
+        93
+      ],
+      "single_error": 0.11728775444998264,
+      "pair_error": 0.16607064068466973,
+      "fresh_pump_fj_mac": 1197603.8232454786,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 8,
+      "subset": "irregular",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.08741805961733361,
+      "pair_error": 0.10377650797077813,
+      "fresh_pump_fj_mac": 1197465.1349674463,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 8,
+      "internal_width": 16,
+      "rank": 8,
+      "subset": "irregular",
+      "depth": 32,
+      "independently_coded_phase_modes": 16,
+      "physical_injected_pump_teeth": 31,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        117,
+        112
+      ],
+      "single_error": 0.029296612079412632,
+      "pair_error": 0.03580568259971362,
+      "fresh_pump_fj_mac": 1197614.7898773537,
+      "phase_slot_ps_at25GHz": 2.5
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 1,
+      "subset": "one",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.2838670254457333,
+      "pair_error": 0.3840124257759062,
+      "fresh_pump_fj_mac": 804630.1352139466,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 1,
+      "subset": "one",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        259,
+        209
+      ],
+      "single_error": 0.10075634635528322,
+      "pair_error": 0.1433583340191117,
+      "fresh_pump_fj_mac": 804953.4665654678,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 1,
+      "subset": "one",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.14122378146661937,
+      "pair_error": 0.19308228746437447,
+      "fresh_pump_fj_mac": 804494.7751595955,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 1,
+      "subset": "one",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        222,
+        224
+      ],
+      "single_error": 0.053215427654177076,
+      "pair_error": 0.0736174125328448,
+      "fresh_pump_fj_mac": 804428.4998595162,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 1,
+      "subset": "one",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.033111246937015205,
+      "pair_error": 0.04726129575120637,
+      "fresh_pump_fj_mac": 804397.3511093205,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 1,
+      "subset": "one",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        227,
+        251
+      ],
+      "single_error": 0.011987955208794922,
+      "pair_error": 0.01753565439509556,
+      "fresh_pump_fj_mac": 804398.1217970237,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 11,
+      "subset": "half_minus",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.6272635705265878,
+      "pair_error": 0.8799161675849404,
+      "fresh_pump_fj_mac": 806371.2200246826,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 11,
+      "subset": "half_minus",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        204,
+        209
+      ],
+      "single_error": 0.2679479941446704,
+      "pair_error": 0.3711251081207743,
+      "fresh_pump_fj_mac": 805480.314075369,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 11,
+      "subset": "half_minus",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.3309622863935366,
+      "pair_error": 0.4728294432890368,
+      "fresh_pump_fj_mac": 806392.5987051743,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 11,
+      "subset": "half_minus",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        238,
+        236
+      ],
+      "single_error": 0.13972261572008424,
+      "pair_error": 0.18760821892397123,
+      "fresh_pump_fj_mac": 806602.5040282498,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 11,
+      "subset": "half_minus",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.08848252471324446,
+      "pair_error": 0.12053115380766179,
+      "fresh_pump_fj_mac": 806509.3472088038,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 11,
+      "subset": "half_minus",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        245,
+        236
+      ],
+      "single_error": 0.037403074178942,
+      "pair_error": 0.049434935076435996,
+      "fresh_pump_fj_mac": 806517.8133724695,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 12,
+      "subset": "irregular",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.594962076545397,
+      "pair_error": 0.8397462385655385,
+      "fresh_pump_fj_mac": 806583.2961017207,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 12,
+      "subset": "irregular",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        207,
+        230
+      ],
+      "single_error": 0.26160126596228783,
+      "pair_error": 0.357914204221855,
+      "fresh_pump_fj_mac": 806877.483654264,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 12,
+      "subset": "irregular",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.3646174903154015,
+      "pair_error": 0.4911445737732132,
+      "fresh_pump_fj_mac": 806561.0959435806,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 12,
+      "subset": "irregular",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        241,
+        227
+      ],
+      "single_error": 0.13491198090495374,
+      "pair_error": 0.18086241889772972,
+      "fresh_pump_fj_mac": 806641.5893912283,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 12,
+      "subset": "irregular",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.08324005452203435,
+      "pair_error": 0.1111089974709657,
+      "fresh_pump_fj_mac": 806605.8866734284,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 12,
+      "internal_width": 24,
+      "rank": 12,
+      "subset": "irregular",
+      "depth": 48,
+      "independently_coded_phase_modes": 24,
+      "physical_injected_pump_teeth": 47,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        216,
+        203
+      ],
+      "single_error": 0.032580500466222656,
+      "pair_error": 0.046016293959551084,
+      "fresh_pump_fj_mac": 806557.7191638747,
+      "phase_slot_ps_at25GHz": 1.6666666666666667
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 1,
+      "subset": "one",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.32535628788086735,
+      "pair_error": 0.41701989411911383,
+      "fresh_pump_fj_mac": 608741.8238543465,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 1,
+      "subset": "one",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        520,
+        420
+      ],
+      "single_error": 0.10755717259311887,
+      "pair_error": 0.14151725370757895,
+      "fresh_pump_fj_mac": 608955.7712455539,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 1,
+      "subset": "one",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.2490211342081763,
+      "pair_error": 0.2793830049559778,
+      "fresh_pump_fj_mac": 608654.5046507693,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 1,
+      "subset": "one",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        772,
+        388
+      ],
+      "single_error": 0.05882645252082978,
+      "pair_error": 0.07133639970560174,
+      "fresh_pump_fj_mac": 608673.4033623096,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 1,
+      "subset": "one",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.19890142339597994,
+      "pair_error": 0.19961986441717558,
+      "fresh_pump_fj_mac": 608632.9669776232,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 1,
+      "subset": "one",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        2181,
+        396
+      ],
+      "single_error": 0.020375304590772362,
+      "pair_error": 0.023757865975951312,
+      "fresh_pump_fj_mac": 608699.6468502777,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 15,
+      "subset": "half_minus",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.7318331017173108,
+      "pair_error": 1.008956851929596,
+      "fresh_pump_fj_mac": 609382.0535323883,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 15,
+      "subset": "half_minus",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        382,
+        388
+      ],
+      "single_error": 0.32889509433475067,
+      "pair_error": 0.4277871357853808,
+      "fresh_pump_fj_mac": 609559.7083464141,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 15,
+      "subset": "half_minus",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.41060676652888,
+      "pair_error": 0.5390285678415218,
+      "fresh_pump_fj_mac": 609235.5834758558,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 15,
+      "subset": "half_minus",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        481,
+        453
+      ],
+      "single_error": 0.18358894506193732,
+      "pair_error": 0.24421519814215684,
+      "fresh_pump_fj_mac": 609303.6962701433,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 15,
+      "subset": "half_minus",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.1005891630699971,
+      "pair_error": 0.14035247890327937,
+      "fresh_pump_fj_mac": 609349.6470009873,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 15,
+      "subset": "half_minus",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        404,
+        349
+      ],
+      "single_error": 0.0421989769558381,
+      "pair_error": 0.05678739511311016,
+      "fresh_pump_fj_mac": 609360.2627310386,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 16,
+      "subset": "irregular",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.7613007724698142,
+      "pair_error": 0.9856982294369302,
+      "fresh_pump_fj_mac": 608886.799371386,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 16,
+      "subset": "irregular",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 5,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        381,
+        402
+      ],
+      "single_error": 0.28928833087514644,
+      "pair_error": 0.41034756746502243,
+      "fresh_pump_fj_mac": 608905.4180972057,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 16,
+      "subset": "irregular",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.37214504828306816,
+      "pair_error": 0.4962637950954687,
+      "fresh_pump_fj_mac": 608972.1393132029,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 16,
+      "subset": "irregular",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 6,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        383,
+        382
+      ],
+      "single_error": 0.15218434140623335,
+      "pair_error": 0.20961095654621736,
+      "fresh_pump_fj_mac": 608930.1399311115,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 16,
+      "subset": "irregular",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 0,
+      "changed_steps": [
+        0,
+        0
+      ],
+      "single_error": 0.09958895580632657,
+      "pair_error": 0.13384707789737227,
+      "fresh_pump_fj_mac": 608964.9928922065,
+      "phase_slot_ps_at25GHz": 1.25
+    },
+    {
+      "width": 16,
+      "internal_width": 32,
+      "rank": 16,
+      "subset": "irregular",
+      "depth": 64,
+      "independently_coded_phase_modes": 32,
+      "physical_injected_pump_teeth": 63,
+      "phase_bits": 8,
+      "discrete_refit_sweeps": 2,
+      "changed_steps": [
+        409,
+        397
+      ],
+      "single_error": 0.04080418541108659,
+      "pair_error": 0.050462997626479426,
+      "fresh_pump_fj_mac": 608956.4494255106,
+      "phase_slot_ps_at25GHz": 1.25
+    }
+  ]
+}

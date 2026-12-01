@@ -1,0 +1,238 @@
+{
+  "id": "sfg-038",
+  "date_utc": "2026-11-26T08:16:57.935990+00:00",
+  "name": "finite-iq-pumps-with-discrete-nullspace-correction",
+  "parent": "sfg-023, sfg-026, sfg-036",
+  "construction": "Quantize each physical pump tooth to a finite signed I/Q grid with either one global range or one range per time mask. For each ordinary diagonal project the rounding error onto its valid coordinates, then perform bounded lattice coordinate descent over all chronological controls. Off-diagonal unused spectral output modes can absorb some of the quantization error.",
+  "falsifier": "How many real IQ levels are required once pump quantization, strong nonlinear conversion and a second independent matrix act together?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Per-mask range adds one amplitude-control scalar per chronological mask; its own precision and setting energy are excluded.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "For seed101/N48 with a per-mask range, seven signed levels per real quadrature give 35.8% pair RMS by nearest rounding, or 24.5% after projection at 8.66 shared. At 31 levels the numbers are 11.3% and 10.1%. At 63 levels they are 9.5% and 9.2%, reaching the analog baseline near 9%. This is a pump-control precision test, not a generic matrix-output ENOB.",
+  "source": [
+    "quantized_ordinary.py",
+    "quantized-ordinary-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 3,
+      "levels_each": 7,
+      "method": "nearest",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.23645457903213185,
+          0.23645457903213185
+        ],
+        [
+          0.2439295436982546,
+          0.2439295436982546
+        ]
+      ],
+      "noisy_pair": 0.357864920901614,
+      "freshW_fj": 19.24975506525385,
+      "same17_fj": 8.258142401933156
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 3,
+      "levels_each": 7,
+      "method": "projected",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.23645457903213185,
+          0.1578322598589928
+        ],
+        [
+          0.2439295436982546,
+          0.1677137908756311
+        ]
+      ],
+      "noisy_pair": 0.2446822782647816,
+      "freshW_fj": 21.05667574566096,
+      "same17_fj": 8.664684872809314
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 4,
+      "levels_each": 15,
+      "method": "nearest",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.09766998210923764,
+          0.09766998210923764
+        ],
+        [
+          0.10396856976894511,
+          0.10396856976894511
+        ]
+      ],
+      "noisy_pair": 0.16460573464385847,
+      "freshW_fj": 18.519459368488853,
+      "same17_fj": 8.093831804211634
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 4,
+      "levels_each": 15,
+      "method": "projected",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.09766998210923764,
+          0.06814381630940779
+        ],
+        [
+          0.10396856976894511,
+          0.07148254608130847
+        ]
+      ],
+      "noisy_pair": 0.1337338860318558,
+      "freshW_fj": 18.762603826896292,
+      "same17_fj": 8.14853733167205
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 5,
+      "levels_each": 31,
+      "method": "nearest",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.04569515411998383,
+          0.04569515411998383
+        ],
+        [
+          0.04897097389126325,
+          0.04897097389126325
+        ]
+      ],
+      "noisy_pair": 0.11278708301575784,
+      "freshW_fj": 18.308971647104237,
+      "same17_fj": 8.046473777227563
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 5,
+      "levels_each": 31,
+      "method": "projected",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.04569515411998383,
+          0.03187042846006143
+        ],
+        [
+          0.04897097389126325,
+          0.03343673689901487
+        ]
+      ],
+      "noisy_pair": 0.10059548892724791,
+      "freshW_fj": 18.353416384154745,
+      "same17_fj": 8.056473481926213
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 6,
+      "levels_each": 63,
+      "method": "nearest",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.02163381509682206,
+          0.02163381509682206
+        ],
+        [
+          0.023111456923120634,
+          0.023111456923120634
+        ]
+      ],
+      "noisy_pair": 0.09477867505381664,
+      "freshW_fj": 18.249057562930055,
+      "same17_fj": 8.032993595122964
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 6,
+      "levels_each": 63,
+      "method": "projected",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.02163381509682206,
+          0.015282562754143768
+        ],
+        [
+          0.023111456923120634,
+          0.01604485501238494
+        ]
+      ],
+      "noisy_pair": 0.09154745217348566,
+      "freshW_fj": 18.275764437786435,
+      "same17_fj": 8.039002424957735
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 8,
+      "levels_each": 255,
+      "method": "nearest",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.005373156968932004,
+          0.005373156968932004
+        ],
+        [
+          0.005640514311578509,
+          0.005640514311578509
+        ]
+      ],
+      "noisy_pair": 0.0897000885814349,
+      "freshW_fj": 18.25046026659642,
+      "same17_fj": 8.033309192050163
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "iq_bits_each": 8,
+      "levels_each": 255,
+      "method": "projected",
+      "pump_range": "per-mask",
+      "weak_program_residual": [
+        [
+          0.005373156968932004,
+          0.0037788998196421316
+        ],
+        [
+          0.005640514311578509,
+          0.003937852028511294
+        ]
+      ],
+      "noisy_pair": 0.08965647557166513,
+      "freshW_fj": 18.251034712205463,
+      "same17_fj": 8.033438437644515
+    }
+  ]
+}

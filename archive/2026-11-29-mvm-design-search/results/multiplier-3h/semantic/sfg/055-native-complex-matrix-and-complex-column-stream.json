@@ -1,0 +1,209 @@
+{
+  "id": "sfg-055",
+  "date_utc": "2026-11-26T09:00:08.951612+00:00",
+  "name": "native-complex-matrix-and-complex-column-stream",
+  "parent": "sfg-017, sfg-026, sfg-043, sfg-047",
+  "construction": "Apply the integrated physical MVM sequence to independently drawn fully complex W matrices and fully complex optical X columns, as well as phase-only complex inputs. Normalize the independent I/Q data to the same total mean energy per physical tooth. A second, separately drawn complex W consumes the actual noisy complex output.",
+  "falsifier": "Do the gain, pump memory and field precision claims survive when both the operator and the input genuinely occupy both quadratures?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. No real-part projection or conjugate shortcut is used. One N\u00d7N complex MVM counts N\u00b2 complex coefficient-times-input accumulations; no fourfold real-MAC credit is taken.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. The reported fJ/MAC denominator is one complex matrix entry applied to one complex input amplitude. The native input and output have the same I/Q coordinate convention.",
+  "outcome": "At N48/4\u00d7 slope seed101, fully complex W and X return 9.29% two-stage complex RMS and measured stage prices 10.44/10.14 fJ per complex MAC with nominal gain calibration. An extra 0.15 dB margin gives 10.37% at 10.51/10.28. With 1\u00d7 coupling the corresponding +0.15 dB point is 9.50% at 34.99/33.98.",
+  "source": [
+    "integrated_complex.py",
+    "integrated-complex-panel.jsonl",
+    "integrated_native.py"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "profile": "complex",
+      "input_profile": "complex_iq",
+      "gain_margin_db": 0.0,
+      "actual_each_stage_fj": [
+        10.43686169132432,
+        10.14317966695086
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        24.272383072400714,
+        23.34850554406188
+      ],
+      "native_two_stage_weighted_rms": 0.09291741201440486,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.10464411021221298,
+          -0.012303272361937914,
+          0.037207780843630044,
+          0.09965340714148167,
+          0.12386179295124655
+        ],
+        [
+          -0.0743546409652666,
+          -0.027141213798261364,
+          0.07007009841110712,
+          0.17518327989846022,
+          0.2349970867259729
+        ]
+      ],
+      "MAC_convention": "One complex weight-times-amplitude accumulation per physical matrix entry; no factor of four real MAC credit."
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "profile": "complex",
+      "input_profile": "complex_iq",
+      "gain_margin_db": 0.15,
+      "actual_each_stage_fj": [
+        10.5103956354801,
+        10.281817960507905
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        24.34591701655649,
+        23.487143837618923
+      ],
+      "native_two_stage_weighted_rms": 0.10368365056175197,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.03501461043180356,
+          0.1283573607637098,
+          0.17818814621074333,
+          0.2415618713301365,
+          0.26586734769501214
+        ],
+        [
+          0.0446262533439026,
+          0.09352770454962489,
+          0.1945325407644115,
+          0.3046819442868163,
+          0.36723457164462914
+        ]
+      ],
+      "MAC_convention": "One complex weight-times-amplitude accumulation per physical matrix entry; no factor of four real MAC credit."
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "profile": "complex",
+      "input_profile": "complex_phase",
+      "gain_margin_db": 0.15,
+      "actual_each_stage_fj": [
+        10.549562166078323,
+        10.402250325688351
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        24.385802663294697,
+        23.60813828025928
+      ],
+      "native_two_stage_weighted_rms": 0.10023353132462519,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.14459083709528636,
+          0.15762537419695816,
+          0.20023116792453446,
+          0.2442000571339706,
+          0.2512791729995856
+        ],
+        [
+          0.03799655846053636,
+          0.06873734562482092,
+          0.14470158414176196,
+          0.23576257269672812,
+          0.2663354228569092
+        ]
+      ],
+      "MAC_convention": "One complex weight-times-amplitude accumulation per physical matrix entry; no factor of four real MAC credit."
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "profile": "dense",
+      "input_profile": "complex_iq",
+      "gain_margin_db": 0.15,
+      "actual_each_stage_fj": [
+        10.285549083784902,
+        10.249552165017409
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.726894206444438,
+        23.37117032648923
+      ],
+      "native_two_stage_weighted_rms": 0.10349560671116824,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.04726788156441701,
+          0.09790339967309064,
+          0.19456014654693987,
+          0.2437064829830577,
+          0.2695769054719731
+        ],
+        [
+          0.12219797985205531,
+          0.13334804581572374,
+          0.2187889091901446,
+          0.3165416783460734,
+          0.33873796743637
+        ]
+      ],
+      "MAC_convention": "One complex weight-times-amplitude accumulation per physical matrix entry; no factor of four real MAC credit."
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 1.0,
+      "profile": "complex",
+      "input_profile": "complex_iq",
+      "gain_margin_db": 0.15,
+      "actual_each_stage_fj": [
+        34.987229963523085,
+        33.97666930199027
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        90.49924993936042,
+        86.96992666228434
+      ],
+      "native_two_stage_weighted_rms": 0.09497217689098009,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.10327265747304261,
+          0.13620739130986337,
+          0.16376748702384847,
+          0.21094094708981453,
+          0.2148891008945406
+        ],
+        [
+          0.10019321795110708,
+          0.11821210464859998,
+          0.19114793833153576,
+          0.25115090309958543,
+          0.2965297815262411
+        ]
+      ],
+      "MAC_convention": "One complex weight-times-amplitude accumulation per physical matrix entry; no factor of four real MAC credit."
+    }
+  ]
+}

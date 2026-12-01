@@ -1,0 +1,1902 @@
+{
+  "sequence": 38,
+  "timestamp_utc": "2026-11-26T07:22:41.466993+00:00",
+  "parent": "015/025",
+  "name": "Nondepleting two-beam Kerr XPM phase masks between fixed Talbot dispersions",
+  "construction": "A pump comb writes the temporal intensity phase exp(i \u03ba|p(t)|\u00b2) onto a signal comb in one two-beam Kerr waveguide. The pump's data-induced phase does not change its useful intensity in a lossless local Kerr step. Encode N native complex fields isometrically into 2N time bins using fixed coherently weighted spectral replicas; the extra N coordinates are vacuum. A quadratic spectral phase exp(\u2212i\u03c0k\u00b2/M), M=2N even, gives a cyclic Talbot convolution with constant-magnitude mixing elements, equivalent to a DFT up to diagonal chirps. Repeated trained per-time-bin phases and this fixed disperser synthesize a unitary dilation of arbitrary W. The reciprocal spectral-replica decoder collects the first N original frequencies. Fixed per-layer global phase offsets minimize mean nonnegative pump power and are trimmed once at output.",
+  "hypothesis": "A circulant phase mask implemented by degenerate FWM/XPM can use the same native signal color throughout and can reuse any pump pulse whose intensity envelope returns intact, independently of pump optical phase. Conditional arbitrary-unitary constructions with DFTs+phase masks are established (L\u00f3pez-Pastor et al., https://arxiv.org/abs/1912.04721); our smaller learned depths and optical finite comb implementation require their own tests.",
+  "falsifier": "Use a true oversampled continuous-time propagation and finite physical pump/data Fourier supports. Build normalized native-to-replica isometry, apply finite-band pump plateau approximations over finite-width temporal bins, exact Talbot dispersive phases, per-visit finite-aperture filtering, and optional signal SPM. Compare against the ideal discretely sampled phase-mask model across two independently programmed matrices and complex probes.",
+  "assumptions": "Fresh independently shaped pump pulse per learned layer at \u03ba=2 times the hypothetical telecom Bragg anchor, 25% wall; reported pump-only. Returning the same intensity profile across repeated W columns requires controlling pump dispersion/filter-induced phase-to-amplitude conversion and measuring overlap, deferred. Optical encoders and decoders require fixed frequency-copy converters/M\u00d7replica spectrum, matched inverse routing and insertion loss; fixed Talbot dispersion over occupied guard harmonics per visit, signal amplification, finite source precision, actual Kerr coefficients and control energy are not verified. Finite signal SPM is physically present; zero-SPM case is explicitly an idealized isolating control. Source teeth/spans may exceed budget at large replication.",
+  "rows": [
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 8,
+      "needed_pump_span_thz": 0.17500000000000002,
+      "signal_slots": 8,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0084747745251121,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5338.246124834344,
+      "stages": [
+        {
+          "pump_fj_mac": 5333.449883365079,
+          "max_data_out_of_nominal_spectral_band": 0.3634413970411755,
+          "temporal_resolution": 256
+        },
+        {
+          "pump_fj_mac": 5343.04236630361,
+          "max_data_out_of_nominal_spectral_band": 0.38967468575783865,
+          "temporal_resolution": 256
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 16,
+      "needed_pump_span_thz": 0.375,
+      "signal_slots": 16,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9787896118256221,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5558.980253979582,
+      "stages": [
+        {
+          "pump_fj_mac": 5575.357521788945,
+          "max_data_out_of_nominal_spectral_band": 0.1979985315678424,
+          "temporal_resolution": 512
+        },
+        {
+          "pump_fj_mac": 5542.60298617022,
+          "max_data_out_of_nominal_spectral_band": 0.1753155811986659,
+          "temporal_resolution": 512
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 32,
+      "needed_pump_span_thz": 0.775,
+      "signal_slots": 24,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.3430493831048063,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5636.518600715194,
+      "stages": [
+        {
+          "pump_fj_mac": 5651.6073431052255,
+          "max_data_out_of_nominal_spectral_band": 0.0964300873445889,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 5621.429858325163,
+          "max_data_out_of_nominal_spectral_band": 0.05097466162201761,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.08550426937995022,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5677.326852308063,
+      "stages": [
+        {
+          "pump_fj_mac": 5691.948074442815,
+          "max_data_out_of_nominal_spectral_band": 0.02764091834293424,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 5662.705630173312,
+          "max_data_out_of_nominal_spectral_band": 0.012916264992905081,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.15637511870515777,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5677.326852308063,
+      "stages": [
+        {
+          "pump_fj_mac": 5691.948074442815,
+          "max_data_out_of_nominal_spectral_band": 0.036888234571614484,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 5662.705630173312,
+          "max_data_out_of_nominal_spectral_band": 0.023209961618452762,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.09632132232513624,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5677.326852308063,
+      "stages": [
+        {
+          "pump_fj_mac": 5691.948074442815,
+          "max_data_out_of_nominal_spectral_band": 0.02761227498076069,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 5662.705630173312,
+          "max_data_out_of_nominal_spectral_band": 0.012922598197818751,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 9,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 0.7852929051390776,
+      "ideal_sampled_pair": 9.11345133776204e-05,
+      "pump_only_fj_mac": 5677.326852308063,
+      "stages": [
+        {
+          "pump_fj_mac": 5691.948074442815,
+          "max_data_out_of_nominal_spectral_band": 0.027362306601703194,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 5662.705630173312,
+          "max_data_out_of_nominal_spectral_band": 0.013866983693623287,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 8,
+      "needed_pump_span_thz": 0.17500000000000002,
+      "signal_slots": 8,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9968794699888184,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9063.821095974236,
+      "stages": [
+        {
+          "pump_fj_mac": 9189.464806490665,
+          "max_data_out_of_nominal_spectral_band": 0.39191121542406193,
+          "temporal_resolution": 256
+        },
+        {
+          "pump_fj_mac": 8938.177385457806,
+          "max_data_out_of_nominal_spectral_band": 0.46030186270092177,
+          "temporal_resolution": 256
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 16,
+      "needed_pump_span_thz": 0.375,
+      "signal_slots": 16,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0079718969805946,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9468.359235194413,
+      "stages": [
+        {
+          "pump_fj_mac": 9614.038602206374,
+          "max_data_out_of_nominal_spectral_band": 0.24481477347643688,
+          "temporal_resolution": 512
+        },
+        {
+          "pump_fj_mac": 9322.679868182455,
+          "max_data_out_of_nominal_spectral_band": 0.27006823721606155,
+          "temporal_resolution": 512
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 32,
+      "needed_pump_span_thz": 0.775,
+      "signal_slots": 24,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.5055263044329057,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9609.746155591089,
+      "stages": [
+        {
+          "pump_fj_mac": 9759.862129362053,
+          "max_data_out_of_nominal_spectral_band": 0.09997060076358254,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 9459.630181820123,
+          "max_data_out_of_nominal_spectral_band": 0.07157283869622054,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.14460355127506827,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9684.422410767813,
+      "stages": [
+        {
+          "pump_fj_mac": 9836.974553851815,
+          "max_data_out_of_nominal_spectral_band": 0.024818199021707295,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 9531.870267683811,
+          "max_data_out_of_nominal_spectral_band": 0.016655323353564375,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.24252928877136634,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9684.422410767813,
+      "stages": [
+        {
+          "pump_fj_mac": 9836.974553851815,
+          "max_data_out_of_nominal_spectral_band": 0.02853651680149056,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 9531.870267683811,
+          "max_data_out_of_nominal_spectral_band": 0.028662438788085425,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.15614296674434133,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9684.422410767813,
+      "stages": [
+        {
+          "pump_fj_mac": 9836.974553851815,
+          "max_data_out_of_nominal_spectral_band": 0.024809217220125784,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 9531.870267683811,
+          "max_data_out_of_nominal_spectral_band": 0.01664029305790121,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "internal_timebins": 8,
+      "depth": 16,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.2056657530148338,
+      "ideal_sampled_pair": 1.0883784384838306e-07,
+      "pump_only_fj_mac": 9684.422410767813,
+      "stages": [
+        {
+          "pump_fj_mac": 9836.974553851815,
+          "max_data_out_of_nominal_spectral_band": 0.026087377972387714,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 9531.870267683811,
+          "max_data_out_of_nominal_spectral_band": 0.017288709291912528,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 16,
+      "needed_pump_span_thz": 0.375,
+      "signal_slots": 16,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0000737988085775,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 2941.945621545693,
+      "stages": [
+        {
+          "pump_fj_mac": 3034.72130234263,
+          "max_data_out_of_nominal_spectral_band": 0.39549928290641034,
+          "temporal_resolution": 512
+        },
+        {
+          "pump_fj_mac": 2849.1699407487563,
+          "max_data_out_of_nominal_spectral_band": 0.3818756167094326,
+          "temporal_resolution": 512
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 32,
+      "needed_pump_span_thz": 0.775,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0392915709318413,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 3023.6729191615964,
+      "stages": [
+        {
+          "pump_fj_mac": 3115.7422388374534,
+          "max_data_out_of_nominal_spectral_band": 0.1565977662618271,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 2931.6035994857393,
+          "max_data_out_of_nominal_spectral_band": 0.17700111666771404,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 48,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.5187039678215506,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 3054.0519175672216,
+      "stages": [
+        {
+          "pump_fj_mac": 3145.068545068779,
+          "max_data_out_of_nominal_spectral_band": 0.05598285743303584,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 2963.0352900656644,
+          "max_data_out_of_nominal_spectral_band": 0.055325843408052494,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.15231788265299373,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 3070.0320839260194,
+      "stages": [
+        {
+          "pump_fj_mac": 3160.503048100464,
+          "max_data_out_of_nominal_spectral_band": 0.014838461399285,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2979.561119751575,
+          "max_data_out_of_nominal_spectral_band": 0.013363439541174674,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.25658732683397767,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 3070.0320839260194,
+      "stages": [
+        {
+          "pump_fj_mac": 3160.503048100464,
+          "max_data_out_of_nominal_spectral_band": 0.023500758176183068,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2979.561119751575,
+          "max_data_out_of_nominal_spectral_band": 0.026430351142211077,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.22114807360415828,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 3070.0320839260194,
+      "stages": [
+        {
+          "pump_fj_mac": 3160.503048100464,
+          "max_data_out_of_nominal_spectral_band": 0.01481576939915384,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2979.561119751575,
+          "max_data_out_of_nominal_spectral_band": 0.013369059444214477,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 17,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.6026648454684698,
+      "ideal_sampled_pair": 0.001657340849018723,
+      "pump_only_fj_mac": 3070.0320839260194,
+      "stages": [
+        {
+          "pump_fj_mac": 3160.503048100464,
+          "max_data_out_of_nominal_spectral_band": 0.019844540174356374,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2979.561119751575,
+          "max_data_out_of_nominal_spectral_band": 0.020406199756593066,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 16,
+      "needed_pump_span_thz": 0.375,
+      "signal_slots": 16,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9999969520553407,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5670.067902878383,
+      "stages": [
+        {
+          "pump_fj_mac": 5669.275716441254,
+          "max_data_out_of_nominal_spectral_band": 0.41015964878725614,
+          "temporal_resolution": 512
+        },
+        {
+          "pump_fj_mac": 5670.860089315513,
+          "max_data_out_of_nominal_spectral_band": 0.4397457731981501,
+          "temporal_resolution": 512
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 32,
+      "needed_pump_span_thz": 0.775,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0023341316593672,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5838.313194509119,
+      "stages": [
+        {
+          "pump_fj_mac": 5833.850442325637,
+          "max_data_out_of_nominal_spectral_band": 0.19678931254364507,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 5842.7759466926,
+          "max_data_out_of_nominal_spectral_band": 0.19136742376773802,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 48,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.729877211658463,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5898.960821150909,
+      "stages": [
+        {
+          "pump_fj_mac": 5893.163305628855,
+          "max_data_out_of_nominal_spectral_band": 0.06809372276752242,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 5904.758336672965,
+          "max_data_out_of_nominal_spectral_band": 0.07267603374186159,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.26114034242493767,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5930.923715067632,
+      "stages": [
+        {
+          "pump_fj_mac": 5924.402957488898,
+          "max_data_out_of_nominal_spectral_band": 0.016486724669305952,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 5937.444472646365,
+          "max_data_out_of_nominal_spectral_band": 0.01814341239028643,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.37240685926515016,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5930.923715067632,
+      "stages": [
+        {
+          "pump_fj_mac": 5924.402957488898,
+          "max_data_out_of_nominal_spectral_band": 0.02434057021008272,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 5937.444472646365,
+          "max_data_out_of_nominal_spectral_band": 0.021365667223948975,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.35755916304026025,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5930.923715067632,
+      "stages": [
+        {
+          "pump_fj_mac": 5924.402957488898,
+          "max_data_out_of_nominal_spectral_band": 0.016456726622887385,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 5937.444472646365,
+          "max_data_out_of_nominal_spectral_band": 0.0181212219170868,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "internal_timebins": 16,
+      "depth": 32,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.138634467589209,
+      "ideal_sampled_pair": 7.360333249526304e-08,
+      "pump_only_fj_mac": 5930.923715067632,
+      "stages": [
+        {
+          "pump_fj_mac": 5924.402957488898,
+          "max_data_out_of_nominal_spectral_band": 0.028343571495709447,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 5937.444472646365,
+          "max_data_out_of_nominal_spectral_band": 0.020811240761956788,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 24,
+      "needed_pump_span_thz": 0.5750000000000001,
+      "signal_slots": 24,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.000050239402012,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2039.0814325498973,
+      "stages": [
+        {
+          "pump_fj_mac": 2079.278161513053,
+          "max_data_out_of_nominal_spectral_band": 0.3876328194825281,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 1998.8847035867418,
+          "max_data_out_of_nominal_spectral_band": 0.39855666777277604,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 48,
+      "needed_pump_span_thz": 1.175,
+      "signal_slots": 48,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0177949083799418,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2091.4122267817456,
+      "stages": [
+        {
+          "pump_fj_mac": 2131.301774421943,
+          "max_data_out_of_nominal_spectral_band": 0.16453877507044948,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 2051.522679141548,
+          "max_data_out_of_nominal_spectral_band": 0.17194182249189885,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 96,
+      "needed_pump_span_thz": 2.375,
+      "signal_slots": 72,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.617311320049581,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2109.9849241843913,
+      "stages": [
+        {
+          "pump_fj_mac": 2150.120432238209,
+          "max_data_out_of_nominal_spectral_band": 0.05247075754554039,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2069.849416130573,
+          "max_data_out_of_nominal_spectral_band": 0.06416587626194092,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.2002665194147605,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2119.912586124231,
+      "stages": [
+        {
+          "pump_fj_mac": 2160.189901329917,
+          "max_data_out_of_nominal_spectral_band": 0.013872219201552094,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 2079.6352709185444,
+          "max_data_out_of_nominal_spectral_band": 0.015915088333557675,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.31434072443867406,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2119.912586124231,
+      "stages": [
+        {
+          "pump_fj_mac": 2160.189901329917,
+          "max_data_out_of_nominal_spectral_band": 0.022171820650253443,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 2079.6352709185444,
+          "max_data_out_of_nominal_spectral_band": 0.023030403944464494,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.32314431441656954,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2119.912586124231,
+      "stages": [
+        {
+          "pump_fj_mac": 2160.189901329917,
+          "max_data_out_of_nominal_spectral_band": 0.013811462829268626,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 2079.6352709185444,
+          "max_data_out_of_nominal_spectral_band": 0.015895012353844207,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 25,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.0759549488503732,
+      "ideal_sampled_pair": 0.0017354545537722303,
+      "pump_only_fj_mac": 2119.912586124231,
+      "stages": [
+        {
+          "pump_fj_mac": 2160.189901329917,
+          "max_data_out_of_nominal_spectral_band": 0.028240116922640165,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 2079.6352709185444,
+          "max_data_out_of_nominal_spectral_band": 0.01875436060194027,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 24,
+      "needed_pump_span_thz": 0.5750000000000001,
+      "signal_slots": 24,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9999999978302995,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4034.6712952701946,
+      "stages": [
+        {
+          "pump_fj_mac": 4077.0201267335588,
+          "max_data_out_of_nominal_spectral_band": 0.4080699384787747,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 3992.322463806831,
+          "max_data_out_of_nominal_spectral_band": 0.44428366858729956,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 48,
+      "needed_pump_span_thz": 1.175,
+      "signal_slots": 48,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9998867203017426,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4133.868956657597,
+      "stages": [
+        {
+          "pump_fj_mac": 4176.496174967431,
+          "max_data_out_of_nominal_spectral_band": 0.1994052621191094,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 4091.2417383477627,
+          "max_data_out_of_nominal_spectral_band": 0.18459291925881166,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 96,
+      "needed_pump_span_thz": 2.375,
+      "signal_slots": 72,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.8568026068246261,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4171.2029000675175,
+      "stages": [
+        {
+          "pump_fj_mac": 4213.405741210739,
+          "max_data_out_of_nominal_spectral_band": 0.05502096427342497,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 4129.000058924295,
+          "max_data_out_of_nominal_spectral_band": 0.06579213776799532,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.35796486080296885,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4190.511902318358,
+      "stages": [
+        {
+          "pump_fj_mac": 4232.680977652056,
+          "max_data_out_of_nominal_spectral_band": 0.014295604754509654,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 4148.342826984661,
+          "max_data_out_of_nominal_spectral_band": 0.018301422940590395,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.46825590879659607,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4190.511902318358,
+      "stages": [
+        {
+          "pump_fj_mac": 4232.680977652056,
+          "max_data_out_of_nominal_spectral_band": 0.026370405964920303,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 4148.342826984661,
+          "max_data_out_of_nominal_spectral_band": 0.025087495620628196,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.49940710088674856,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4190.511902318358,
+      "stages": [
+        {
+          "pump_fj_mac": 4232.680977652056,
+          "max_data_out_of_nominal_spectral_band": 0.01429751306805234,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 4148.342826984661,
+          "max_data_out_of_nominal_spectral_band": 0.01836634514562908,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "internal_timebins": 24,
+      "depth": 48,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 0.8332781383655332,
+      "ideal_sampled_pair": 6.295432610049158e-08,
+      "pump_only_fj_mac": 4190.511902318358,
+      "stages": [
+        {
+          "pump_fj_mac": 4232.680977652056,
+          "max_data_out_of_nominal_spectral_band": 0.029408614489045887,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 4148.342826984661,
+          "max_data_out_of_nominal_spectral_band": 0.0207739513951834,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 32,
+      "needed_pump_span_thz": 0.775,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9999996965430916,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1607.5830267516974,
+      "stages": [
+        {
+          "pump_fj_mac": 1614.1414249927866,
+          "max_data_out_of_nominal_spectral_band": 0.41574399344567253,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 1601.0246285106082,
+          "max_data_out_of_nominal_spectral_band": 0.41444033530705837,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0018989038484647,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1645.609255467137,
+      "stages": [
+        {
+          "pump_fj_mac": 1654.2728473211457,
+          "max_data_out_of_nominal_spectral_band": 0.1923292228057106,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 1636.9456636131283,
+          "max_data_out_of_nominal_spectral_band": 0.17674613156888652,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.7405878689532325,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1659.5945993214805,
+      "stages": [
+        {
+          "pump_fj_mac": 1668.9616255873727,
+          "max_data_out_of_nominal_spectral_band": 0.05844464186958071,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 1650.227573055588,
+          "max_data_out_of_nominal_spectral_band": 0.04635362137504044,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.27023615006392887,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1666.9582768633773,
+      "stages": [
+        {
+          "pump_fj_mac": 1676.7005939651556,
+          "max_data_out_of_nominal_spectral_band": 0.015159999132180304,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 1657.2159597615987,
+          "max_data_out_of_nominal_spectral_band": 0.01182834586494014,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.3859212240528315,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1666.9582768633773,
+      "stages": [
+        {
+          "pump_fj_mac": 1676.7005939651556,
+          "max_data_out_of_nominal_spectral_band": 0.027605783974335288,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 1657.2159597615987,
+          "max_data_out_of_nominal_spectral_band": 0.028710564963933295,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.500921527242928,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1666.9582768633773,
+      "stages": [
+        {
+          "pump_fj_mac": 1676.7005939651556,
+          "max_data_out_of_nominal_spectral_band": 0.01509874156940907,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 1657.2159597615987,
+          "max_data_out_of_nominal_spectral_band": 0.011776242967706452,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 33,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.0977388853010723,
+      "ideal_sampled_pair": 0.001712198958335713,
+      "pump_only_fj_mac": 1666.9582768633773,
+      "stages": [
+        {
+          "pump_fj_mac": 1676.7005939651556,
+          "max_data_out_of_nominal_spectral_band": 0.044793303413689194,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 1657.2159597615987,
+          "max_data_out_of_nominal_spectral_band": 0.021893332861388715,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 32,
+      "needed_pump_span_thz": 0.775,
+      "signal_slots": 32,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0000000000033178,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3146.4893227389834,
+      "stages": [
+        {
+          "pump_fj_mac": 3130.1459601268884,
+          "max_data_out_of_nominal_spectral_band": 0.4006877496171453,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 3162.8326853510785,
+          "max_data_out_of_nominal_spectral_band": 0.4451937114502443,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 64,
+      "needed_pump_span_thz": 1.5750000000000002,
+      "signal_slots": 64,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9999931964110297,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3219.5533494992046,
+      "stages": [
+        {
+          "pump_fj_mac": 3205.5016033493102,
+          "max_data_out_of_nominal_spectral_band": 0.20401509396211095,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 3233.605095649099,
+          "max_data_out_of_nominal_spectral_band": 0.18887831342222416,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 128,
+      "needed_pump_span_thz": 3.1750000000000003,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9075785145324121,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3246.1898192887484,
+      "stages": [
+        {
+          "pump_fj_mac": 3232.6295887421297,
+          "max_data_out_of_nominal_spectral_band": 0.06018815874613289,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 3259.750049835367,
+          "max_data_out_of_nominal_spectral_band": 0.049509410252293516,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.4197006629539496,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3260.2187645063213,
+      "stages": [
+        {
+          "pump_fj_mac": 3246.932617226746,
+          "max_data_out_of_nominal_spectral_band": 0.015129339735805162,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 3273.5049117858966,
+          "max_data_out_of_nominal_spectral_band": 0.014148600204094941,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.5228048974863252,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3260.2187645063213,
+      "stages": [
+        {
+          "pump_fj_mac": 3246.932617226746,
+          "max_data_out_of_nominal_spectral_band": 0.021684746248495704,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 3273.5049117858966,
+          "max_data_out_of_nominal_spectral_band": 0.030404583790246954,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.7291150893194565,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3260.2187645063213,
+      "stages": [
+        {
+          "pump_fj_mac": 3246.932617226746,
+          "max_data_out_of_nominal_spectral_band": 0.015148665891514878,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 3273.5049117858966,
+          "max_data_out_of_nominal_spectral_band": 0.01422005020920623,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "internal_timebins": 32,
+      "depth": 64,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 256,
+      "needed_pump_span_thz": 6.375,
+      "signal_slots": 128,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.0463830737443225,
+      "ideal_sampled_pair": 8.417147011732869e-08,
+      "pump_only_fj_mac": 3260.2187645063213,
+      "stages": [
+        {
+          "pump_fj_mac": 3246.932617226746,
+          "max_data_out_of_nominal_spectral_band": 0.04333416832029761,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 3273.5049117858966,
+          "max_data_out_of_nominal_spectral_band": 0.016236599906498596,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 48,
+      "needed_pump_span_thz": 1.175,
+      "signal_slots": 48,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0000000002165899,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1126.14937301278,
+      "stages": [
+        {
+          "pump_fj_mac": 1128.3995641629083,
+          "max_data_out_of_nominal_spectral_band": 0.4206789480228019,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 1123.8991818626516,
+          "max_data_out_of_nominal_spectral_band": 0.3864925491582371,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 96,
+      "needed_pump_span_thz": 2.375,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9995825334113817,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1150.279767892761,
+      "stages": [
+        {
+          "pump_fj_mac": 1152.8827370217743,
+          "max_data_out_of_nominal_spectral_band": 0.17268160573800012,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 1147.6767987637475,
+          "max_data_out_of_nominal_spectral_band": 0.16205613218047513,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 144,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.8523308014222749,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1159.0563113335768,
+      "stages": [
+        {
+          "pump_fj_mac": 1161.6915907929683,
+          "max_data_out_of_nominal_spectral_band": 0.04805026241523207,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 1156.4210318741852,
+          "max_data_out_of_nominal_spectral_band": 0.05509193801259275,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.3570028102972037,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1163.6680042500261,
+      "stages": [
+        {
+          "pump_fj_mac": 1166.3627360844498,
+          "max_data_out_of_nominal_spectral_band": 0.011204138901189592,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 1160.9732724156024,
+          "max_data_out_of_nominal_spectral_band": 0.013085824335163728,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.4668205934535689,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1163.6680042500261,
+      "stages": [
+        {
+          "pump_fj_mac": 1166.3627360844498,
+          "max_data_out_of_nominal_spectral_band": 0.024026977412987194,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 1160.9732724156024,
+          "max_data_out_of_nominal_spectral_band": 0.01939997618312994,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.7630073469245594,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1163.6680042500261,
+      "stages": [
+        {
+          "pump_fj_mac": 1166.3627360844498,
+          "max_data_out_of_nominal_spectral_band": 0.011387840862843989,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 1160.9732724156024,
+          "max_data_out_of_nominal_spectral_band": 0.013328857902869523,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 49,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 1.080968912840892,
+      "ideal_sampled_pair": 0.0023911180757285313,
+      "pump_only_fj_mac": 1163.6680042500261,
+      "stages": [
+        {
+          "pump_fj_mac": 1166.3627360844498,
+          "max_data_out_of_nominal_spectral_band": 0.04779769532756797,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 1160.9732724156024,
+          "max_data_out_of_nominal_spectral_band": 0.019440769463179193,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 1,
+      "signal_spectral_replicas": 1,
+      "occupied_pump_slots": 48,
+      "needed_pump_span_thz": 1.175,
+      "signal_slots": 48,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2210.4089560634807,
+      "stages": [
+        {
+          "pump_fj_mac": 2215.679302426312,
+          "max_data_out_of_nominal_spectral_band": 0.412365647040166,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 2205.1386097006493,
+          "max_data_out_of_nominal_spectral_band": 0.43634516987270155,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 2,
+      "signal_spectral_replicas": 2,
+      "occupied_pump_slots": 96,
+      "needed_pump_span_thz": 2.375,
+      "signal_slots": 96,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 1.0000001012621824,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2258.423156473792,
+      "stages": [
+        {
+          "pump_fj_mac": 2263.312335822303,
+          "max_data_out_of_nominal_spectral_band": 0.16638447875823922,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2253.5339771252816,
+          "max_data_out_of_nominal_spectral_band": 0.18954533991366537,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 4,
+      "signal_spectral_replicas": 3,
+      "occupied_pump_slots": 192,
+      "needed_pump_span_thz": 4.775,
+      "signal_slots": 144,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.9733745913214165,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2275.9394149526047,
+      "stages": [
+        {
+          "pump_fj_mac": 2280.5957112727183,
+          "max_data_out_of_nominal_spectral_band": 0.05147435256947824,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 2271.283118632491,
+          "max_data_out_of_nominal_spectral_band": 0.054517020308023856,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.561036821255258,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2285.129888817392,
+      "stages": [
+        {
+          "pump_fj_mac": 2289.7510505102646,
+          "max_data_out_of_nominal_spectral_band": 0.012186166436472216,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 2280.5087271245193,
+          "max_data_out_of_nominal_spectral_band": 0.01311075182415682,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.1,
+      "self_to_cross_ratio": 0.0,
+      "true_pair": 0.6390834217948178,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2285.129888817392,
+      "stages": [
+        {
+          "pump_fj_mac": 2289.7510505102646,
+          "max_data_out_of_nominal_spectral_band": 0.02548218433212262,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 2280.5087271245193,
+          "max_data_out_of_nominal_spectral_band": 0.01941714333438076,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.02,
+      "true_pair": 0.9562157722706324,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2285.129888817392,
+      "stages": [
+        {
+          "pump_fj_mac": 2289.7510505102646,
+          "max_data_out_of_nominal_spectral_band": 0.012249362895260284,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 2280.5087271245193,
+          "max_data_out_of_nominal_spectral_band": 0.013236218636636885,
+          "temporal_resolution": 16384
+        }
+      ]
+    },
+    {
+      "width": 24,
+      "internal_timebins": 48,
+      "depth": 96,
+      "pump_spectral_replicas": 8,
+      "signal_spectral_replicas": 4,
+      "occupied_pump_slots": 384,
+      "needed_pump_span_thz": 9.575000000000001,
+      "signal_slots": 192,
+      "temporal_packet_sigma_in_slot_units": 0.15,
+      "self_to_cross_ratio": 0.5,
+      "true_pair": 0.9161836195199233,
+      "ideal_sampled_pair": 1.1987473217056783e-07,
+      "pump_only_fj_mac": 2285.129888817392,
+      "stages": [
+        {
+          "pump_fj_mac": 2289.7510505102646,
+          "max_data_out_of_nominal_spectral_band": 0.048343668909847114,
+          "temporal_resolution": 16384
+        },
+        {
+          "pump_fj_mac": 2280.5087271245193,
+          "max_data_out_of_nominal_spectral_band": 0.014253072183094646,
+          "temporal_resolution": 16384
+        }
+      ]
+    }
+  ]
+}

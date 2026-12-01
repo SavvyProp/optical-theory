@@ -1,0 +1,2321 @@
+{
+  "corpus": {
+    "sha256": [
+      "ba39c59ee8f340bbeb90f9794a0a06d7007e3a9a0c56c5a1dc7d48cfefc8cb42",
+      "584f0757f73463605c4c75a73cf06d99564768882714df48eb3d9053a30a956d"
+    ],
+    "characters": [
+      1195224,
+      165311
+    ],
+    "files": [
+      413,
+      69
+    ],
+    "docstrings": [
+      4709,
+      724
+    ],
+    "deduplication": "Entire case-sensitive docstrings; modules assigned by SHA-256(relative path) mod 8."
+  },
+  "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+  "torch": "2.12.0+cu130",
+  "steps": 400,
+  "train_window": 64,
+  "test_window": 128,
+  "test_windows": 192,
+  "test_window_starts_sha256": "b814a55e0dd55ed1bc35e9a72df5be2815f7a2a92203799491fe3203ba0f0c6b",
+  "model": {
+    "blocks": 2,
+    "width": 48,
+    "heads": 3,
+    "positive_features": 8,
+    "normalization": "y=q^T S/(q^T z), S+=kv^T, z+=k; independently perturbed S,z; no decay; causal true history.",
+    "trainable_parameters": 42818
+  },
+  "settings": {
+    "clean": [
+      "parallel",
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "current_token_only": [
+      "current_only",
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sequential_control": [
+      "sequential",
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "old_state_0.03": [
+      "sequential",
+      0.0,
+      0.03,
+      0.0,
+      0.0
+    ],
+    "old_state_0.05": [
+      "sequential",
+      0.0,
+      0.05,
+      0.0,
+      0.0
+    ],
+    "old_state_0.06": [
+      "sequential",
+      0.0,
+      0.06,
+      0.0,
+      0.0
+    ],
+    "old_state_0.07": [
+      "sequential",
+      0.0,
+      0.07,
+      0.0,
+      0.0
+    ],
+    "old_state_0.08": [
+      "sequential",
+      0.0,
+      0.08,
+      0.0,
+      0.0
+    ],
+    "old_state_0.10": [
+      "sequential",
+      0.0,
+      0.1,
+      0.0,
+      0.0
+    ],
+    "old_state_0.15": [
+      "sequential",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "old_state_0.20": [
+      "sequential",
+      0.0,
+      0.2,
+      0.0,
+      0.0
+    ],
+    "dense_mvm_0.10": [
+      "parallel",
+      0.1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixed_dense_mvm_0.10": [
+      "fixed_dense",
+      0.1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "new_write_0.10": [
+      "sequential",
+      0.0,
+      0.0,
+      0.1,
+      0.0
+    ],
+    "attention_read_0.10": [
+      "sequential",
+      0.0,
+      0.0,
+      0.0,
+      0.1
+    ],
+    "direct_products_0.10": [
+      "direct_kv",
+      0.0,
+      0.0,
+      0.0,
+      0.1
+    ],
+    "direct_all_dense_and_products_0.10": [
+      "direct_kv",
+      0.1,
+      0.0,
+      0.0,
+      0.1
+    ],
+    "dense_mvm_0.16": [
+      "parallel",
+      0.16,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixed_dense_mvm_0.16": [
+      "fixed_dense",
+      0.16,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "new_write_0.16": [
+      "sequential",
+      0.0,
+      0.0,
+      0.16,
+      0.0
+    ],
+    "attention_read_0.16": [
+      "sequential",
+      0.0,
+      0.0,
+      0.0,
+      0.16
+    ],
+    "direct_products_0.16": [
+      "direct_kv",
+      0.0,
+      0.0,
+      0.0,
+      0.16
+    ],
+    "direct_all_dense_and_products_0.16": [
+      "direct_kv",
+      0.16,
+      0.0,
+      0.0,
+      0.16
+    ],
+    "dense_0.16_state_0.15": [
+      "sequential",
+      0.16,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "direct_kv_storage_only_0.15": [
+      "direct_kv",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "direct_products_0.16_stored_kv_0.15": [
+      "direct_kv",
+      0.0,
+      0.15,
+      0.0,
+      0.16
+    ],
+    "direct_all_dense_products_0.16_stored_kv_0.15": [
+      "direct_kv",
+      0.16,
+      0.15,
+      0.0,
+      0.16
+    ],
+    "snapshot_state_0.15": [
+      "snapshot",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "only_KV_state_0.15": [
+      "state_value_only",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "only_normalizer_0.15": [
+      "state_norm_only",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "KV_0.15_z_0.03": [
+      "normalizer_0.03",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "KV_0.15_z_0.03_read_0.10": [
+      "normalizer_0.03",
+      0.0,
+      0.15,
+      0.0,
+      0.1
+    ],
+    "KV_0.15_z_0.03_dense_0.10": [
+      "normalizer_0.03",
+      0.1,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "KV_0.15_z_0.05": [
+      "normalizer_0.05",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "KV_0.15_z_0.05_read_0.10": [
+      "normalizer_0.05",
+      0.0,
+      0.15,
+      0.0,
+      0.1
+    ],
+    "KV_0.15_z_0.05_dense_0.10": [
+      "normalizer_0.05",
+      0.1,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "KV_0.15_z_0.07": [
+      "normalizer_0.07",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "KV_0.15_z_0.10": [
+      "normalizer_0.10",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "refresh_4_state_0.15": [
+      "refresh_4",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "refresh_8_state_0.15": [
+      "refresh_8",
+      0.0,
+      0.15,
+      0.0,
+      0.0
+    ]
+  },
+  "train_batch": 32,
+  "runs": [
+    {
+      "model_seed": 125,
+      "noise_seed": 11926,
+      "metrics": {
+        "clean": {
+          "all": {
+            "ce_nats": 2.53558349609375,
+            "ppl": 12.623794634315134,
+            "top1": 0.2717691957950592
+          },
+          "last32": {
+            "ce_nats": 2.597832441329956,
+            "ppl": 13.434586198464437,
+            "top1": 0.2565104067325592
+          },
+          "first32": {
+            "ce_nats": 2.463190793991089,
+            "ppl": 11.74221883005016,
+            "top1": 0.2958984375
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "current_token_only": {
+          "all": {
+            "ce_nats": 2.7020232677459717,
+            "ppl": 14.909867882617979,
+            "top1": 0.2569580078125,
+            "delta_ce_nats": 0.16643983125686646,
+            "window_se_delta": 0.00860608834773302
+          },
+          "last32": {
+            "ce_nats": 2.720606565475464,
+            "ppl": 15.189532897483616,
+            "top1": 0.2516275942325592,
+            "delta_ce_nats": 0.12277409434318542,
+            "window_se_delta": 0.010560395196080208
+          },
+          "first32": {
+            "ce_nats": 2.692913770675659,
+            "ppl": 14.774663242928975,
+            "top1": 0.2610677182674408,
+            "delta_ce_nats": 0.2297225445508957,
+            "window_se_delta": 0.011639086529612541
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "sequential_control": {
+          "all": {
+            "ce_nats": 2.535583257675171,
+            "ppl": 12.623791624568312,
+            "top1": 0.2717691957950592,
+            "delta_ce_nats": -2.1375399228418246e-09,
+            "window_se_delta": 2.780259578116784e-09
+          },
+          "last32": {
+            "ce_nats": 2.597832441329956,
+            "ppl": 13.434586198464437,
+            "top1": 0.2565104067325592,
+            "delta_ce_nats": -7.816197467036545e-09,
+            "window_se_delta": 5.7622497884324275e-09
+          },
+          "first32": {
+            "ce_nats": 2.463190793991089,
+            "ppl": 11.74221883005016,
+            "top1": 0.2958984375,
+            "delta_ce_nats": 1.99922101096206e-09,
+            "window_se_delta": 5.269782832328929e-09
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "old_state_0.03": {
+          "all": {
+            "ce_nats": 2.5390231609344482,
+            "ppl": 12.667291020485216,
+            "top1": 0.2712809145450592,
+            "delta_ce_nats": 0.0034396834671497345,
+            "window_se_delta": 0.0007713508093729615
+          },
+          "last32": {
+            "ce_nats": 2.600843667984009,
+            "ppl": 13.47510175265525,
+            "top1": 0.2552083432674408,
+            "delta_ce_nats": 0.0030114194378256798,
+            "window_se_delta": 0.0014626187039539218
+          },
+          "first32": {
+            "ce_nats": 2.4658570289611816,
+            "ppl": 11.773568118234204,
+            "top1": 0.29638671875,
+            "delta_ce_nats": 0.0026659846771508455,
+            "window_se_delta": 0.0007982456590980291
+          },
+          "nonpositive_state_denominator_before_read_noise": 15,
+          "denominator_clamps_total": 15
+        },
+        "old_state_0.05": {
+          "all": {
+            "ce_nats": 2.554711103439331,
+            "ppl": 12.867581720395231,
+            "top1": 0.2701416015625,
+            "delta_ce_nats": 0.01912773586809635,
+            "window_se_delta": 0.0025992407463490963
+          },
+          "last32": {
+            "ce_nats": 2.6276004314422607,
+            "ppl": 13.840518750259527,
+            "top1": 0.2529296875,
+            "delta_ce_nats": 0.029767950996756554,
+            "window_se_delta": 0.005397927016019821
+          },
+          "first32": {
+            "ce_nats": 2.472503423690796,
+            "ppl": 11.852080522518296,
+            "top1": 0.2960611879825592,
+            "delta_ce_nats": 0.00931257102638483,
+            "window_se_delta": 0.0018164970679208636
+          },
+          "nonpositive_state_denominator_before_read_noise": 164,
+          "denominator_clamps_total": 164
+        },
+        "old_state_0.06": {
+          "all": {
+            "ce_nats": 2.568091630935669,
+            "ppl": 13.040913802677323,
+            "top1": 0.2681884765625,
+            "delta_ce_nats": 0.03250833973288536,
+            "window_se_delta": 0.0034077733289450407
+          },
+          "last32": {
+            "ce_nats": 2.6509664058685303,
+            "ppl": 14.16772380302934,
+            "top1": 0.2532552182674408,
+            "delta_ce_nats": 0.05313396081328392,
+            "window_se_delta": 0.007075931876897812
+          },
+          "first32": {
+            "ce_nats": 2.4771413803100586,
+            "ppl": 11.907177628057942,
+            "top1": 0.2939453125,
+            "delta_ce_nats": 0.01395025011152029,
+            "window_se_delta": 0.0023949916940182447
+          },
+          "nonpositive_state_denominator_before_read_noise": 291,
+          "denominator_clamps_total": 291
+        },
+        "old_state_0.07": {
+          "all": {
+            "ce_nats": 2.5843231678009033,
+            "ppl": 13.254315106129216,
+            "top1": 0.2667236328125,
+            "delta_ce_nats": 0.048739660531282425,
+            "window_se_delta": 0.004174239933490753
+          },
+          "last32": {
+            "ce_nats": 2.6764957904815674,
+            "ppl": 14.534073517330985,
+            "top1": 0.2496744841337204,
+            "delta_ce_nats": 0.07866328954696655,
+            "window_se_delta": 0.008867986500263214
+          },
+          "first32": {
+            "ce_nats": 2.4852302074432373,
+            "ppl": 12.003883320067933,
+            "top1": 0.2939453125,
+            "delta_ce_nats": 0.022039175033569336,
+            "window_se_delta": 0.003430168144404888
+          },
+          "nonpositive_state_denominator_before_read_noise": 467,
+          "denominator_clamps_total": 467
+        },
+        "old_state_0.08": {
+          "all": {
+            "ce_nats": 2.602952718734741,
+            "ppl": 13.50355141646973,
+            "top1": 0.26416015625,
+            "delta_ce_nats": 0.06736921519041061,
+            "window_se_delta": 0.0050329300574958324
+          },
+          "last32": {
+            "ce_nats": 2.7043445110321045,
+            "ppl": 14.944517512890277,
+            "top1": 0.2444661408662796,
+            "delta_ce_nats": 0.10651204735040665,
+            "window_se_delta": 0.011188852600753307
+          },
+          "first32": {
+            "ce_nats": 2.4947545528411865,
+            "ppl": 12.118758638640262,
+            "top1": 0.2893880307674408,
+            "delta_ce_nats": 0.03156391158699989,
+            "window_se_delta": 0.004397371783852577
+          },
+          "nonpositive_state_denominator_before_read_noise": 635,
+          "denominator_clamps_total": 635
+        },
+        "old_state_0.10": {
+          "all": {
+            "ce_nats": 2.6553897857666016,
+            "ppl": 14.230531837188972,
+            "top1": 0.2561849057674408,
+            "delta_ce_nats": 0.11980599910020828,
+            "window_se_delta": 0.007165312301367521
+          },
+          "last32": {
+            "ce_nats": 2.7902991771698,
+            "ppl": 16.285891439919297,
+            "top1": 0.22607421875,
+            "delta_ce_nats": 0.19246667623519897,
+            "window_se_delta": 0.015600642189383507
+          },
+          "first32": {
+            "ce_nats": 2.5176889896392822,
+            "ppl": 12.399907211497977,
+            "top1": 0.287109375,
+            "delta_ce_nats": 0.054498303681612015,
+            "window_se_delta": 0.00576343759894371
+          },
+          "nonpositive_state_denominator_before_read_noise": 1162,
+          "denominator_clamps_total": 1162
+        },
+        "old_state_0.15": {
+          "all": {
+            "ce_nats": 2.91382098197937,
+            "ppl": 18.42707373812175,
+            "top1": 0.2229817658662796,
+            "delta_ce_nats": 0.3782375156879425,
+            "window_se_delta": 0.013265945948660374
+          },
+          "last32": {
+            "ce_nats": 3.278862953186035,
+            "ppl": 26.545571975269574,
+            "top1": 0.1640625,
+            "delta_ce_nats": 0.6810303330421448,
+            "window_se_delta": 0.02906963974237442
+          },
+          "first32": {
+            "ce_nats": 2.5935561656951904,
+            "ppl": 13.37725886593825,
+            "top1": 0.2755533754825592,
+            "delta_ce_nats": 0.13036523759365082,
+            "window_se_delta": 0.010559849441051483
+          },
+          "nonpositive_state_denominator_before_read_noise": 4254,
+          "denominator_clamps_total": 4254
+        },
+        "old_state_0.20": {
+          "all": {
+            "ce_nats": 3.3147335052490234,
+            "ppl": 27.515060388263112,
+            "top1": 0.1773681640625,
+            "delta_ce_nats": 0.7791498303413391,
+            "window_se_delta": 0.018168745562434196
+          },
+          "last32": {
+            "ce_nats": 3.9587037563323975,
+            "ppl": 52.38937252413145,
+            "top1": 0.0974934920668602,
+            "delta_ce_nats": 1.3608713150024414,
+            "window_se_delta": 0.03635738790035248
+          },
+          "first32": {
+            "ce_nats": 2.6835882663726807,
+            "ppl": 14.637522504424767,
+            "top1": 0.26513671875,
+            "delta_ce_nats": 0.22039727866649628,
+            "window_se_delta": 0.01518795732408762
+          },
+          "nonpositive_state_denominator_before_read_noise": 11208,
+          "denominator_clamps_total": 11208
+        },
+        "dense_mvm_0.10": {
+          "all": {
+            "ce_nats": 2.5836572647094727,
+            "ppl": 13.245491954733179,
+            "top1": 0.2624918520450592,
+            "delta_ce_nats": 0.048073913902044296,
+            "window_se_delta": 0.001987233990803361
+          },
+          "last32": {
+            "ce_nats": 2.6485960483551025,
+            "ppl": 14.134181002384706,
+            "top1": 0.2464192658662796,
+            "delta_ce_nats": 0.050763387233018875,
+            "window_se_delta": 0.004073852673172951
+          },
+          "first32": {
+            "ce_nats": 2.51104474067688,
+            "ppl": 12.317792239121479,
+            "top1": 0.2893880307674408,
+            "delta_ce_nats": 0.047853823751211166,
+            "window_se_delta": 0.0039133792743086815
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "fixed_dense_mvm_0.10": {
+          "all": {
+            "ce_nats": 2.579052686691284,
+            "ppl": 13.184642254745754,
+            "top1": 0.2653401792049408,
+            "delta_ce_nats": 0.04346920922398567,
+            "window_se_delta": 0.002025358146056533
+          },
+          "last32": {
+            "ce_nats": 2.637927770614624,
+            "ppl": 13.984195101953997,
+            "top1": 0.2550455629825592,
+            "delta_ce_nats": 0.040095262229442596,
+            "window_se_delta": 0.004223184194415808
+          },
+          "first32": {
+            "ce_nats": 2.507617712020874,
+            "ppl": 12.275651062892551,
+            "top1": 0.2867838442325592,
+            "delta_ce_nats": 0.0444268099963665,
+            "window_se_delta": 0.0037885215133428574
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "new_write_0.10": {
+          "all": {
+            "ce_nats": 2.539370536804199,
+            "ppl": 12.671692096090322,
+            "top1": 0.2711181640625,
+            "delta_ce_nats": 0.003787076100707054,
+            "window_se_delta": 0.0008008432341739535
+          },
+          "last32": {
+            "ce_nats": 2.5977020263671875,
+            "ppl": 13.432834241648727,
+            "top1": 0.2561849057674408,
+            "delta_ce_nats": -0.000130587795865722,
+            "window_se_delta": 0.00016636775399092585
+          },
+          "first32": {
+            "ce_nats": 2.477910041809082,
+            "ppl": 11.916333735585516,
+            "top1": 0.2942708432674408,
+            "delta_ce_nats": 0.014719163067638874,
+            "window_se_delta": 0.003179409308359027
+          },
+          "nonpositive_state_denominator_before_read_noise": 13,
+          "denominator_clamps_total": 13
+        },
+        "attention_read_0.10": {
+          "all": {
+            "ce_nats": 2.5384902954101562,
+            "ppl": 12.66054285590603,
+            "top1": 0.2706298828125,
+            "delta_ce_nats": 0.0029069315642118454,
+            "window_se_delta": 0.00048576007247902453
+          },
+          "last32": {
+            "ce_nats": 2.600778102874756,
+            "ppl": 13.474218285099283,
+            "top1": 0.2552083432674408,
+            "delta_ce_nats": 0.0029457705095410347,
+            "window_se_delta": 0.000893348129466176
+          },
+          "first32": {
+            "ce_nats": 2.466383218765259,
+            "ppl": 11.77976487992906,
+            "top1": 0.2952474057674408,
+            "delta_ce_nats": 0.0031924545764923096,
+            "window_se_delta": 0.0010123401880264282
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_products_0.10": {
+          "all": {
+            "ce_nats": 2.537524461746216,
+            "ppl": 12.648320780608016,
+            "top1": 0.2706705629825592,
+            "delta_ce_nats": 0.001941043883562088,
+            "window_se_delta": 0.0003685775154735893
+          },
+          "last32": {
+            "ce_nats": 2.599259614944458,
+            "ppl": 13.453773373867131,
+            "top1": 0.2552083432674408,
+            "delta_ce_nats": 0.0014269117964431643,
+            "window_se_delta": 0.0005582728190347552
+          },
+          "first32": {
+            "ce_nats": 2.4672608375549316,
+            "ppl": 11.790107560727275,
+            "top1": 0.2926432192325592,
+            "delta_ce_nats": 0.004069820046424866,
+            "window_se_delta": 0.0010073869489133358
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_all_dense_and_products_0.10": {
+          "all": {
+            "ce_nats": 2.5848519802093506,
+            "ppl": 13.261326005984847,
+            "top1": 0.2600504457950592,
+            "delta_ce_nats": 0.04926825687289238,
+            "window_se_delta": 0.0020491264294832945
+          },
+          "last32": {
+            "ce_nats": 2.6451587677001953,
+            "ppl": 14.085681256822467,
+            "top1": 0.2498372346162796,
+            "delta_ce_nats": 0.047326404601335526,
+            "window_se_delta": 0.003962211776524782
+          },
+          "first32": {
+            "ce_nats": 2.5144670009613037,
+            "ppl": 12.360019144811368,
+            "top1": 0.2819010317325592,
+            "delta_ce_nats": 0.051276009529829025,
+            "window_se_delta": 0.0039045249577611685
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "dense_mvm_0.16": {
+          "all": {
+            "ce_nats": 2.6573469638824463,
+            "ppl": 14.258410795822112,
+            "top1": 0.2457682341337204,
+            "delta_ce_nats": 0.12176349014043808,
+            "window_se_delta": 0.003275834722444415
+          },
+          "last32": {
+            "ce_nats": 2.723559617996216,
+            "ppl": 15.234454681444154,
+            "top1": 0.2327473908662796,
+            "delta_ce_nats": 0.12572693824768066,
+            "window_se_delta": 0.006567361298948526
+          },
+          "first32": {
+            "ce_nats": 2.5847113132476807,
+            "ppl": 13.259460706743935,
+            "top1": 0.2736002504825592,
+            "delta_ce_nats": 0.12152034789323807,
+            "window_se_delta": 0.006300914101302624
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "fixed_dense_mvm_0.16": {
+          "all": {
+            "ce_nats": 2.6413190364837646,
+            "ppl": 14.031699730395218,
+            "top1": 0.2479654997587204,
+            "delta_ce_nats": 0.10573563724756241,
+            "window_se_delta": 0.0031717356760054827
+          },
+          "last32": {
+            "ce_nats": 2.6977908611297607,
+            "ppl": 14.846896613155238,
+            "top1": 0.2322591096162796,
+            "delta_ce_nats": 0.09995827823877335,
+            "window_se_delta": 0.006577777210623026
+          },
+          "first32": {
+            "ce_nats": 2.571617364883423,
+            "ppl": 13.086973745018843,
+            "top1": 0.2721354067325592,
+            "delta_ce_nats": 0.10842647403478622,
+            "window_se_delta": 0.005956033710390329
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "new_write_0.16": {
+          "all": {
+            "ce_nats": 2.5456864833831787,
+            "ppl": 12.751979103765114,
+            "top1": 0.2703043520450592,
+            "delta_ce_nats": 0.010102839209139347,
+            "window_se_delta": 0.0013056366005912423
+          },
+          "last32": {
+            "ce_nats": 2.5976521968841553,
+            "ppl": 13.432164907139244,
+            "top1": 0.2561849057674408,
+            "delta_ce_nats": -0.00018030287174042314,
+            "window_se_delta": 0.0002697804884519428
+          },
+          "first32": {
+            "ce_nats": 2.5025975704193115,
+            "ppl": 12.214179982168824,
+            "top1": 0.2906900942325592,
+            "delta_ce_nats": 0.03940673545002937,
+            "window_se_delta": 0.005218506790697575
+          },
+          "nonpositive_state_denominator_before_read_noise": 52,
+          "denominator_clamps_total": 52
+        },
+        "attention_read_0.16": {
+          "all": {
+            "ce_nats": 2.5429482460021973,
+            "ppl": 12.717108921108395,
+            "top1": 0.268798828125,
+            "delta_ce_nats": 0.007364749442785978,
+            "window_se_delta": 0.0008278589812107384
+          },
+          "last32": {
+            "ce_nats": 2.605008602142334,
+            "ppl": 13.531341700774291,
+            "top1": 0.2547200620174408,
+            "delta_ce_nats": 0.007175968959927559,
+            "window_se_delta": 0.0015168300596997142
+          },
+          "first32": {
+            "ce_nats": 2.472238540649414,
+            "ppl": 11.848941523134995,
+            "top1": 0.2919921875,
+            "delta_ce_nats": 0.009047585539519787,
+            "window_se_delta": 0.001695197424851358
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_products_0.16": {
+          "all": {
+            "ce_nats": 2.540088176727295,
+            "ppl": 12.680789072017788,
+            "top1": 0.2696126401424408,
+            "delta_ce_nats": 0.004504635464400053,
+            "window_se_delta": 0.0005923123098909855
+          },
+          "last32": {
+            "ce_nats": 2.6008870601654053,
+            "ppl": 13.47568647940103,
+            "top1": 0.2555338442325592,
+            "delta_ce_nats": 0.003054605796933174,
+            "window_se_delta": 0.0008926931186579168
+          },
+          "first32": {
+            "ce_nats": 2.4723079204559326,
+            "ppl": 11.84976362892376,
+            "top1": 0.2906900942325592,
+            "delta_ce_nats": 0.00911726150661707,
+            "window_se_delta": 0.0016123075038194656
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_all_dense_and_products_0.16": {
+          "all": {
+            "ce_nats": 2.6607940196990967,
+            "ppl": 14.307645141710234,
+            "top1": 0.2423095703125,
+            "delta_ce_nats": 0.12521041929721832,
+            "window_se_delta": 0.003344995900988579
+          },
+          "last32": {
+            "ce_nats": 2.7187469005584717,
+            "ppl": 15.161311705162543,
+            "top1": 0.2306315153837204,
+            "delta_ce_nats": 0.12091422826051712,
+            "window_se_delta": 0.0063878376968204975
+          },
+          "first32": {
+            "ce_nats": 2.5935540199279785,
+            "ppl": 13.377230161485587,
+            "top1": 0.2643229067325592,
+            "delta_ce_nats": 0.13036298751831055,
+            "window_se_delta": 0.006340097635984421
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "dense_0.16_state_0.15": {
+          "all": {
+            "ce_nats": 3.016676902770996,
+            "ppl": 20.423310146767665,
+            "top1": 0.2052001953125,
+            "delta_ce_nats": 0.4810933768749237,
+            "window_se_delta": 0.012389028444886208
+          },
+          "last32": {
+            "ce_nats": 3.3906781673431396,
+            "ppl": 29.68607757379221,
+            "top1": 0.1591796875,
+            "delta_ce_nats": 0.7928454279899597,
+            "window_se_delta": 0.030437426641583443
+          },
+          "first32": {
+            "ce_nats": 2.682671308517456,
+            "ppl": 14.624106665002996,
+            "top1": 0.2542317807674408,
+            "delta_ce_nats": 0.21948032081127167,
+            "window_se_delta": 0.010285971686244011
+          },
+          "nonpositive_state_denominator_before_read_noise": 4090,
+          "denominator_clamps_total": 4090
+        },
+        "direct_kv_storage_only_0.15": {
+          "all": {
+            "ce_nats": 2.5411124229431152,
+            "ppl": 12.693783976093021,
+            "top1": 0.2706705629825592,
+            "delta_ce_nats": 0.005528935696929693,
+            "window_se_delta": 0.0010255556553602219
+          },
+          "last32": {
+            "ce_nats": 2.5980749130249023,
+            "ppl": 13.43784410030941,
+            "top1": 0.2560221254825592,
+            "delta_ce_nats": 0.00024221964122261852,
+            "window_se_delta": 0.0005035982467234135
+          },
+          "first32": {
+            "ce_nats": 2.483466863632202,
+            "ppl": 11.98273499806831,
+            "top1": 0.2913411557674408,
+            "delta_ce_nats": 0.020276105031371117,
+            "window_se_delta": 0.003974443301558495
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 34
+        },
+        "direct_products_0.16_stored_kv_0.15": {
+          "all": {
+            "ce_nats": 2.5460121631622314,
+            "ppl": 12.756132841859651,
+            "top1": 0.270751953125,
+            "delta_ce_nats": 0.010428451001644135,
+            "window_se_delta": 0.001309434650465846
+          },
+          "last32": {
+            "ce_nats": 2.600621461868286,
+            "ppl": 13.472107835281518,
+            "top1": 0.2579752504825592,
+            "delta_ce_nats": 0.002788915066048503,
+            "window_se_delta": 0.0009849152993410826
+          },
+          "first32": {
+            "ce_nats": 2.4932808876037598,
+            "ppl": 12.100912797940902,
+            "top1": 0.2916666567325592,
+            "delta_ce_nats": 0.030089953914284706,
+            "window_se_delta": 0.0047803339548408985
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 39
+        },
+        "direct_all_dense_products_0.16_stored_kv_0.15": {
+          "all": {
+            "ce_nats": 2.665532350540161,
+            "ppl": 14.375600367977492,
+            "top1": 0.2431233674287796,
+            "delta_ce_nats": 0.12994873523712158,
+            "window_se_delta": 0.0033546690829098225
+          },
+          "last32": {
+            "ce_nats": 2.7211034297943115,
+            "ppl": 15.197081909662431,
+            "top1": 0.2312825471162796,
+            "delta_ce_nats": 0.12327077239751816,
+            "window_se_delta": 0.006149480119347572
+          },
+          "first32": {
+            "ce_nats": 2.609062910079956,
+            "ppl": 13.586313287409235,
+            "top1": 0.2604166567325592,
+            "delta_ce_nats": 0.14587196707725525,
+            "window_se_delta": 0.007766231428831816
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 46
+        },
+        "snapshot_state_0.15": {
+          "all": {
+            "ce_nats": 2.5537109375,
+            "ppl": 12.854718437218079,
+            "top1": 0.2683512270450592,
+            "delta_ce_nats": 0.01812741346657276,
+            "window_se_delta": 0.0017062593251466751
+          },
+          "last32": {
+            "ce_nats": 2.6016628742218018,
+            "ppl": 13.486145162863583,
+            "top1": 0.25439453125,
+            "delta_ce_nats": 0.0038303807377815247,
+            "window_se_delta": 0.0010364174377173185
+          },
+          "first32": {
+            "ce_nats": 2.525635004043579,
+            "ppl": 12.498829551492955,
+            "top1": 0.2841796875,
+            "delta_ce_nats": 0.062444303184747696,
+            "window_se_delta": 0.0064569879323244095
+          },
+          "nonpositive_state_denominator_before_read_noise": 135,
+          "denominator_clamps_total": 135
+        },
+        "only_KV_state_0.15": {
+          "all": {
+            "ce_nats": 2.5631048679351807,
+            "ppl": 12.976043736487824,
+            "top1": 0.2657063901424408,
+            "delta_ce_nats": 0.0275214035063982,
+            "window_se_delta": 0.0019961015786975622
+          },
+          "last32": {
+            "ce_nats": 2.6445131301879883,
+            "ppl": 14.076589947778956,
+            "top1": 0.2491862028837204,
+            "delta_ce_nats": 0.04668061435222626,
+            "window_se_delta": 0.004924415145069361
+          },
+          "first32": {
+            "ce_nats": 2.4742653369903564,
+            "ppl": 11.87298126806224,
+            "top1": 0.2923177182674408,
+            "delta_ce_nats": 0.011074308305978775,
+            "window_se_delta": 0.0018357372609898448
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "only_normalizer_0.15": {
+          "all": {
+            "ce_nats": 2.8860385417938232,
+            "ppl": 17.922170857186856,
+            "top1": 0.2308349609375,
+            "delta_ce_nats": 0.35045507550239563,
+            "window_se_delta": 0.014544918201863766
+          },
+          "last32": {
+            "ce_nats": 3.264495611190796,
+            "ppl": 26.166909365471394,
+            "top1": 0.1720377653837204,
+            "delta_ce_nats": 0.6666631102561951,
+            "window_se_delta": 0.03274538740515709
+          },
+          "first32": {
+            "ce_nats": 2.560931444168091,
+            "ppl": 12.947871920365271,
+            "top1": 0.2853190004825592,
+            "delta_ce_nats": 0.09774046391248703,
+            "window_se_delta": 0.010702292434871197
+          },
+          "nonpositive_state_denominator_before_read_noise": 4338,
+          "denominator_clamps_total": 4338
+        },
+        "KV_0.15_z_0.03": {
+          "all": {
+            "ce_nats": 2.5675809383392334,
+            "ppl": 13.034255604838421,
+            "top1": 0.2649739682674408,
+            "delta_ce_nats": 0.03199734911322594,
+            "window_se_delta": 0.0021069971844553947
+          },
+          "last32": {
+            "ce_nats": 2.6451098918914795,
+            "ppl": 14.084992824583704,
+            "top1": 0.2452799528837204,
+            "delta_ce_nats": 0.0472772978246212,
+            "window_se_delta": 0.004548260476440191
+          },
+          "first32": {
+            "ce_nats": 2.478226900100708,
+            "ppl": 11.920110122993654,
+            "top1": 0.2958984375,
+            "delta_ce_nats": 0.015035889111459255,
+            "window_se_delta": 0.0022844651248306036
+          },
+          "nonpositive_state_denominator_before_read_noise": 15,
+          "denominator_clamps_total": 15
+        },
+        "KV_0.15_z_0.03_read_0.10": {
+          "all": {
+            "ce_nats": 2.573996067047119,
+            "ppl": 13.118140811670946,
+            "top1": 0.2642008364200592,
+            "delta_ce_nats": 0.03841260075569153,
+            "window_se_delta": 0.002252549398690462
+          },
+          "last32": {
+            "ce_nats": 2.667194366455078,
+            "ppl": 14.39951271041799,
+            "top1": 0.2389322966337204,
+            "delta_ce_nats": 0.0693616271018982,
+            "window_se_delta": 0.0051378305070102215
+          },
+          "first32": {
+            "ce_nats": 2.481189489364624,
+            "ppl": 11.955476875982447,
+            "top1": 0.2931315004825592,
+            "delta_ce_nats": 0.017998693510890007,
+            "window_se_delta": 0.002560078166425228
+          },
+          "nonpositive_state_denominator_before_read_noise": 12,
+          "denominator_clamps_total": 12
+        },
+        "KV_0.15_z_0.03_dense_0.10": {
+          "all": {
+            "ce_nats": 2.6135213375091553,
+            "ppl": 13.64702211161304,
+            "top1": 0.250732421875,
+            "delta_ce_nats": 0.07793796062469482,
+            "window_se_delta": 0.0031291344203054905
+          },
+          "last32": {
+            "ce_nats": 2.7008883953094482,
+            "ppl": 14.89295668236835,
+            "top1": 0.23095703125,
+            "delta_ce_nats": 0.10305587202310562,
+            "window_se_delta": 0.007157437037676573
+          },
+          "first32": {
+            "ce_nats": 2.5178160667419434,
+            "ppl": 12.40148305590443,
+            "top1": 0.2789713442325592,
+            "delta_ce_nats": 0.05462521314620972,
+            "window_se_delta": 0.0045714424923062325
+          },
+          "nonpositive_state_denominator_before_read_noise": 21,
+          "denominator_clamps_total": 21
+        },
+        "KV_0.15_z_0.05": {
+          "all": {
+            "ce_nats": 2.5838797092437744,
+            "ppl": 13.248438669750822,
+            "top1": 0.2628987729549408,
+            "delta_ce_nats": 0.04829602316021919,
+            "window_se_delta": 0.003292872803285718
+          },
+          "last32": {
+            "ce_nats": 2.6734609603881836,
+            "ppl": 14.490031936800731,
+            "top1": 0.24267578125,
+            "delta_ce_nats": 0.07562854140996933,
+            "window_se_delta": 0.006671864539384842
+          },
+          "first32": {
+            "ce_nats": 2.4847841262817383,
+            "ppl": 11.998529807993235,
+            "top1": 0.2939453125,
+            "delta_ce_nats": 0.021593349054455757,
+            "window_se_delta": 0.0031776661053299904
+          },
+          "nonpositive_state_denominator_before_read_noise": 161,
+          "denominator_clamps_total": 161
+        },
+        "KV_0.15_z_0.05_read_0.10": {
+          "all": {
+            "ce_nats": 2.591257333755493,
+            "ppl": 13.34654211584195,
+            "top1": 0.2620035707950592,
+            "delta_ce_nats": 0.055673982948064804,
+            "window_se_delta": 0.0033131318632513285
+          },
+          "last32": {
+            "ce_nats": 2.7007811069488525,
+            "ppl": 14.891358927173277,
+            "top1": 0.2360026091337204,
+            "delta_ce_nats": 0.10294859856367111,
+            "window_se_delta": 0.00712154246866703
+          },
+          "first32": {
+            "ce_nats": 2.4881179332733154,
+            "ppl": 12.03859734215843,
+            "top1": 0.2913411557674408,
+            "delta_ce_nats": 0.02492697536945343,
+            "window_se_delta": 0.003422236768528819
+          },
+          "nonpositive_state_denominator_before_read_noise": 136,
+          "denominator_clamps_total": 136
+        },
+        "KV_0.15_z_0.05_dense_0.10": {
+          "all": {
+            "ce_nats": 2.6306025981903076,
+            "ppl": 13.882132730225148,
+            "top1": 0.24853515625,
+            "delta_ce_nats": 0.09501913189888,
+            "window_se_delta": 0.004049059469252825
+          },
+          "last32": {
+            "ce_nats": 2.732642412185669,
+            "ppl": 15.373456404322182,
+            "top1": 0.22509765625,
+            "delta_ce_nats": 0.1348099559545517,
+            "window_se_delta": 0.009323600679636002
+          },
+          "first32": {
+            "ce_nats": 2.5244550704956055,
+            "ppl": 12.484090460478754,
+            "top1": 0.2794596254825592,
+            "delta_ce_nats": 0.06126406788825989,
+            "window_se_delta": 0.004950452595949173
+          },
+          "nonpositive_state_denominator_before_read_noise": 146,
+          "denominator_clamps_total": 146
+        },
+        "KV_0.15_z_0.07": {
+          "all": {
+            "ce_nats": 2.610430955886841,
+            "ppl": 13.604912705860498,
+            "top1": 0.2596028745174408,
+            "delta_ce_nats": 0.07484766095876694,
+            "window_se_delta": 0.004634911194443703
+          },
+          "last32": {
+            "ce_nats": 2.7175261974334717,
+            "ppl": 15.14281553604746,
+            "top1": 0.2364908903837204,
+            "delta_ce_nats": 0.11969342827796936,
+            "window_se_delta": 0.009966402314603329
+          },
+          "first32": {
+            "ce_nats": 2.496901273727417,
+            "ppl": 12.144802175025163,
+            "top1": 0.2890625,
+            "delta_ce_nats": 0.03371044993400574,
+            "window_se_delta": 0.0045917141251266
+          },
+          "nonpositive_state_denominator_before_read_noise": 440,
+          "denominator_clamps_total": 440
+        },
+        "KV_0.15_z_0.10": {
+          "all": {
+            "ce_nats": 2.6786720752716064,
+            "ppl": 14.565738243697668,
+            "top1": 0.2513834536075592,
+            "delta_ce_nats": 0.14308887720108032,
+            "window_se_delta": 0.007498185615986586
+          },
+          "last32": {
+            "ce_nats": 2.833050489425659,
+            "ppl": 16.997231696702155,
+            "top1": 0.21923828125,
+            "delta_ce_nats": 0.23521773517131805,
+            "window_se_delta": 0.016612211242318153
+          },
+          "first32": {
+            "ce_nats": 2.526390790939331,
+            "ppl": 12.508279573731865,
+            "top1": 0.28515625,
+            "delta_ce_nats": 0.06319976598024368,
+            "window_se_delta": 0.006491395644843578
+          },
+          "nonpositive_state_denominator_before_read_noise": 1143,
+          "denominator_clamps_total": 1143
+        },
+        "refresh_4_state_0.15": {
+          "all": {
+            "ce_nats": 2.5519251823425293,
+            "ppl": 12.831783541619831,
+            "top1": 0.2681884765625,
+            "delta_ce_nats": 0.01634153351187706,
+            "window_se_delta": 0.001684253686107695
+          },
+          "last32": {
+            "ce_nats": 2.605043649673462,
+            "ppl": 13.53181594920432,
+            "top1": 0.2545572817325592,
+            "delta_ce_nats": 0.007211257237941027,
+            "window_se_delta": 0.0020618443377316
+          },
+          "first32": {
+            "ce_nats": 2.50457501411438,
+            "ppl": 12.238356731567166,
+            "top1": 0.2887369692325592,
+            "delta_ce_nats": 0.041384026408195496,
+            "window_se_delta": 0.0055861761793494225
+          },
+          "nonpositive_state_denominator_before_read_noise": 145,
+          "denominator_clamps_total": 145
+        },
+        "refresh_8_state_0.15": {
+          "all": {
+            "ce_nats": 2.5711891651153564,
+            "ppl": 13.081371105506612,
+            "top1": 0.2666422426700592,
+            "delta_ce_nats": 0.035605765879154205,
+            "window_se_delta": 0.0023819259367883205
+          },
+          "last32": {
+            "ce_nats": 2.620537042617798,
+            "ppl": 13.743102235176842,
+            "top1": 0.2532552182674408,
+            "delta_ce_nats": 0.022704685106873512,
+            "window_se_delta": 0.0038442350924015045
+          },
+          "first32": {
+            "ce_nats": 2.52990984916687,
+            "ppl": 12.552374478642033,
+            "top1": 0.2862955629825592,
+            "delta_ce_nats": 0.06671907752752304,
+            "window_se_delta": 0.006934846751391888
+          },
+          "nonpositive_state_denominator_before_read_noise": 335,
+          "denominator_clamps_total": 335
+        }
+      }
+    },
+    {
+      "model_seed": 217,
+      "noise_seed": 12018,
+      "metrics": {
+        "clean": {
+          "all": {
+            "ce_nats": 2.5471208095550537,
+            "ppl": 12.770282724680117,
+            "top1": 0.2732747495174408
+          },
+          "last32": {
+            "ce_nats": 2.607600450515747,
+            "ppl": 13.566458375641316,
+            "top1": 0.2594400942325592
+          },
+          "first32": {
+            "ce_nats": 2.482480764389038,
+            "ppl": 11.970924656197292,
+            "top1": 0.2923177182674408
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "current_token_only": {
+          "all": {
+            "ce_nats": 2.7112510204315186,
+            "ppl": 15.048089211321054,
+            "top1": 0.2401936799287796,
+            "delta_ce_nats": 0.1641302853822708,
+            "window_se_delta": 0.006655251607298851
+          },
+          "last32": {
+            "ce_nats": 2.7326462268829346,
+            "ppl": 15.373515049516147,
+            "top1": 0.2335612028837204,
+            "delta_ce_nats": 0.12504620850086212,
+            "window_se_delta": 0.009771826677024364
+          },
+          "first32": {
+            "ce_nats": 2.71270751953125,
+            "ppl": 15.070022708892298,
+            "top1": 0.2408854216337204,
+            "delta_ce_nats": 0.23022691905498505,
+            "window_se_delta": 0.011213651858270168
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "sequential_control": {
+          "all": {
+            "ce_nats": 2.5471208095550537,
+            "ppl": 12.770282724680117,
+            "top1": 0.2732747495174408,
+            "delta_ce_nats": 9.8835550854659e-10,
+            "window_se_delta": 2.767819751170464e-09
+          },
+          "last32": {
+            "ce_nats": 2.607600450515747,
+            "ppl": 13.566458375641316,
+            "top1": 0.2594400942325592,
+            "delta_ce_nats": 4.998886193874341e-09,
+            "window_se_delta": 5.564767313614993e-09
+          },
+          "first32": {
+            "ce_nats": 2.482480764389038,
+            "ppl": 11.970924656197292,
+            "top1": 0.2923177182674408,
+            "delta_ce_nats": 4.726947278044236e-09,
+            "window_se_delta": 4.733808456336419e-09
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "old_state_0.03": {
+          "all": {
+            "ce_nats": 2.5573296546936035,
+            "ppl": 12.901320296465718,
+            "top1": 0.2711181640625,
+            "delta_ce_nats": 0.010209046304225922,
+            "window_se_delta": 0.0019776157569140196
+          },
+          "last32": {
+            "ce_nats": 2.625906229019165,
+            "ppl": 13.817089962014856,
+            "top1": 0.2555338442325592,
+            "delta_ce_nats": 0.01830611191689968,
+            "window_se_delta": 0.005057907197624445
+          },
+          "first32": {
+            "ce_nats": 2.48600172996521,
+            "ppl": 12.013148159957243,
+            "top1": 0.291015625,
+            "delta_ce_nats": 0.0035210680216550827,
+            "window_se_delta": 0.001177536672912538
+          },
+          "nonpositive_state_denominator_before_read_noise": 109,
+          "denominator_clamps_total": 109
+        },
+        "old_state_0.05": {
+          "all": {
+            "ce_nats": 2.584196090698242,
+            "ppl": 13.252630893182488,
+            "top1": 0.2686767578125,
+            "delta_ce_nats": 0.037075482308864594,
+            "window_se_delta": 0.004077301826328039
+          },
+          "last32": {
+            "ce_nats": 2.671316385269165,
+            "ppl": 14.45899027232317,
+            "top1": 0.2521158754825592,
+            "delta_ce_nats": 0.06371619552373886,
+            "window_se_delta": 0.008480900898575783
+          },
+          "first32": {
+            "ce_nats": 2.4928653240203857,
+            "ppl": 12.095885143983795,
+            "top1": 0.29052734375,
+            "delta_ce_nats": 0.010384634137153625,
+            "window_se_delta": 0.0024494535755366087
+          },
+          "nonpositive_state_denominator_before_read_noise": 373,
+          "denominator_clamps_total": 373
+        },
+        "old_state_0.06": {
+          "all": {
+            "ce_nats": 2.605853796005249,
+            "ppl": 13.542783142173716,
+            "top1": 0.2657877504825592,
+            "delta_ce_nats": 0.05873305723071098,
+            "window_se_delta": 0.005272689275443554
+          },
+          "last32": {
+            "ce_nats": 2.709444999694824,
+            "ppl": 15.020936576648756,
+            "top1": 0.24609375,
+            "delta_ce_nats": 0.10184464603662491,
+            "window_se_delta": 0.011091419495642185
+          },
+          "first32": {
+            "ce_nats": 2.495231866836548,
+            "ppl": 12.124544472464772,
+            "top1": 0.2906900942325592,
+            "delta_ce_nats": 0.012751192785799503,
+            "window_se_delta": 0.002723573474213481
+          },
+          "nonpositive_state_denominator_before_read_noise": 579,
+          "denominator_clamps_total": 579
+        },
+        "old_state_0.07": {
+          "all": {
+            "ce_nats": 2.6329996585845947,
+            "ppl": 13.915448955330216,
+            "top1": 0.2625325620174408,
+            "delta_ce_nats": 0.08587902784347534,
+            "window_se_delta": 0.006594703998416662
+          },
+          "last32": {
+            "ce_nats": 2.7585620880126953,
+            "ppl": 15.777140490667136,
+            "top1": 0.2400716096162796,
+            "delta_ce_nats": 0.15096192061901093,
+            "window_se_delta": 0.014596402645111084
+          },
+          "first32": {
+            "ce_nats": 2.5001413822174072,
+            "ppl": 12.184216470476445,
+            "top1": 0.2892252504825592,
+            "delta_ce_nats": 0.01766079105436802,
+            "window_se_delta": 0.0031656876672059298
+          },
+          "nonpositive_state_denominator_before_read_noise": 807,
+          "denominator_clamps_total": 807
+        },
+        "old_state_0.08": {
+          "all": {
+            "ce_nats": 2.6646666526794434,
+            "ppl": 14.363160826711415,
+            "top1": 0.2585856020450592,
+            "delta_ce_nats": 0.11754610389471054,
+            "window_se_delta": 0.007943169213831425
+          },
+          "last32": {
+            "ce_nats": 2.8142242431640625,
+            "ppl": 16.68023095677308,
+            "top1": 0.2337239533662796,
+            "delta_ce_nats": 0.20662403106689453,
+            "window_se_delta": 0.017370590940117836
+          },
+          "first32": {
+            "ce_nats": 2.5078158378601074,
+            "ppl": 12.278083427510708,
+            "top1": 0.2880859375,
+            "delta_ce_nats": 0.02533523179590702,
+            "window_se_delta": 0.0037402277812361717
+          },
+          "nonpositive_state_denominator_before_read_noise": 1104,
+          "denominator_clamps_total": 1104
+        },
+        "old_state_0.10": {
+          "all": {
+            "ce_nats": 2.744506597518921,
+            "ppl": 15.556936207313404,
+            "top1": 0.2489013671875,
+            "delta_ce_nats": 0.1973859667778015,
+            "window_se_delta": 0.010830484330654144
+          },
+          "last32": {
+            "ce_nats": 2.9511852264404297,
+            "ppl": 19.128612034719485,
+            "top1": 0.2135416716337204,
+            "delta_ce_nats": 0.343584805727005,
+            "window_se_delta": 0.02273918315768242
+          },
+          "first32": {
+            "ce_nats": 2.5333428382873535,
+            "ppl": 12.595540695846157,
+            "top1": 0.2859700620174408,
+            "delta_ce_nats": 0.05086199939250946,
+            "window_se_delta": 0.006071941927075386
+          },
+          "nonpositive_state_denominator_before_read_noise": 1810,
+          "denominator_clamps_total": 1810
+        },
+        "old_state_0.15": {
+          "all": {
+            "ce_nats": 3.065624952316284,
+            "ppl": 21.447861690500517,
+            "top1": 0.2108154296875,
+            "delta_ce_nats": 0.5185039639472961,
+            "window_se_delta": 0.018519073724746704
+          },
+          "last32": {
+            "ce_nats": 3.5151803493499756,
+            "ppl": 33.62199108139949,
+            "top1": 0.1477864533662796,
+            "delta_ce_nats": 0.9075801968574524,
+            "window_se_delta": 0.037408120930194855
+          },
+          "first32": {
+            "ce_nats": 2.6109530925750732,
+            "ppl": 13.612018184778613,
+            "top1": 0.27880859375,
+            "delta_ce_nats": 0.12847234308719635,
+            "window_se_delta": 0.011385735124349594
+          },
+          "nonpositive_state_denominator_before_read_noise": 5479,
+          "denominator_clamps_total": 5479
+        },
+        "old_state_0.20": {
+          "all": {
+            "ce_nats": 3.4571850299835205,
+            "ppl": 31.727538621317162,
+            "top1": 0.1687825471162796,
+            "delta_ce_nats": 0.9100643992424011,
+            "window_se_delta": 0.021469786763191223
+          },
+          "last32": {
+            "ce_nats": 4.094801902770996,
+            "ppl": 60.02744670870174,
+            "top1": 0.0885416641831398,
+            "delta_ce_nats": 1.4872016906738281,
+            "window_se_delta": 0.03701009973883629
+          },
+          "first32": {
+            "ce_nats": 2.7099525928497314,
+            "ppl": 15.028563036641057,
+            "top1": 0.2672525942325592,
+            "delta_ce_nats": 0.22747181355953217,
+            "window_se_delta": 0.015156103298068047
+          },
+          "nonpositive_state_denominator_before_read_noise": 13013,
+          "denominator_clamps_total": 13013
+        },
+        "dense_mvm_0.10": {
+          "all": {
+            "ce_nats": 2.593839168548584,
+            "ppl": 13.381045204114878,
+            "top1": 0.261962890625,
+            "delta_ce_nats": 0.046718548983335495,
+            "window_se_delta": 0.0019211554899811745
+          },
+          "last32": {
+            "ce_nats": 2.658660650253296,
+            "ppl": 14.277154184526132,
+            "top1": 0.2452799528837204,
+            "delta_ce_nats": 0.05106043443083763,
+            "window_se_delta": 0.0036169521044939756
+          },
+          "first32": {
+            "ce_nats": 2.530318021774292,
+            "ppl": 12.557499059848004,
+            "top1": 0.28173828125,
+            "delta_ce_nats": 0.047837138175964355,
+            "window_se_delta": 0.003753288183361292
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "fixed_dense_mvm_0.10": {
+          "all": {
+            "ce_nats": 2.5914430618286133,
+            "ppl": 13.349021173600127,
+            "top1": 0.2638346254825592,
+            "delta_ce_nats": 0.04432239010930061,
+            "window_se_delta": 0.002287812065333128
+          },
+          "last32": {
+            "ce_nats": 2.648601770401001,
+            "ppl": 14.134261879048529,
+            "top1": 0.2452799528837204,
+            "delta_ce_nats": 0.04100148752331734,
+            "window_se_delta": 0.004275549203157425
+          },
+          "first32": {
+            "ce_nats": 2.5303101539611816,
+            "ppl": 12.557400260180938,
+            "top1": 0.2893880307674408,
+            "delta_ce_nats": 0.047829657793045044,
+            "window_se_delta": 0.004046776797622442
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "new_write_0.10": {
+          "all": {
+            "ce_nats": 2.548799514770508,
+            "ppl": 12.79173826862105,
+            "top1": 0.2731526792049408,
+            "delta_ce_nats": 0.001678744680248201,
+            "window_se_delta": 0.00043174574966542423
+          },
+          "last32": {
+            "ce_nats": 2.607884407043457,
+            "ppl": 13.57031120704741,
+            "top1": 0.2586263120174408,
+            "delta_ce_nats": 0.00028429547091946006,
+            "window_se_delta": 0.00021544747869484127
+          },
+          "first32": {
+            "ce_nats": 2.4882237911224365,
+            "ppl": 12.03987178963345,
+            "top1": 0.2921549379825592,
+            "delta_ce_nats": 0.005743002984672785,
+            "window_se_delta": 0.001669143559411168
+          },
+          "nonpositive_state_denominator_before_read_noise": 4,
+          "denominator_clamps_total": 4
+        },
+        "attention_read_0.10": {
+          "all": {
+            "ce_nats": 2.5488290786743164,
+            "ppl": 12.792116447930969,
+            "top1": 0.2715657651424408,
+            "delta_ce_nats": 0.0017083153361454606,
+            "window_se_delta": 0.0004747069033328444
+          },
+          "last32": {
+            "ce_nats": 2.609095811843872,
+            "ppl": 13.586760308435355,
+            "top1": 0.25830078125,
+            "delta_ce_nats": 0.0014955647056922317,
+            "window_se_delta": 0.00078527198638767
+          },
+          "first32": {
+            "ce_nats": 2.4848575592041016,
+            "ppl": 11.99941092745229,
+            "top1": 0.2887369692325592,
+            "delta_ce_nats": 0.0023768579121679068,
+            "window_se_delta": 0.0010428177192807198
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_products_0.10": {
+          "all": {
+            "ce_nats": 2.5479753017425537,
+            "ppl": 12.781199494983746,
+            "top1": 0.2730306088924408,
+            "delta_ce_nats": 0.0008547532488591969,
+            "window_se_delta": 0.00033935345709323883
+          },
+          "last32": {
+            "ce_nats": 2.606922149658203,
+            "ppl": 13.55725935549561,
+            "top1": 0.2594400942325592,
+            "delta_ce_nats": -0.0006780012627132237,
+            "window_se_delta": 0.0005029495805501938
+          },
+          "first32": {
+            "ce_nats": 2.4842207431793213,
+            "ppl": 11.991771942857824,
+            "top1": 0.2911783754825592,
+            "delta_ce_nats": 0.0017400827491655946,
+            "window_se_delta": 0.0009602555655874312
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_all_dense_and_products_0.10": {
+          "all": {
+            "ce_nats": 2.5901150703430176,
+            "ppl": 13.331305552840863,
+            "top1": 0.262939453125,
+            "delta_ce_nats": 0.04299447312951088,
+            "window_se_delta": 0.002018677070736885
+          },
+          "last32": {
+            "ce_nats": 2.657496690750122,
+            "ppl": 14.26054582284007,
+            "top1": 0.2423502653837204,
+            "delta_ce_nats": 0.049896616488695145,
+            "window_se_delta": 0.00421801907941699
+          },
+          "first32": {
+            "ce_nats": 2.517869472503662,
+            "ppl": 12.40214538423939,
+            "top1": 0.2825520932674408,
+            "delta_ce_nats": 0.03538868576288223,
+            "window_se_delta": 0.004123406019061804
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "dense_mvm_0.16": {
+          "all": {
+            "ce_nats": 2.665156602859497,
+            "ppl": 14.370199784173032,
+            "top1": 0.2479654997587204,
+            "delta_ce_nats": 0.1180359497666359,
+            "window_se_delta": 0.0031275898218154907
+          },
+          "last32": {
+            "ce_nats": 2.732455015182495,
+            "ppl": 15.370575734586456,
+            "top1": 0.2307942658662796,
+            "delta_ce_nats": 0.12485479563474655,
+            "window_se_delta": 0.005781269166618586
+          },
+          "first32": {
+            "ce_nats": 2.6019837856292725,
+            "ppl": 13.490473715192914,
+            "top1": 0.2693684995174408,
+            "delta_ce_nats": 0.11950305104255676,
+            "window_se_delta": 0.0060760267078876495
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "fixed_dense_mvm_0.16": {
+          "all": {
+            "ce_nats": 2.668951988220215,
+            "ppl": 14.424843862135827,
+            "top1": 0.2438557893037796,
+            "delta_ce_nats": 0.1218312680721283,
+            "window_se_delta": 0.0037383749149739742
+          },
+          "last32": {
+            "ce_nats": 2.7244136333465576,
+            "ppl": 15.247470696743532,
+            "top1": 0.2252604216337204,
+            "delta_ce_nats": 0.11681342124938965,
+            "window_se_delta": 0.0068597146309912205
+          },
+          "first32": {
+            "ce_nats": 2.610769510269165,
+            "ppl": 13.60951948845742,
+            "top1": 0.26904296875,
+            "delta_ce_nats": 0.12828867137432098,
+            "window_se_delta": 0.006621649954468012
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "new_write_0.16": {
+          "all": {
+            "ce_nats": 2.5524632930755615,
+            "ppl": 12.838690320206705,
+            "top1": 0.2724202573299408,
+            "delta_ce_nats": 0.005342573393136263,
+            "window_se_delta": 0.0009285598644055426
+          },
+          "last32": {
+            "ce_nats": 2.6081767082214355,
+            "ppl": 13.574278404778804,
+            "top1": 0.2576497495174408,
+            "delta_ce_nats": 0.0005764804081991315,
+            "window_se_delta": 0.00035166082670912147
+          },
+          "first32": {
+            "ce_nats": 2.501786947250366,
+            "ppl": 12.204282896830906,
+            "top1": 0.2916666567325592,
+            "delta_ce_nats": 0.019306670874357224,
+            "window_se_delta": 0.0036165062338113785
+          },
+          "nonpositive_state_denominator_before_read_noise": 25,
+          "denominator_clamps_total": 25
+        },
+        "attention_read_0.16": {
+          "all": {
+            "ce_nats": 2.552555799484253,
+            "ppl": 12.839878036275355,
+            "top1": 0.2705078125,
+            "delta_ce_nats": 0.005435262341052294,
+            "window_se_delta": 0.0008248978992924094
+          },
+          "last32": {
+            "ce_nats": 2.6118788719177246,
+            "ppl": 13.62462574503484,
+            "top1": 0.259765625,
+            "delta_ce_nats": 0.0042785038240253925,
+            "window_se_delta": 0.0013595032505691051
+          },
+          "first32": {
+            "ce_nats": 2.4908945560455322,
+            "ppl": 12.072070435255052,
+            "top1": 0.2859700620174408,
+            "delta_ce_nats": 0.008413820527493954,
+            "window_se_delta": 0.0017995708622038364
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_products_0.16": {
+          "all": {
+            "ce_nats": 2.5498735904693604,
+            "ppl": 12.805484945005423,
+            "top1": 0.2723388671875,
+            "delta_ce_nats": 0.0027528901118785143,
+            "window_se_delta": 0.0005437607760541141
+          },
+          "last32": {
+            "ce_nats": 2.607239007949829,
+            "ppl": 13.56155576617485,
+            "top1": 0.2581380307674408,
+            "delta_ce_nats": -0.00036136331618763506,
+            "window_se_delta": 0.0008097318932414055
+          },
+          "first32": {
+            "ce_nats": 2.4879415035247803,
+            "ppl": 12.036473562811075,
+            "top1": 0.2913411557674408,
+            "delta_ce_nats": 0.005461038555949926,
+            "window_se_delta": 0.001547934953123331
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "direct_all_dense_and_products_0.16": {
+          "all": {
+            "ce_nats": 2.6604487895965576,
+            "ppl": 14.302706564432688,
+            "top1": 0.246826171875,
+            "delta_ce_nats": 0.11332803964614868,
+            "window_se_delta": 0.003302237018942833
+          },
+          "last32": {
+            "ce_nats": 2.731459617614746,
+            "ppl": 15.355283513068047,
+            "top1": 0.2286783903837204,
+            "delta_ce_nats": 0.12385939806699753,
+            "window_se_delta": 0.006846368778496981
+          },
+          "first32": {
+            "ce_nats": 2.5843560695648193,
+            "ppl": 13.254751203649857,
+            "top1": 0.2664388120174408,
+            "delta_ce_nats": 0.10187536478042603,
+            "window_se_delta": 0.00664936751127243
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "dense_0.16_state_0.15": {
+          "all": {
+            "ce_nats": 3.1398696899414062,
+            "ppl": 23.10085638862961,
+            "top1": 0.1960042268037796,
+            "delta_ce_nats": 0.5927490592002869,
+            "window_se_delta": 0.016633139923214912
+          },
+          "last32": {
+            "ce_nats": 3.5361716747283936,
+            "ppl": 34.335220865945686,
+            "top1": 0.1424153596162796,
+            "delta_ce_nats": 0.9285712838172913,
+            "window_se_delta": 0.03598003461956978
+          },
+          "first32": {
+            "ce_nats": 2.730654716491699,
+            "ppl": 15.342929000871052,
+            "top1": 0.2552083432674408,
+            "delta_ce_nats": 0.24817413091659546,
+            "window_se_delta": 0.01295944582670927
+          },
+          "nonpositive_state_denominator_before_read_noise": 5375,
+          "denominator_clamps_total": 5375
+        },
+        "direct_kv_storage_only_0.15": {
+          "all": {
+            "ce_nats": 2.5508041381835938,
+            "ppl": 12.817406605727449,
+            "top1": 0.2740885317325592,
+            "delta_ce_nats": 0.0036835025530308485,
+            "window_se_delta": 0.0007536082994192839
+          },
+          "last32": {
+            "ce_nats": 2.6089916229248047,
+            "ppl": 13.58534479230702,
+            "top1": 0.2587890625,
+            "delta_ce_nats": 0.0013913993025198579,
+            "window_se_delta": 0.0005785275134257972
+          },
+          "first32": {
+            "ce_nats": 2.4926040172576904,
+            "ppl": 12.092724820319841,
+            "top1": 0.2955729067325592,
+            "delta_ce_nats": 0.010123166255652905,
+            "window_se_delta": 0.0024872038047760725
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 19
+        },
+        "direct_products_0.16_stored_kv_0.15": {
+          "all": {
+            "ce_nats": 2.5546648502349854,
+            "ppl": 12.866986567272457,
+            "top1": 0.2724609375,
+            "delta_ce_nats": 0.007544248830527067,
+            "window_se_delta": 0.0008906442672014236
+          },
+          "last32": {
+            "ce_nats": 2.611154317855835,
+            "ppl": 13.614757542564355,
+            "top1": 0.2599283754825592,
+            "delta_ce_nats": 0.0035540375392884016,
+            "window_se_delta": 0.0010441315826028585
+          },
+          "first32": {
+            "ce_nats": 2.5010297298431396,
+            "ppl": 12.19504509933064,
+            "top1": 0.2906900942325592,
+            "delta_ce_nats": 0.018549032509326935,
+            "window_se_delta": 0.002665143460035324
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 21
+        },
+        "direct_all_dense_products_0.16_stored_kv_0.15": {
+          "all": {
+            "ce_nats": 2.6695005893707275,
+            "ppl": 14.432759519145305,
+            "top1": 0.2455240935087204,
+            "delta_ce_nats": 0.12237998098134995,
+            "window_se_delta": 0.003479397390037775
+          },
+          "last32": {
+            "ce_nats": 2.7205235958099365,
+            "ppl": 15.18827267930026,
+            "top1": 0.2275390625,
+            "delta_ce_nats": 0.1129232719540596,
+            "window_se_delta": 0.006617027334868908
+          },
+          "first32": {
+            "ce_nats": 2.6141765117645264,
+            "ppl": 13.655966218817499,
+            "top1": 0.2679036557674408,
+            "delta_ce_nats": 0.13169561326503754,
+            "window_se_delta": 0.006966656539589167
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 20
+        },
+        "snapshot_state_0.15": {
+          "all": {
+            "ce_nats": 2.5676403045654297,
+            "ppl": 13.035029422374045,
+            "top1": 0.2715250551700592,
+            "delta_ce_nats": 0.020519627258181572,
+            "window_se_delta": 0.001979914726689458
+          },
+          "last32": {
+            "ce_nats": 2.614654779434204,
+            "ppl": 13.6624989880398,
+            "top1": 0.259765625,
+            "delta_ce_nats": 0.007054630666971207,
+            "window_se_delta": 0.0020851052831858397
+          },
+          "first32": {
+            "ce_nats": 2.5298538208007812,
+            "ppl": 12.55167120931116,
+            "top1": 0.2898763120174408,
+            "delta_ce_nats": 0.047373320907354355,
+            "window_se_delta": 0.0056575145572423935
+          },
+          "nonpositive_state_denominator_before_read_noise": 167,
+          "denominator_clamps_total": 167
+        },
+        "only_KV_state_0.15": {
+          "all": {
+            "ce_nats": 2.5777008533477783,
+            "ppl": 13.166830857456425,
+            "top1": 0.2655436098575592,
+            "delta_ce_nats": 0.030580155551433563,
+            "window_se_delta": 0.002030100906267762
+          },
+          "last32": {
+            "ce_nats": 2.6613290309906006,
+            "ppl": 14.315301941470405,
+            "top1": 0.2464192658662796,
+            "delta_ce_nats": 0.05372859165072441,
+            "window_se_delta": 0.005100312642753124
+          },
+          "first32": {
+            "ce_nats": 2.4927456378936768,
+            "ppl": 12.094437520973718,
+            "top1": 0.2900390625,
+            "delta_ce_nats": 0.010264727286994457,
+            "window_se_delta": 0.0019901057239621878
+          },
+          "nonpositive_state_denominator_before_read_noise": 0,
+          "denominator_clamps_total": 0
+        },
+        "only_normalizer_0.15": {
+          "all": {
+            "ce_nats": 3.0219814777374268,
+            "ppl": 20.53193497606731,
+            "top1": 0.2200520783662796,
+            "delta_ce_nats": 0.4748605787754059,
+            "window_se_delta": 0.01942134089767933
+          },
+          "last32": {
+            "ce_nats": 3.433486223220825,
+            "ppl": 30.98447347038101,
+            "top1": 0.1708984375,
+            "delta_ce_nats": 0.8258863091468811,
+            "window_se_delta": 0.03967516869306564
+          },
+          "first32": {
+            "ce_nats": 2.6090831756591797,
+            "ppl": 13.586588624707442,
+            "top1": 0.2779947817325592,
+            "delta_ce_nats": 0.12660254538059235,
+            "window_se_delta": 0.011344414204359055
+          },
+          "nonpositive_state_denominator_before_read_noise": 5622,
+          "denominator_clamps_total": 5622
+        },
+        "KV_0.15_z_0.03": {
+          "all": {
+            "ce_nats": 2.5933640003204346,
+            "ppl": 13.374688466953822,
+            "top1": 0.2620849609375,
+            "delta_ce_nats": 0.04624353349208832,
+            "window_se_delta": 0.0032923342660069466
+          },
+          "last32": {
+            "ce_nats": 2.6909000873565674,
+            "ppl": 14.744941684957453,
+            "top1": 0.2386067658662796,
+            "delta_ce_nats": 0.08329974859952927,
+            "window_se_delta": 0.0075702001340687275
+          },
+          "first32": {
+            "ce_nats": 2.496105194091797,
+            "ppl": 12.135137792654383,
+            "top1": 0.28955078125,
+            "delta_ce_nats": 0.01362468022853136,
+            "window_se_delta": 0.0024545500054955482
+          },
+          "nonpositive_state_denominator_before_read_noise": 90,
+          "denominator_clamps_total": 90
+        },
+        "KV_0.15_z_0.03_read_0.10": {
+          "all": {
+            "ce_nats": 2.5975348949432373,
+            "ppl": 13.430589380532878,
+            "top1": 0.2648111879825592,
+            "delta_ce_nats": 0.05041404440999031,
+            "window_se_delta": 0.0033134939149022102
+          },
+          "last32": {
+            "ce_nats": 2.6899092197418213,
+            "ppl": 14.73033863579955,
+            "top1": 0.2410481721162796,
+            "delta_ce_nats": 0.08230920881032944,
+            "window_se_delta": 0.006834917236119509
+          },
+          "first32": {
+            "ce_nats": 2.499826669692993,
+            "ppl": 12.180382548276324,
+            "top1": 0.2908528745174408,
+            "delta_ce_nats": 0.01734575256705284,
+            "window_se_delta": 0.00225005391985178
+          },
+          "nonpositive_state_denominator_before_read_noise": 86,
+          "denominator_clamps_total": 86
+        },
+        "KV_0.15_z_0.03_dense_0.10": {
+          "all": {
+            "ce_nats": 2.6370835304260254,
+            "ppl": 13.972394064599648,
+            "top1": 0.2559407651424408,
+            "delta_ce_nats": 0.08996301889419556,
+            "window_se_delta": 0.003803507424890995
+          },
+          "last32": {
+            "ce_nats": 2.7225332260131836,
+            "ppl": 15.218826181148984,
+            "top1": 0.23486328125,
+            "delta_ce_nats": 0.11493296176195145,
+            "window_se_delta": 0.007486938964575529
+          },
+          "first32": {
+            "ce_nats": 2.539684295654297,
+            "ppl": 12.675668575426354,
+            "top1": 0.28564453125,
+            "delta_ce_nats": 0.057203445583581924,
+            "window_se_delta": 0.0051998235285282135
+          },
+          "nonpositive_state_denominator_before_read_noise": 70,
+          "denominator_clamps_total": 70
+        },
+        "KV_0.15_z_0.05": {
+          "all": {
+            "ce_nats": 2.6208910942077637,
+            "ppl": 13.74796886384224,
+            "top1": 0.2592366635799408,
+            "delta_ce_nats": 0.07377048581838608,
+            "window_se_delta": 0.0051924386061728
+          },
+          "last32": {
+            "ce_nats": 2.735804796218872,
+            "ppl": 15.422150130941313,
+            "top1": 0.2345377653837204,
+            "delta_ce_nats": 0.12820450961589813,
+            "window_se_delta": 0.010508857667446136
+          },
+          "first32": {
+            "ce_nats": 2.5016682147979736,
+            "ppl": 12.202833938413768,
+            "top1": 0.2888997495174408,
+            "delta_ce_nats": 0.019187597557902336,
+            "window_se_delta": 0.003168054623529315
+          },
+          "nonpositive_state_denominator_before_read_noise": 331,
+          "denominator_clamps_total": 331
+        },
+        "KV_0.15_z_0.05_read_0.10": {
+          "all": {
+            "ce_nats": 2.6290812492370605,
+            "ppl": 13.861029219099809,
+            "top1": 0.2607421875,
+            "delta_ce_nats": 0.08196057379245758,
+            "window_se_delta": 0.005507435649633408
+          },
+          "last32": {
+            "ce_nats": 2.7427186965942383,
+            "ppl": 15.529146796442427,
+            "top1": 0.2340494841337204,
+            "delta_ce_nats": 0.1351182758808136,
+            "window_se_delta": 0.010963334701955318
+          },
+          "first32": {
+            "ce_nats": 2.5082345008850098,
+            "ppl": 12.28322488325208,
+            "top1": 0.2893880307674408,
+            "delta_ce_nats": 0.02575407177209854,
+            "window_se_delta": 0.0031634981278330088
+          },
+          "nonpositive_state_denominator_before_read_noise": 360,
+          "denominator_clamps_total": 360
+        },
+        "KV_0.15_z_0.05_dense_0.10": {
+          "all": {
+            "ce_nats": 2.6650123596191406,
+            "ppl": 14.3681271294784,
+            "top1": 0.2526041567325592,
+            "delta_ce_nats": 0.11789198964834213,
+            "window_se_delta": 0.005012223497033119
+          },
+          "last32": {
+            "ce_nats": 2.7656919956207275,
+            "ppl": 15.890032019527977,
+            "top1": 0.2275390625,
+            "delta_ce_nats": 0.1580919474363327,
+            "window_se_delta": 0.01031555887311697
+          },
+          "first32": {
+            "ce_nats": 2.54978346824646,
+            "ppl": 12.80433093823847,
+            "top1": 0.28369140625,
+            "delta_ce_nats": 0.06730266660451889,
+            "window_se_delta": 0.006148508284240961
+          },
+          "nonpositive_state_denominator_before_read_noise": 336,
+          "denominator_clamps_total": 336
+        },
+        "KV_0.15_z_0.07": {
+          "all": {
+            "ce_nats": 2.6643877029418945,
+            "ppl": 14.359154785536475,
+            "top1": 0.2552083432674408,
+            "delta_ce_nats": 0.11726684123277664,
+            "window_se_delta": 0.007304062135517597
+          },
+          "last32": {
+            "ce_nats": 2.8140697479248047,
+            "ppl": 16.67765413955866,
+            "top1": 0.2265625,
+            "delta_ce_nats": 0.20646943151950836,
+            "window_se_delta": 0.01556388009339571
+          },
+          "first32": {
+            "ce_nats": 2.5089635848999023,
+            "ppl": 12.292183651616348,
+            "top1": 0.2884114682674408,
+            "delta_ce_nats": 0.02648296020925045,
+            "window_se_delta": 0.003680367721244693
+          },
+          "nonpositive_state_denominator_before_read_noise": 775,
+          "denominator_clamps_total": 775
+        },
+        "KV_0.15_z_0.10": {
+          "all": {
+            "ce_nats": 2.7691023349761963,
+            "ppl": 15.944314930045813,
+            "top1": 0.2439371794462204,
+            "delta_ce_nats": 0.2219821661710739,
+            "window_se_delta": 0.011240974999964237
+          },
+          "last32": {
+            "ce_nats": 2.9956912994384766,
+            "ppl": 19.999180534478263,
+            "top1": 0.20556640625,
+            "delta_ce_nats": 0.3880910873413086,
+            "window_se_delta": 0.022838642820715904
+          },
+          "first32": {
+            "ce_nats": 2.539334774017334,
+            "ppl": 12.671238929169972,
+            "top1": 0.2874349057674408,
+            "delta_ce_nats": 0.056853991001844406,
+            "window_se_delta": 0.006577137857675552
+          },
+          "nonpositive_state_denominator_before_read_noise": 1771,
+          "denominator_clamps_total": 1771
+        },
+        "refresh_4_state_0.15": {
+          "all": {
+            "ce_nats": 2.5707712173461914,
+            "ppl": 13.07590491800545,
+            "top1": 0.2706705629825592,
+            "delta_ce_nats": 0.023650385439395905,
+            "window_se_delta": 0.0021950039081275463
+          },
+          "last32": {
+            "ce_nats": 2.6235084533691406,
+            "ppl": 13.783999367914186,
+            "top1": 0.2591145932674408,
+            "delta_ce_nats": 0.01590811461210251,
+            "window_se_delta": 0.002846718765795231
+          },
+          "first32": {
+            "ce_nats": 2.5123372077941895,
+            "ppl": 12.333722873241134,
+            "top1": 0.2900390625,
+            "delta_ce_nats": 0.029856516048312187,
+            "window_se_delta": 0.00404073903337121
+          },
+          "nonpositive_state_denominator_before_read_noise": 217,
+          "denominator_clamps_total": 217
+        },
+        "refresh_8_state_0.15": {
+          "all": {
+            "ce_nats": 2.600654125213623,
+            "ppl": 13.472547886578893,
+            "top1": 0.2666829526424408,
+            "delta_ce_nats": 0.053533364087343216,
+            "window_se_delta": 0.003442318644374609
+          },
+          "last32": {
+            "ce_nats": 2.656282663345337,
+            "ppl": 14.243243634194624,
+            "top1": 0.25390625,
+            "delta_ce_nats": 0.04868206009268761,
+            "window_se_delta": 0.0060628969222307205
+          },
+          "first32": {
+            "ce_nats": 2.5350496768951416,
+            "ppl": 12.617057608716832,
+            "top1": 0.2859700620174408,
+            "delta_ce_nats": 0.05256888270378113,
+            "window_se_delta": 0.005692209117114544
+          },
+          "nonpositive_state_denominator_before_read_noise": 512,
+          "denominator_clamps_total": 512
+        }
+      }
+    }
+  ]
+}

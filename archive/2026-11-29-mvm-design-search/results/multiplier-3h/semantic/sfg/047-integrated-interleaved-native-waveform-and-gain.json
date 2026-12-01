@@ -1,0 +1,446 @@
+{
+  "id": "sfg-047",
+  "date_utc": "2026-11-26T08:39:15.275153+00:00",
+  "name": "integrated-interleaved-native-waveform-and-gain",
+  "parent": "sfg-029, sfg-030, sfg-041, sfg-043, sfg-044",
+  "construction": "Combine closed 1 GHz input/output calendars, true modal W return and loss in an SFG guide, interacting terminal-control return in DFG, finite two-gate extinction and insertion, pulse-loaded gain, recovery and two-quadrature amplifier noise. Compare W fixed for 17 independent columns against a different independent dense W on every input column while retaining the fixed terminal drive. Give both successive MVM stages their own physical rails.",
+  "falsifier": "Do the apparently favorable optical-energy points retain precision, useful gain and pump energy advantage when all these effects are present in the same run?",
+  "parts": "N48/K2/L2 uses 190 live spectral channels across 5.95 THz, three nonlinear guides per MVM at 1 Gvector/s, 24 compute plus eight DFG visits. Count two SFG guides sharing the lane pumps and one writer. Serial two-MVM verification models two such physical stages.",
+  "native_port": "The optical output has N physical complex field modes, the original carrier, 25 GHz pitch and 40 ps frame. Each actual measured first-stage field with ASE immediately drives independently programmed stage two. Gain figures use clean projected output relative to each intended W acting on the actual arriving field.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Integrated source rails use an actual 17-call coherent pump history and Frantz\u2013Nodvik incremental amplifier output energy. W-specific calibration probes (24 for the returning W, 15 gain-calibration columns here), electrical controls, standby inversion, and raw W compilation are excluded. See sfg-046 for the resolved static-source distinction.",
+  "outcome": "With N48 optically prepared W, Nyquist carrier count convention, +25 dB, 100k photons, 0.03 dB/cm incremental delay and 0.03 dB/gate, three seed runs give 8.75\u20139.25% paired RMS and 10.19\u201310.47 fJ/MAC per physical stage at the 4\u00d7 slope. One fresh independent W per column gives 24.08/23.83 fJ for the respective stages and 8.77% paired RMS on seed101. Stage two still has some slightly negative projected-gain columns. At the 1\u00d7 archive slope the seed101 repeated-W stages rise to 34.30/33.78. Correlated full-rank W give much larger error.",
+  "source": [
+    "integrated_native.py",
+    "integrated-native-panel.jsonl",
+    "integrated_fresh.py",
+    "integrated-fresh-panel.jsonl",
+    "live_integrated_search.py",
+    "integrated-adaptive.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 4.0,
+      "route_db_cm": 0.03,
+      "per_gate_db": 0.03,
+      "seed": 101,
+      "profile": "dense",
+      "saturation_pj": 10.0,
+      "noise_figure_db": 3.01,
+      "per_W_gain_calibrated": true,
+      "W_sequence": "same",
+      "actual_stage_rails_fj": [
+        {
+          "weight": 5.589738742479467,
+          "cold_weight": 19.031940172957675,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 2.261685079152288
+        },
+        {
+          "weight": 5.457280411075739,
+          "cold_weight": 18.581262519968362,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 2.2654122209009326
+        }
+      ],
+      "actual_each_stage_fj": [
+        10.315322752443578,
+        10.186591562788493
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.757524182921784,
+        23.31057367168112
+      ],
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.02047805641564534,
+          0.08325544528168888,
+          0.16692682921606866,
+          0.23299685273617216,
+          0.2531905027160183
+        ],
+        [
+          -0.16901597442662358,
+          -0.12343549447340632,
+          0.03590329729748274,
+          0.143497973335312,
+          0.18026563030015597
+        ]
+      ],
+      "fraction_columns_nonnegative_projected_gain": [
+        1.0,
+        0.7254901960784313
+      ],
+      "native_two_stage_weighted_rms": 0.0924887798830336
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 4.0,
+      "route_db_cm": 0.03,
+      "per_gate_db": 0.03,
+      "seed": 101,
+      "profile": "dense",
+      "saturation_pj": 10.0,
+      "noise_figure_db": 3.01,
+      "per_W_gain_calibrated": false,
+      "W_sequence": "same",
+      "actual_stage_rails_fj": [
+        {
+          "weight": 5.589738742479467,
+          "cold_weight": 19.031940172957675,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 2.1136641061980073
+        },
+        {
+          "weight": 5.457280411075739,
+          "cold_weight": 18.581262519968362,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 2.037520170595672
+        }
+      ],
+      "actual_each_stage_fj": [
+        10.167301779489296,
+        9.958699512483232
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.609503209967507,
+        23.08268162137586
+      ],
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.26809993651753616,
+          -0.2127708834137756,
+          -0.12609365225511757,
+          -0.06199115418033335,
+          -0.04305903901631504
+        ],
+        [
+          -0.31844559909092096,
+          -0.27652828502248306,
+          -0.13580377887899223,
+          -0.030947387994106963,
+          0.0028931675640410702
+        ]
+      ],
+      "fraction_columns_nonnegative_projected_gain": [
+        0.0,
+        0.0392156862745098
+      ],
+      "native_two_stage_weighted_rms": 0.09250710365603507
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 4.0,
+      "route_db_cm": 0.1,
+      "per_gate_db": 0.05,
+      "seed": 101,
+      "profile": "dense",
+      "saturation_pj": 3.0,
+      "noise_figure_db": 5.0,
+      "per_W_gain_calibrated": true,
+      "W_sequence": "same",
+      "actual_stage_rails_fj": [
+        {
+          "weight": 7.8509583647732395,
+          "cold_weight": 26.75992643314901,
+          "terminal": 2.902757051249146,
+          "signal_amplifier": 2.380856394731257
+        },
+        {
+          "weight": 7.61370322331321,
+          "cold_weight": 25.95003437527987,
+          "terminal": 2.902757051249146,
+          "signal_amplifier": 2.4114567772569875
+        }
+      ],
+      "actual_each_stage_fj": [
+        13.134571810753643,
+        12.927917051819342
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        32.04353987912941,
+        31.264248203786003
+      ],
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.0625693179265811,
+          0.19096602581913535,
+          0.40332915568043437,
+          0.5671314005160208,
+          0.6279565423337897
+        ],
+        [
+          -0.4532101004879566,
+          -0.2581032897473787,
+          0.11855266969532102,
+          0.3494583186787162,
+          0.4033490821570712
+        ]
+      ],
+      "fraction_columns_nonnegative_projected_gain": [
+        1.0,
+        0.8235294117647058
+      ],
+      "native_two_stage_weighted_rms": 0.13589312372145473
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 1.0,
+      "route_db_cm": 0.03,
+      "per_gate_db": 0.03,
+      "seed": 101,
+      "profile": "dense",
+      "saturation_pj": 10.0,
+      "noise_figure_db": 3.01,
+      "per_W_gain_calibrated": true,
+      "W_sequence": "same",
+      "actual_stage_rails_fj": [
+        {
+          "weight": 22.19524900501575,
+          "cold_weight": 76.1277606918307,
+          "terminal": 9.855595723247289,
+          "signal_amplifier": 2.2456795888286654
+        },
+        {
+          "weight": 21.667670057719295,
+          "cold_weight": 74.32505007987345,
+          "terminal": 9.855595723247289,
+          "signal_amplifier": 2.2547005416869546
+        }
+      ],
+      "actual_each_stage_fj": [
+        34.2965243170917,
+        33.77796632265354
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        88.22903600390666,
+        86.4353463448077
+      ],
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.029682182747898404,
+          0.06532203130011888,
+          0.13319851397027574,
+          0.18321962550973664,
+          0.195134052437265
+        ],
+        [
+          -0.14225406088299608,
+          -0.06916633776946668,
+          0.05031367808971298,
+          0.12041049875835894,
+          0.14054809322046416
+        ]
+      ],
+      "fraction_columns_nonnegative_projected_gain": [
+        1.0,
+        0.8823529411764706
+      ],
+      "native_two_stage_weighted_rms": 0.08598529685986699
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 4.0,
+      "route_db_cm": 0.03,
+      "per_gate_db": 0.03,
+      "seed": 101,
+      "profile": "orthogonal",
+      "saturation_pj": 10.0,
+      "noise_figure_db": 3.01,
+      "per_W_gain_calibrated": true,
+      "W_sequence": "same",
+      "actual_stage_rails_fj": [
+        {
+          "weight": 5.546214667160559,
+          "cold_weight": 18.88481047317312,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 2.1962573249700275
+        },
+        {
+          "weight": 5.578830821367938,
+          "cold_weight": 18.995784890898122,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 2.254113586785859
+        }
+      ],
+      "actual_each_stage_fj": [
+        10.206370922942408,
+        10.296843338965619
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.544966728954968,
+        23.713797408495804
+      ],
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.053534450440369585,
+          -0.014941145592442804,
+          0.050849997108337396,
+          0.13144668833963014,
+          0.19631177944405417
+        ],
+        [
+          -0.006091507039243729,
+          0.03107195819036,
+          0.1023048980004237,
+          0.15612273271200605,
+          0.1997945687274092
+        ]
+      ],
+      "fraction_columns_nonnegative_projected_gain": [
+        0.8235294117647058,
+        0.9803921568627451
+      ],
+      "native_two_stage_weighted_rms": 0.08823967322844528
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 4.0,
+      "route_db_cm": 0.03,
+      "per_gate_db": 0.03,
+      "seed": 101,
+      "profile": "correlated",
+      "saturation_pj": 10.0,
+      "noise_figure_db": 3.01,
+      "per_W_gain_calibrated": true,
+      "W_sequence": "same",
+      "actual_stage_rails_fj": [
+        {
+          "weight": 4.52696594601515,
+          "cold_weight": 15.447401924488497,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 1.8801500451809001
+        },
+        {
+          "weight": 3.4101106308186244,
+          "cold_weight": 11.637410792131694,
+          "terminal": 2.463898930811822,
+          "signal_amplifier": 0.7150335808891701
+        }
+      ],
+      "actual_each_stage_fj": [
+        8.871014922007872,
+        6.589043142519616
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        19.79145090048122,
+        14.816343303832687
+      ],
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -1.4010772139889474,
+          -1.1852570178430786,
+          0.07147869179192262,
+          1.7723059608007166,
+          2.004665156033291
+        ],
+        [
+          -12.41729826206916,
+          -8.164453006113476,
+          -3.363375646818641,
+          2.4285536319596743,
+          2.8714437576913032
+        ]
+      ],
+      "fraction_columns_nonnegative_projected_gain": [
+        0.5098039215686274,
+        0.19607843137254902
+      ],
+      "native_two_stage_weighted_rms": 0.6392459640286267
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 4.0,
+      "seed": 101,
+      "W_sequence": "fresh",
+      "actual_each_stage_fj": [
+        24.08065540448886,
+        23.82817635013538
+      ],
+      "native_two_stage_weighted_rms": 0.08765091170543707,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.036935226060009874,
+          0.01027670915540984,
+          0.10845346590338997,
+          0.16876642418943433,
+          0.19678956433410014
+        ],
+        [
+          -0.1531140943220645,
+          -0.12968026154565584,
+          0.08811297941489533,
+          0.1880424707848864,
+          0.20240906822219987
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "brightness": 100000,
+      "slope": 1.0,
+      "seed": 101,
+      "W_sequence": "fresh",
+      "actual_each_stage_fj": [
+        89.62248313080775,
+        88.42716118516874
+      ],
+      "native_two_stage_weighted_rms": 0.08278327849125529,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.04445031119229771,
+          -0.007552962414081453,
+          0.07699215221823198,
+          0.13769301524897834,
+          0.15904921270216757
+        ],
+        [
+          -0.11183765243702892,
+          -0.057953723625348966,
+          0.06384559602014254,
+          0.136141631545106,
+          0.16030978401771417
+        ]
+      ]
+    }
+  ]
+}

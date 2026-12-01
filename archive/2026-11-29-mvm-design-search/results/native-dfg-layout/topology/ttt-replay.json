@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic online squared-error learner with one token per update. Unit-norm random keys and independent held-out queries. Teacher is the initial matrix plus an independent Gaussian perturbation. Each optical write uses its own signed residual. Complex field errors use all quadratures. Calibrated undepleted finite-window reads, exact coherent writes, perfect weight retention and fixed linear output gain. Excludes read noise, fiber drift and loss, SFG writer imperfections, amplifier saturation and energy. This test does not run a language-model checkpoint or its normalization and minibatch rule.",
+  "matrix_width": 64,
+  "branches": 4,
+  "orders_per_branch": 16,
+  "settings": {
+    "tokens": 32,
+    "probes": 64,
+    "learning_rate": 0.5,
+    "teacher_offset": 0.3
+  },
+  "rows": [
+    {
+      "seed": 1189,
+      "same_key_post_over_pre_rms": 0.5422996571883358,
+      "digital_same_key_post_over_pre_rms": 0.5000000000000001,
+      "heldout_optical_over_frozen_rms": 0.8368593798282304,
+      "heldout_digital_over_frozen_rms": 0.826441515683926,
+      "heldout_prediction_change_relative_error": 0.10758856189443536
+    },
+    {
+      "seed": 1531,
+      "same_key_post_over_pre_rms": 0.5435307682966113,
+      "digital_same_key_post_over_pre_rms": 0.5,
+      "heldout_optical_over_frozen_rms": 0.8447620396899381,
+      "heldout_digital_over_frozen_rms": 0.8356275171086573,
+      "heldout_prediction_change_relative_error": 0.10936859443940049
+    }
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "sequence": 15,
+  "timestamp_utc": "2026-11-26T06:29:09.569845+00:00",
+  "parent": "012",
+  "name": "Phase-programmed unit-singular-value Hankel swaps and a fixed quadratic spectral delay",
+  "construction": "Choose H=F diag(e^i phi) F\u1d40, with F the symmetric unitary DFT. H is symmetric, unitary and cyclic Hankel, requiring 2N\u22121 finite physical pump taps with repeated wrap coefficients. A pi/2 interaction then COMPLETELY exchanges two occupied color bands via H and \u2212H*. Opposite rail chirps create noncommuting phase bases. One pi/4 reversal-pump splitter and its inverse launch and combine the rails. For even depth the native block is (U+J U* J)/2. Fixed native encoder S=P_even+iP_odd and decoder S\u2020 on bin pairs about reversal J give Re(S\u2020 U S). Compile S V(\u03a3+i sqrt(I\u2212\u03a3\u00b2))T\u1d40 S\u2020 from supplied real W=V\u03a3T\u1d40 times restored headroom. The output linear operator on complex input is W. All-optical auxiliary and native packet, no amplitude-to-intensity extraction.",
+  "hypothesis": "Full color exchange makes leakage of unknown static differential phase common mode and bounds pump angle per visit independent of width. A fixed pair of opposite chirps breaks the commutativity of cyclic Hankels.",
+  "falsifier": "Use full transfer matrices on a pair of separately supplied dense targets; signed complex pump quantization, global phase referencing, random per-visit drift, 3% area error and neighboring modes stress exact full-swap behavior. Fixed-chirp finite-depth fits are numerical evidence only; generic width/depth compilation rate is unproven.",
+  "assumptions": "One wide fabricated guide, two circulating colors, fixed dispersions, one native pair interferometer per bin pair at input and output, conditional 0.9 dB per basis changer and 0.5 dB per guide return. 60k photons/unit, both rail gains ideal 12.1% at their distinct colors, .032/pJ pump and 25% wall. Gain-bandwidth, pump backaction, chirp/control bias, coherent gain noise/saturation, and source filter selectivity unpriced. Equal mean color population through full swaps gives the inline energy proxy; endpoint splitter approximation included. Conditional fixed-W recharge assumes one dedicated short-return store per independent mask; long delay erases savings.",
+  "rows": [
+    {
+      "width": 4,
+      "depth": 4,
+      "guide_visits": 6,
+      "pump_teeth": 7,
+      "partial_pump_fj_mac": 138181.0002509582,
+      "conditional_partial_fj_mac": 138214.08860007668,
+      "conditional_fixed_17_adjacent": 31122.690609637728,
+      "conditional_fixed_17_long": 138214.08860007668,
+      "macs_per_guide_visit": 2.6666666666666665,
+      "installed_noninterleaved_1gvec_s_guides": 2,
+      "additional_native_pair_couplers": 4,
+      "iterations": [
+        72,
+        81
+      ],
+      "stress": {
+        "ideal": {
+          "single": 0.11073188202790175,
+          "pair": 0.16486207057441282
+        },
+        "bits8": {
+          "single": 0.11190119009138086,
+          "pair": 0.16475691862949723
+        },
+        "static_1deg": {
+          "single": 0.11608755026925323,
+          "pair": 0.17853210113616425
+        },
+        "static_1deg_phase_referenced": {
+          "single": 0.11073188202790181,
+          "pair": 0.16486207057441277
+        },
+        "random_0.5deg": {
+          "single": 0.11096534797744056,
+          "pair": 0.16463497739101016
+        },
+        "amp_3pct": {
+          "single": 0.13818638909530387,
+          "pair": 0.20235125883908628
+        },
+        "outer_0.1": {
+          "single": 0.11325050367293076,
+          "pair": 0.17948574179308588
+        }
+      }
+    },
+    {
+      "width": 4,
+      "depth": 6,
+      "guide_visits": 8,
+      "pump_teeth": 7,
+      "partial_pump_fj_mac": 220956.9439186099,
+      "conditional_partial_fj_mac": 220996.62410637471,
+      "conditional_fixed_17_adjacent": 49753.19717384415,
+      "conditional_fixed_17_long": 220996.62410637471,
+      "macs_per_guide_visit": 2.0,
+      "installed_noninterleaved_1gvec_s_guides": 3,
+      "additional_native_pair_couplers": 4,
+      "iterations": [
+        75,
+        103
+      ],
+      "stress": {
+        "ideal": {
+          "single": 4.718222409741472e-08,
+          "pair": 7.382049221104198e-08
+        },
+        "bits8": {
+          "single": 0.013688677270937854,
+          "pair": 0.024651575950581435
+        },
+        "static_1deg": {
+          "single": 0.05235389654174243,
+          "pair": 0.10467191253841163
+        },
+        "static_1deg_phase_referenced": {
+          "single": 4.718222409524393e-08,
+          "pair": 7.382049218779427e-08
+        },
+        "random_0.5deg": {
+          "single": 0.009048442234494388,
+          "pair": 0.01698202972005301
+        },
+        "amp_3pct": {
+          "single": 0.10543845966784869,
+          "pair": 0.24647766724554648
+        },
+        "outer_0.1": {
+          "single": 0.053419082931703776,
+          "pair": 0.1009426004944644
+        }
+      }
+    },
+    {
+      "width": 4,
+      "depth": 8,
+      "guide_visits": 10,
+      "pump_teeth": 7,
+      "partial_pump_fj_mac": 280894.3367894469,
+      "conditional_partial_fj_mac": 280940.60881585797,
+      "conditional_fixed_17_adjacent": 63245.21538444126,
+      "conditional_fixed_17_long": 280940.60881585797,
+      "macs_per_guide_visit": 1.6,
+      "installed_noninterleaved_1gvec_s_guides": 4,
+      "additional_native_pair_couplers": 4,
+      "iterations": [
+        63,
+        55
+      ],
+      "stress": {
+        "ideal": {
+          "single": 5.009063247627537e-08,
+          "pair": 5.1897636104728843e-08
+        },
+        "bits8": {
+          "single": 0.017933266757333106,
+          "pair": 0.02627723493449157
+        },
+        "static_1deg": {
+          "single": 0.06979899363001575,
+          "pair": 0.13951294654414792
+        },
+        "static_1deg_phase_referenced": {
+          "single": 5.009063253444318e-08,
+          "pair": 5.1897636135279065e-08
+        },
+        "random_0.5deg": {
+          "single": 0.00876558461277178,
+          "pair": 0.014987131775669113
+        },
+        "amp_3pct": {
+          "single": 0.11543879181052898,
+          "pair": 0.15929535773870449
+        },
+        "outer_0.1": {
+          "single": 0.06148412411493847,
+          "pair": 0.12180939010174298
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 8,
+      "guide_visits": 10,
+      "pump_teeth": 15,
+      "partial_pump_fj_mac": 74986.61490391585,
+      "conditional_partial_fj_mac": 75011.84130293106,
+      "conditional_fixed_17_adjacent": 16896.6054452767,
+      "conditional_fixed_17_long": 75011.84130293106,
+      "macs_per_guide_visit": 6.4,
+      "installed_noninterleaved_1gvec_s_guides": 4,
+      "additional_native_pair_couplers": 8,
+      "iterations": [
+        383,
+        380
+      ],
+      "stress": {
+        "ideal": {
+          "single": 0.11122422439860004,
+          "pair": 0.125602890444761
+        },
+        "bits8": {
+          "single": 0.11532417851151491,
+          "pair": 0.13465512255990053
+        },
+        "static_1deg": {
+          "single": 0.13106479963219092,
+          "pair": 0.18727148250069678
+        },
+        "static_1deg_phase_referenced": {
+          "single": 0.11122422439860016,
+          "pair": 0.12560289044476083
+        },
+        "random_0.5deg": {
+          "single": 0.11291000096027252,
+          "pair": 0.12877144769847013
+        },
+        "amp_3pct": {
+          "single": 0.21538395777428979,
+          "pair": 0.2548078590873127
+        },
+        "outer_0.1": {
+          "single": 0.12177878191942437,
+          "pair": 0.15473504845307703
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 10,
+      "guide_visits": 12,
+      "pump_teeth": 15,
+      "partial_pump_fj_mac": 93688.08743215151,
+      "conditional_partial_fj_mac": 93716.6097504899,
+      "conditional_fixed_17_adjacent": 21107.580723794865,
+      "conditional_fixed_17_long": 93716.6097504899,
+      "macs_per_guide_visit": 5.333333333333333,
+      "installed_noninterleaved_1gvec_s_guides": 4,
+      "additional_native_pair_couplers": 8,
+      "iterations": [
+        269,
+        304
+      ],
+      "stress": {
+        "ideal": {
+          "single": 1.5843240860661326e-07,
+          "pair": 2.779240016152515e-07
+        },
+        "bits8": {
+          "single": 0.039635844050264574,
+          "pair": 0.05519154383940261
+        },
+        "static_1deg": {
+          "single": 0.0872387749838566,
+          "pair": 0.17431149197930776
+        },
+        "static_1deg_phase_referenced": {
+          "single": 1.5843240860260528e-07,
+          "pair": 2.7792400177256207e-07
+        },
+        "random_0.5deg": {
+          "single": 0.01669112895135132,
+          "pair": 0.022578971005173403
+        },
+        "amp_3pct": {
+          "single": 0.2315312111673473,
+          "pair": 0.285406329983934
+        },
+        "outer_0.1": {
+          "single": 0.06211415907708705,
+          "pair": 0.11387398215680054
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 16,
+      "guide_visits": 18,
+      "pump_teeth": 15,
+      "partial_pump_fj_mac": 150077.0122351761,
+      "conditional_partial_fj_mac": 150115.42231148397,
+      "conditional_fixed_17_adjacent": 33804.5183716946,
+      "conditional_fixed_17_long": 150115.42231148397,
+      "macs_per_guide_visit": 3.5555555555555554,
+      "installed_noninterleaved_1gvec_s_guides": 6,
+      "additional_native_pair_couplers": 8,
+      "iterations": [
+        102,
+        83
+      ],
+      "stress": {
+        "ideal": {
+          "single": 6.845368539492136e-08,
+          "pair": 8.077379108753992e-08
+        },
+        "bits8": {
+          "single": 0.05034745572972384,
+          "pair": 0.06291415775234031
+        },
+        "static_1deg": {
+          "single": 0.1395129473403905,
+          "pair": 0.2783462038962969
+        },
+        "static_1deg_phase_referenced": {
+          "single": 6.845368524595009e-08,
+          "pair": 8.07737911170559e-08
+        },
+        "random_0.5deg": {
+          "single": 0.05837044119189069,
+          "pair": 0.07523853343931212
+        },
+        "amp_3pct": {
+          "single": 0.3148631817657014,
+          "pair": 0.3810218695459561
+        },
+        "outer_0.1": {
+          "single": 0.0893022551296043,
+          "pair": 0.16359974494160703
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 12,
+      "guide_visits": 14,
+      "pump_teeth": 23,
+      "partial_pump_fj_mac": 50671.90947159681,
+      "conditional_partial_fj_mac": 50692.873754514265,
+      "conditional_fixed_17_adjacent": 11421.732177142196,
+      "conditional_fixed_17_long": 50692.873754514265,
+      "macs_per_guide_visit": 10.285714285714286,
+      "installed_noninterleaved_1gvec_s_guides": 5,
+      "additional_native_pair_couplers": 12,
+      "iterations": [
+        715,
+        660
+      ],
+      "stress": {
+        "ideal": {
+          "single": 0.03959303404494492,
+          "pair": 0.052155618525686155
+        },
+        "bits8": {
+          "single": 0.053231604027824675,
+          "pair": 0.07473849440193574
+        },
+        "static_1deg": {
+          "single": 0.11187031720870898,
+          "pair": 0.2157325526724165
+        },
+        "static_1deg_phase_referenced": {
+          "single": 0.039593034044944936,
+          "pair": 0.05215561852568616
+        },
+        "random_0.5deg": {
+          "single": 0.04542133464599124,
+          "pair": 0.06846593397505332
+        },
+        "amp_3pct": {
+          "single": 0.20874473457063225,
+          "pair": 0.28825835789095566
+        },
+        "outer_0.1": {
+          "single": 0.06692072348131659,
+          "pair": 0.1072479990430575
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 14,
+      "guide_visits": 16,
+      "pump_teeth": 23,
+      "partial_pump_fj_mac": 59261.172002938896,
+      "conditional_partial_fj_mac": 59284.33356540514,
+      "conditional_fixed_17_adjacent": 13356.44373380307,
+      "conditional_fixed_17_long": 59284.33356540514,
+      "macs_per_guide_visit": 9.0,
+      "installed_noninterleaved_1gvec_s_guides": 6,
+      "additional_native_pair_couplers": 12,
+      "iterations": [
+        438,
+        432
+      ],
+      "stress": {
+        "ideal": {
+          "single": 3.248257732594732e-07,
+          "pair": 4.0942919506859784e-07
+        },
+        "bits8": {
+          "single": 0.04913207505043931,
+          "pair": 0.06207560733054692
+        },
+        "static_1deg": {
+          "single": 0.12209707993713065,
+          "pair": 0.24373869250473265
+        },
+        "static_1deg_phase_referenced": {
+          "single": 3.24825773189184e-07,
+          "pair": 4.094291950650608e-07
+        },
+        "random_0.5deg": {
+          "single": 0.030223083330038196,
+          "pair": 0.04695338139517884
+        },
+        "amp_3pct": {
+          "single": 0.2197814675534358,
+          "pair": 0.2673390585744366
+        },
+        "outer_0.1": {
+          "single": 0.06093940974945177,
+          "pair": 0.11248435834341279
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 24,
+      "guide_visits": 26,
+      "pump_teeth": 23,
+      "partial_pump_fj_mac": 101670.37837397856,
+      "conditional_partial_fj_mac": 101704.5263341887,
+      "conditional_fixed_17_adjacent": 22909.15696711286,
+      "conditional_fixed_17_long": 101704.5263341887,
+      "macs_per_guide_visit": 5.538461538461538,
+      "installed_noninterleaved_1gvec_s_guides": 9,
+      "additional_native_pair_couplers": 12,
+      "iterations": [
+        102,
+        97
+      ],
+      "stress": {
+        "ideal": {
+          "single": 1.1224899377858827e-07,
+          "pair": 2.3074599757015213e-07
+        },
+        "bits8": {
+          "single": 0.0666727122573925,
+          "pair": 0.09770751580754461
+        },
+        "static_1deg": {
+          "single": 0.20905692705346698,
+          "pair": 0.41582336769624917
+        },
+        "static_1deg_phase_referenced": {
+          "single": 1.1224899397536072e-07,
+          "pair": 2.3074599735465297e-07
+        },
+        "random_0.5deg": {
+          "single": 0.06086449007013955,
+          "pair": 0.09164809517525824
+        },
+        "amp_3pct": {
+          "single": 0.3041478417270465,
+          "pair": 0.48122422284969135
+        },
+        "outer_0.1": {
+          "single": 0.09734626021504683,
+          "pair": 0.18502459682974448
+        }
+      }
+    },
+    {
+      "width": 16,
+      "depth": 16,
+      "guide_visits": 18,
+      "pump_teeth": 31,
+      "partial_pump_fj_mac": 38615.65052266647,
+      "conditional_partial_fj_mac": 38634.71195036869,
+      "conditional_fixed_17_adjacent": 8707.269022093182,
+      "conditional_fixed_17_long": 38634.71195036869,
+      "macs_per_guide_visit": 14.222222222222221,
+      "installed_noninterleaved_1gvec_s_guides": 6,
+      "additional_native_pair_couplers": 16,
+      "iterations": [
+        900,
+        900
+      ],
+      "stress": {
+        "ideal": {
+          "single": 0.02601728677183949,
+          "pair": 0.03515076570236382
+        },
+        "bits8": {
+          "single": 0.05337032091579427,
+          "pair": 0.0728342373011959
+        },
+        "static_1deg": {
+          "single": 0.14185968998438375,
+          "pair": 0.2805091261825821
+        },
+        "static_1deg_phase_referenced": {
+          "single": 0.02601728677183938,
+          "pair": 0.035150765702363904
+        },
+        "random_0.5deg": {
+          "single": 0.06170566338264662,
+          "pair": 0.08105204699995394
+        },
+        "amp_3pct": {
+          "single": 0.24306150027142073,
+          "pair": 0.3115985230921088
+        },
+        "outer_0.1": {
+          "single": 0.06490272476529949,
+          "pair": 0.1103076023644421
+        }
+      }
+    },
+    {
+      "width": 16,
+      "depth": 18,
+      "guide_visits": 20,
+      "pump_teeth": 31,
+      "partial_pump_fj_mac": 42875.46236955696,
+      "conditional_partial_fj_mac": 42896.17175692077,
+      "conditional_fixed_17_adjacent": 9667.340034011948,
+      "conditional_fixed_17_long": 42896.17175692077,
+      "macs_per_guide_visit": 12.8,
+      "installed_noninterleaved_1gvec_s_guides": 7,
+      "additional_native_pair_couplers": 16,
+      "iterations": [
+        844,
+        620
+      ],
+      "stress": {
+        "ideal": {
+          "single": 3.317451915420428e-07,
+          "pair": 6.056377350220331e-07
+        },
+        "bits8": {
+          "single": 0.055505410785188336,
+          "pair": 0.0883271302628458
+        },
+        "static_1deg": {
+          "single": 0.15691819339557256,
+          "pair": 0.3128689327999264
+        },
+        "static_1deg_phase_referenced": {
+          "single": 3.317451915668879e-07,
+          "pair": 6.056377349146001e-07
+        },
+        "random_0.5deg": {
+          "single": 0.05203348658934074,
+          "pair": 0.07531268154924274
+        },
+        "amp_3pct": {
+          "single": 0.2578116119780976,
+          "pair": 0.35299586997840937
+        },
+        "outer_0.1": {
+          "single": 0.061502596673214414,
+          "pair": 0.1111361332756557
+        }
+      }
+    },
+    {
+      "width": 16,
+      "depth": 32,
+      "guide_visits": 34,
+      "pump_teeth": 31,
+      "partial_pump_fj_mac": 76113.63598692462,
+      "conditional_partial_fj_mac": 76145.88109191954,
+      "conditional_fixed_17_adjacent": 17157.194737272777,
+      "conditional_fixed_17_long": 76145.88109191954,
+      "macs_per_guide_visit": 7.529411764705882,
+      "installed_noninterleaved_1gvec_s_guides": 11,
+      "additional_native_pair_couplers": 16,
+      "iterations": [
+        102,
+        105
+      ],
+      "stress": {
+        "ideal": {
+          "single": 1.6959222409223545e-07,
+          "pair": 1.8880025066527143e-07
+        },
+        "bits8": {
+          "single": 0.09309493869499591,
+          "pair": 0.11758670414785943
+        },
+        "static_1deg": {
+          "single": 0.2783462113456909,
+          "pair": 0.5512747241583541
+        },
+        "static_1deg_phase_referenced": {
+          "single": 1.6959222447248654e-07,
+          "pair": 1.8880025097880804e-07
+        },
+        "random_0.5deg": {
+          "single": 0.04547261518902963,
+          "pair": 0.0837026140685694
+        },
+        "amp_3pct": {
+          "single": 0.3514283401040868,
+          "pair": 0.45824224627428706
+        },
+        "outer_0.1": {
+          "single": 0.09893047758244361,
+          "pair": 0.1812886569636356
+        }
+      }
+    },
+    {
+      "width": 24,
+      "depth": 24,
+      "guide_visits": 26,
+      "pump_teeth": 47,
+      "partial_pump_fj_mac": 25565.94016976878,
+      "conditional_partial_fj_mac": 25583.137340441408,
+      "conditional_fixed_17_adjacent": 5769.325971671318,
+      "conditional_fixed_17_long": 25583.137340441408,
+      "macs_per_guide_visit": 22.153846153846153,
+      "installed_noninterleaved_1gvec_s_guides": 9,
+      "additional_native_pair_couplers": 24,
+      "iterations": [
+        900,
+        900
+      ],
+      "stress": {
+        "ideal": {
+          "single": 0.016685167333684373,
+          "pair": 0.023964149606801762
+        },
+        "bits8": {
+          "single": 0.10223050480292598,
+          "pair": 0.14338076636477334
+        },
+        "static_1deg": {
+          "single": 0.2097630251994073,
+          "pair": 0.41624554830163
+        },
+        "static_1deg_phase_referenced": {
+          "single": 0.01668516733368439,
+          "pair": 0.02396414960680188
+        },
+        "random_0.5deg": {
+          "single": 0.06898024468473203,
+          "pair": 0.10292742393362342
+        },
+        "amp_3pct": {
+          "single": 0.3180572318059074,
+          "pair": 0.4320212117597397
+        },
+        "outer_0.1": {
+          "single": 0.06313898981859502,
+          "pair": 0.11377375862105905
+        }
+      }
+    },
+    {
+      "width": 24,
+      "depth": 26,
+      "guide_visits": 28,
+      "pump_teeth": 47,
+      "partial_pump_fj_mac": 27667.231000066487,
+      "conditional_partial_fj_mac": 27685.526810513507,
+      "conditional_fixed_17_adjacent": 6243.197974129333,
+      "conditional_fixed_17_long": 27685.526810513507,
+      "macs_per_guide_visit": 20.571428571428573,
+      "installed_noninterleaved_1gvec_s_guides": 9,
+      "additional_native_pair_couplers": 24,
+      "iterations": [
+        900,
+        900
+      ],
+      "stress": {
+        "ideal": {
+          "single": 1.4170185228502543e-05,
+          "pair": 1.7105606741216527e-05
+        },
+        "bits8": {
+          "single": 0.0853133637131214,
+          "pair": 0.1337412862511364
+        },
+        "static_1deg": {
+          "single": 0.22640641379512785,
+          "pair": 0.4499020307598945
+        },
+        "static_1deg_phase_referenced": {
+          "single": 1.417018522858628e-05,
+          "pair": 1.71056067414034e-05
+        },
+        "random_0.5deg": {
+          "single": 0.05993668576066337,
+          "pair": 0.08721020430590912
+        },
+        "amp_3pct": {
+          "single": 0.32536489223144094,
+          "pair": 0.4623150398533826
+        },
+        "outer_0.1": {
+          "single": 0.06407529264102327,
+          "pair": 0.11406259531452523
+        }
+      }
+    },
+    {
+      "width": 24,
+      "depth": 48,
+      "guide_visits": 50,
+      "pump_teeth": 47,
+      "partial_pump_fj_mac": 51047.43608224239,
+      "conditional_partial_fj_mac": 51077.816930207715,
+      "conditional_fixed_17_adjacent": 11515.639178226907,
+      "conditional_fixed_17_long": 51077.816930207715,
+      "macs_per_guide_visit": 11.52,
+      "installed_noninterleaved_1gvec_s_guides": 16,
+      "additional_native_pair_couplers": 24,
+      "iterations": [
+        114,
+        115
+      ],
+      "stress": {
+        "ideal": {
+          "single": 1.1366972015587312e-07,
+          "pair": 1.4031046487166157e-07
+        },
+        "bits8": {
+          "single": 0.15518966655778788,
+          "pair": 0.21929843389821524
+        },
+        "static_1deg": {
+          "single": 0.41582337882087783,
+          "pair": 0.8134732841920622
+        },
+        "static_1deg_phase_referenced": {
+          "single": 1.1366972009628741e-07,
+          "pair": 1.403104647087791e-07
+        },
+        "random_0.5deg": {
+          "single": 0.08010507292266524,
+          "pair": 0.11719228752560373
+        },
+        "amp_3pct": {
+          "single": 0.43698362665836504,
+          "pair": 0.7351993447331152
+        },
+        "outer_0.1": {
+          "single": 0.10671517339596259,
+          "pair": 0.1944307930516824
+        }
+      }
+    }
+  ]
+}

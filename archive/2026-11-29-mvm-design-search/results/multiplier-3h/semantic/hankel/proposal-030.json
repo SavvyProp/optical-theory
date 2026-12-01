@@ -1,0 +1,356 @@
+{
+  "sequence": 30,
+  "timestamp_utc": "2026-11-26T07:06:57.268657+00:00",
+  "parent": "005/015/027",
+  "name": "Exact parallel Givens compiler on parity-interleaved data/idler modes of one spectrally selective SFG waveguide",
+  "construction": "Move only odd indexed native teeth to reversed-order idler coordinates; even teeth remain on the native band. Program a one-guide interaction H[i,j]=h[i+j]g[i\u2212j]. An odd-sum pump with matched differences +1 and \u22121 gives precisely one adjacent rotation on the occupied parity subspace; up to floor(N/2) distinct adjacent rotations share the guide and traversal. Even-sum pumps with only difference 0 drive N independent native/empty-partner rotations; discard the empty-partner subspace once to implement any signed singular attenuation cos(theta_j). For W=U Sigma V\u1d40, eliminate V and U by an explicit adjacent-row QR wavefront t=2j+N\u22121\u2212i; each layer acts on disjoint pairs. Execute V layers forward, one signed singular layer, and inverse U layers in reverse order. This constructs an exact compiler at EVERY width in 4N\u22125 main traversals using at most 2N\u22121 addressable pumps. Optical ports accept complex x directly and return the full signed-real W x in original tooth order; active weight programs remain optical combs.",
+  "hypothesis": "Shape longitudinal phase matching as a function of difference index so programmable anti-diagonal taps become many independent Givens rotations. Generic arbitrary-W compilation then has exact size and depth guarantees with no numerical inverse-design requirement.",
+  "falsifier": "All-basis verify two independently supplied dense matrices and their true product through N=128. Sweep tap bit depth, common area errors and nonzero difference sidelobes using the full two-color Hamiltonian and parity selection. g is a physical filter-shaped coupling, not a software address mask; a subsequent wave-propagation test must establish it. For low-gain idealization choose pump group delay midway between data and idler so phase mismatch \u221d i\u2212j; a longitudinal grating with a DC plus first Fourier harmonic selects differences 0,\u00b11 on a discrete comb grid. Strong multi-line coupling and walkoff can alter this spectrum.",
+  "assumptions": "0.5dB inline loss, 12.1% gain in both colors, .032/pJ at 25% source for the desired coupling, conservative two full cold fixed-tone SFG boundary raises for odd-tooth parity encoding/decoding. One programmable nonlinear guide plus one shared parity boundary converter, static spectral reversal/interleavers, middle discarded parity filter, two color loops. Calibrated per-visit gain, coherent envelopes, shaped grating efficiency, temporal walkoff, finite loaded pump, uncontrolled cascaded conversion and ASE/saturation unqualified here. Parallel adjacent rotations are mathematically the same kind of Givens operation used in existing interferometers; this proposal implements multiple independently pumped rotations per transit of one nonlinear guide. Fresh-vs-17 cost retains every changing-W mask cold; conditional reuse demands per-mask coherent return bank.",
+  "rows": [
+    {
+      "width": 4,
+      "unitary_rotation_layers": 10,
+      "main_visits": 11,
+      "visits_with_fixed_ports": 13,
+      "source_union_pump_teeth": 7,
+      "source_pump_span_thz": 0.15000000000000002,
+      "maximum_simultaneously_loaded_weights": 4,
+      "useful_macs_per_main_visit": 1.4545454545454546,
+      "noninterleaved_main_guides_1gvec_s": 4,
+      "fresh_main_pump_fj_mac": 243189.36779925507,
+      "inline_gain": 28.399991861704077,
+      "terminal": 7.326967894180284,
+      "two_cold_boundary_pumps": 38553.14219175531,
+      "conditional_cold_partial": 281778.23695076624,
+      "conditional_17col_adjacent_lower_scenario": 61558.064992274114,
+      "stress": {
+        "ideal": {
+          "single": 2.575855982151759e-15,
+          "pair": 2.274566515803616e-15
+        },
+        "9bit": {
+          "single": 0.0057766671039827695,
+          "pair": 0.00921037910497166
+        },
+        "tap_leak_0.03": {
+          "single": 0.024539671029831834,
+          "pair": 0.042094213859748306
+        },
+        "8bit": {
+          "single": 0.01738474533087989,
+          "pair": 0.01865245932424487
+        },
+        "tap_leak_0.1": {
+          "single": 0.08176839583975494,
+          "pair": 0.14108123099094247
+        },
+        "area_1pct": {
+          "single": 0.023260301384394725,
+          "pair": 0.04300685008038537
+        },
+        "combined": {
+          "single": 0.02419120503765601,
+          "pair": 0.041540233182201146
+        }
+      }
+    },
+    {
+      "width": 8,
+      "unitary_rotation_layers": 26,
+      "main_visits": 27,
+      "visits_with_fixed_ports": 29,
+      "source_union_pump_teeth": 15,
+      "source_pump_span_thz": 0.35000000000000003,
+      "maximum_simultaneously_loaded_weights": 8,
+      "useful_macs_per_main_visit": 2.3703703703703702,
+      "noninterleaved_main_guides_1gvec_s": 9,
+      "fresh_main_pump_fj_mac": 181725.62402360918,
+      "inline_gain": 28.502600641649853,
+      "terminal": 5.753869756719379,
+      "two_cold_boundary_pumps": 9638.285547938827,
+      "conditional_cold_partial": 191398.1660419464,
+      "conditional_17col_adjacent_lower_scenario": 42622.72183692483,
+      "stress": {
+        "ideal": {
+          "single": 8.186380927258781e-16,
+          "pair": 1.2345200054068298e-15
+        },
+        "9bit": {
+          "single": 0.009256949380041707,
+          "pair": 0.012081684253490012
+        },
+        "tap_leak_0.03": {
+          "single": 0.047289706635663536,
+          "pair": 0.052859956271891106
+        },
+        "8bit": {
+          "single": 0.016145002928080545,
+          "pair": 0.03201413330001837
+        },
+        "tap_leak_0.1": {
+          "single": 0.15680931019837516,
+          "pair": 0.1777303174313782
+        },
+        "area_1pct": {
+          "single": 0.045762463765558294,
+          "pair": 0.061371383192215086
+        },
+        "combined": {
+          "single": 0.05016407678234,
+          "pair": 0.0631973000877682
+        }
+      }
+    },
+    {
+      "width": 16,
+      "unitary_rotation_layers": 58,
+      "main_visits": 59,
+      "visits_with_fixed_ports": 61,
+      "source_union_pump_teeth": 31,
+      "source_pump_span_thz": 0.75,
+      "maximum_simultaneously_loaded_weights": 16,
+      "useful_macs_per_main_visit": 4.338983050847458,
+      "noninterleaved_main_guides_1gvec_s": 19,
+      "fresh_main_pump_fj_mac": 180567.85149787003,
+      "inline_gain": 32.044462853433636,
+      "terminal": 2.7333244266350265,
+      "two_cold_boundary_pumps": 2409.571386984707,
+      "conditional_cold_partial": 183012.2006721348,
+      "conditional_17col_adjacent_lower_scenario": 41086.49630732503,
+      "stress": {
+        "ideal": {
+          "single": 1.517317488795359e-15,
+          "pair": 3.25313229214398e-15
+        },
+        "9bit": {
+          "single": 0.014049472633023665,
+          "pair": 0.02106052422583812
+        },
+        "tap_leak_0.03": {
+          "single": 0.058439137238650886,
+          "pair": 0.07809199830499532
+        },
+        "8bit": {
+          "single": 0.027704653167919965,
+          "pair": 0.036469898312005006
+        },
+        "tap_leak_0.1": {
+          "single": 0.1945098453921707,
+          "pair": 0.2610396832531208
+        },
+        "area_1pct": {
+          "single": 0.06912691401436655,
+          "pair": 0.09500220226141237
+        },
+        "combined": {
+          "single": 0.06583555644259734,
+          "pair": 0.08501101798888704
+        }
+      }
+    },
+    {
+      "width": 32,
+      "unitary_rotation_layers": 122,
+      "main_visits": 123,
+      "visits_with_fixed_ports": 125,
+      "source_union_pump_teeth": 63,
+      "source_pump_span_thz": 1.55,
+      "maximum_simultaneously_loaded_weights": 32,
+      "useful_macs_per_main_visit": 8.325203252032521,
+      "noninterleaved_main_guides_1gvec_s": 40,
+      "fresh_main_pump_fj_mac": 217000.70106926648,
+      "inline_gain": 32.91074141663332,
+      "terminal": 1.4055594489571779,
+      "two_cold_boundary_pumps": 602.3928467461767,
+      "conditional_cold_partial": 217637.41021687823,
+      "conditional_17col_adjacent_lower_scenario": 48964.06557878252,
+      "stress": {
+        "ideal": {
+          "single": 1.8059488348379328e-15,
+          "pair": 3.0162493991782327e-15
+        },
+        "9bit": {
+          "single": 0.024487001995564,
+          "pair": 0.03529301847738642
+        },
+        "tap_leak_0.03": {
+          "single": 0.07101126408330576,
+          "pair": 0.09774872794922367
+        },
+        "8bit": {
+          "single": 0.04707559274761588,
+          "pair": 0.07116703304738814
+        },
+        "tap_leak_0.1": {
+          "single": 0.2357602004139883,
+          "pair": 0.32470235650719365
+        },
+        "area_1pct": {
+          "single": 0.09741331048813874,
+          "pair": 0.14016365013695176
+        },
+        "combined": {
+          "single": 0.08711552862034105,
+          "pair": 0.122687235132969
+        }
+      }
+    },
+    {
+      "width": 48,
+      "unitary_rotation_layers": 186,
+      "main_visits": 187,
+      "visits_with_fixed_ports": 189,
+      "source_union_pump_teeth": 95,
+      "source_pump_span_thz": 2.35,
+      "maximum_simultaneously_loaded_weights": 48,
+      "useful_macs_per_main_visit": 12.320855614973262,
+      "noninterleaved_main_guides_1gvec_s": 60,
+      "fresh_main_pump_fj_mac": 222979.8071614363,
+      "inline_gain": 32.476339208604244,
+      "terminal": 0.9812612980023754,
+      "two_cold_boundary_pumps": 267.73015410941184,
+      "conditional_cold_partial": 223280.99491605232,
+      "conditional_17col_adjacent_lower_scenario": 50249.37117327109,
+      "stress": {
+        "ideal": {
+          "single": 1.96994684573185e-15,
+          "pair": 3.4530150099582917e-15
+        },
+        "9bit": {
+          "single": 0.02595741100287609,
+          "pair": 0.03828907338931968
+        },
+        "tap_leak_0.03": {
+          "single": 0.08470064758525911,
+          "pair": 0.11861018240935903
+        },
+        "8bit": {
+          "single": 0.05327122799189637,
+          "pair": 0.08016079662429176
+        },
+        "tap_leak_0.1": {
+          "single": 0.2809212763372084,
+          "pair": 0.3917045622872018
+        },
+        "area_1pct": {
+          "single": 0.12126775992036787,
+          "pair": 0.18100795932419853
+        },
+        "combined": {
+          "single": 0.10947998241239965,
+          "pair": 0.15484223052579257
+        }
+      }
+    },
+    {
+      "width": 64,
+      "unitary_rotation_layers": 250,
+      "main_visits": 251,
+      "visits_with_fixed_ports": 253,
+      "source_union_pump_teeth": 127,
+      "source_pump_span_thz": 3.1500000000000004,
+      "maximum_simultaneously_loaded_weights": 64,
+      "useful_macs_per_main_visit": 16.318725099601593,
+      "noninterleaved_main_guides_1gvec_s": 81,
+      "fresh_main_pump_fj_mac": 233050.27735744455,
+      "inline_gain": 32.22663772130373,
+      "terminal": 0.7540886255557787,
+      "two_cold_boundary_pumps": 150.59821168654418,
+      "conditional_cold_partial": 233233.85629547792,
+      "conditional_17col_adjacent_lower_scenario": 52493.98816781557,
+      "stress": {
+        "ideal": {
+          "single": 2.0032428509610358e-15,
+          "pair": 3.0883448697474023e-15
+        },
+        "9bit": {
+          "single": 0.03338046524987054,
+          "pair": 0.04603837347330176
+        },
+        "tap_leak_0.03": {
+          "single": 0.09585783767049327,
+          "pair": 0.13160761319422545
+        },
+        "8bit": {
+          "single": 0.06767592842978253,
+          "pair": 0.09368439817385871
+        },
+        "tap_leak_0.1": {
+          "single": 0.31679160513622384,
+          "pair": 0.4330308040707191
+        },
+        "area_1pct": {
+          "single": 0.13915378852153087,
+          "pair": 0.19960349074599726
+        },
+        "combined": {
+          "single": 0.1229040166297707,
+          "pair": 0.1696283838082446
+        }
+      }
+    },
+    {
+      "width": 96,
+      "unitary_rotation_layers": 378,
+      "main_visits": 379,
+      "visits_with_fixed_ports": 381,
+      "source_union_pump_teeth": 191,
+      "source_pump_span_thz": 4.75,
+      "maximum_simultaneously_loaded_weights": 96,
+      "useful_macs_per_main_visit": 24.316622691292874,
+      "noninterleaved_main_guides_1gvec_s": 122,
+      "fresh_main_pump_fj_mac": 243980.56246342728,
+      "inline_gain": 32.654808899279956,
+      "terminal": 0.4968798615845403,
+      "two_cold_boundary_pumps": 66.93253852735296,
+      "conditional_cold_partial": 244080.64669071548,
+      "conditional_17col_adjacent_lower_scenario": 54938.61296645271,
+      "stress": {
+        "ideal": {
+          "single": 2.5394170221269208e-15,
+          "pair": 3.649705055535413e-15
+        },
+        "9bit": {
+          "single": 0.03939631750016216,
+          "pair": 0.05493080462475897
+        },
+        "tap_leak_0.03": {
+          "single": 0.1120945730839069,
+          "pair": 0.1598757470753506
+        }
+      }
+    },
+    {
+      "width": 128,
+      "unitary_rotation_layers": 506,
+      "main_visits": 507,
+      "visits_with_fixed_ports": 509,
+      "source_union_pump_teeth": 255,
+      "source_pump_span_thz": 6.3500000000000005,
+      "maximum_simultaneously_loaded_weights": 128,
+      "useful_macs_per_main_visit": 32.315581854043394,
+      "noninterleaved_main_guides_1gvec_s": 163,
+      "fresh_main_pump_fj_mac": 250614.4941311879,
+      "inline_gain": 32.866628972300134,
+      "terminal": 0.37064630676034843,
+      "two_cold_boundary_pumps": 37.649552921636044,
+      "conditional_cold_partial": 250685.3809593886,
+      "conditional_17col_adjacent_lower_scenario": 56426.10924957172,
+      "stress": {
+        "ideal": {
+          "single": 2.2770298473097424e-15,
+          "pair": 3.53535503403649e-15
+        },
+        "9bit": {
+          "single": 0.04319840686931578,
+          "pair": 0.06225543584321365
+        },
+        "tap_leak_0.03": {
+          "single": 0.12431727608096613,
+          "pair": 0.17473423630457718
+        }
+      }
+    }
+  ]
+}

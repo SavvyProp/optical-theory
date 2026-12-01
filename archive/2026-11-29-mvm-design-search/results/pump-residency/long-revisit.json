@@ -1,0 +1,456 @@
+{
+  "assumptions": {
+    "model_passes": 17,
+    "complete_return_trips_between_reads": 4360,
+    "assumed_in_mode_power_retention_per_interaction": 0.99,
+    "return_path": {
+      "loss_db_per_trip": 0.8,
+      "launch_efficiency": 0.25,
+      "refill_efficiency": 0.25,
+      "hold_wall_pj_per_trip": 0.0,
+      "load_wall_pj": 0.0,
+      "refill_wall_pj": 0.0,
+      "max_idle_trips": null,
+      "return_period_ticks": 1
+    },
+    "sfg_slope_multiple": 4.0,
+    "available_sfg_gain_db": 20.0
+  },
+  "accounting": "Cold fill once per physical bank and compiled version. At a compatible return, replace the lost optical energy at the refill wall efficiency, or reload when cheaper. Keep every call's signal-restoration rail. Prices use the matched weak-field operating points and simple, ideal coherent refill. Zero default overhead makes them partial electrical estimates. Mode retention and loop loss are sensitivities.",
+  "workload": "One local square MVM per bank read. Each frozen pass uses two distinct resident forward matrices on new activations. The adaptive example uses both old forward weights for a key prediction and their updated versions on dedicated query readers. Each update changes the complete compiled version. Its fixed FWM reference train can return even when weights change. Only like-numbered pulse slots on the same physical bank receive credit across MVMs. Elapsed trips refer to each bank's revisit period, including time spent waiting for other layers/heads. Replicated cores have independent cold fills and read times.",
+  "scope": "MVM pump and signal-restoration energy only. Whole-token energy also requires adjoints, programming and writes, activations, other projections, control, routing, and actual retention/latency. Nonlinear accuracy and native gain remain separate.",
+  "widths": [
+    {
+      "width": 48,
+      "families": {
+        "single_sfg": {
+          "fresh_fj_mac": 596.1480250327018,
+          "frozen_mlp": {
+            "calls": 34,
+            "useful_macs": 78336,
+            "nonpump_wall_pj": 103.3420900229166,
+            "cold_loads": 34,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 46596.50959893879,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 46596.50959893879,
+            "pump_wall_pj": 46596.50959893879,
+            "total_wall_pj": 46699.85168896171,
+            "wall_fj_per_mac": 596.1480250327015,
+            "fresh_wall_fj_per_mac": 596.1480250327015,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 23298.254799469396,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 23298.254799469396,
+                "pump_wall_pj": 23298.254799469396
+              }
+            }
+          },
+          "adaptive_forward": {
+            "calls": 68,
+            "useful_macs": 156672,
+            "nonpump_wall_pj": 206.68418004583307,
+            "cold_loads": 68,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 93193.01919787758,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 93193.01919787758,
+            "pump_wall_pj": 93193.01919787758,
+            "total_wall_pj": 93399.70337792342,
+            "wall_fj_per_mac": 596.1480250327015,
+            "fresh_wall_fj_per_mac": 596.1480250327015,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 23298.254799469396,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 23298.254799469396,
+                "pump_wall_pj": 23298.254799469396
+              }
+            }
+          }
+        },
+        "grouped_sfg": {
+          "fresh_fj_mac": 187.18684498659684,
+          "frozen_mlp": {
+            "calls": 34,
+            "useful_macs": 78336,
+            "nonpump_wall_pj": 103.3420900229166,
+            "cold_loads": 34,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 14560.126598847139,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 14560.126598847139,
+            "pump_wall_pj": 14560.126598847139,
+            "total_wall_pj": 14663.468688870054,
+            "wall_fj_per_mac": 187.1868449865969,
+            "fresh_wall_fj_per_mac": 187.1868449865969,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 7280.063299423569,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 7280.063299423569,
+                "pump_wall_pj": 7280.063299423569
+              }
+            }
+          },
+          "adaptive_forward": {
+            "calls": 68,
+            "useful_macs": 156672,
+            "nonpump_wall_pj": 206.68418004583307,
+            "cold_loads": 68,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 29120.253197694277,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 29120.253197694277,
+            "pump_wall_pj": 29120.253197694277,
+            "total_wall_pj": 29326.93737774011,
+            "wall_fj_per_mac": 187.1868449865969,
+            "fresh_wall_fj_per_mac": 187.1868449865969,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 7280.063299423569,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 7280.063299423569,
+                "pump_wall_pj": 7280.063299423569
+              }
+            }
+          }
+        },
+        "serial_fwm_balanced": {
+          "fresh_fj_mac": 224.93538145051426,
+          "frozen_mlp": {
+            "calls": 34,
+            "useful_macs": 78336,
+            "nonpump_wall_pj": 2126.562334601343,
+            "cold_loads": 68,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 15493.975706706146,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 15493.975706706146,
+            "pump_wall_pj": 15493.975706706146,
+            "total_wall_pj": 17620.53804130749,
+            "wall_fj_per_mac": 224.9353814505143,
+            "fresh_wall_fj_per_mac": 224.9353814505143,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 3873.4939266765364,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 3873.4939266765364,
+                "pump_wall_pj": 3873.4939266765364
+              },
+              "reference": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 3873.4939266765364,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 3873.4939266765364,
+                "pump_wall_pj": 3873.4939266765364
+              }
+            }
+          },
+          "adaptive_forward": {
+            "calls": 68,
+            "useful_macs": 156672,
+            "nonpump_wall_pj": 4253.124669202687,
+            "cold_loads": 136,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 30987.95141341229,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 30987.95141341229,
+            "pump_wall_pj": 30987.95141341229,
+            "total_wall_pj": 35241.07608261498,
+            "wall_fj_per_mac": 224.9353814505143,
+            "fresh_wall_fj_per_mac": 224.9353814505143,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 3873.4939266765364,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 3873.4939266765364,
+                "pump_wall_pj": 3873.4939266765364
+              },
+              "reference": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 3873.4939266765364,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 3873.4939266765364,
+                "pump_wall_pj": 3873.4939266765364
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "width": 64,
+      "families": {
+        "single_sfg": {
+          "fresh_fj_mac": 1825.8945619470835,
+          "frozen_mlp": {
+            "calls": 34,
+            "useful_macs": 139264,
+            "nonpump_wall_pj": 137.78945336388884,
+            "cold_loads": 34,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 254143.59082163466,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 254143.59082163466,
+            "pump_wall_pj": 254143.59082163466,
+            "total_wall_pj": 254281.38027499855,
+            "wall_fj_per_mac": 1825.8945619470828,
+            "fresh_wall_fj_per_mac": 1825.8945619470828,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 127071.79541081733,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 127071.79541081733,
+                "pump_wall_pj": 127071.79541081733
+              }
+            }
+          },
+          "adaptive_forward": {
+            "calls": 68,
+            "useful_macs": 278528,
+            "nonpump_wall_pj": 275.5789067277781,
+            "cold_loads": 68,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 508287.1816432693,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 508287.1816432693,
+            "pump_wall_pj": 508287.1816432693,
+            "total_wall_pj": 508562.7605499971,
+            "wall_fj_per_mac": 1825.8945619470828,
+            "fresh_wall_fj_per_mac": 1825.8945619470828,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 127071.79541081733,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 127071.79541081733,
+                "pump_wall_pj": 127071.79541081733
+              }
+            }
+          }
+        },
+        "grouped_sfg": {
+          "fresh_fj_mac": 183.90342052378557,
+          "frozen_mlp": {
+            "calls": 34,
+            "useful_macs": 139264,
+            "nonpump_wall_pj": 137.78945336388884,
+            "cold_loads": 34,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 25473.33650246059,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 25473.33650246059,
+            "pump_wall_pj": 25473.33650246059,
+            "total_wall_pj": 25611.12595582448,
+            "wall_fj_per_mac": 183.9034205237856,
+            "fresh_wall_fj_per_mac": 183.9034205237856,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 12736.668251230294,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 12736.668251230294,
+                "pump_wall_pj": 12736.668251230294
+              }
+            }
+          },
+          "adaptive_forward": {
+            "calls": 68,
+            "useful_macs": 278528,
+            "nonpump_wall_pj": 275.5789067277781,
+            "cold_loads": 68,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 50946.67300492118,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 50946.67300492118,
+            "pump_wall_pj": 50946.67300492118,
+            "total_wall_pj": 51222.25191164896,
+            "wall_fj_per_mac": 183.9034205237856,
+            "fresh_wall_fj_per_mac": 183.9034205237856,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 12736.668251230294,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 12736.668251230294,
+                "pump_wall_pj": 12736.668251230294
+              }
+            }
+          }
+        },
+        "serial_fwm_balanced": {
+          "fresh_fj_mac": 172.13911915067922,
+          "frozen_mlp": {
+            "calls": 34,
+            "useful_macs": 139264,
+            "nonpump_wall_pj": 3711.4294421690843,
+            "cold_loads": 68,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 20261.352847231108,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 20261.352847231108,
+            "pump_wall_pj": 20261.352847231108,
+            "total_wall_pj": 23972.78228940019,
+            "wall_fj_per_mac": 172.13911915067922,
+            "fresh_wall_fj_per_mac": 172.13911915067922,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 5065.338211807777,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 5065.338211807777,
+                "pump_wall_pj": 5065.338211807777
+              },
+              "reference": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 5065.338211807777,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 5065.338211807777,
+                "pump_wall_pj": 5065.338211807777
+              }
+            }
+          },
+          "adaptive_forward": {
+            "calls": 68,
+            "useful_macs": 278528,
+            "nonpump_wall_pj": 7422.858884338166,
+            "cold_loads": 136,
+            "reuse_reads": 0,
+            "return_trips": 0,
+            "recovered_optical_pj": 0.0,
+            "cold_launch_wall_pj": 40522.70569446222,
+            "refill_wall_pj": 0.0,
+            "path_and_program_wall_pj": 0.0,
+            "fresh_pump_wall_pj": 40522.70569446222,
+            "pump_wall_pj": 40522.70569446222,
+            "total_wall_pj": 47945.56457880039,
+            "wall_fj_per_mac": 172.13911915067925,
+            "fresh_wall_fj_per_mac": 172.13911915067925,
+            "example_bank": {
+              "weights": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 5065.338211807777,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 5065.338211807777,
+                "pump_wall_pj": 5065.338211807777
+              },
+              "reference": {
+                "cold_loads": 17,
+                "reuse_reads": 0,
+                "return_trips": 0,
+                "recovered_optical_pj": 0.0,
+                "cold_launch_wall_pj": 5065.338211807777,
+                "refill_wall_pj": 0.0,
+                "path_and_program_wall_pj": 0.0,
+                "fresh_pump_wall_pj": 5065.338211807777,
+                "pump_wall_pj": 5065.338211807777
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

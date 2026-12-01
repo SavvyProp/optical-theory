@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+<title id="title">Programmable fiber weight loop for one training branch</title>
+<desc id="desc">A forward read diverts a resident mask through the chip. A transpose read takes a working copy from the four fiber loops, reorders and delays it, and feeds it to the same pump port while the master state circulates. During a write, a generated sum-frequency correction is coherently added to the circulating weight.</desc>
+<defs>
+ <style>
+ text{font-family:"DejaVu Sans",sans-serif;fill:#17334a}
+ .title{font-size:37px;font-weight:700;letter-spacing:-.6px}.subtitle{font-size:19px;fill:#435967}
+ .panel{font-size:24px;font-weight:700}.heading{font-size:25px;font-weight:700}
+ .small{font-size:16px;fill:#435967}.label{font-size:17px;font-weight:600}
+ .body{font-size:17px}.letter{font-size:18px;font-weight:700;text-anchor:middle}
+ .pump{stroke:#a85212;fill:none;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+ .data{stroke:#096783;fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+ .idler{stroke:#00785c;fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+ .inc{stroke:#754c91;fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+ .opt{fill:#fffbf4;stroke:#aa6734;stroke-width:1.8}
+ .focus{fill:#fbf6ff;stroke:#754c91;stroke-width:1.8}
+ .amber{fill:#934600}.green{fill:#00785c}.blue{fill:#096783}.violet{fill:#754c91}
+ </style>
+ <pattern id="poling" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="12" fill="#f2eaf5"/><rect width="4" height="12" fill="#c5a5d2"/></pattern>
+ <g id="right"><path d="M-6 -4 4 0 -6 4Z" fill="#a85212"/></g>
+ <g id="left"><path d="M6 -4 -4 0 6 4Z" fill="#a85212"/></g>
+ <g id="down"><path d="M-4 -6 0 4 4 -6Z" fill="#a85212"/></g>
+ <g id="upr"><path d="M-4 6 0 -4 4 6Z" fill="#a85212"/></g>
+ <g id="upv"><path d="M-4 6 0 -4 4 6Z" fill="#754c91"/></g>
+ <g id="rv"><path d="M-6 -4 4 0 -6 4Z" fill="#754c91"/></g>
+</defs>
+<rect width="1440" height="1000" fill="#fff"/>
+<text x="42" y="58" class="title">Reading and rewriting one branch’s fiber weight loop</text>
+<text x="43" y="94" class="subtitle">Four identical interfaces share the schedule. Each fiber loop holds 16 timed masks, with 127 complex teeth per mask.</text>
+
+<rect x="36" y="124" width="467" height="481" rx="11" fill="#f1f7f9" stroke="#7593a0" stroke-width="1.8"/>
+<rect x="523" y="124" width="881" height="481" rx="11" fill="#fffaf1" stroke="#be985d" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="54" y="161" class="panel">Photonic chip</text>
+<text x="545" y="161" class="panel">External fiber assembly</text>
+
+<!-- Waveguide, native inputs, and two chip / fiber couplers. -->
+<path class="pump" d="M695 270 H125 Q115 270 115 280 V343 Q115 349 123 349 H144"/>
+<path class="pump" d="M366 348 H411 Q423 348 423 360 V454 Q423 464 435 464 H629"/>
+<use href="#left" x="576" y="270"/><use href="#left" x="298" y="270"/>
+<use href="#right" x="566" y="464"/>
+<g fill="#fff" stroke="#a85212" stroke-width="2.4">
+ <rect x="495" y="259" width="16" height="22" rx="4"/>
+ <rect x="495" y="453" width="16" height="22" rx="4"/>
+</g>
+<path class="idler" d="M365 345 H383 Q389 345 394 339 L417 318 H473"/><path d="m463 314 10 4 -10 4z" fill="#00785c"/>
+<text x="472" y="305" text-anchor="end" class="small green">Read idler</text>
+<text x="476" y="253" text-anchor="end" class="label amber">770 nm IN</text>
+<text x="474" y="491" text-anchor="end" class="label amber">770 nm OUT</text>
+
+<path class="data" d="M60 316 H125 Q132 316 137 322 L157 344"/>
+<path class="idler" d="M60 396 H122 Q130 396 134 390 L158 359"/>
+<path d="m103 312 10 4 -10 4z" fill="#096783"/><path d="m104 392 10 4 -10 4z" fill="#00785c"/>
+<text x="56" y="303" class="label blue">S</text>
+<text x="56" y="421" class="label green">I</text>
+<rect x="146" y="339" width="30" height="24" rx="3" fill="#f1f6f6" stroke="#66848b" stroke-width="1.6"/>
+<rect x="339" y="339" width="30" height="24" rx="3" fill="#f1f6f6" stroke="#66848b" stroke-width="1.6"/>
+<path d="m151 356 20 -12 m172 12 20 -12" fill="none" stroke="#66848b" stroke-width="2"/>
+<path d="M176 351H339" stroke="#775b82" stroke-width="3"/>
+<rect x="193" y="338" width="130" height="26" rx="4" fill="url(#poling)" stroke="#754c91" stroke-width="1.7"/>
+<text x="258" y="325" class="label" text-anchor="middle">Type-II PPLN</text>
+<text x="258" y="392" class="small" text-anchor="middle">Facet mode routers</text>
+<text x="258" y="416" class="small" text-anchor="middle">and wavelength diplexers</text>
+<text x="54" y="538" class="body">Reads use DFG. During a write, S and I</text>
+<text x="54" y="563" class="body">carry the saved input and coded error.</text>
+<text x="54" y="588" class="body">SFG generates the 770 nm correction.</text>
+
+<!-- P supplies a specific read mask or closes the high-frequency guide input. -->
+<path class="pump" d="M1080 270 V211 Q1080 203 1072 203 H891"/>
+<circle cx="1080" cy="270" r="4" fill="#a85212"/>
+<use href="#left" x="913" y="203"/>
+<text x="974" y="192" class="small amber" text-anchor="middle">Tap all four banks</text>
+<rect x="546" y="174" width="344" height="54" rx="6" class="opt"/>
+<text x="718" y="195" class="label amber" text-anchor="middle">Four-branch optical slot switch</text>
+<text x="718" y="217" class="small" text-anchor="middle">Cyclic delay · guard · level / phase trim</text>
+<path class="pump" d="M710 228 V253"/>
+<use href="#down" x="710" y="245"/>
+<path class="pump" d="M945 270 H725"/>
+<use href="#left" x="824" y="270"/>
+<rect class="opt" x="690" y="253" width="40" height="34" rx="6"/><text x="710" y="276" class="letter">P</text>
+<text x="710" y="316" text-anchor="middle" class="small">Pump selector</text>
+
+<!-- L diverts one external mask to the chip or parks it in the fiber; M selects return. -->
+<path class="pump" d="M968 286 V350"/>
+<use href="#down" x="968" y="324"/>
+<rect class="opt" x="944" y="253" width="45" height="34" rx="6"/><text x="966" y="276" class="letter">L</text>
+<text x="953" y="242" text-anchor="middle" class="small">Loop route</text>
+<text x="987" y="315" class="small amber">Bypass guide</text>
+<text x="987" y="339" class="small amber">and retain Wₜ</text>
+
+<path class="pump" d="M667 459 H754 Q763 459 763 449 V375 Q763 366 773 366 H946"/>
+<use href="#right" x="866" y="366"/>
+<text x="849" y="395" text-anchor="middle" class="small amber">Forward residual</text>
+<rect class="opt" x="945" y="350" width="44" height="34" rx="6"/><text x="967" y="374" class="letter">M</text>
+<path class="pump" d="M989 367 H1111 Q1119 367 1119 378 V413"/>
+<use href="#right" x="1051" y="367"/><use href="#down" x="1119" y="400"/>
+<text x="1038" y="395" text-anchor="middle" class="small amber">Retained mask</text>
+
+<rect class="opt" x="626" y="447" width="44" height="34" rx="6"/><text x="648" y="470" class="letter">R</text>
+<text x="642" y="428" class="small" text-anchor="middle">Return sorter</text>
+<path class="pump" d="M648 481 V543 Q648 552 658 552 H743"/>
+<use href="#right" x="706" y="552"/>
+<path d="M750 542v20 m7 -20v20" stroke="#7f6650" stroke-width="3"/>
+<text x="773" y="558" class="small">Transpose residual to dump</text>
+
+<!-- SFG increment enters the other input of a coherent field coupler. -->
+<path class="inc" d="M670 471 H704 Q713 471 713 480 V490 Q713 498 725 498 H844 M1005 498 H1108 Q1119 498 1119 487 V461"/>
+<use href="#rv" x="805" y="498"/><use href="#upv" x="1119" y="479"/>
+<rect class="focus" x="844" y="481" width="163" height="34" rx="6"/>
+<text x="925" y="504" class="label violet" text-anchor="middle">Signed η · phase</text>
+<text x="929" y="450" class="small violet" text-anchor="middle">770 nm SFG increment</text>
+<text x="1119" y="534" text-anchor="middle" class="small">Coherent add</text>
+<text x="1119" y="557" text-anchor="middle" class="small">at mask slot m</text>
+<circle cx="1119" cy="438" r="24" fill="#fbf5ff" stroke="#754c91" stroke-width="2"/>
+<path d="M1107 438 H1131 M1119 426 V450" fill="none" stroke="#754c91" stroke-width="2.5"/>
+
+<!-- New total is filtered and re-amplified with coherent preservation, then clocked through the delay. -->
+<path class="pump" d="M1143 438 H1170 M1243 438 H1272 M1346 438 H1366 Q1380 438 1380 425 V284 Q1380 270 1366 270 H1279
+ C1269 270 1265 250 1253 251 C1240 251 1239 280 1251 280 C1264 280 1263 252 1249 252
+ C1236 252 1233 280 1246 280 C1259 280 1256 252 1242 252 C1227 252 1226 280 1239 280
+ C1252 280 1249 250 1235 253 C1226 254 1223 270 1214 270 H989"/>
+<use href="#upr" x="1380" y="347"/><use href="#left" x="1091" y="270"/>
+<text x="1218" y="200" class="label amber" text-anchor="middle">Mutable 770 nm fiber store</text>
+<text x="1218" y="223" class="small" text-anchor="middle">16 time-addressed masks</text>
+<text x="1244" y="308" text-anchor="middle" class="small">Fiber delay</text>
+<rect class="opt" x="1171" y="421" width="73" height="34" rx="5"/>
+<text x="1207" y="444" class="label" text-anchor="middle">BPF / φ</text>
+<rect class="opt" x="1271" y="421" width="78" height="34" rx="5"/>
+<text x="1310" y="444" class="label" text-anchor="middle">Gain</text>
+<text x="1262" y="486" text-anchor="middle" class="small">Return filter, phase trim</text>
+<text x="1262" y="509" text-anchor="middle" class="small">and field-loss restoration</text>
+<text x="545" y="586" class="small">P, L, M and R are timed optical selectors. Unused coupler ports are terminated.</text>
+
+<!-- Switch schedule. -->
+<text x="39" y="654" class="heading">Switching the same branch through a training step</text>
+<rect x="37" y="678" width="1367" height="244" rx="8" fill="#fff" stroke="#ccd9dc" stroke-width="1.3"/>
+<path d="M38 723H1403 M38 787H1403 M38 851H1403" fill="none" stroke="#d4dee1" stroke-width="1.3"/>
+<text x="57" y="706" class="label">Operation</text>
+<text x="245" y="706" class="label">Guide pump at P</text><text x="624" y="706" class="label">Resident loop at L / M</text>
+<text x="1020" y="706" class="label">Returning chip field at R</text>
+<text x="57" y="762" class="label blue">Forward read</text>
+<text x="245" y="751" class="body">Send the resident Wₜ mask</text><text x="245" y="775" class="body">into the guide.</text>
+<text x="624" y="751" class="body">Divert through the guide and</text><text x="624" y="775" class="body">recover its residual pump.</text>
+<text x="1020" y="751" class="body">Select the residual route</text><text x="1020" y="775" class="body">back to the same mask slot.</text>
+<text x="57" y="826" class="label green">Gradient read</text>
+<text x="245" y="815" class="body">Read source slot −m mod 64.</text><text x="245" y="839" class="body">Send its retimed copy to slot m.</text>
+<text x="624" y="815" class="body">Park Wₜ on the bypass for</text><text x="624" y="839" class="body">the entire gradient read.</text>
+<text x="1020" y="815" class="body">Divert the transpose residual</text><text x="1020" y="839" class="body">to its termination.</text>
+<text x="57" y="894" class="label violet">Weight write</text>
+<text x="245" y="883" class="body">Close the pump input. Replay x</text><text x="245" y="907" class="body">and coded g in the native modes.</text>
+<text x="624" y="883" class="body">Bypass the stored mask to the</text><text x="624" y="907" class="body">upper port of the write coupler.</text>
+<text x="1020" y="883" class="body">Scale the correction by −η</text><text x="1020" y="907" class="body">and add at its addressed slot.</text>
+
+<text x="40" y="958" class="label">State retention is a design requirement.</text>
+<text x="442" y="958" class="body">Restore the updated field each turn. A fixed Wₜ reference erases the write.</text>
+<text x="40" y="983" class="small">Finish the gradient read before committing Wₜ₊₁. The next tap then reads the updated bank. Router loss, tap power and timing need measurement.</text>
+</svg>

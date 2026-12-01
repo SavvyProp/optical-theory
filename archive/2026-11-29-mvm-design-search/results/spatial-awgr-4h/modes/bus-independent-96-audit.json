@@ -1,0 +1,193 @@
+[
+ {
+  "name": "2x64p4-block-signal-0.025-sp1.6",
+  "capabilities": {
+   "n": 128,
+   "arbitrary_coefficients": 16384,
+   "useful_MACs_per_guide_transit": 64,
+   "distinct_pump_teeth": 127,
+   "pump_span_THz": 3.15
+  },
+  "clock": {
+   "min_signal_start_separation_ps": 102.5,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 10.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "priced_site_and_strip_mm2": 33.99029107493182,
+  "provisional_cell_plan": {
+   "positive_flight": false,
+   "shortest_signal_free_mm": -3.157901778977274,
+   "shortest_idler_free_mm": 8.377701872727272,
+   "nominal_occupied_optical_mm2": 43.87378163846856,
+   "area_ledger": {
+    "device_sites": 28.81,
+    "pump_fiber_landings": 0.64,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.0,
+    "signal_alternate_route_delay": 2.7604982371928717,
+    "idler_flight": 4.239712521267197,
+    "neighbor_access": 0.33,
+    "local_access": 0.9800000000000001,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "signal_arm_alignment": 0.20440394863636363
+   },
+   "co_wind_equal_rails_per_module": true,
+   "assumptions": {
+    "PPLN_length_mm": 5.0,
+    "EO_path_per_gate_mm": 1.9,
+    "triplexer_pair_path_mm": 1.8,
+    "shared_tree_layer_mm": 0.18,
+    "local_access_mm": 2.0,
+    "each_neighbor_link_mm": 1.65,
+    "SOA_sites_included": true,
+    "pump_fiber_and_electrical_driver_area_excluded": true,
+    "mask_routing_complete": false
+   }
+  },
+  "individual_coils_mm2": 50.90816416574717,
+  "conditional_density": 0.1524223964526468,
+  "technical_budget": {
+   "name": "2x64p4-block-signal-0.025-sp1.6",
+   "width": 128,
+   "rate": 0.20408163265306123,
+   "SOA_sites": 2,
+   "core_fj": 3.371129480090667,
+   "driver_schedule": {
+    "device_pulses": 20,
+    "voltage_edges": 40,
+    "flat_top_device_ps": 1120.0,
+    "equivalent_device_ps_linear_ramps": 1140.0,
+    "nominal_mask_packets_supplied_or_returned": 256,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4440.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 8,
+      "clock_offsets_ps": [
+       4340.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 8,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   "terminated_50_ohm": [
+    {
+     "pulse_V": 0.0,
+     "gate_pj_per_vector": 0.0,
+     "core_plus_gates_fj": 3.371129480090667,
+     "remaining_for_all_DC_mW_at_10fJ": 22.16477848942745,
+     "remaining_each_bare_SOA_mW_if_equal": 11.082389244713726
+    },
+    {
+     "pulse_V": 0.5,
+     "gate_pj_per_vector": 5.7,
+     "core_plus_gates_fj": 3.719029870715667,
+     "remaining_for_all_DC_mW_at_10fJ": 21.001513183305,
+     "remaining_each_bare_SOA_mW_if_equal": 10.5007565916525
+    },
+    {
+     "pulse_V": 1.0,
+     "gate_pj_per_vector": 22.8,
+     "core_plus_gates_fj": 4.7627310425906675,
+     "remaining_for_all_DC_mW_at_10fJ": 17.511717264937655,
+     "remaining_each_bare_SOA_mW_if_equal": 8.755858632468827
+    },
+    {
+     "pulse_V": 2.2,
+     "gate_pj_per_vector": 110.35200000000003,
+     "core_plus_gates_fj": 10.10648104259067,
+     "remaining_for_all_DC_mW_at_10fJ": -0.35603783710316794,
+     "remaining_each_bare_SOA_mW_if_equal": -0.17801891855158397
+    }
+   ],
+   "capacitive_sensitivity": [
+    {
+     "load_fF": 25.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 0.5,
+     "core_plus_gate_fj": 3.401647058215667
+    },
+    {
+     "load_fF": 100.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 2.0,
+     "core_plus_gate_fj": 3.493199792590667
+    },
+    {
+     "load_fF": 250.0,
+     "V": 1.0,
+     "gate_pj_per_vector": 5.0,
+     "core_plus_gate_fj": 3.676305261340667
+    }
+   ]
+  }
+ }
+]

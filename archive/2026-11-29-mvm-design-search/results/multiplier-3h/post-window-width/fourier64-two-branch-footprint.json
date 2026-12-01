@@ -1,0 +1,635 @@
+{
+  "scope": "One forward stage at prepared optical ports. Timed registers, 25% tapped weight stores, five-visit DFG, bare gain dies and routing included. Sources, control electronics and package excluded.",
+  "timing": {
+    "width": 64,
+    "branches": 2,
+    "issue_ps": 2500.0,
+    "vector_rate_per_second": 400000000.0,
+    "group_index_assumed": 2.2,
+    "sfg_lap_ps": 367.6470588235294,
+    "dfg_lap_ps": 320.5128205128205,
+    "allow_idler_advance_ps": 0.625,
+    "weight_slots_per_branch": 32,
+    "frame_grid_slots": 34,
+    "arrival_spacing_ps": 73.52941176469903,
+    "dfg_first_to_fifth_ps": 1282.051282051282,
+    "dfg_pump_histories": 1,
+    "dfg_last_to_next_first_ps": 1217.948717948718,
+    "minimum_issue_ps_from_sfg_occupancy": 2355.375,
+    "internal_wait_excluding_straight_flight_ps": 12679.110105580692,
+    "sfg_calendar": {
+      "depth": 32,
+      "grid_slots": 34,
+      "clearing_slots": 2,
+      "pipeline_periods": 5,
+      "roundtrip_ps": 367.6470588235294,
+      "arrival_separation_ps": 73.52941176469903,
+      "guarded_packet_ps": 59.375,
+      "gate_settling_ps": 12.0,
+      "net_slack_ps": 2.1544117646990344,
+      "event_count": 6528,
+      "visit_phases_ps": [
+        0.0,
+        367.6470588235294,
+        735.2941176470588,
+        1102.9411764705883,
+        1470.5882352941176,
+        1838.2352941176468,
+        2205.8823529411766,
+        73.52941176470586,
+        441.17647058823513,
+        808.8235294117644,
+        1176.4705882352937,
+        1544.1176470588234,
+        1911.7647058823532,
+        2279.411764705882,
+        147.0588235294117,
+        514.7058823529405,
+        882.3529411764703,
+        1250.0,
+        1617.6470588235288,
+        1985.2941176470586,
+        2352.9411764705874,
+        220.5882352941171,
+        588.2352941176468,
+        955.8823529411766,
+        1323.5294117647063,
+        1691.1764705882342,
+        2058.823529411764,
+        2426.4705882352937,
+        294.1176470588234,
+        661.7647058823532,
+        1029.411764705881,
+        1397.0588235294108
+      ],
+      "extra_propagation_cm": 0.6492831309625665,
+      "extra_db_per_trip": 0.06492831309625666,
+      "delay_ps": 11397.05882352941,
+      "installed_traveling_guides": 1
+    },
+    "dfg_calendar": {
+      "depth": 5,
+      "grid_slots": 39,
+      "clearing_slots": 34,
+      "pipeline_periods": 5,
+      "roundtrip_ps": 320.5128205128205,
+      "arrival_separation_ps": 64.10256410256261,
+      "guarded_packet_ps": 40.0,
+      "gate_settling_ps": 12.0,
+      "net_slack_ps": 12.10256410256261,
+      "event_count": 7488,
+      "visit_phases_ps": [
+        0.0,
+        320.5128205128205,
+        641.025641025641,
+        961.5384615384614,
+        1282.051282051282
+      ],
+      "extra_propagation_cm": 0.006988169184148965,
+      "extra_db_per_trip": 0.0006988169184148965,
+      "delay_ps": 1282.051282051282,
+      "installed_traveling_guides": 1
+    }
+  },
+  "floorplans": {
+    "compact": {
+      "assumptions": {
+        "nonlinear_length_mm": 3,
+        "nonlinear_site_width_mm": 0.15,
+        "gate_length_mm": 2,
+        "gate_site_width_mm": 0.16,
+        "delay_track_pitch_mm": 0.008,
+        "delay_inner_radius_mm": 0.12,
+        "soa_site_mm2": 0.5,
+        "complex_trim_site_mm2": 0.4,
+        "wdm_site_mm2": 0.12,
+        "filter_site_mm2": 0.25,
+        "registration_site_mm2": 0.07,
+        "tree_site_mm2": 0.25,
+        "local_coupler_site_mm2": 0.01,
+        "monitor_dump_guard_site_mm2": 0.6,
+        "routing_multiplier": 1.15
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 43.09900701871657,
+          "all_sites_mm2": 0.9932057612007723
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 43.01383870678475,
+          "all_sites_mm2": 0.9914707265974134
+        },
+        "sfg_weight_store": {
+          "copies": 2,
+          "passive_mm_each": 332.67324772727267,
+          "all_sites_mm2": 6.892363751709451
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 36.67605740093239,
+          "all_sites_mm2": 0.8623585060455017
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 36.67605740093239,
+          "all_sites_mm2": 0.43117925302275084
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 158.9690181235431,
+          "all_sites_mm2": 1.676845122100927
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 0.38933546733070434
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 0.44999999999999996,
+          "all_sites_mm2": 1.3499999999999999
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 21,
+          "site_mm2_each": 0.32,
+          "all_sites_mm2": 6.72
+        },
+        "gain_die": {
+          "count": 3,
+          "site_mm2_each": 0.5,
+          "all_sites_mm2": 1.5
+        },
+        "bypass_complex_trim": {
+          "count": 2,
+          "site_mm2_each": 0.4,
+          "all_sites_mm2": 0.8
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.12,
+          "all_sites_mm2": 0.72
+        },
+        "mode_and_band_filter": {
+          "count": 4,
+          "site_mm2_each": 0.25,
+          "all_sites_mm2": 1.0
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.023333333333333334,
+          "all_sites_mm2": 0.04666666666666667
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.03571428571428571,
+          "all_sites_mm2": 0.07142857142857142
+        },
+        "local_couplers": {
+          "count": 5,
+          "site_mm2_each": 0.01,
+          "all_sites_mm2": 0.05
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 0.6,
+          "all_sites_mm2": 0.6
+        }
+      },
+      "passive_routed_length_mm": 1133.4825638023428,
+      "long_delay_rail_length_mm": 1106.5693772318882,
+      "passive_delay_sites_mm2": 12.23675858800752,
+      "device_sites_mm2": 12.85809523809524,
+      "access_routing_and_separation_mm2": 3.76422807391541,
+      "photonic_allocation_including_bare_gain_dies_mm2": 28.85908190001817,
+      "equivalent_square_side_mm": 5.372064956794377
+    },
+    "nominal": {
+      "assumptions": {
+        "nonlinear_length_mm": 5,
+        "nonlinear_site_width_mm": 0.25,
+        "gate_length_mm": 4,
+        "gate_site_width_mm": 0.25,
+        "delay_track_pitch_mm": 0.015,
+        "delay_inner_radius_mm": 0.25,
+        "soa_site_mm2": 0.75,
+        "complex_trim_site_mm2": 1.0,
+        "wdm_site_mm2": 0.35,
+        "filter_site_mm2": 0.75,
+        "registration_site_mm2": 0.18,
+        "tree_site_mm2": 0.6,
+        "local_coupler_site_mm2": 0.035,
+        "monitor_dump_guard_site_mm2": 1.5,
+        "routing_multiplier": 1.3
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 37.09900701871657,
+          "all_sites_mm2": 1.9170776841991188
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 37.01383870678475,
+          "all_sites_mm2": 1.9138244943178206
+        },
+        "sfg_weight_store": {
+          "copies": 2,
+          "passive_mm_each": 328.67324772727267,
+          "all_sites_mm2": 13.054393289086999
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 1.6717390807829864
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 0.8358695403914932
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 152.9690181235431,
+          "all_sites_mm2": 3.171493044913073
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 1.0140040012450706
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 1.25,
+          "all_sites_mm2": 3.75
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 21,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 21.0
+        },
+        "gain_die": {
+          "count": 3,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 2.25
+        },
+        "bypass_complex_trim": {
+          "count": 2,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 2.0
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.35,
+          "all_sites_mm2": 2.0999999999999996
+        },
+        "mode_and_band_filter": {
+          "count": 4,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 3.0
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.06,
+          "all_sites_mm2": 0.12
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.0857142857142857,
+          "all_sites_mm2": 0.1714285714285714
+        },
+        "local_couplers": {
+          "count": 5,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.17500000000000002
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 1.5,
+          "all_sites_mm2": 1.5
+        }
+      },
+      "passive_routed_length_mm": 1077.4825638023428,
+      "long_delay_rail_length_mm": 1050.5693772318882,
+      "passive_delay_sites_mm2": 23.578401134936563,
+      "device_sites_mm2": 36.06642857142857,
+      "access_routing_and_separation_mm2": 17.893448911909545,
+      "photonic_allocation_including_bare_gain_dies_mm2": 77.53827861827467,
+      "equivalent_square_side_mm": 8.805582241866501
+    },
+    "loose": {
+      "assumptions": {
+        "nonlinear_length_mm": 8,
+        "nonlinear_site_width_mm": 0.35,
+        "gate_length_mm": 5,
+        "gate_site_width_mm": 0.32,
+        "delay_track_pitch_mm": 0.025,
+        "delay_inner_radius_mm": 0.5,
+        "soa_site_mm2": 1.2,
+        "complex_trim_site_mm2": 1.8,
+        "wdm_site_mm2": 0.8,
+        "filter_site_mm2": 1.8,
+        "registration_site_mm2": 0.45,
+        "tree_site_mm2": 1.1,
+        "local_coupler_site_mm2": 0.08,
+        "monitor_dump_guard_site_mm2": 3.0,
+        "routing_multiplier": 1.45
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 32.09900701871657,
+          "all_sites_mm2": 4.043486254148074
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 32.01383870678475,
+          "all_sites_mm2": 4.038064271012578
+        },
+        "sfg_weight_store": {
+          "copies": 2,
+          "passive_mm_each": 324.67324772727267,
+          "all_sites_mm2": 22.669340906197966
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 25.676057400932393,
+          "all_sites_mm2": 3.6345885817878534
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 25.676057400932393,
+          "all_sites_mm2": 1.8172942908939267
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 147.9690181235431,
+          "all_sites_mm2": 5.710000131763227
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 2.856673335408451
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 2.8,
+          "all_sites_mm2": 8.399999999999999
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 21,
+          "site_mm2_each": 1.6,
+          "all_sites_mm2": 33.6
+        },
+        "gain_die": {
+          "count": 3,
+          "site_mm2_each": 1.2,
+          "all_sites_mm2": 3.5999999999999996
+        },
+        "bypass_complex_trim": {
+          "count": 2,
+          "site_mm2_each": 1.8,
+          "all_sites_mm2": 3.6
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.8,
+          "all_sites_mm2": 4.800000000000001
+        },
+        "mode_and_band_filter": {
+          "count": 4,
+          "site_mm2_each": 1.8,
+          "all_sites_mm2": 7.2
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.15,
+          "all_sites_mm2": 0.3
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.15714285714285714,
+          "all_sites_mm2": 0.3142857142857143
+        },
+        "local_couplers": {
+          "count": 5,
+          "site_mm2_each": 0.08,
+          "all_sites_mm2": 0.4
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 3.0,
+          "all_sites_mm2": 3.0
+        }
+      },
+      "passive_routed_length_mm": 1029.4825638023428,
+      "long_delay_rail_length_mm": 1002.5693772318882,
+      "passive_delay_sites_mm2": 44.76944777121208,
+      "device_sites_mm2": 65.21428571428572,
+      "access_routing_and_separation_mm2": 49.49268006847401,
+      "photonic_allocation_including_bare_gain_dies_mm2": 159.4764135539718,
+      "equivalent_square_side_mm": 12.628397109450265
+    }
+  },
+  "nominal_with_masks_supplied_on_every_visit": {
+    "change": "Deliver a fresh working mask to each SFG visit and dump its spent pump. Both SFG triplexer pairs, phase registers and shared DFG tone circuit remain. The monitor/dump allowance covers termination. Local SFG pump recirculation and its energy credit are lost.",
+    "floorplan": {
+      "assumptions": {
+        "nonlinear_length_mm": 5,
+        "nonlinear_site_width_mm": 0.25,
+        "gate_length_mm": 4,
+        "gate_site_width_mm": 0.25,
+        "delay_track_pitch_mm": 0.015,
+        "delay_inner_radius_mm": 0.25,
+        "soa_site_mm2": 0.75,
+        "complex_trim_site_mm2": 1.0,
+        "wdm_site_mm2": 0.35,
+        "filter_site_mm2": 0.75,
+        "registration_site_mm2": 0.18,
+        "tree_site_mm2": 0.6,
+        "local_coupler_site_mm2": 0.035,
+        "monitor_dump_guard_site_mm2": 1.5,
+        "routing_multiplier": 1.3
+      },
+      "passive_delays": {
+        "sfg_native": {
+          "copies": 2,
+          "passive_mm_each": 37.09900701871657,
+          "all_sites_mm2": 1.9170776841991188
+        },
+        "sfg_raw_idler": {
+          "copies": 2,
+          "passive_mm_each": 37.01383870678475,
+          "all_sites_mm2": 1.9138244943178206
+        },
+        "sfg_weight_store": {
+          "copies": 0,
+          "passive_mm_each": 328.67324772727267,
+          "all_sites_mm2": 0.0
+        },
+        "dfg_idler_and_native": {
+          "copies": 2,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 1.6717390807829864
+        },
+        "dfg_pump_between_encounters": {
+          "copies": 1,
+          "passive_mm_each": 30.676057400932393,
+          "all_sites_mm2": 0.8358695403914932
+        },
+        "dfg_pump_between_vectors": {
+          "copies": 1,
+          "passive_mm_each": 152.9690181235431,
+          "all_sites_mm2": 3.171493044913073
+        },
+        "cyclic_register_arms": {
+          "copies": 2,
+          "short_long_arm_lengths_by_branch_mm": [
+            [
+              2.640217669886363,
+              8.090989633522726
+            ],
+            [
+              5.365603651704545,
+              10.816375615340908
+            ]
+          ],
+          "offsets_ps": [
+            19.375,
+            39.375
+          ],
+          "differential_ps": 40.0,
+          "min_wrapped_segment_ps": 0.625,
+          "all_sites_mm2": 1.0140040012450706
+        }
+      },
+      "devices": {
+        "ppln": {
+          "count": 3,
+          "site_mm2_each": 1.25,
+          "all_sites_mm2": 3.75
+        },
+        "eo_gate_including_guard_and_register_selectors": {
+          "count": 19,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 19.0
+        },
+        "gain_die": {
+          "count": 1,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 0.75
+        },
+        "bypass_complex_trim": {
+          "count": 0,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 0.0
+        },
+        "triplexer": {
+          "count": 6,
+          "site_mm2_each": 0.35,
+          "all_sites_mm2": 2.0999999999999996
+        },
+        "mode_and_band_filter": {
+          "count": 2,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 1.5
+        },
+        "carrier_trim": {
+          "count": 2,
+          "site_mm2_each": 0.06,
+          "all_sites_mm2": 0.12
+        },
+        "input_splitter_and_output_combiner": {
+          "count": 2,
+          "site_mm2_each": 0.0857142857142857,
+          "all_sites_mm2": 0.1714285714285714
+        },
+        "local_couplers": {
+          "count": 1,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.035
+        },
+        "shared_guard_auxiliaries_monitor_taps_and_dumps": {
+          "count": 1,
+          "site_mm2_each": 1.5,
+          "all_sites_mm2": 1.5
+        }
+      },
+      "passive_routed_length_mm": 420.1360683477975,
+      "long_delay_rail_length_mm": 393.22288177734293,
+      "passive_delay_sites_mm2": 10.524007845849564,
+      "device_sites_mm2": 28.926428571428573,
+      "access_routing_and_separation_mm2": 11.835130925183446,
+      "photonic_allocation_including_bare_gain_dies_mm2": 51.28556734246158,
+      "equivalent_square_side_mm": 7.1613942317443735
+    }
+  },
+  "reference_8_branch": {
+    "ledger": "fourier64-footprint.json",
+    "issue_ps": 1000.0,
+    "matched_all_historical_geometry_rows": true,
+    "nominal_photonic_mm2": 195.40343272605747,
+    "nominal_area_reduction_percent": 60.3188759089109
+  },
+  "weight_store": {
+    "passive_common_mm_each_nominal": 328.67324772727267,
+    "propagation_db_m_allowed_for_total_0p1db_before_other_loss": 0.30425354266428845
+  },
+  "assumptions": [
+    "Retain the eight-branch component functions in each remaining branch and the same SFG/DFG active footprints. The input coupler and output combiner are allocated one seventh of a seven-coupler tree each.",
+    "Two mask loops each store 32 distinct time slots per 2.5 ns issue period. Model counts a common delay once per loop and distinct data/idler returns. Each phase register retains two timed selectors and two optical delay arms.",
+    "Geometry sensitivity uses the archived compact, nominal and loose reservations. It does not validate loss, gain, optical precision, electrode speed or foundry routing."
+  ]
+}

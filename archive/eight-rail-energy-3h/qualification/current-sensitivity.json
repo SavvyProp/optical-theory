@@ -1,0 +1,842 @@
+{
+  "material": "reference_low_loss",
+  "guide_mm": 0.75,
+  "issue_ns": 6.7,
+  "useful_real_macs_per_vector": 1048576,
+  "installed_rf_driver_channels": 136,
+  "rf_schedule": "separate-native-replay-aperture-v2",
+  "weight_return_db": 3.3,
+  "amplifier_return_db": 3.3,
+  "scope": "Every row uses identical optical fields and physical return loss. Cold/hot workload changes are energy projections. Duty repricing assumes unchanged packet behavior within bursts. Measured wall-to-chip shaped efficiency can replace the separate source, preparation and delivery factors.",
+  "cases": {
+    "nominal": {
+      "description": "Source, delivery, residence and reuse recorded for this replay.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        228.37300401717235,
+        228.11734573685075
+      ],
+      "mean_stage_fj_mac": 228.24517487701155,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        35.74126135228515,
+        35.70124983930806
+      ],
+      "cascade_operating_watts": 71.44251119159321,
+      "change_from_nominal_fj_mac": 0.0
+    },
+    "source_25pct": {
+      "description": "25% emitter with the same ingress and physically simulated feedback.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.25,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        98.8261444738196,
+        98.72388116169094
+      ],
+      "mean_stage_fj_mac": 98.77501281775527,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 68.4113890004172,
+        "row_pump": 7.530669095275237,
+        "input_pump": 10.371383277145073,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        15.466675114594008,
+        15.450670509403169
+      ],
+      "cascade_operating_watts": 30.91734562399718,
+      "change_from_nominal_fj_mac": -129.47016205925627
+    },
+    "source_25pct_core": {
+      "description": "25% emitter and zero additional fresh delivery loss; historic injection boundary on these physical waveforms.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.25,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 0.0,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        73.60300684086482,
+        73.5306099601462
+      ],
+      "mean_stage_fj_mac": 73.56680840050551,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 48.431554446708745,
+        "row_pump": 5.331305439592014,
+        "input_pump": 7.342377069286999,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        11.51915619420398,
+        11.507825801428396
+      ],
+      "cascade_operating_watts": 23.026981995632376,
+      "change_from_nominal_fj_mac": -154.67836647650603
+    },
+    "source_5pct": {
+      "description": "5% emitter, keeping both optical return paths and the fresh ingress.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.05,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        444.28443658942695,
+        443.77312002878375
+      ],
+      "mean_stage_fj_mac": 444.02877830910535,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 342.056945002086,
+        "row_pump": 37.65334547637619,
+        "input_pump": 51.85691638572536,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        69.53223841510372,
+        69.45221538914954
+      ],
+      "cascade_operating_watts": 138.98445380425326,
+      "change_from_nominal_fj_mac": 215.7836034320938
+    },
+    "separate_sources": {
+      "description": "5% encoded-weight source and 25% amplifier-pulse source before the recorded ingress.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": 0.05,
+        "amplifier_source_efficiency": 0.25,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        372.6762270997457,
+        372.1649105391025
+      ],
+      "mean_stage_fj_mac": 372.4205688194241,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 342.056945002086,
+        "row_pump": 7.530669095275237,
+        "input_pump": 10.371383277145073,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        58.32527574736461,
+        58.24525272141043
+      ],
+      "cascade_operating_watts": 116.57052846877504,
+      "change_from_nominal_fj_mac": 144.17539394241254
+    },
+    "source_preparation": {
+      "description": "50% weight preparation throughput and 75% gain-pulse preparation throughput before the recorded ingress.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 0.5,
+        "amplifier_pulse_efficiency": 0.75,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        414.4476826353931,
+        413.9363660747499
+      ],
+      "mean_stage_fj_mac": 414.1920243550715,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 342.056945002086,
+        "row_pump": 25.102230317584127,
+        "input_pump": 34.57127759048358,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        64.8626706368791,
+        64.78264761092491
+      ],
+      "cascade_operating_watts": 129.64531824780403,
+      "change_from_nominal_fj_mac": 185.94684947805996
+    },
+    "end_to_end_sources": {
+      "description": "5% wall-to-injected-weight and 10% wall-to-injected-amplifier efficiency inclusive of delivery and preparation.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": 0.05,
+        "amplifier_source_efficiency": 0.1,
+        "pump_delivery_db": 0.0,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        286.4845421524556,
+        286.1225577488624
+      ],
+      "mean_stage_fj_mac": 286.303549950659,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 242.1577722335437,
+        "row_pump": 13.328263598980033,
+        "input_pump": 18.3559426732175,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        44.8359425779184,
+        44.77929061404046
+      ],
+      "cascade_operating_watts": 89.61523319195886,
+      "change_from_nominal_fj_mac": 58.058375073647426
+    },
+    "one_read_all_cold": {
+      "description": "One vector after all three pump reservoirs were emptied.",
+      "read_horizon": {
+        "weights": 1,
+        "amplifiers": 1
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        724.6973342081628,
+        723.7947831367353
+      ],
+      "mean_stage_fj_mac": 724.2460586724491,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 603.1018577693193,
+        "row_pump": 46.842460108000495,
+        "input_pump": 61.840169350211404,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        113.41794506188933,
+        113.27669231677393
+      ],
+      "cascade_operating_watts": 226.69463737866326,
+      "change_from_nominal_fj_mac": 496.0008837954375
+    },
+    "fresh_matrix": {
+      "description": "One vector per fresh weight matrix through the installed coupler, continuing the amplifier reservoirs.",
+      "read_horizon": {
+        "weights": 1,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        660.7698356810016,
+        659.8672846095741
+      ],
+      "mean_stage_fj_mac": 660.3185601452878,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 603.1018577693193,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        103.41304346552865,
+        103.27179072041324
+      ],
+      "cascade_operating_watts": 206.6848341859419,
+      "change_from_nominal_fj_mac": 432.0733852682763
+    },
+    "same_96_all_reset": {
+      "description": "Reset weight and amplifier reservoirs every 96 vectors.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 96
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        229.00801092323923,
+        228.75235264291763
+      ],
+      "mean_stage_fj_mac": 228.88018178307843,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 19.10496015547494,
+        "input_pump": 26.285177681642732,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        35.84064239729052,
+        35.80063088431343
+      ],
+      "cascade_operating_watts": 71.64127328160396,
+      "change_from_nominal_fj_mac": 0.6350069060668773
+    },
+    "same_2048": {
+      "description": "One matrix and amplifier pump set held across 2,048 vectors.",
+      "read_horizon": {
+        "weights": 2048,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        224.03481212054513,
+        223.78564404750264
+      ],
+      "mean_stage_fj_mac": 223.91022808402388,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 166.69352570805535,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        35.06231748568847,
+        35.02332171533644
+      ],
+      "cascade_operating_watts": 70.0856392010249,
+      "change_from_nominal_fj_mac": -4.334946792987665
+    },
+    "fully_warm": {
+      "description": "Hot source commands only, assuming continued operation and retention.",
+      "read_horizon": {
+        "weights": null,
+        "amplifiers": null
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        223.79022857287165,
+        223.54137969035114
+      ],
+      "mean_stage_fj_mac": 223.6658041316114,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 166.48033160348223,
+        "row_pump": 18.812986471764148,
+        "input_pump": 25.91091461144727,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        35.02403921134738,
+        34.98509339555069
+      ],
+      "cascade_operating_watts": 70.00913260689808,
+      "change_from_nominal_fj_mac": -4.579370745400155
+    },
+    "rf_35pct": {
+      "description": "35% conversion from RF driver supply to the required terminated waveform.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.35,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        239.05435096995902,
+        238.79869268963742
+      ],
+      "mean_stage_fj_mac": 238.92652182979822,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 23.14291839770441,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        37.41293360039936,
+        37.372922087422275
+      ],
+      "cascade_operating_watts": 74.78585568782164,
+      "change_from_nominal_fj_mac": 10.681346952786669
+    },
+    "rf_idle_10mw": {
+      "description": "Add 10 mW standing power per independently driven RF line at full throughput.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 10.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        237.0628843882661,
+        236.8072261079445
+      ],
+      "mean_stage_fj_mac": 236.9350552481053,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 8.68988037109375,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        37.10126135228515,
+        37.06124983930806
+      ],
+      "cascade_operating_watts": 74.16251119159321,
+      "change_from_nominal_fj_mac": 8.68988037109375
+    },
+    "ten_pct_duty": {
+      "description": "10% utilization in bursts; event-driven hardware, zero specified standing load, unchanged pump residence.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 0.1,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        228.37300401717235,
+        228.11734573685075
+      ],
+      "mean_stage_fj_mac": 228.24517487701155,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        3.574126135228515,
+        3.5701249839308065
+      ],
+      "cascade_operating_watts": 7.144251119159321,
+      "change_from_nominal_fj_mac": 0.0
+    },
+    "rf_idle_10mw_ten_pct_duty": {
+      "description": "10 mW standing power per RF line maintained between bursts at 10% utilization.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 10.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 0.1,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        315.2718077281098,
+        315.0161494477883
+      ],
+      "mean_stage_fj_mac": 315.14397858794905,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 86.8988037109375,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        4.934126135228515,
+        4.930124983930806
+      ],
+      "cascade_operating_watts": 9.86425111915932,
+      "change_from_nominal_fj_mac": 86.8988037109375
+    },
+    "rf_all_in_336mw": {
+      "description": "Replace the RF supply model with an illustrative always-on 336 mW per physical line at full throughput.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": 336.0,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": false,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        507.8914130410046,
+        507.63575476068297
+      ],
+      "mean_stage_fj_mac": 507.7635839008438,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 291.97998046875,
+        "native_input": 0.0,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        79.48697706281857,
+        79.44696554984148
+      ],
+      "cascade_operating_watts": 158.93394261266005,
+      "change_from_nominal_fj_mac": 279.51840902383225
+    },
+    "standalone_x": {
+      "description": "Charge initial 1540 nm optical carrier once at 25% source efficiency and 1 dB fresh delivery loss.",
+      "read_horizon": {
+        "weights": 96,
+        "amplifiers": 2048
+      },
+      "pricing": {
+        "pump_source_efficiency": 0.1,
+        "weight_source_efficiency": null,
+        "amplifier_source_efficiency": null,
+        "pump_delivery_db": 1.5,
+        "weight_preparation_efficiency": 1.0,
+        "amplifier_pulse_efficiency": 1.0,
+        "rf_efficiency": 0.65,
+        "rf_idle_mw_per_channel": 0.0,
+        "rf_all_in_mw_per_channel": null,
+        "control_mw": 0.0,
+        "utilization": 1.0,
+        "charge_native_source": true,
+        "native_source_efficiency": 0.25,
+        "native_delivery_db": 1.0,
+        "cold_weight_program_pj": 0.0,
+        "dynamic_control_pj": 0.0
+      },
+      "stage_fj_mac": [
+        228.6936107849049,
+        228.11734573685075
+      ],
+      "mean_stage_fj_mac": 228.40547826087783,
+      "mean_parts_fj_mac": {
+        "matrix_weight_pump": 171.028472501043,
+        "row_pump": 18.826672738188094,
+        "input_pump": 25.92845819286268,
+        "rf_switches": 12.461571444917759,
+        "native_input": 0.16030338386627896,
+        "fixed_bias_and_control": 0.0,
+        "weight_programming": 0.0,
+        "dynamic_control": 0.0
+      },
+      "stage_operating_watts": [
+        35.791437555580956,
+        35.70124983930806
+      ],
+      "cascade_operating_watts": 71.49268739488902,
+      "change_from_nominal_fj_mac": 0.16030338386627818
+    }
+  },
+  "raw_filename": "current.json"
+}

@@ -1,0 +1,141 @@
+{
+  "id": "sfg-010",
+  "date_utc": "2026-11-26T06:48:59.069083+00:00",
+  "name": "dispersive-spectrum-and-hard-matrices",
+  "parent": "sfg-009",
+  "construction": "Stress the packed full-output SFG core on unseen dense real, complex, and row-correlated full-rank matrices. Replace the ideal flat instantaneous guide with a three-field split-step model tracking chromatic group delay and dispersion for every band and all generated sidebands. Independently program the next layer. Compare compiler assuming a flat guide to recompilation using the actual phase response; remove known linear dispersion per pass for an optimistic check.",
+  "falsifier": "Does operation across 5.975 THz remain accurate with a 40 fs differential group delay across the guide, and is performance independent of coherent row alignment?",
+  "heldout_by_profile": {
+    "dense": {
+      "count": 16,
+      "min": 0.08913595460202577,
+      "median": 0.09309155025928001,
+      "max": 0.10108617693269216
+    },
+    "complex": {
+      "count": 16,
+      "min": 0.09072104885029544,
+      "median": 0.09600995556977507,
+      "max": 0.10153977740645154
+    },
+    "correlated": {
+      "count": 16,
+      "min": 0.3691631877292212,
+      "median": 0.6108043291380912,
+      "max": 0.9141094882829239
+    }
+  },
+  "dispersion": [
+    {
+      "delay_ps": [
+        0,
+        0.0,
+        0.0
+      ],
+      "calibrated": false,
+      "pair": 0.10139413374154561,
+      "same17_fj": 5.679689521044004
+    },
+    {
+      "delay_ps": [
+        0,
+        0.0,
+        0.0
+      ],
+      "calibrated": true,
+      "pair": 0.1013941337415455,
+      "same17_fj": 5.679689521044014
+    },
+    {
+      "delay_ps": [
+        0,
+        0.016,
+        0.04
+      ],
+      "calibrated": false,
+      "pair": 0.24608270196878512,
+      "same17_fj": 5.679689521044004
+    },
+    {
+      "delay_ps": [
+        0,
+        0.016,
+        0.04
+      ],
+      "calibrated": true,
+      "pair": 0.10142682365334567,
+      "same17_fj": 5.739551308332033
+    },
+    {
+      "delay_ps": [
+        0,
+        0.04000000000000001,
+        0.1
+      ],
+      "calibrated": false,
+      "pair": 0.5468264796081144,
+      "same17_fj": 5.679689521044004
+    },
+    {
+      "delay_ps": [
+        0,
+        0.04000000000000001,
+        0.1
+      ],
+      "calibrated": true,
+      "pair": 0.10578818231737265,
+      "same17_fj": 6.03717423354811
+    },
+    {
+      "delay_ps": [
+        0,
+        0.08000000000000002,
+        0.2
+      ],
+      "calibrated": false,
+      "pair": 0.9244613519240685,
+      "same17_fj": 5.679689521044004
+    },
+    {
+      "delay_ps": [
+        0,
+        0.08000000000000002,
+        0.2
+      ],
+      "calibrated": true,
+      "pair": 0.6087105263777471,
+      "same17_fj": 9.770262114931368
+    },
+    {
+      "delay_ps": [
+        0,
+        0.2,
+        0.5
+      ],
+      "calibrated": false,
+      "pair": 1.0796990573396674,
+      "same17_fj": 5.679689521044004
+    },
+    {
+      "delay_ps": [
+        0,
+        0.2,
+        0.5
+      ],
+      "calibrated": true,
+      "pair": 1.0426994277993176,
+      "same17_fj": 4.099690819636299
+    }
+  ],
+  "parts": "Same 2 SFG guides with 3 full pump bands apiece, 16 compute visits and 144 MACs/visit for N48. Compensation of linear dispersion between visits is assumed; no new electrical budget assigned.",
+  "native_port": "Native carrier, N signed complex tooth amplitudes, 25 GHz spacing and T=40 ps at both ports; axis, scaling and native gain preserved algebraically. Real amplifier energy saturation, wall costs of packaging, control, phase lock, user-supplied weight compilation and throughput closure are additional conditions.",
+  "terminal_pricing": "Fresh W means new programmed matrix comb per column. Same17 means 17 columns of the same W. Weight pump wall conversion .25, data restoration .121, 0.8 dB complete intercall program return and 99% usable weight mode. No discount across different weight settings.This experiment prices the matrix core and amplifier only.",
+  "outcome": "Four weight seeds per hardware profile straddle 10% on dense data and fail badly on correlated dense rows. Matrix-aware calibration corrects moderate group delay phase; an otherwise plausible broad spectrum alone supplies too little evidence for cross-band weighted-program fidelity. Absolute two-dimensional phase matching is unmeasured.",
+  "source": [
+    "packed-holdout.jsonl",
+    "spectral_dispersion.py",
+    "dispersion-panel.jsonl",
+    "dispersion-refined.jsonl"
+  ],
+  "engineering_reference": "Jankowski et al. demonstrated dispersion-engineered nanophotonic PPLN for efficient broadband SHG and broadening. Its specific devices do not validate this nondegenerate two-dimensional loaded comb transfer. https://authors.library.caltech.edu/records/f4scc-tqr10"
+}

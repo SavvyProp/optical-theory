@@ -1,0 +1,521 @@
+{
+  "scope": "64x64 native Fourier MVM with eight compute guides, five DFG encounters per input, and two alternated physical DFG pump packets sharing one DFG guide. The three streams are independent realizations of the same 1 Gvector/s circuit. One cold vector pass is charged for each full mask load. A reseed uses the same matrix. Coherent controls inject a calibrated refill mask on every later read. No cost for external calibration, signal launch, reference generation beyond assumed optical delivery efficiency, or pump-amplifier standby is included.",
+  "mask_threshold": "A 5% bank-field RMS is a separate lifetime diagnostic. It does not certify multiplication fidelity or amplifier gain for an input.",
+  "final_quarter": "Unweighted RMS of the reported per-call relative field RMS over the last quarter of input calls; whole-train error is reference-energy weighted.",
+  "records": [
+    {
+      "source": "tap-system-coherent-loss0.1-seed101-n256-coupler0.8-margin0.155-0.23-dfg5-eta0.756-readoutloss0.8-dfgpumps2-gain26.5.json",
+      "topology": "coherent",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 26.5,
+      "trims_db": [
+        0.155,
+        0.23
+      ],
+      "wall_fj_per_mac_by_stage": [
+        7.372983264389582,
+        7.635105612325367
+      ],
+      "wall_pj_per_vector_by_stage": [
+        30.199739450939727,
+        31.2733925880847
+      ],
+      "min_projected_gain_db_by_stage": [
+        0.030253089410650566,
+        0.026497319860306054
+      ],
+      "two_stage_field_rms": 0.096520645690093,
+      "final_quarter_group_rms": 0.0978565282882386,
+      "meets_two_stage_rms_and_sampled_gain": true
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.1-0.16-dfg5-eta0.756-readoutloss0.8-dfgpumps2.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 28.0,
+      "trims_db": [
+        0.1,
+        0.16
+      ],
+      "wall_fj_per_mac_by_stage": [
+        6.547038670563849,
+        6.608036056928806
+      ],
+      "wall_pj_per_vector_by_stage": [
+        26.816670394629522,
+        27.066515689180388
+      ],
+      "min_projected_gain_db_by_stage": [
+        -0.3247511495558864,
+        -0.45610720073117095
+      ],
+      "two_stage_field_rms": 0.11839583993630863,
+      "final_quarter_group_rms": 0.14259017797157392,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.25,
+      "reseed_every_vectors": 0,
+      "weight_loads_per_stream": 1,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        160,
+        106
+      ],
+      "final_mask_rms_by_stage": [
+        0.07478780583503407,
+        0.10551975319925008
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.07478780583503407,
+        0.10551975319925008
+      ],
+      "calls_with_both_masks_within_five_pct": 105,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 105,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        0.24077038856061225,
+        0.2494371075151921
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        1.916880474955398,
+        1.9923638233211427
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.1-0.16-dfg5-eta0.756-readoutloss0.8-wt0.25-reset64-dfgpumps2.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 28.0,
+      "trims_db": [
+        0.1,
+        0.16
+      ],
+      "wall_fj_per_mac_by_stage": [
+        7.30198266287222,
+        7.478731738533007
+      ],
+      "wall_pj_per_vector_by_stage": [
+        29.908920987124613,
+        30.632885201031197
+      ],
+      "min_projected_gain_db_by_stage": [
+        -0.07002497641077335,
+        -0.08598234089349822
+      ],
+      "two_stage_field_rms": 0.098309907402322,
+      "final_quarter_group_rms": 0.1000061438813764,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.25,
+      "reseed_every_vectors": 64,
+      "weight_loads_per_stream": 4,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.026701720581667268,
+        0.03202340526533431
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.026701720581667268,
+        0.034088804025421714
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        0.963081554242449,
+        0.9977484300607684
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        1.8907633853079746,
+        1.9599321348130085
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.15-0.23-dfg5-eta0.756-readoutloss0.8-wt0.125-reset0-dfgpumps2-gain27.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 27.0,
+      "trims_db": [
+        0.15,
+        0.23
+      ],
+      "wall_fj_per_mac_by_stage": [
+        9.815876140945186,
+        10.0874222853301
+      ],
+      "wall_pj_per_vector_by_stage": [
+        40.20582867331148,
+        41.31808168071208
+      ],
+      "min_projected_gain_db_by_stage": [
+        -0.09425694622621644,
+        -0.19348965034277354
+      ],
+      "two_stage_field_rms": 0.09712887455442436,
+      "final_quarter_group_rms": 0.10256009528679014,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.125,
+      "reseed_every_vectors": 0,
+      "weight_loads_per_stream": 1,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        235
+      ],
+      "final_mask_rms_by_stage": [
+        0.037491304706680384,
+        0.054124154274638216
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.037491304706680384,
+        0.054124154274638216
+      ],
+      "calls_with_both_masks_within_five_pct": 234,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 234,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        0.6165066712792022,
+        0.6393943045727997
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        4.735721517598792,
+        4.908161754505147
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.15-0.24-dfg5-eta0.756-readoutloss0.8-wt0.1-reset0-dfgpumps2-gain27.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 27.0,
+      "trims_db": [
+        0.15,
+        0.24
+      ],
+      "wall_fj_per_mac_by_stage": [
+        11.121509976439727,
+        11.461544965664881
+      ],
+      "wall_pj_per_vector_by_stage": [
+        45.553704863497124,
+        46.94648817936336
+      ],
+      "min_projected_gain_db_by_stage": [
+        -0.05831392166036141,
+        -0.141693460822478
+      ],
+      "two_stage_field_rms": 0.09588585440054882,
+      "final_quarter_group_rms": 0.09871767187810769,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.1,
+      "reseed_every_vectors": 0,
+      "weight_loads_per_stream": 1,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.030135835350385692,
+        0.04359625407886265
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.030135835350385692,
+        0.04359625407886265
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        0.7706333390990029,
+        0.7992428807159995
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        5.879171631012733,
+        6.092759107898711
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.15-0.25-dfg5-eta0.756-readoutloss0.8-wt0.1-reset0-dfgpumps2.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 28.0,
+      "trims_db": [
+        0.15,
+        0.25
+      ],
+      "wall_fj_per_mac_by_stage": [
+        9.668325755056129,
+        9.959092421896582
+      ],
+      "wall_pj_per_vector_by_stage": [
+        39.601462292709904,
+        40.792442560088396
+      ],
+      "min_projected_gain_db_by_stage": [
+        -0.0603970394243562,
+        -0.13525325261461205
+      ],
+      "two_stage_field_rms": 0.10395365249571137,
+      "final_quarter_group_rms": 0.10686717788133607,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.1,
+      "reseed_every_vectors": 0,
+      "weight_loads_per_stream": 1,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.030389405065348818,
+        0.043947205808731814
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.030389405065348818,
+        0.043947205808731814
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        0.6019259714015304,
+        0.6235927687879801
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        4.593824823502036,
+        4.755428486257011
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.18-0.24-dfg5-eta0.756-readoutloss0.8-wt0.25-reset64-dfgpumps2-gain26.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 26.0,
+      "trims_db": [
+        0.18,
+        0.24
+      ],
+      "wall_fj_per_mac_by_stage": [
+        9.20448653648151,
+        9.50938137910471
+      ],
+      "wall_pj_per_vector_by_stage": [
+        37.701576853428264,
+        38.95042612881289
+      ],
+      "min_projected_gain_db_by_stage": [
+        0.010898652661414661,
+        -0.026214409476046956
+      ],
+      "two_stage_field_rms": 0.09300442248371629,
+      "final_quarter_group_rms": 0.09429547795507692,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.25,
+      "reseed_every_vectors": 64,
+      "weight_loads_per_stream": 4,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.026107877723812675,
+        0.03185212666404896
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.026107877723812675,
+        0.03392888760839326
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        1.587553452849819,
+        1.6490443425776538
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        3.110366193302869,
+        3.2296635285152893
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed101-n256-coupler0.78-margin0.18-0.29-dfg5-eta0.756-readoutloss0.8-wt0.25-reset64-dfgpumps2-gain26.json",
+      "topology": "weights",
+      "seed": 101,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 26.0,
+      "trims_db": [
+        0.18,
+        0.29
+      ],
+      "wall_fj_per_mac_by_stage": [
+        9.20448653648151,
+        9.548720667272319
+      ],
+      "wall_pj_per_vector_by_stage": [
+        37.701576853428264,
+        39.11155985314742
+      ],
+      "min_projected_gain_db_by_stage": [
+        0.010898652661414661,
+        0.018340973478162065
+      ],
+      "two_stage_field_rms": 0.09657653047483108,
+      "final_quarter_group_rms": 0.09784726747141678,
+      "meets_two_stage_rms_and_sampled_gain": true,
+      "weight_power_tap": 0.25,
+      "reseed_every_vectors": 64,
+      "weight_loads_per_stream": 4,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.026107877723812675,
+        0.03185212666404896
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.026107877723812675,
+        0.03392888760839326
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        1.587553452849819,
+        1.6490443425776538
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        3.110366193302869,
+        3.2296635285152893
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed159-n256-coupler0.78-margin0.16-0.26-dfg5-eta0.756-readoutloss0.8-wt0.1-reset0-dfgpumps2-gain27.json",
+      "topology": "weights",
+      "seed": 159,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 27.0,
+      "trims_db": [
+        0.16,
+        0.26
+      ],
+      "wall_fj_per_mac_by_stage": [
+        11.374264701989944,
+        11.4840592689225
+      ],
+      "wall_pj_per_vector_by_stage": [
+        46.58898821935081,
+        47.03870676550656
+      ],
+      "min_projected_gain_db_by_stage": [
+        -0.008375709805516048,
+        -0.09958034849319525
+      ],
+      "two_stage_field_rms": 0.09471275568118274,
+      "final_quarter_group_rms": 0.09608594185547656,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.1,
+      "reseed_every_vectors": 0,
+      "weight_loads_per_stream": 1,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.030679429242806554,
+        0.044386045220495274
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.030679429242806554,
+        0.044386045220495274
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        0.7980762132188071,
+        0.7851646366648779
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        6.102840522699335,
+        5.980108886469145
+      ]
+    },
+    {
+      "source": "tap-system-weights-loss0.1-seed159-n256-coupler0.78-margin0.17-0.29-dfg5-eta0.756-readoutloss0.8-wt0.25-reset64-dfgpumps2-gain26.5.json",
+      "topology": "weights",
+      "seed": 159,
+      "independent_vectors_per_stream": 256,
+      "streams": 3,
+      "dfg_packets": 2,
+      "nominal_gain_db": 26.5,
+      "trims_db": [
+        0.17,
+        0.29
+      ],
+      "wall_fj_per_mac_by_stage": [
+        8.786594773995061,
+        9.004514979839044
+      ],
+      "wall_pj_per_vector_by_stage": [
+        35.98989219428377,
+        36.88249335742073
+      ],
+      "min_projected_gain_db_by_stage": [
+        0.02552689518337472,
+        -0.0018207592955142978
+      ],
+      "two_stage_field_rms": 0.09564203694218898,
+      "final_quarter_group_rms": 0.09593063176821566,
+      "meets_two_stage_rms_and_sampled_gain": false,
+      "weight_power_tap": 0.25,
+      "reseed_every_vectors": 64,
+      "weight_loads_per_stream": 4,
+      "useful_macs_per_matrix_per_stream": 1048576,
+      "first_over_5pct_mask_read_by_stage": [
+        null,
+        null
+      ],
+      "final_mask_rms_by_stage": [
+        0.02548764840119765,
+        0.03413381390823862
+      ],
+      "maximum_mask_rms_by_stage": [
+        0.026610519734735556,
+        0.03413381390823862
+      ],
+      "calls_with_both_masks_within_five_pct": 256,
+      "initial_consecutive_calls_with_both_masks_within_five_pct": 256,
+      "cold_seed_wall_fj_per_mac_by_stage": [
+        1.4493907919386184,
+        1.424488272890225
+      ],
+      "bypass_amplifier_wall_fj_per_mac_by_stage": [
+        2.8449784936014795,
+        2.7894391892686956
+      ]
+    }
+  ]
+}

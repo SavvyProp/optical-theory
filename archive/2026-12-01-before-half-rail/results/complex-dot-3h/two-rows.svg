@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 430" role="img" aria-labelledby="t d">
+ <title id="t">Where the input goes when a copy is used on multiple rows</title>
+ <desc id="d">Two independent native input rail fields run down the page. The partial sums for two different matrix rows travel across the page. A separate weight pump enters and returns at each of the four nonlinear guides. A guide adds only the current rail's contribution to the current row.</desc>
+ <defs>
+  <marker id="s" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#175383"/></marker>
+  <marker id="p" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#086b58"/></marker>
+  <marker id="w" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0 5 2.5 0 5Z" fill="#764788"/></marker>
+  <pattern id="q" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e4f1e9"/><rect width="3" height="8" fill="#a6c7b7"/></pattern>
+  <g id="cell"><rect x="-40" y="-7" width="80" height="14" rx="3" fill="url(#q)" stroke="#28654f" stroke-width="1.8"/><path d="M29 12q27 13 37 -1t-9 -17q-9 -1 -14 1" fill="none" stroke="#764788" stroke-width="2" marker-end="url(#w)"/></g>
+  <style>text{font-family:Inter,Arial,sans-serif;fill:#182e31}.title{font-size:25px;font-weight:650}.label{font-size:17px;font-weight:620}.small{font-size:15px}.signal{fill:none;stroke:#175383;stroke-width:3;marker-end:url(#s)}.sum{fill:none;stroke:#086b58;stroke-width:3.5;marker-end:url(#p)}</style>
+ </defs>
+ <rect width="930" height="430" fill="#fff"/>
+ <text x="32" y="39" class="title">One input copy can visit a second row</text>
+ <text x="32" y="68" class="small">This example follows two input rails through two independent row calculations.</text>
+ <text x="261" y="113" class="label" text-anchor="middle" style="fill:#175383">Input rail 1</text>
+ <text x="545" y="113" class="label" text-anchor="middle" style="fill:#175383">Input rail 2</text>
+ <path class="signal" d="M261 124v47m0 24v71m0 23v40"/><path class="signal" d="M545 124v47m0 24v71m0 23v40"/>
+ <text x="34" y="186" class="label">Row i</text><path class="sum" d="M106 180h110"/><path class="sum" d="M304 180h194"/><path class="sum" d="M588 180h84"/>
+ <text x="34" y="281" class="label">Row j</text><path class="sum" d="M106 275h110"/><path class="sum" d="M304 275h194"/><path class="sum" d="M588 275h84"/>
+ <use href="#cell" transform="translate(261 180)"/><use href="#cell" transform="translate(545 180)"/><use href="#cell" transform="translate(261 275)"/><use href="#cell" transform="translate(545 275)"/>
+ <text x="389" y="167" text-anchor="middle" class="small">row i partial sum</text><text x="389" y="262" text-anchor="middle" class="small">row j partial sum</text>
+ <text x="687" y="177" class="small">to the next 128 columns</text><text x="687" y="197" class="small">of row i</text><text x="687" y="272" class="small">to the next 128 columns</text><text x="687" y="292" class="small">of row j</text>
+ <text x="32" y="362" class="small">Each striped guide receives its own 128-tooth weight packet. The purple return goes to that guide’s weight loop.</text>
+ <text x="32" y="389" class="small">The solid blue path carries the surviving input. The green paths carry separate partial sums at intermediate frequencies.</text>
+</svg>

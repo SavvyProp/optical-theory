@@ -1,0 +1,40 @@
+{
+ "status": "rejected",
+ "error": "concurrent.futures.process._RemoteTraceback: \n\"\"\"\nTraceback (most recent call last):\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 261, in _process_worker\n    r = call_item.fn(*call_item.args, **call_item.kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 210, in _process_chunk\n    return [fn(*args) for args in chunk]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 210, in <listcomp>\n    return [fn(*args) for args in chunk]\n            ^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/system.py\", line 169, in work\n    result,record=simulate_finite(c,f,native_input_waves=x,weights=w,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/section/finite.py\", line 103, in simulate_finite\n    big=replace(c,samples=samples)\n                           ^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/section/calibrate.py\", line 69, in backward_program\n    pg=((u>=-window.pump_extension_words/2)&(u<1+window.pump_extension_words/2+window.pump_tail_words))\n                                                                               ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Window' object has no attribute 'pump_tail_words'\n\"\"\"\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/qualify.py\", line 22, in main\n    row=evaluate(System(**cfg['system']),cfg['seed'],cfg['calls'],cfg.get('challenge','dense'),a.workers,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/archive/eight-rail-dot-1h/system.py\", line 245, in evaluate\n    for a,n,met,packet in pool.map(work,jobs(),chunksize=1):\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 620, in _chain_from_iterable_of_lists\n    for element in iterable:\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 619, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\nAttributeError: 'Window' object has no attribute 'pump_tail_words'\n",
+ "config": {
+  "system": {
+   "input_amp_length": 0.84,
+   "input_coupling": 0.54,
+   "output_amp_length": 4.8,
+   "output_coupling": 0.63,
+   "input_cold": 1.08,
+   "output_cold": 1.0,
+   "input_feed": 1.13,
+   "output_feed": 1.3,
+   "gate_exact": true,
+   "noise_factor": 1.08,
+   "nodes": 20,
+   "gate_equalize": false,
+   "terminal_pad": 12.0,
+   "registration": "linear",
+   "mux_taps": 256,
+   "calibration": 1,
+   "length": 9.0,
+   "matrix_coupler": 0.71,
+   "fold": 1,
+   "gain": 41.0,
+   "front": 11.0,
+   "input_extra_db": 0.35,
+   "output_extra_db": 0.4,
+   "mask_db": 0.5,
+   "response_fit": true,
+   "name": "104-front-short"
+  },
+  "seed": 285617,
+  "calls": 3,
+  "challenge": "dense"
+ },
+ "submitted_file": "104-front-short.json",
+ "start_utc": "2026-11-29T17:14:16.177455+00:00",
+ "finish_utc": "2026-11-29T17:14:22.608045+00:00"
+}

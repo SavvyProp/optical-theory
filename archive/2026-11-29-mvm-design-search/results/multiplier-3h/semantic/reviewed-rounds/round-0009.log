@@ -1,0 +1,360 @@
+2026-11-26T07:35:00.646261Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a216c7-76dc-7510-ac39-88258649e302
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll read the brief, probe, and saved measurements in small excerpts, then report the design and matched results from that evidence.
+exec
+/bin/bash -lc "rg -n '"'^def |''^class |''^#|''^if __name__'"' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+19:def shift(field, phase):
+22:def signs(pattern, z):
+26:def device(lanes, pattern, pump_delay, idler_delay, samples, steps, router='split'):
+60:def program(w,d,mode,a):
+78:def tangent(c,d):
+95:def guide(x,c,d,pre_gain):
+136:def layer(w,x,d,mode,a,rng,noise,prog,pre_gain,amp_rng,sat_pj):
+170:def metrics(y,t):
+177:def trial(seed,b,pattern,mode,case='signed',a=.22,pd=1.,idel=5.,samples=128,steps=16,noise=True,lanes=2,cal_pd=None,cal_idel=None,router='split',pre_gain=1.,sat_pj=None):
+235:def controls():
+267:def save(rows):
+285:def main():
+324:if __name__=='__main__':
+
+exec
+/bin/bash -lc 'wc -lc brief.txt probe.py measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+    21   6383 brief.txt
+   325  24197 probe.py
+ 16300 532272 measurements.json
+ 16646 562852 total
+
+exec
+/bin/bash -lc 'head -c 1800 measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+{
+ "seed": 9261126,
+ "settings": {
+  "seed": 9261126,
+  "pitch_GHz": 25,
+  "packet_ps": 40.0,
+  "frame_ps": 1000,
+  "native_photons_per_unit": 60000,
+  "pump_slope_rad2_per_pJ": 0.008,
+  "pump_nm": 860,
+  "signal_nm": 1540,
+  "efficiencies": {
+   "pump": 0.25,
+   "data_route": 0.8,
+   "extract": 0.8,
+   "native_writer": 0.32000000000000006
+  },
+  "heterodyne_LO_detected_photons": 20000,
+  "writer_quadrature_clip": 4.0,
+  "evidence": "Conditional finite-packet three-wave calculation and IQ receiver/writer energy allowances. No measured hardware.",
+  "construction": "Two independent R=2 by K=16 projections per single-pass guide. For data k=-8..7 and selected idlers o=-8,+8, program 32 contiguous pump addresses o-k at 25 GHz. Binary effective nonlinearity alternates +,-,+ over 1/4,1/2,1/4 of the length, superposed on carrier QPM. With 5 ps integrated idler slip these two idlers accumulate opposite one-cycle longitudinal phases; the first Fourier harmonics of the binary envelope couple both. Fixed geometry per guide. Each external column arrives in its own 1 ns frame; fresh pump light and control loading on every frame, with no resident-weight discount.",
+  "compiler": "Build the 32 by 32 complex weak Born response H[(idler,input),pump] by midpoint integration with actual packet envelopes, relative delays, binary signs and detector windows. W determines 32 complex pump amplitudes per pair by H pseudoinverse times vec(W_pair)*a. Diagonal ablation uses only unique nominal three-wave addresses; raw uses aW directly. Loaded alternative applies four trust-limited W-only residual corrections with exact small-signal signal-idler rotations under the finite pump. No output gain fitted to test X or W2W1X.",
+  "physics": "Zero outside a single 40 ps rectangle, FFT transport on a padde
+exec
+/bin/bash -lc 'head -c 4500 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/loaded-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/search-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/024.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-fronts.json"].
+Recent verified-or-failed proposer rounds: [{"round": 4, "name": "Spectral phase echoes for finite-packet Bragg-scattering multiplication", "finding": "The 41-row probe tested a 480 ps packet, two flips and calibration derived from W alone. On one complex 16\u00d716 case, cascade error fell from 35.0% with the flips disabled to 6.7% with them enabled. The first layer required 16.34 dB terminal gain and no intermediate gain. Across three fresh signed matrix pairs with sampled amplifier noise, median cascade RMS was 12.5% for B=1 and 8.1% for B=3. Partial fresh costs averaged 621 and 623 fJ/useful MAC. The matched balanced serial Hankel control estimated 716 fJ/MAC with a narrower ledger. Full scalar Kerr phase modulation raised the refined cascade error to 54.9%. The 10% precision target therefore remains unmet across conditions. Switching, filter stabilization, compiler energy and amplifier bias remain unpriced.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0004"}, {"round": 5, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0005"}, {"round": 6, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0006"}, {"round": 7, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0007"}, {"round": 8, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0008"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "58878032732f0ca7", "width": 128, "family": "4x16 column-tiled iq SFG straight", "energy_fj_mac": 227.4646157742911, "rms": 0.11197397026998594, "guides": 64, "scope": "isolated", "spectral_caps": [516]}, {"worker": "controls128", "id": "57fa4cbfdf339b20", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 71.84149304436735, "rms": 0.6434686008504854, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "417d6693fed28a47", "width": 128, "family": "SFG circular convolution with two-band signed readout", "energy_fj_mac": 21.096139503426855, "rms": 0.10650447928868906, "guides": 16, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "hankel256", "id": "fe37f7ddc166a73e", "width": 256, "family": "Full-output Hankel", "energy_fj_mac": 58.675908843540256, "rms": 0.07570713474031773, "guides": 128, "scope": "isolated", "spectral_caps": [516]}, {"worker": "rows128", "id": "d348c090ea8db727", "width": 128, "family": "4-row SFG iq ring with split I/Q idler", "energy_fj_mac": 29.322711671173252, "rms": 0.09267152102875642, "guides": 16, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "rows256", "id": "53a57ada55ff05dd", "width": 256, "family": "2-row SFG real ring", "energy_fj_mac": 9.107170103296234, "rms": 0.11033411974210466, "guides": 32, "scope": "isolated", "spectral_caps": [516]}, {"worker": "stripes128", "id": "be8f05d51d027421", "width": 128, "family": "1x16 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 46.68
+exec
+/bin/bash -lc 'tail -c 1950 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+6 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 46.68323174390282, "rms": 0.09791039895956193, "guides": 512, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "stripes256", "id": "9f19d86c9a94a037", "width": 256, "family": "4x64 row SFG, same-pump-grid signed strip sum with split I/Q idler", "energy_fj_mac": 24.004174560973393, "rms": 0.07637188663658077, "guides": 128, "scope": "isolated", "spectral_caps": [128, 256, 516]}].
+Round 9 exploration focus: Multi-output or multi-column SFG; test the useful independent products on a shared guide.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+
+exec
+/bin/bash -lc "sed -n '235,325p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+def controls():
+    path='results/native-width-comparison/round-001/scaling.json'
+    arch=json.loads((ROOT/path).read_text())
+    e=next(v for v in arch['widths'] if v['width']==N)
+    rows=[]
+    for family,l,r in [('balanced serial repeated Hankel FWM',e['serial_fwm_balanced'],e['serial_fwm_balanced']['resources']),
+                       ('grouped circular SFG',e['sfg_grouped']['1'],e['sfg_grouped_resources'])]:
+        for b in (1,3):
+            rows.append(dict(kind='archived analytical control',family=family,source=path,B=b,R=N,K=N,
+                pitch_GHz=25,photons_per_unit=BRIGHT,fresh_pump_plus_gain_fj_MAC=l['electrical_fj_mac'],
+                gain_assumptions=l,resources=r,useful_MACs_per_layer=N*N*b,guide_visits=b*r['total_guide_visits'],
+                native_outputs=N*b,loaded_cascade_RMS=None))
+    return rows
+
+SETTINGS=dict(seed=SEED,pitch_GHz=25,packet_ps=T,frame_ps=1000,native_photons_per_unit=BRIGHT,
+    pump_slope_rad2_per_pJ=SLOPE,pump_nm=860,signal_nm=1540,efficiencies=dict(pump=.25,data_route=TI,extract=TO,
+    native_writer=.4*.8),heterodyne_LO_detected_photons=LO,writer_quadrature_clip=SCALE,
+    evidence='Conditional finite-packet three-wave calculation and IQ receiver/writer energy allowances. No measured hardware.')
+SETTINGS.update(
+    construction='Two independent R=2 by K=16 projections per single-pass guide. For data k=-8..7 and selected idlers o=-8,+8, program 32 contiguous pump addresses o-k at 25 GHz. Binary effective nonlinearity alternates +,-,+ over 1/4,1/2,1/4 of the length, superposed on carrier QPM. With 5 ps integrated idler slip these two idlers accumulate opposite one-cycle longitudinal phases; the first Fourier harmonics of the binary envelope couple both. Fixed geometry per guide. Each external column arrives in its own 1 ns frame; fresh pump light and control loading on every frame, with no resident-weight discount.',
+    compiler='Build the 32 by 32 complex weak Born response H[(idler,input),pump] by midpoint integration with actual packet envelopes, relative delays, binary signs and detector windows. W determines 32 complex pump amplitudes per pair by H pseudoinverse times vec(W_pair)*a. Diagonal ablation uses only unique nominal three-wave addresses; raw uses aW directly. Loaded alternative applies four trust-limited W-only residual corrections with exact small-signal signal-idler rotations under the finite pump. No output gain fitted to test X or W2W1X.',
+    physics='Zero outside a single 40 ps rectangle, FFT transport on a padded 120 ps box, signal frame, 1 ps relative pump transit slip and 5 ps relative idler slip (unless varied). Split-step signed three-wave RK4 includes signal/pump depletion, idler backconversion, unwanted sums and sidebands. Manley-Rowe invariants and outer guard are diagnostics. Flat residual QPM at the central carriers, remaining group-velocity dispersion, scattering, optical loss within the guide, other nonlinear triplets and source phase noise are unmeasured.',
+    terminal='Equal-split ablation halves photon flux to each heterodyne receiver. Revised router is a passive complementary two-port interferometer, actual 1.25 ps differential delay, phase bias -pi/2, 0.45 dB excess loss. Its delayed entire idler including spill enters each receiver. One normalized rectangular gate of length 40 ps per output, centered at idler slip/2. Broadband total gated idler power enters finite-LO noise. Coherent IQ measurement and IQ writer use both quadratures; clips each at +/-4. Every emitted native IQ tooth including noise and clipping feeds an independent second matrix. Ideal synchronized native writer emits the 40 ps rectangular basis. This is optical-electrical-optical regeneration.',
+    preamp='Optional phase-insensitive gain in 16 native temporal-frequency modes ahead of 80% routing and eight-way fanout; output mean light and 1.58*(G-1) excess photons/mode charged at 12.1% net added-light efficiency. White circular noise in these modes and complex heterodyne shot+electronics noise are independently drawn per layer. 18.06 dB nominal preamp and 16 pJ ceiling per signal packet for the selected panel. Saturation uses a lumped hard energy ceiling per packet. Real saturation dynamics, excess ASE bandwidth and pump/source coherence unverified.',
+    budget='Fresh wall rails per layer averaged over two independent supplied W matrices; denominator 2*16*16*B for two-layer batch. Numerical W charged 1 fJ per incoming real coefficient, 1 fJ per DAC on both I and Q of every complex pump coefficient; 25% net cold optical pump efficiency includes shaping and distribution. Shaped source energy proportional to squared taps. Preamplifier power separately charged. Native writer spends two quadrature carriers at +/-4 full scale, .32 net efficiency and 60 fJ drive per quadrature. 120 fJ per balanced IQ branch, LO 20k detected photons per complex coordinate at 25% efficiency, clock allocation 5 mW per layer at one Gcolumn/s. Preencoded external input; an optional stand-alone native writer adds the native IQ carrier and drive rails once to the whole cascade. Compiler arithmetic, actual memory and DAC overheads beyond allowances, line locking, shaper static bias, pump pedestal, actual preamp idle bias, phase/clock excess and frequency distribution unpriced.',
+    parts='Per layer 8 three-section effective-poling guides unrolled in parallel (one physical guide per row pair); one 1:8 fanout and native preamplifier, 8 broadband pump/signal combiners and idler extractors, 8 programmable 32-line complex pump banks (256 complex addresses loaded per vector), 8 two-port delay routers, 16 phase-referenced IQ receivers, 32 balanced detector pairs, 16 complex holds and native IQ encoders, one carrier comb/mux. One Gcolumn/s requires 256 G real incoming weights/s and 512 G scalar pump controls/s. B=3 uses 3 ns, 768 useful MACs and 24 visits per layer. Single-row control doubles the guides, halves lines per bank and removes delay routers, preserving 16 receivers. Two physical layers double installed counts.',
+    spectrum='Native 16 teeth span 0.375 THz. Each two-row guide uses 32 distinct occupied pump teeth spanning 0.775 THz (+/- full-scale electrical modulation is not an extra tooth); repeated banks reuse these carrier indices. First-order raw idler has 47 distinct centers over 1.150 THz from 512 pump-signal pairs. Only two complex centers carry designated sums, 32 independent useful real MACs. Finite-envelope sidelobes and higher-order products extend beyond first-order center spans. Source 6.5 THz; discrete pump ceilings 64,128,256,516.',
+    controls='Same 16-wide, 25 GHz, 40 ps finite-packet single-output control uses one uniformly poled guide per row and one central idler. At matched detected brightness a_single=a_pair*sqrt(2*10^(-0.45/10)). Both fresh designs have the same regenerative interface, ledger and scheduled rate. Archived serial Hankel and grouped SFG share external width, pitch, brightness, nominal gain and vector rate; their analytical energy ledgers omit IQ IO and weight ingress and provide no arbitrary-W measured two-layer precision.',
+    sources=['archive/2026-11-25-mvm/notes/two_output_mvm.py','design/multirow-energy.md','archive/2026-11-25-mvm/notes/hankel_product_dfg.py','results/multiplier-3h/semantic/sfg/008-simultaneous-separated-sfg-bands.json','results/multiplier-3h/semantic/sfg/010-dispersive-spectrum-and-hard-matrices.json','results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json','results/multiplier-3h/agent-rounds/round-0008/measurements.json','results/native-width-comparison/round-001/scaling.json'],
+    prior='The width-32 packed search reported 13.11 fresh fJ/MAC and 9.03% pair RMS for four lanes and 128 teeth on a different ledger. Round 8 saved five calibrated bare-translator B=1 matrix pairs with median 7.00% RMS and mean 17580 fJ/MAC. Neither is treated as a matched comparison. The present guide changes the longitudinal phase-matching function and directly measures two independent output rows.',
+    uncertainty='Each panel uses twelve independently drawn dense Gaussian W1,W2 pairs with entry SD=1/sqrt(16), no row normalization. B=1 is the first column of B=3, the remaining columns have independent draws. One sampled optical/receiver noise realization per matrix and B. Ranges include matrix, vector and noise variation, not physical-confidence bounds.')
+
+def save(rows):
+    summary={}
+    for role in sorted({r.get('role','') for r in rows if r.get('panel')}):
+        for b in (1,3):
+            panel=[r for r in rows if r.get('role')==role and r['B']==b and r.get('panel')]
+            if not panel:
+                continue
+            def stats(vals):
+                return np.quantile(vals,[0,.5,1]).tolist()
+            summary[f'{role} B={b}']=dict(matrix_pairs=len(panel),
+                first_rms_min_median_max=stats([r['first_field']['rms'] for r in panel]),
+                cascade_rms_min_median_max=stats([r['cascade']['rms'] for r in panel]),
+                fresh_fj_MAC_min_median_max=stats([r['fresh_fj_per_useful_MAC'] for r in panel]),
+                first_loaded_db_min_median_max=stats([r['first_field']['loaded_db'] for r in panel]),
+                both_under_10pct=sum(max(r['first_field']['rms'],r['cascade']['rms'])<=.1 for r in panel))
+    finding='Finite walkoff makes the uniform guide nearly dark at the two chosen idlers. The opposite first harmonics of the binary poling plus complex pump precompensation recover both row projections. The matched single-output comparator and the finite saturated, noise-sampled panels quantify the cost of doubling useful MACs per guide.'
+    OUT.write_text(json.dumps(dict(seed=SEED,settings=SETTINGS,summary=summary,finding=finding,rows=rows),indent=1,allow_nan=False)+'\n')
+
+def main():
+    rows=controls()
+    def record(role,seed,b,pat,mode,panel=False,**opts):
+        r=trial(seed,b,pat,mode,**opts)
+        r.update(role=role,panel=panel)
+        rows.append(r)
+    for pat,mode in [('uniform','raw'),('dual','raw'),('dual','diagonal'),('dual','joint')]:
+        record('initial deterministic pilot',SEED,1,pat,mode,noise=False)
+    save(rows)
+    pair=dict(a=.05,pre_gain=64.,router='delay',sat_pj=16.)
+    single=dict(a=.05*np.sqrt(2*10**(-.45/10)),pre_gain=64.,router='split',sat_pj=16.,lanes=1)
+    for seed in range(SEED+1,SEED+13):
+        for b in (1,3):
+            record('dual selected',seed,b,'dual','joint',panel=True,**pair)
+            record('single matched photons',seed,b,'uniform','joint',panel=True,**single)
+            record('dual no preamp',seed,b,'dual','joint',panel=True,a=.22,router='delay')
+            record('dual diagonal',seed,b,'dual','diagonal',panel=True,**pair)
+        save(rows)
+    for case in ('IQ','null','aligned'):
+        for seed in (SEED+21,SEED+22,SEED+23):
+            for b in (1,3):
+                record('stress '+case,seed,b,'dual','joint',case=case,**pair)
+    for args in (dict(router='split'),dict(sat_pj=4.),dict(sat_pj=8.),dict(sat_pj=None),
+                 dict(idel=5.25,cal_idel=5.),dict(idel=5.6,cal_idel=5.),
+                 dict(pd=1.4,cal_pd=1.),dict(a=.035),dict(a=.07),
+                 dict(pre_gain=1.,a=.40),dict(pre_gain=16.,a=.1)):
+        record('same-IQ-input sensitivity',SEED,3,'dual','joint',case='IQ',**(pair|args))
+    for seed in [SEED,SEED+5]:
+        for samples,steps in [(128,16),(256,32),(512,64)]:
+            record('grid refinement',seed,3,'dual','joint',case='IQ',samples=samples,steps=steps,**pair)
+    for comp in ('joint','loaded'):
+        record('nonlinear compiler ablation',SEED,3,'dual',comp,case='IQ',a=.22,router='delay')
+    for seed in (SEED,SEED+1,SEED+2):
+        for pat,mode in [('uniform','equal_power_uniform'),('dual','joint')]:
+            record('matched per-guide pump energy',seed,3,pat,mode,case='IQ',**pair)
+    SETTINGS['equal_power_uniform']='Uniform central QPM guide with the same two idlers, delay router, gain and noise. For each row pair use the constrained least-squares weak complex pump solution, with the squared-norm limit set by the corresponding poled-guide cold pump. Both use W only. The stale-calibration delay tests keep the pump compiler at nominal delays while allowing detector gate centering to follow the actual idler delay.'
+    save(rows)
+    print(len(rows),'rows written',flush=True)
+
+if __name__=='__main__':
+    main()
+
+exec
+/bin/bash -lc "jq 'keys, (.settings|del(.compiler,.construction))' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+[
+  "finding",
+  "rows",
+  "seed",
+  "settings",
+  "summary"
+]
+{
+  "seed": 9261126,
+  "pitch_GHz": 25,
+  "packet_ps": 40,
+  "frame_ps": 1000,
+  "native_photons_per_unit": 60000,
+  "pump_slope_rad2_per_pJ": 0.008,
+  "pump_nm": 860,
+  "signal_nm": 1540,
+  "efficiencies": {
+    "pump": 0.25,
+    "data_route": 0.8,
+    "extract": 0.8,
+    "native_writer": 0.32000000000000006
+  },
+  "heterodyne_LO_detected_photons": 20000,
+  "writer_quadrature_clip": 4,
+  "evidence": "Conditional finite-packet three-wave calculation and IQ receiver/writer energy allowances. No measured hardware.",
+  "physics": "Zero outside a single 40 ps rectangle, FFT transport on a padded 120 ps box, signal frame, 1 ps relative pump transit slip and 5 ps relative idler slip (unless varied). Split-step signed three-wave RK4 includes signal/pump depletion, idler backconversion, unwanted sums and sidebands. Manley-Rowe invariants and outer guard are diagnostics. Flat residual QPM at the central carriers, remaining group-velocity dispersion, scattering, optical loss within the guide, other nonlinear triplets and source phase noise are unmeasured.",
+  "terminal": "Equal-split ablation halves photon flux to each heterodyne receiver. Revised router is a passive complementary two-port interferometer, actual 1.25 ps differential delay, phase bias -pi/2, 0.45 dB excess loss. Its delayed entire idler including spill enters each receiver. One normalized rectangular gate of length 40 ps per output, centered at idler slip/2. Broadband total gated idler power enters finite-LO noise. Coherent IQ measurement and IQ writer use both quadratures; clips each at +/-4. Every emitted native IQ tooth including noise and clipping feeds an independent second matrix. Ideal synchronized native writer emits the 40 ps rectangular basis. This is optical-electrical-optical regeneration.",
+  "preamp": "Optional phase-insensitive gain in 16 native temporal-frequency modes ahead of 80% routing and eight-way fanout; output mean light and 1.58*(G-1) excess photons/mode charged at 12.1% net added-light efficiency. White circular noise in these modes and complex heterodyne shot+electronics noise are independently drawn per layer. 18.06 dB nominal preamp and 16 pJ ceiling per signal packet for the selected panel. Saturation uses a lumped hard energy ceiling per packet. Real saturation dynamics, excess ASE bandwidth and pump/source coherence unverified.",
+  "budget": "Fresh wall rails per layer averaged over two independent supplied W matrices; denominator 2*16*16*B for two-layer batch. Numerical W charged 1 fJ per incoming real coefficient, 1 fJ per DAC on both I and Q of every complex pump coefficient; 25% net cold optical pump efficiency includes shaping and distribution. Shaped source energy proportional to squared taps. Preamplifier power separately charged. Native writer spends two quadrature carriers at +/-4 full scale, .32 net efficiency and 60 fJ drive per quadrature. 120 fJ per balanced IQ branch, LO 20k detected photons per complex coordinate at 25% efficiency, clock allocation 5 mW per layer at one Gcolumn/s. Preencoded external input; an optional stand-alone native writer adds the native IQ carrier and drive rails once to the whole cascade. Compiler arithmetic, actual memory and DAC overheads beyond allowances, line locking, shaper static bias, pump pedestal, actual preamp idle bias, phase/clock excess and frequency distribution unpriced.",
+  "parts": "Per layer 8 three-section effective-poling guides unrolled in parallel (one physical guide per row pair); one 1:8 fanout and native preamplifier, 8 broadband pump/signal combiners and idler extractors, 8 programmable 32-line complex pump banks (256 complex addresses loaded per vector), 8 two-port delay routers, 16 phase-referenced IQ receivers, 32 balanced detector pairs, 16 complex holds and native IQ encoders, one carrier comb/mux. One Gcolumn/s requires 256 G real incoming weights/s and 512 G scalar pump controls/s. B=3 uses 3 ns, 768 useful MACs and 24 visits per layer. Single-row control doubles the guides, halves lines per bank and removes delay routers, preserving 16 receivers. Two physical layers double installed counts.",
+  "spectrum": "Native 16 teeth span 0.375 THz. Each two-row guide uses 32 distinct occupied pump teeth spanning 0.775 THz (+/- full-scale electrical modulation is not an extra tooth); repeated banks reuse these carrier indices. First-order raw idler has 47 distinct centers over 1.150 THz from 512 pump-signal pairs. Only two complex centers carry designated sums, 32 independent useful real MACs. Finite-envelope sidelobes and higher-order products extend beyond first-order center spans. Source 6.5 THz; discrete pump ceilings 64,128,256,516.",
+  "controls": "Same 16-wide, 25 GHz, 40 ps finite-packet single-output control uses one uniformly poled guide per row and one central idler. At matched detected brightness a_single=a_pair*sqrt(2*10^(-0.45/10)). Both fresh designs have the same regenerative interface, ledger and scheduled rate. Archived serial Hankel and grouped SFG share external width, pitch, brightness, nominal gain and vector rate; their analytical energy ledgers omit IQ IO and weight ingress and provide no arbitrary-W measured two-layer precision.",
+  "sources": [
+    "archive/2026-11-25-mvm/notes/two_output_mvm.py",
+    "design/multirow-energy.md",
+    "archive/2026-11-25-mvm/notes/hankel_product_dfg.py",
+    "results/multiplier-3h/semantic/sfg/008-simultaneous-separated-sfg-bands.json",
+    "results/multiplier-3h/semantic/sfg/010-dispersive-spectrum-and-hard-matrices.json",
+    "results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json",
+    "results/multiplier-3h/agent-rounds/round-0008/measurements.json",
+    "results/native-width-comparison/round-001/scaling.json"
+  ],
+  "prior": "The width-32 packed search reported 13.11 fresh fJ/MAC and 9.03% pair RMS for four lanes and 128 teeth on a different ledger. Round 8 saved five calibrated bare-translator B=1 matrix pairs with median 7.00% RMS and mean 17580 fJ/MAC. Neither is treated as a matched comparison. The present guide changes the longitudinal phase-matching function and directly measures two independent output rows.",
+  "uncertainty": "Each panel uses twelve independently drawn dense Gaussian W1,W2 pairs with entry SD=1/sqrt(16), no row normalization. B=1 is the first column of B=3, the remaining columns have independent draws. One sampled optical/receiver noise realization per matrix and B. Ranges include matrix, vector and noise variation, not physical-confidence bounds.",
+  "equal_power_uniform": "Uniform central QPM guide with the same two idlers, delay router, gain and noise. For each row pair use the constrained least-squares weak complex pump solution, with the squared-norm limit set by the corresponding poled-guide cold pump. Both use W only. The stale-calibration delay tests keep the pump compiler at nominal delays while allowing detector gate centering to follow the actual idler delay."
+}
+
+exec
+/bin/bash -lc "sed -n '177,207p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+def trial(seed,b,pattern,mode,case='signed',a=.22,pd=1.,idel=5.,samples=128,steps=16,noise=True,lanes=2,cal_pd=None,cal_idel=None,router='split',pre_gain=1.,sat_pj=None):
+    rng=np.random.default_rng(seed)
+    w,v = rng.normal(size=(2,N,N))/np.sqrt(N)
+    x=rng.uniform(-np.sqrt(3),np.sqrt(3),size=(3,N)).T[:,:b].astype(complex)
+    if case=='IQ':
+        x=(x+1j*rng.uniform(-np.sqrt(3),np.sqrt(3),size=(3,N)).T[:,:b])/np.sqrt(2)
+    if case=='null':
+        x-= w[0,:,None]*(w[0]@x)[None,:]/np.sum(w[0]**2)
+    if case=='aligned':
+        x[:,0]=np.sign(w[0])
+    d=device(lanes,pattern,pd,idel,samples,steps,router)
+    factory=device(lanes,pattern,pd if cal_pd is None else cal_pd,idel if cal_idel is None else cal_idel,samples,steps,router)
+    nr=np.random.default_rng(seed+9342)
+    ar=np.random.default_rng(seed+7112)
+    def apply(mat,field):
+        if mode=='equal_power_uniform':
+            dual=device(lanes,'dual',pd,idel,samples,steps,router)
+            limits=np.linalg.norm(program(mat,dual,'joint',a),axis=1)
+            u,s,vh=np.linalg.svd(factory['h'],full_matrices=False)
+            drives=[]
+            for target,limit in zip(a*mat.reshape(-1,len(s)),limits):
+                projected=u.conj().T@target
+                lo,hi=0.,1.
+                for _ in range(55):
+                    lam=(lo+hi)/2
+                    coeff=s*projected/(s*s+lam)
+                    if np.linalg.norm(coeff)>limit:
+                        lo=lam
+                    else:
+                        hi=lam
+                drives.append(vh.conj().T@(s*projected/(s*s+hi)))
+
+exec
+/bin/bash -lc "jq -c '.summary|to_entries[]|[.key,.value.cascade_rms_min_median_max,.value.first_rms_min_median_max[1],.value.fresh_fj_MAC_min_median_max[1],.value.both_under_10pct,.value.first_loaded_db_min_median_max[1]]' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+["dual diagonal B=1",[0.16446686837451288,0.22594074833839828,0.5129486222416478],0.15344441880533244,692.7064653727151,0,0.07324137210096768]
+["dual diagonal B=3",[0.14148563008284712,0.21198621674116747,0.39755747333615993],0.13595102894733857,718.0621854293405,0,0.2173160111799393]
+["dual no preamp B=1",[0.1134835069170959,0.17676399944292565,0.2383185340564164],0.10439960468428996,7675.693017425716,0,-0.43389394324133435]
+["dual no preamp B=3",[0.12184658575014357,0.14804100409965845,0.21993158460320136],0.09688671417699249,7675.693017425716,0,-0.39254663026691466]
+["dual selected B=1",[0.04474136418188946,0.06425550243727815,0.12172296513073606],0.04540871112495026,744.24786589498,10,-0.006835442034944032]
+["dual selected B=3",[0.051010117218282795,0.06416056780824704,0.08971577951209542],0.046903748721856056,757.1416251098822,12,-0.005110093208262624]
+["single matched photons B=1",[0.042518512196846485,0.059830382764760534,0.11602149694074798],0.04273239945205871,513.6734266659377,10,0.005516857253306319]
+["single matched photons B=3",[0.05278881795520857,0.05930518625438194,0.08574316104742462],0.04382748434727814,539.5451845434794,12,0.0006190832129955737]
+
+exec
+/bin/bash -lc "jq -c '.rows[]|select((.role//\"\")|test(\"stress|sensitivity|per-guide|refinement\"))|[.role,.B,.pattern,.case,.cascade.rms,.fresh_fj_per_useful_MAC]' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0009
+ succeeded in 0ms:
+["stress IQ",1,null,"IQ",0.04821546627406648,751.7934188728352]
+["stress IQ",3,null,"IQ",0.05707493952439509,703.1492569476259]
+["stress IQ",1,null,"IQ",0.0632862476306441,725.8007076434203]
+["stress IQ",3,null,"IQ",0.06157754948419282,743.3223625142788]
+["stress IQ",1,null,"IQ",0.07294828351438268,629.9433746617551]
+["stress IQ",3,null,"IQ",0.06626619673913589,644.7716288152433]
+["stress null",1,null,"null",0.050799096139940436,744.2409536573789]
+["stress null",3,null,"null",0.05887866157484643,665.0221783590439]
+["stress null",1,null,"null",0.07117129498733855,696.3061236955075]
+["stress null",3,null,"null",0.07323622919916069,678.2120931473789]
+["stress null",1,null,"null",0.08931298589900262,624.2866330452379]
+["stress null",3,null,"null",0.05717198237677849,630.9727418505299]
+["stress aligned",1,null,"aligned",0.07208360390989772,745.495724694346]
+["stress aligned",3,null,"aligned",0.06747426603417815,678.5145573112111]
+["stress aligned",1,null,"aligned",0.04768915442653079,837.207308457394]
+["stress aligned",3,null,"aligned",0.05876603795160804,784.0323075971392]
+["stress aligned",1,null,"aligned",0.0585411429291565,674.9910740694361]
+["stress aligned",3,null,"aligned",0.056744694892438184,646.9380171199239]
+["same-IQ-input sensitivity",3,null,"IQ",0.09636068197979682,715.5544335421866]
+["same-IQ-input sensitivity",3,null,"IQ",0.3256676256833874,631.551982398222]
+["same-IQ-input sensitivity",3,null,"IQ",0.09806259558784466,747.1182969455941]
+["same-IQ-input sensitivity",3,null,"IQ",0.07132297187512815,756.7058436942631]
+["same-IQ-input sensitivity",3,null,"IQ",0.16670995635331953,774.1058805944442]
+["same-IQ-input sensitivity",3,null,"IQ",0.36848022274515807,797.3850796134699]
+["same-IQ-input sensitivity",3,null,"IQ",0.5176783762528753,725.8333830896058]
+["same-IQ-input sensitivity",3,null,"IQ",0.09329952551766636,547.9633047369165]
+["same-IQ-input sensitivity",3,null,"IQ",0.05904842179780789,1149.8509175217414]
+["same-IQ-input sensitivity",3,null,"IQ",0.3072245553291801,26350.23416596785]
+["same-IQ-input sensitivity",3,null,"IQ",0.07462076534920696,1795.5722815797826]
+["grid refinement",3,null,"IQ",0.07132297187512815,756.7058436942631]
+["grid refinement",3,null,"IQ",0.07125113305244254,758.2620633199588]
+["grid refinement",3,null,"IQ",0.07123745446226525,759.2759123245545]
+["grid refinement",3,null,"IQ",0.059196836582882724,750.1871168393714]
+["grid refinement",3,null,"IQ",0.059119370945538485,752.0307421390585]
+["grid refinement",3,null,"IQ",0.059098462908155625,752.9244632854471]
+["matched per-guide pump energy",3,null,"IQ",0.6980720193329201,667.0613980611189]
+["matched per-guide pump energy",3,null,"IQ",0.07132297187512815,756.7058436942631]
+["matched per-guide pump energy",3,null,"IQ",0.7376125401295468,665.8158379909474]
+["matched per-guide pump energy",3,null,"IQ",0.05577863173527452,749.3824472246763]
+["matched per-guide pump energy",3,null,"IQ",0.8430425474632608,626.1661899677268]
+["matched per-guide pump energy",3,null,"IQ",0.08381353364483596,690.5260574414337]
+
+codex
+{
+  "name": "Two-row sum-frequency multiplier with three-section binary poling",
+  "family": "Multi-output χ(2) sum-frequency generation (SFG) with coherent IQ readout and optical–electrical–optical regeneration.",
+  "parent": "Two-output, separated-idler SFG matrix–vector multiplication. This revision changes the longitudinal poling and jointly calibrates both row projections for finite packets and walkoff.",
+  "construction": "Each 16×16 layer fans a 40 ps, 16-tooth input packet into eight guides. Each guide computes two independent 16-term dot products. Its effective nonlinearity follows +, −, + over one quarter, one half and one quarter of its length. At 5 ps idler slip, the two first harmonics couple idlers at grid indices −8 and +8. A 32×32 finite-packet response, calibrated at 1 ps pump slip, maps each pair of weight rows to 32 complex pump teeth on a 25 GHz grid. The 47 first-order idler centers yield two useful outputs and 32 useful MACs per guide visit. A 1.25 ps delay router feeds two IQ receivers, and IQ writers regenerate all 16 native teeth for the second layer. The selected model uses 18.06 dB preamplification with a 16 pJ packet ceiling. It charges fresh pump light and controls every 1 ns column.",
+  "falsifier": "On three B=3 IQ cases with the same two idlers and per-guide pump-energy limit, uniform poling gave 69.81–84.30% cascade RMS error. Three-section poling gave 5.58–8.38%. The selected design still failed the 10% target under stale calibration. On one fixed B=3 IQ input, nominal error was 7.13%. Changing actual idler slip from 5 to 5.25 ps raised it to 16.67%, and changing pump slip alone from 1 to 1.4 ps raised it to 51.77%. Lowering the preamplifier ceiling alone to 4 pJ gave 32.57%.",
+  "finding": "In a finite-packet simulation of 12 independent dense signed 16×16 matrix pairs, with one noise draw per pair and batch size, the selected design gave median cascade RMS errors of 6.43% for B=1 (range 4.47–12.17%) and 6.42% for B=3 (5.10–8.97%). Both first-layer and cascade errors met 10% in 10/12 and 12/12 cases, respectively. Median first-layer loaded gain was within 0.01 dB of unity for both. At matched detected brightness, the single-row control used 16 guides per layer versus eight and achieved lower median cascade errors of 5.98% and 5.93%. Its median fresh energy was also lower at 514 and 540 fJ/useful MAC versus 744 and 757 for the two-row design. These are modeled costs for preencoded input. Compiler arithmetic, shaper and amplifier idle bias, and line locking remain unpriced.",
+  "next_test": "Measure the two-idler response and pump and idler slip on a fabricated three-section guide. Repeat the matched two-layer comparison with measured delay drift, amplifier saturation and noise to test whether calibration sustains the 10% cascade target."
+}
+tokens used
+12,371
+{
+  "name": "Two-row sum-frequency multiplier with three-section binary poling",
+  "family": "Multi-output χ(2) sum-frequency generation (SFG) with coherent IQ readout and optical–electrical–optical regeneration.",
+  "parent": "Two-output, separated-idler SFG matrix–vector multiplication. This revision changes the longitudinal poling and jointly calibrates both row projections for finite packets and walkoff.",
+  "construction": "Each 16×16 layer fans a 40 ps, 16-tooth input packet into eight guides. Each guide computes two independent 16-term dot products. Its effective nonlinearity follows +, −, + over one quarter, one half and one quarter of its length. At 5 ps idler slip, the two first harmonics couple idlers at grid indices −8 and +8. A 32×32 finite-packet response, calibrated at 1 ps pump slip, maps each pair of weight rows to 32 complex pump teeth on a 25 GHz grid. The 47 first-order idler centers yield two useful outputs and 32 useful MACs per guide visit. A 1.25 ps delay router feeds two IQ receivers, and IQ writers regenerate all 16 native teeth for the second layer. The selected model uses 18.06 dB preamplification with a 16 pJ packet ceiling. It charges fresh pump light and controls every 1 ns column.",
+  "falsifier": "On three B=3 IQ cases with the same two idlers and per-guide pump-energy limit, uniform poling gave 69.81–84.30% cascade RMS error. Three-section poling gave 5.58–8.38%. The selected design still failed the 10% target under stale calibration. On one fixed B=3 IQ input, nominal error was 7.13%. Changing actual idler slip from 5 to 5.25 ps raised it to 16.67%, and changing pump slip alone from 1 to 1.4 ps raised it to 51.77%. Lowering the preamplifier ceiling alone to 4 pJ gave 32.57%.",
+  "finding": "In a finite-packet simulation of 12 independent dense signed 16×16 matrix pairs, with one noise draw per pair and batch size, the selected design gave median cascade RMS errors of 6.43% for B=1 (range 4.47–12.17%) and 6.42% for B=3 (5.10–8.97%). Both first-layer and cascade errors met 10% in 10/12 and 12/12 cases, respectively. Median first-layer loaded gain was within 0.01 dB of unity for both. At matched detected brightness, the single-row control used 16 guides per layer versus eight and achieved lower median cascade errors of 5.98% and 5.93%. Its median fresh energy was also lower at 514 and 540 fJ/useful MAC versus 744 and 757 for the two-row design. These are modeled costs for preencoded input. Compiler arithmetic, shaper and amplifier idle bias, and line locking remain unpriced.",
+  "next_test": "Measure the two-idler response and pump and idler slip on a fabricated three-section guide. Repeat the matched two-layer comparison with measured delay drift, amplifier saturation and noise to test whether calibration sustains the 10% cascade target."
+}

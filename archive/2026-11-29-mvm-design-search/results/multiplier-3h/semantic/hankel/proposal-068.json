@@ -1,0 +1,1237 @@
+{
+  "sequence": 68,
+  "timestamp_utc": "2026-11-26T08:49:33.892971+00:00",
+  "complete": true,
+  "parent": "046/052/059/064/065",
+  "name": "Folded full-Hankel QND with one fixed data-loop delay; optional half-slot real matrix and a paid native output quadrature projector",
+  "construction": "Replace Walsh by D_\u03bc,j=exp(2\u03c0i \u03bcj/N). Apply D_\u03bc on the spectrally reversed Bragg rail and D_\u03bc* on the ordinary parametric rail, so q_B+q_S* acquires D_\u03bc coherently and is still conserved inside each matched gate. A single common relative group delay in both physical input rails naturally gives these opposite logical slopes; advancing the delay by exactly 1/(N FSR) per recirculation realizes all masks, with static carrier phase alignment. The archive\u2019s full Fourier/Hankel compiler therefore needs N visits at every native width and no N-way per-slot sign programmer. For a signed W use half-integer Fourier rates and N/2 slots, then explicitly return real native mean output: split b, phase-conjugate one half with a fixed-pump degenerate FWM converter, mirror-sort and coherently combine. Ideal means yield (b+b*)/2 while quantum mechanics adds one vacuum quadrature to X and two to P; the modeled finite shared conjugating pump has measured depletion.",
+  "hypothesis": "Frequency folding makes continuous Fourier phase ramps optically cheap while direct QND accumulation holds. A single native quadrature projector, unlike a conjugator at each mask, could make N/2 slots viable and cut signal loss and fixed-reference recirculation. Finite time-envelope walkoff over the full sweep is a practical tradeoff.",
+  "falsifier": "Direct physical complex six-field propagation with generated pump/reference sidebands, full Kerr under \u00b1\u03c7\u00b3 management, 9-bit complex Fourier weights, two independent W, zero or one full loaded prewarp and held-out native x. Compare full Walsh, full Fourier and half Fourier+actual depleted phase conjugation on the same matrices; propagate output P, ideal all-mode covariance and mandatory conjugator noise. Input/output are same signed native grid, average power and order.",
+  "assumptions": "One fixed common delay assumes a sufficiently long coherent pulse envelope to maintain overlap against the accumulator and fresh pumps despite accumulated shift up to one reciprocal-FSR period. Guard duration/active energy, actual coherent reversal and static carrier phase tracking are unresolved here. Projector pump is fresh and separately charged; all other source and interface assumptions as 064. Full Fourier works arbitrary N; half-slot implementation tested even widths. Useful accounting is N\u00b2 real MACs per output, with no doubled credit for the two nonlinear mechanisms. Full Gaussian based on the ideal folded relation, not finite nonlinear quantum propagation.",
+  "rows": [
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 32,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 16,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.02453345574258516,
+      "gaussian_all_quadrature_noise": 0.034092678822538414,
+      "combined": 0.04200239516944414,
+      "fresh_fj_mac": 229.1884296471825,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 32,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 16,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.01393878050840436,
+      "gaussian_all_quadrature_noise": 0.034168583682585935,
+      "combined": 0.03690232666018975,
+      "fresh_fj_mac": 229.99828243297583,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 32,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 16,
+      "source_delay_increment_ps": 2.5,
+      "largest_envelope_walkoff_ps": 37.5,
+      "pair_full_field": 0.021767208556303104,
+      "gaussian_all_quadrature_noise": 0.0337689047991199,
+      "combined": 0.04017648938951259,
+      "fresh_fj_mac": 229.16956075559136,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 32,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 16,
+      "source_delay_increment_ps": 2.5,
+      "largest_envelope_walkoff_ps": 37.5,
+      "pair_full_field": 0.010418434892873845,
+      "gaussian_all_quadrature_noise": 0.03385691915638244,
+      "combined": 0.03542364690964028,
+      "fresh_fj_mac": 230.12382092575987,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 33,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 0,
+      "source_masks": 8,
+      "source_delay_increment_ps": 2.5,
+      "largest_envelope_walkoff_ps": 18.75,
+      "pair_full_field": 0.045288951764496724,
+      "gaussian_all_quadrature_noise": 0.029034370465622274,
+      "combined": 0.05379668967754345,
+      "fresh_fj_mac": 282.9323851799444,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7590276272668577,
+          "cold_fixed_projector_fj_mac": 26.943629172527903,
+          "fraction_depletion": 0.009657573406291586,
+          "conjugating_gain": [
+            0.9992466866195505,
+            0.9985013092236741,
+            0.9980477036850399,
+            0.9977033128294953,
+            0.9996225674323598
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7590276272668577,
+          "cold_fixed_projector_fj_mac": 26.943629172527903,
+          "fraction_depletion": 0.01110388314145938,
+          "conjugating_gain": [
+            0.9999966193747711,
+            0.9971548270593302,
+            0.9977809700680034,
+            0.9974671324844407,
+            1.0004076294721285
+          ]
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 33,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 1,
+      "source_masks": 8,
+      "source_delay_increment_ps": 2.5,
+      "largest_envelope_walkoff_ps": 18.75,
+      "pair_full_field": 0.01818451608029366,
+      "gaussian_all_quadrature_noise": 0.029273094799791316,
+      "combined": 0.03446143793041764,
+      "fresh_fj_mac": 285.50111552187946,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7590276272668577,
+          "cold_fixed_projector_fj_mac": 26.943629172527903,
+          "fraction_depletion": 0.009800028225482649,
+          "conjugating_gain": [
+            0.9992110174431805,
+            0.9984481558303493,
+            0.997989846688912,
+            0.9976493063458528,
+            0.9995985268673826
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7590276272668577,
+          "cold_fixed_projector_fj_mac": 26.943629172527903,
+          "fraction_depletion": 0.011536611099278282,
+          "conjugating_gain": [
+            0.999985210773695,
+            0.9969906493863837,
+            0.9976151846286562,
+            0.9973326110208961,
+            1.000382176927982
+          ]
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 64,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 32,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.03921419521636293,
+      "gaussian_all_quadrature_noise": 0.055134524633533064,
+      "combined": 0.06765773357889462,
+      "fresh_fj_mac": 76.8294569404208,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 64,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 32,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.015522124774164979,
+      "gaussian_all_quadrature_noise": 0.055605174212812525,
+      "combined": 0.05773102941003198,
+      "fresh_fj_mac": 77.89692378925226,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 64,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 32,
+      "source_delay_increment_ps": 1.25,
+      "largest_envelope_walkoff_ps": 38.75,
+      "pair_full_field": 0.03738265310230184,
+      "gaussian_all_quadrature_noise": 0.05472649985755093,
+      "combined": 0.06627558026623048,
+      "fresh_fj_mac": 76.89301367119893,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 64,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 32,
+      "source_delay_increment_ps": 1.25,
+      "largest_envelope_walkoff_ps": 38.75,
+      "pair_full_field": 0.01498400417818274,
+      "gaussian_all_quadrature_noise": 0.05516690114259103,
+      "combined": 0.05716561346551097,
+      "fresh_fj_mac": 77.94406827193549,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 65,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 0,
+      "source_masks": 16,
+      "source_delay_increment_ps": 1.25,
+      "largest_envelope_walkoff_ps": 19.375,
+      "pair_full_field": 0.06081415937943275,
+      "gaussian_all_quadrature_noise": 0.04298851935695065,
+      "combined": 0.07447398725414109,
+      "fresh_fj_mac": 89.30344176538543,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7620310148734553,
+          "cold_fixed_projector_fj_mac": 6.7432397824058965,
+          "fraction_depletion": 0.015442636545995314,
+          "conjugating_gain": [
+            0.9978848340237405,
+            0.9997611727847601,
+            0.998599339823972,
+            0.9968576948981516,
+            0.999056886980291
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7620310148734553,
+          "cold_fixed_projector_fj_mac": 6.7432397824058965,
+          "fraction_depletion": 0.0123303467804734,
+          "conjugating_gain": [
+            0.9983643980715802,
+            0.9999787049456655,
+            0.9999838665485669,
+            0.9980418076415558,
+            0.9997299350294178
+          ]
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 65,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 1,
+      "source_masks": 16,
+      "source_delay_increment_ps": 1.25,
+      "largest_envelope_walkoff_ps": 19.375,
+      "pair_full_field": 0.028023602314461816,
+      "gaussian_all_quadrature_noise": 0.043784008007595084,
+      "combined": 0.05198424418887188,
+      "fresh_fj_mac": 91.29455593342456,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7620310148734553,
+          "cold_fixed_projector_fj_mac": 6.7432397824058965,
+          "fraction_depletion": 0.016095068828034687,
+          "conjugating_gain": [
+            0.997645304552158,
+            0.9996248037185191,
+            0.9984407747154379,
+            0.9966092438366592,
+            0.9988989013890704
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7620310148734553,
+          "cold_fixed_projector_fj_mac": 6.7432397824058965,
+          "fraction_depletion": 0.013366868444501856,
+          "conjugating_gain": [
+            0.9979580917587219,
+            0.9997568485843462,
+            0.999793562123783,
+            0.9976476452219158,
+            0.9994655167787917
+          ]
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 96,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 64,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.052343855641481835,
+      "gaussian_all_quadrature_noise": 0.07688394591082875,
+      "combined": 0.09301086152829427,
+      "fresh_fj_mac": 41.23793835506784,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 96,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 64,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.014329911739597715,
+      "gaussian_all_quadrature_noise": 0.07798104860798373,
+      "combined": 0.07928676000736429,
+      "fresh_fj_mac": 42.21940294997408,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 96,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 48,
+      "source_delay_increment_ps": 0.8333333333333334,
+      "largest_envelope_walkoff_ps": 39.166666666666664,
+      "pair_full_field": 0.05662410424740869,
+      "gaussian_all_quadrature_noise": 0.06821387652022635,
+      "combined": 0.08865338195318945,
+      "fresh_fj_mac": 41.49997528920188,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 96,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 48,
+      "source_delay_increment_ps": 0.8333333333333334,
+      "largest_envelope_walkoff_ps": 39.166666666666664,
+      "pair_full_field": 0.015485977564349235,
+      "gaussian_all_quadrature_noise": 0.06926854380601266,
+      "combined": 0.07097849436363822,
+      "fresh_fj_mac": 42.5900865846305,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 97,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 0,
+      "source_masks": 24,
+      "source_delay_increment_ps": 0.8333333333333334,
+      "largest_envelope_walkoff_ps": 19.583333333333332,
+      "pair_full_field": 0.09330946166044096,
+      "gaussian_all_quadrature_noise": 0.051445461352681174,
+      "combined": 0.10655182367820606,
+      "fresh_fj_mac": 46.97579569117751,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7650403470515728,
+          "cold_fixed_projector_fj_mac": 3.0002607932417233,
+          "fraction_depletion": 0.01649632672305079,
+          "conjugating_gain": [
+            0.998386119877982,
+            0.997948531257457,
+            0.9983395191418916,
+            0.998183924905427,
+            0.99780990444902
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7650403470515728,
+          "cold_fixed_projector_fj_mac": 3.0002607932417233,
+          "fraction_depletion": 0.017487606168239744,
+          "conjugating_gain": [
+            0.9981342237895512,
+            0.9981137764991063,
+            0.9974316032715876,
+            0.9991739524551647,
+            0.9995825263263993
+          ]
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 97,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 1,
+      "source_masks": 24,
+      "source_delay_increment_ps": 0.8333333333333334,
+      "largest_envelope_walkoff_ps": 19.583333333333332,
+      "pair_full_field": 0.03162016658657305,
+      "gaussian_all_quadrature_noise": 0.053220349854971066,
+      "combined": 0.061905093277113715,
+      "fresh_fj_mac": 48.88565841247387,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7650403470515728,
+          "cold_fixed_projector_fj_mac": 3.0002607932417233,
+          "fraction_depletion": 0.017626846482511893,
+          "conjugating_gain": [
+            0.9979821077044249,
+            0.9975231668655847,
+            0.9979195763214714,
+            0.9977777522324187,
+            0.9973784506447909
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7650403470515728,
+          "cold_fixed_projector_fj_mac": 3.0002607932417233,
+          "fraction_depletion": 0.01983640653825136,
+          "conjugating_gain": [
+            0.9972565422349757,
+            0.9971831383958598,
+            0.9965345111145832,
+            0.9984393874024657,
+            0.9989411326241932
+          ]
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 128,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 64,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.09169914394056967,
+      "gaussian_all_quadrature_noise": 0.06747237647049571,
+      "combined": 0.11384750584009129,
+      "fresh_fj_mac": 27.23426811337189,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 128,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 64,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.03481052534252969,
+      "gaussian_all_quadrature_noise": 0.06906645954243798,
+      "combined": 0.07734305727310063,
+      "fresh_fj_mac": 28.316755807820734,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 128,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 64,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 39.375,
+      "pair_full_field": 0.09509636854834828,
+      "gaussian_all_quadrature_noise": 0.06773488064935518,
+      "combined": 0.11675330131377731,
+      "fresh_fj_mac": 27.28336728898544,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 128,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 1,
+      "source_masks": 64,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 39.375,
+      "pair_full_field": 0.03529803832166376,
+      "gaussian_all_quadrature_noise": 0.06934098303527594,
+      "combined": 0.07780824787679047,
+      "fresh_fj_mac": 28.408163880305658,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 129,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 0,
+      "source_masks": 32,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 19.6875,
+      "pair_full_field": 0.13886493749975834,
+      "gaussian_all_quadrature_noise": 0.04970803027779143,
+      "combined": 0.14749359016889385,
+      "fresh_fj_mac": 30.331344090324496,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7680556385715267,
+          "cold_fixed_projector_fj_mac": 1.6894870840890666,
+          "fraction_depletion": 0.02623520855419026,
+          "conjugating_gain": [
+            0.9978869341937031,
+            0.9962936722329282,
+            0.9955969812206525,
+            0.9954366585359249,
+            0.9979035089600049
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7680556385715267,
+          "cold_fixed_projector_fj_mac": 1.6894870840890666,
+          "fraction_depletion": 0.028830640969955246,
+          "conjugating_gain": [
+            0.9995624337045709,
+            0.9971412272050778,
+            0.9944395373248922,
+            0.9976740468579852,
+            0.9988700911558541
+          ]
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 129,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 1,
+      "source_masks": 32,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 19.6875,
+      "pair_full_field": 0.06582360316164257,
+      "gaussian_all_quadrature_noise": 0.052227502911501154,
+      "combined": 0.0840265362463089,
+      "fresh_fj_mac": 32.168812334003455,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 2.7680556385715267,
+          "cold_fixed_projector_fj_mac": 1.6894870840890666,
+          "fraction_depletion": 0.028685909862887105,
+          "conjugating_gain": [
+            0.9971155615923595,
+            0.9954512650780893,
+            0.9946717171335028,
+            0.9944951737382824,
+            0.9971774072609987
+          ]
+        },
+        {
+          "incident_pump_pj": 2.7680556385715267,
+          "cold_fixed_projector_fj_mac": 1.6894870840890666,
+          "fraction_depletion": 0.03368980809620592,
+          "conjugating_gain": [
+            0.9983245065507945,
+            0.9955990207501156,
+            0.9925693310357462,
+            0.996295747575718,
+            0.9975400500420091
+          ]
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 192,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 128,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.09283067353859134,
+      "gaussian_all_quadrature_noise": 0.10354949903984016,
+      "combined": 0.1390684461013007,
+      "fresh_fj_mac": 22.85098534076775,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 192,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 96,
+      "source_delay_increment_ps": 0.6510416666666666,
+      "largest_envelope_walkoff_ps": 61.848958333333336,
+      "pair_full_field": 0.09960418334332442,
+      "gaussian_all_quadrature_noise": 0.09199781899762279,
+      "combined": 0.13558979327298185,
+      "fresh_fj_mac": 22.792147283701173,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 193,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 0,
+      "source_masks": 48,
+      "source_delay_increment_ps": 0.6510416666666666,
+      "largest_envelope_walkoff_ps": 30.924479166666668,
+      "pair_full_field": 0.14694171892727242,
+      "gaussian_all_quadrature_noise": 0.06556333685639033,
+      "combined": 0.16090500272224614,
+      "fresh_fj_mac": 24.75522510366444,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 4.324332485704669,
+          "cold_fixed_projector_fj_mac": 1.173050261964157,
+          "fraction_depletion": 0.022278332491592168,
+          "conjugating_gain": [
+            0.99673758318038,
+            0.9970080561188833,
+            0.9977694872712294,
+            0.9978433473650518,
+            0.9967708810675623
+          ]
+        },
+        {
+          "incident_pump_pj": 4.324332485704669,
+          "cold_fixed_projector_fj_mac": 1.173050261964157,
+          "fraction_depletion": 0.01958791421818762,
+          "conjugating_gain": [
+            0.9993839431640001,
+            0.9977676353864131,
+            0.9983324415130026,
+            1.000224523285983,
+            0.9978784993951569
+          ]
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 193,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 1,
+      "source_masks": 48,
+      "source_delay_increment_ps": 0.6510416666666666,
+      "largest_envelope_walkoff_ps": 30.924479166666668,
+      "pair_full_field": 0.06194050533095267,
+      "gaussian_all_quadrature_noise": 0.06943778881182856,
+      "combined": 0.09304962501660004,
+      "fresh_fj_mac": 26.459052608382144,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 4.324332485704669,
+          "cold_fixed_projector_fj_mac": 1.173050261964157,
+          "fraction_depletion": 0.024741194031090652,
+          "conjugating_gain": [
+            0.9957934770728892,
+            0.9961545118789077,
+            0.9969504442730309,
+            0.9970783759386611,
+            0.9959104380208275
+          ]
+        },
+        {
+          "incident_pump_pj": 4.324332485704669,
+          "cold_fixed_projector_fj_mac": 1.173050261964157,
+          "fraction_depletion": 0.023711883532043898,
+          "conjugating_gain": [
+            0.9981728138528488,
+            0.9961881869703908,
+            0.9967932670707468,
+            0.9991690879074742,
+            0.9964197004489072
+          ]
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 256,
+      "encoding": "walsh",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 128,
+      "source_delay_increment_ps": null,
+      "largest_envelope_walkoff_ps": null,
+      "pair_full_field": 0.12624079347163084,
+      "gaussian_all_quadrature_noise": 0.09050165517174195,
+      "combined": 0.15532960929961756,
+      "fresh_fj_mac": 19.08771234191431,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 256,
+      "encoding": "fourier",
+      "quadrature_projector": false,
+      "fresh_compiler_updates": 0,
+      "source_masks": 128,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 79.375,
+      "pair_full_field": 0.1325469036623659,
+      "gaussian_all_quadrature_noise": 0.09049045326593587,
+      "combined": 0.16049051000839593,
+      "fresh_fj_mac": 19.144969939690085,
+      "projector_stages": [
+        {},
+        {}
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 257,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 0,
+      "source_masks": 64,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 39.6875,
+      "pair_full_field": 0.18759296306620393,
+      "gaussian_all_quadrature_noise": 0.0633796672270308,
+      "combined": 0.19801035833957606,
+      "fresh_fj_mac": 20.457616752126143,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 5.536111277142784,
+          "cold_fixed_projector_fj_mac": 0.8447435420444922,
+          "fraction_depletion": 0.025027701987631934,
+          "conjugating_gain": [
+            0.9976856425765679,
+            0.9966914257154529,
+            0.9964680047123939,
+            0.9972108627078473,
+            0.9959001334839821
+          ]
+        },
+        {
+          "incident_pump_pj": 5.536111277142784,
+          "cold_fixed_projector_fj_mac": 0.8447435420444922,
+          "fraction_depletion": 0.022563454498694235,
+          "conjugating_gain": [
+            0.9992362715558193,
+            0.9976311267554346,
+            0.9980320366656747,
+            0.9968451390762723,
+            0.9973927557393908
+          ]
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "source_union_with_optional_projector": 257,
+      "encoding": "half",
+      "quadrature_projector": true,
+      "fresh_compiler_updates": 1,
+      "source_masks": 64,
+      "source_delay_increment_ps": 0.625,
+      "largest_envelope_walkoff_ps": 39.6875,
+      "pair_full_field": 0.09463594890221116,
+      "gaussian_all_quadrature_noise": 0.06784913498851354,
+      "combined": 0.11644512846534824,
+      "fresh_fj_mac": 22.14756737239558,
+      "projector_stages": [
+        {
+          "incident_pump_pj": 5.536111277142784,
+          "cold_fixed_projector_fj_mac": 0.8447435420444922,
+          "fraction_depletion": 0.027883313841740143,
+          "conjugating_gain": [
+            0.9967173378823854,
+            0.9956461856803623,
+            0.9953799047280071,
+            0.9962195067569563,
+            0.9948036303290988
+          ]
+        },
+        {
+          "incident_pump_pj": 5.536111277142784,
+          "cold_fixed_projector_fj_mac": 0.8447435420444922,
+          "fraction_depletion": 0.02772844163930921,
+          "conjugating_gain": [
+            0.9977959143170999,
+            0.9958557755289454,
+            0.9962840621309331,
+            0.9948631374994379,
+            0.9955944200760407
+          ]
+        }
+      ]
+    }
+  ]
+}

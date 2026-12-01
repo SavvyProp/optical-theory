@@ -1,0 +1,60 @@
+{
+  "id": "sfg-024",
+  "date_utc": "2026-11-26T07:31:53.115858+00:00",
+  "name": "direct-weight-comb-static-gain",
+  "parent": "sfg-002, sfg-009, sfg-015",
+  "construction": "Treat programming as a linear temporal Fourier operation on supplied matrix coefficients. Use fully static loss pre-emphasis, a single scalar gain or a quadratic-in-slot real gain fitted once across three independent training matrices. For each fresh W, apply only that fixed linear optical transform. Price a sensitivity of 0.8 dB across the weight preprocessor and test four unseen W pairs with independent columns. There is no nonlinear per-W inverse.",
+  "falsifier": "Can the low-energy native machine accept uncorrected arbitrary optical weight combs or is a substantive per-W compiler indispensable?",
+  "median_paired_errors": {
+    "24": {
+      "none": {
+        "dense": 0.3033880074000069,
+        "correlated": 0.6246866469344117
+      },
+      "scalar": {
+        "dense": 0.21347188888715035,
+        "correlated": 0.5956140136951331
+      },
+      "slots": {
+        "dense": 0.21432255464930022,
+        "correlated": 0.5841684580922291
+      }
+    },
+    "48": {
+      "none": {
+        "dense": 0.35240573146413434,
+        "correlated": 0.7987731269650942
+      },
+      "scalar": {
+        "dense": 0.2250300632867621,
+        "correlated": 0.8187829611493466
+      },
+      "slots": {
+        "dense": 0.2238321170340063,
+        "correlated": 0.8159309248471812
+      }
+    },
+    "64": {
+      "none": {
+        "dense": 0.4111909503915814,
+        "correlated": 0.9053394841105044
+      },
+      "scalar": {
+        "dense": 0.2714529433692473,
+        "correlated": 0.9217249118293438
+      },
+      "slots": {
+        "dense": 0.270537848452907,
+        "correlated": 0.9212461728014829
+      }
+    }
+  },
+  "parts": "Same packed spectral SFG core and priced native terminal. A temporal Fourier transformer and controlled frequency permutation are necessary if the source provides raw column combs instead of cyclic diagonals. These preprocessing active parts have no established wall-energy bill.",
+  "native_port": "N physical complex teeth on the same 25 GHz spectrum, native optical carrier, 40 ps frame, sign convention and calibrated reference field. All pair probes propagate the actual output into another independently programmed W. A physical array with loaded gain margin is unverified.",
+  "energy": "All wall-energy figures are incomplete system estimates. They include 25% effective pump launch/refill and 12.1% incremental signal amplifier efficiency. Matrix W and the fixed terminal readout pump are stored separately. Shared means 17 adjacent eligible columns, with 0.8 dB complete nominal W return, 0.99 matched post-read power unless modeled through actual waveforms; fresh W launches every new matrix. Active source preparation, calibration, routing bias, phase locks and gain saturation are separate.",
+  "outcome": "With N48/+25 dB, the once-fitted static slot gain yields about 22.4% median noisy paired error on unseen dense W, compared with 35.2% without the correction. The more accurate strong inverse designs depend on per-matrix complex coefficient preparation. Raw arbitrary optical W ingestion at their quoted energy remains unclosed.",
+  "source": [
+    "direct_weights.py",
+    "direct-weights-panel.jsonl"
+  ]
+}

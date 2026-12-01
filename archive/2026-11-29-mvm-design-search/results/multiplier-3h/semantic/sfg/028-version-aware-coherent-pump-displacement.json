@@ -1,0 +1,81 @@
+{
+  "id": "sfg-028",
+  "date_utc": "2026-11-26T07:57:59.177752+00:00",
+  "name": "version-aware-coherent-pump-displacement",
+  "parent": "sfg-019, sfg-026",
+  "construction": "After a depleted optical read, resolve the surviving pump in its supported comb modes. Optimize coupler amplitude and a common phase against both the nominal old and requested new mask, then inject their complex difference. The loop carries the actual data-perturbed old field. Independently test row permutations, global sign flips, unrelated dense W, and rank-one updated W.",
+  "falsifier": "Do small matrix changes, large row reorders, and unrelated new matrices retain measurable energy credit once the new programmed optical waveform and real residual are accounted for?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Add one complex programmable source displacement and common phase/coupler control per temporal mask, plus post-read spectral projection.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Each case has a new independent optical input column at every read. Credits follow physical overlap; distinct unrelated W use approximately full fresh injection.",
+  "outcome": "For seed 101 the pump rail required 21.7% of cold injection for unchanged or sign-flipped W. Independent matrices and row permutations required about 99.5%. Rank-one steps of relative size 0.05, 0.25 and 0.80 required 22.7%, 35.1%, and 62.9%. Returning an uncorrected nominal pulse raised unchanged-W pair error above 11%.",
+  "source": [
+    "version_displacement.py",
+    "version-displacement-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "sequence": "same",
+      "rank_one_relative_step": 0.0,
+      "estimated_weight_source_fraction_of_fresh": 0.21716350955042726,
+      "weighted_modal_overlap": 0.9411764705882354,
+      "mean_optical_coupler_amplitude": 0.8583631429232093,
+      "actual_17_energy_fj": 7.929991722680995,
+      "weighted_noisy_pair_error": 0.11286292808914937
+    },
+    {
+      "sequence": "independent",
+      "rank_one_relative_step": 0.0,
+      "estimated_weight_source_fraction_of_fresh": 0.9949516736045633,
+      "weighted_modal_overlap": 0.011184410625194227,
+      "mean_optical_coupler_amplitude": 0.04595327268366994,
+      "actual_17_energy_fj": 18.322382953979737,
+      "weighted_noisy_pair_error": 0.09558484280951526
+    },
+    {
+      "sequence": "sign",
+      "rank_one_relative_step": 0.0,
+      "estimated_weight_source_fraction_of_fresh": 0.21716350955042726,
+      "weighted_modal_overlap": 0.9411764705882354,
+      "mean_optical_coupler_amplitude": 0.8583631429232093,
+      "actual_17_energy_fj": 7.929991722680995,
+      "weighted_noisy_pair_error": 0.11313979010541741
+    },
+    {
+      "sequence": "rank1",
+      "rank_one_relative_step": 0.05,
+      "estimated_weight_source_fraction_of_fresh": 0.22743278660931301,
+      "weighted_modal_overlap": 0.9390431626970988,
+      "mean_optical_coupler_amplitude": 0.8481403265021166,
+      "actual_17_energy_fj": 8.069288153596597,
+      "weighted_noisy_pair_error": 0.11186730368407498
+    },
+    {
+      "sequence": "rank1",
+      "rank_one_relative_step": 0.25,
+      "estimated_weight_source_fraction_of_fresh": 0.3514241105857555,
+      "weighted_modal_overlap": 0.8906069915111697,
+      "mean_optical_coupler_amplitude": 0.730652145812025,
+      "actual_17_energy_fj": 9.685355485046811,
+      "weighted_noisy_pair_error": 0.10332922691945032
+    },
+    {
+      "sequence": "rank1",
+      "rank_one_relative_step": 0.8,
+      "estimated_weight_source_fraction_of_fresh": 0.6287550329879406,
+      "weighted_modal_overlap": 0.6425384634369045,
+      "mean_optical_coupler_amplitude": 0.49368750926048965,
+      "actual_17_energy_fj": 13.640657144230673,
+      "weighted_noisy_pair_error": 0.0957648262742968
+    },
+    {
+      "sequence": "permute",
+      "rank_one_relative_step": 0.0,
+      "estimated_weight_source_fraction_of_fresh": 0.9944449860635621,
+      "weighted_modal_overlap": 0.012171456120672337,
+      "mean_optical_coupler_amplitude": 0.04729077226333599,
+      "actual_17_energy_fj": 18.138081740468948,
+      "weighted_noisy_pair_error": 0.0927776642002315
+    }
+  ]
+}

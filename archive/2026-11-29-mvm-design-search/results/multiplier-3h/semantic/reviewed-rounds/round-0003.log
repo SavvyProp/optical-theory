@@ -1,0 +1,380 @@
+2026-11-26T06:35:08.845153Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a21690-a8a5-7fc3-8f75-e734d99e5bc5
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll read the brief, probe, and recorded measurements in small excerpts to identify the selected design and its matched comparisons.
+exec
+/bin/bash -lc 'head -c 3200 measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+ succeeded in 0ms:
+{
+  "settings": {
+    "seed": 26112633,
+    "native_pitch_ghz": 25.0,
+    "native_photons_per_unit": 60000,
+    "controls_file": "results/native-width-comparison/round-001/scaling.json",
+    "prior": [
+      "archive/2026-11-25-mvm/notes/two_output_mvm.py",
+      "design/interleaved-ring.md",
+      "semantic/row-packing/proposal-001.json",
+      "semantic/row-packing/proposal-003.json",
+      "agent-rounds/round-0002/measurements.json",
+      "numerical/rows128/trials.jsonl record 91eea9a07d9c1004"
+    ],
+    "component_constants": {
+      "TI": 0.8,
+      "TO": 0.8,
+      "nominal_kappa_per_pj": 0.008,
+      "weight_field_scale": 0.3,
+      "lo_photons_per_complex_mode": 20000,
+      "electronics_variance_electron_squared": 200,
+      "weight_setting_fj": 1,
+      "drive_fj_per_quadrature": 60,
+      "balanced_read_fj": 120,
+      "common_controls_mw": 5
+    },
+    "prior_feedback": "Prior row packing grew column span; mask-stationary storage incurred delay loss. Round 2 saved a full-field DFG result despite timeout. Here directions carry different row groups at B=1 or different columns at B=2, with no resident pump and optional internal offsets.",
+    "native_vector_rate_hz": 1000000000.0,
+    "field_full_scale_per_quadrature": 4.0,
+    "gain": "No fitting to test X. One scalar complex calibration per row, computed from the undepleted full-basis response to the supplied pump. Known pump scale and both calibrated detector voltages drive the full native I/Q writer. Unity target field gain; output range +/-4 on each axis, any legal target beyond that range clips.",
+    "price": "Primary fresh W per B=1. Every column, including same W in a single B>1 product, is charged cold light AND 1 fJ per real setting. No pump return or amortization. Per-end bank and independent reverse light even at equal W. Optical carriers for a dual-rail IQ writer conservatively priced at two full-scale rails. One-layer isolated includes writing input and output; cascades physically pass the complete first regenerated comb to layer two without another input writer.",
+    "calibration": "0.008/pJ reference at 40 ps assumed; 120 ps per-joule slope kappa/3 for equal delivered energy. Fixed A=0.30. Direct power transmissions TI=TO=0.8 include routing and extension. Pump wall-to-guide .25; signal carrier wall efficiency .4; LO wall-to-detected .25. Rates, coupling, losses, settings and electronics are assumed.",
+    "optical_model": "Rectangular dispersionless common window. Waveguide with real reciprocal QPM phase-matches co-propagating triplets in both directions. Counter-running mixed triplets granted negligible QPM. Facet/router replicas are phase-coherent zero-differential-delay crossfeeds at data, pump and emitted idler; three-wave SFG including backconversion and depletion is solved locally before any idler projection. Periodic-field approximation resolves first-order and remixed frequencies by oversampling. Empirical isolation sweep, not a measured scattering matrix. Common directional insertion loss is already included in TI, TO and pump source efficiency. Any larger loss must be charged separately. Same-band nonlinear reflections and delayed multibounce cavities a
+exec
+/bin/bash -lc 'wc -c brief.txt probe.py measurements.json
+head -c 4500 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+ succeeded in 0ms:
+  5221 brief.txt
+ 24640 probe.py
+531609 measurements.json
+561470 total
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/006.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/003-two-band-singular-components.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/002-low-gain-pump-fit.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/004-one-period-switched-idler.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/row-packing/proposal-003.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/proposal-011.json"].
+Recent verified-or-failed proposer rounds: [{"round": 1, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0001"}, {"round": 2, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0002"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "fafe783270b21a46", "width": 128, "family": "2-row uniform-QPM selective iq SFG straight full window", "energy_fj_mac": 336.85137447724264, "rms": 0.07990953900920757, "guides": 16, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "controls128", "id": "4589b17cae67935f", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 233.20046003649816, "rms": 9.624399485850361, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "dbc86eafa887955f", "width": 128, "family": "Coherently accumulated SFG Hankel sum", "energy_fj_mac": 38.82256350986214, "rms": 0.12226502484821755, "guides": 8, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "hankel256", "id": "19d16205e8850a7c", "width": 256, "family": "Single circular SFG with local charge accumulation", "energy_fj_mac": 81.07829437074636, "rms": 0.2637651243740334, "guides": 128, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "rows128", "id": "91eea9a07d9c1004", "width": 128, "family": "8-row SFG iq ring with split I/Q idler", "energy_fj_mac": 29.565666848955306, "rms": 0.0806004642520558, "guides": 8, "scope": "isolated", "spectral_caps": [516]}, {"worker": "rows256", "id": "bdfef4faa24c8b8e", "width": 256, "family": "2-row SFG iq ring", "energy_fj_mac": 37.856957482595604, "rms": 0.06825879842758455, "guides": 64, "scope": "isolated", "spectral_caps": [516]}, {"worker": "stripes128", "id": "2507d5b45693e990", "width": 128, "family": "1x64 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 58.90375869551724, "rms": 0.08647807050181179, "guides": 128, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "stripes256", "id": "f5fd3a39cea826b5", "width": 256, "family": "2x128 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 20.89038201545395, "rms": 0.10193500040088274, "guides": 128, "scope": "isolated", "spectral_caps": [256, 516]}].
+Round 3 exploration focus: Multi-output or multi-column SFG; test the useful independent products on a shared guide.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, too
+exec
+/bin/bash -lc "rg -n '"'^def |''^class |''^#|selected|parent|family'"' probe.py | head -100" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+ succeeded in 0ms:
+13:HERE = Path(__file__).resolve().parent
+14:ROOT = HERE.parents[3]
+31:def rel(y,t):
+35:def metrics(y,t):
+44:def jobs(r,b,m,duplex):
+51:def response(p,s,signal_scale):
+61:def layer(w,x,version,reflection,rng,noise=False,oversample=10,gate=1.,phases=(.3,-.6,.4),
+77:    selected=0.
+124:            selected+=float(np.sum(abs(np.fft.fft(emitted[d],norm='forward')[sel[d]])**2))
+136:                    selected_fraction_generated_idler=selected/max(raw,1e-50),
+140:def run(n,b,version,db,seed,stress='signed',oversample=10,gate=1.,kappa=KAPPA,phases=(.3,-.6,.4),photons=PHOTONS):
+183:                family=version,evidence="conditional depleted flat-QPM simulation plus receiver/writer allocations",
+197:def resources(n,b,version,weight_pj,photons):
+244:                selected_complex_modes_per_directional_visit=m,
+252:                    selected_mode_receivers=faces*m,balanced_receiver_pairs_per_mode=2,
+263:def k_pairs(n,m):
+267:def archive_controls(widths):
+278:            rows.append(dict(family=name,evidence='archived conditional pump + amplifier rails',
+286:        rows.append(dict(family='serial_fwm_supplied_fitted',R=8,K=8,B=1,useful_real_macs=64,
+292:def check():
+321:def save(rows,checks):
+338:        omissions='DMA, per-W scalar calibration computation and DAC/shaper cost above 1 fJ/setting, excess noise on lasers and drives, RF and energy of tag shifters, routing/deskew/extender switches beyond the 5 mW common allowance, finite mode sorters, thermal stabilization beyond allowance, bidirectional QPM bandwidth, walkoff, scattering dispersion, amplifier/receiver/writer compression and packaging. Installed guide rate assumes banks and ports accept one fresh pulse per 1 ns. Retaining only selected bins is physical post-guide filtering. This is conditional simulation, no optical demonstration.',
+388:                        and r['family']==version and r['native_photons_per_unit']==photons
+395:                summary=dict(family=version,B=b,native_photons_per_unit=photons,
+
+exec
+/bin/bash -lc "sed -n '14,76p;87,110p;340,420p' probe.py
+python - <<'PY'
+import json
+d=json.load(open('measurements.json'))
+for k,v in d.items(): print(k,len(v) if hasattr(v,'__len__') else '', list(v) if isinstance(v,dict) else list(v[0]) if isinstance(v,list) and v and isinstance(v[0],dict) else '')
+PY" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+ succeeded in 0ms:
+ROOT = HERE.parents[3]
+SEED = 26112633
+PITCH = 25.
+PHOTONS = 60000
+HC = 6.62607015e-34 * 299792458
+EP = HC / 860e-9 * 1e12
+ES = HC / 1540e-9 * 1e12
+EI = EP + ES
+KAPPA = .008
+TI, TO = .8, .8
+A = .30
+FULL_SCALE = 4.
+LO = 20000
+CAPS = (64, 128, 256, 516)
+OUT = HERE / 'measurements.json'
+
+
+def rel(y,t):
+    return float(np.linalg.norm(y-t)/max(np.linalg.norm(t), 1e-20))
+
+
+def metrics(y,t):
+    gain = np.vdot(t,y) / max(np.vdot(t,t).real, 1e-20)
+    return dict(relative_complex_rms=rel(y,t), absolute_complex_rms=float(np.sqrt(np.mean(abs(y-t)**2))),
+                i_error=float(np.sqrt(np.mean((y-t).real**2))),
+                q_error=float(np.sqrt(np.mean((y-t).imag**2))),
+                projected_gain=[float(gain.real), float(gain.imag)],
+                loaded_power_ratio_db=float(20*np.log10(max(np.linalg.norm(y),1e-20)/np.linalg.norm(t))))
+
+
+def jobs(r,b,m,duplex):
+    # Each tuple identifies a column and a disjoint set of output rows.
+    blocks = [(c, np.arange(i,min(i+m,r))) for i in range(0,r,m) for c in range(b)]
+    lanes = 2 if duplex else 1
+    return [blocks[i:i+lanes] for i in range(0,len(blocks),lanes)]
+
+
+def response(p,s,signal_scale):
+    # dP/dz=-conj(S)*I, dS/dz=-conj(P)*I, dI/dz=P*S, zero incident I.
+    # I=min(|P|,|S|)*sn(max(|P|,|S|) z | min^2/max^2) with product phase.
+    hi=np.maximum(abs(p),abs(s)*signal_scale)
+    lo=np.minimum(abs(p),abs(s)*signal_scale)
+    ratio=lo/np.maximum(hi,1e-100)
+    sn=ellipj(hi, np.minimum(1.,ratio**2))[0]
+    return p*s*sn/np.maximum(hi,1e-100)
+
+
+def layer(w,x,version,reflection,rng,noise=False,oversample=10,gate=1.,phases=(.3,-.6,.4),
+          kappa=KAPPA, amplitude=A, scale=FULL_SCALE, oeo=True, photons=PHOTONS):
+    r,k=w.shape[-2:]
+    b=x.shape[1]
+    m=2
+    groups=(r+m-1)//m
+    duplex=version in ('ordinary','tagged')
+    period=3 if version in ('separate_long','tagged') else 1
+    # The same photons per coordinate are distributed over period*T and groups.
+    coeff=np.sqrt(kappa*EP*photons*TI/(groups*period))
+    detected=photons*TI*TO/groups*amplitude**2
+    clock=np.arange(oversample*period*(3*k))/ (oversample*period*(3*k))
+    freq=period*np.arange(k)
+    errfactor=reflection*np.exp(1j*np.asarray(phases))
+    out=np.zeros((r,b),complex)
+    raw=0.
+        for d,(col,rows) in enumerate(pair):
+            off=d if version=='tagged' else 0
+            matrix=w if w.ndim==2 else w[col]
+            q=np.zeros(len(clock),complex)
+            q[off+period*np.arange(len(rows)*k)]=(amplitude*matrix[rows,::-1]).ravel()
+            p=np.fft.ifft(q,norm='forward')
+            e=float(np.vdot(q,q).real*period/kappa)
+            optpump+=e
+            pump_peak=max(pump_peak,e)
+            f=np.zeros_like(q)
+            f[off+freq]=x[:,col]
+            data.append(np.fft.ifft(f,norm='forward'))
+            pump.append(p)
+            sel.append(2*off+period*((np.arange(len(rows))+1)*k-1))
+            # Factory W-dependent scalar, using the no-reflection undepleted
+            # full-comb SFG response to every input basis, never held-out X.
+            h=np.fft.fft(p*np.sinc(abs(p)/np.pi),norm='forward')
+            mat=h[sel[-1][:,None]-(off+freq)[None,:]]/amplitude
+            power=np.sum(matrix[rows]**2,axis=1)
+            cal=np.divide(np.sum(matrix[rows]*mat,axis=1), power,
+                          out=np.ones(len(rows),complex),where=power>1e-16)
+            cals.append(cal)
+            mincal=min(mincal,float(min(abs(cal))))
+        twin=len(pair)==2
+        pump_caps=list(CAPS),pump_source_span_limit_thz=6.5,
+        criterion='Report deterministic and sampled noisy full-complex single and pair relative RMS, 10% target. The heterogeneous archived controls have narrower energy boundaries and distinct noise models.')
+    finding=('The reciprocal guide fits two independent directional jobs without amortizing pump light. '
+             'At width 32 and 24 dB coherent leakage, a three-period receiver and frequency offsets '
+             'reject first-order crossfeed. The longer packet triples the fresh pump rail. '
+             'At 60,000 photons/unit the five-seed two-column median noisy cascade exceeds 10%; '
+             'at 180,000 the final five-seed panel passes for both column counts. The +/-4 writer clips aligned outputs.')
+    OUT.write_text(json.dumps(dict(settings=settings,checks=checks,rows=rows,finding=finding),indent=2,allow_nan=False)+'\n')
+
+
+if __name__=='__main__':
+    checks=check()
+    rows=[]
+    for seed in range(SEED,SEED+5):
+        for b in (1,2):
+            for v in ('separate','ordinary','tagged'):
+                rows.append(run(32,b,v,24,seed))
+    save(rows,checks)
+    for n in (8,16,32,128):
+        for b in (1,2):
+            rows.append(run(n,b,'tagged',24,SEED,'archive_pair' if n==8 else 'complex',oversample=6))
+    for case in ('null','crest_null','unequal_norm','complex'):
+        for v in ('separate','ordinary','tagged'):
+            rows.append(run(32,2,v,24,SEED,case))
+    for db in (None,20,30,40):
+        for v in ('ordinary','tagged'):
+            rows.append(run(32,2,v,db,SEED))
+    for gate in (1/3,.99,.95):
+        rows.append(run(32,2,'tagged',24,SEED,gate=gate))
+    for ph in ((0.,0.,0.),(.7,2.8,-2.3),(2.3,-1.7,.8)):
+        rows.append(run(32,2,'tagged',24,SEED,phases=ph))
+    for k in (.004,.032):
+        rows.append(run(32,2,'tagged',24,SEED,kappa=k))
+    rows.append(run(32,2,'separate_long',24,SEED))
+    rows.append(run(32,2,'tagged',24,SEED,oversample=18))
+    checks['fft_10_vs_18_relative_dense_error_change']=abs(rows[-1]['first']['relative_complex_rms']-rows[5]['first']['relative_complex_rms'])
+    for seed in range(SEED,SEED+5):
+        for b in (1,2):
+            for v in ('tagged','separate'):
+                rows.append(run(32,b,v,24,seed,photons=180000))
+    for b in (1,2):
+        rows.append(run(128,b,'tagged',24,SEED,oversample=6))
+    rows.append(run(32,2,'tagged',24,SEED,'aligned'))
+    checks['five_seed_panel']=[]
+    for photons in (60000,180000):
+        for b in (1,2):
+            for version in ('ordinary','separate','tagged'):
+                subset=[r for r in rows if r['case']=='signed' and r['R']==32 and r['B']==b
+                        and r['family']==version and r['native_photons_per_unit']==photons
+                        and r['reflection_power_isolation_db']==24 and r['analysis_window_fraction']==1.
+                        and r['phase_radians']==[.3,-.6,.4] and r['samples_per_3K_fine_bins']==10
+                        and r['kappa_per_pj']==KAPPA]
+                if not subset:
+                    continue
+                assert len(subset)==5
+                summary=dict(family=version,B=b,native_photons_per_unit=photons,
+                             fresh_fj_mac=subset[0]['fresh_fj_mac'],number_of_matrix_pairs=5)
+                for key in ('first','cascade','first_with_sampled_noise','cascade_with_sampled_noise'):
+                    errors=[r[key]['relative_complex_rms'] for r in subset]
+                    summary[key+'_min_median_max']=list(np.quantile(errors,[0,.5,1]))
+                checks['five_seed_panel'].append(summary)
+    rows.extend(archive_controls((8,16,32,128)))
+    save(rows,checks)
+settings 20 ['seed', 'native_pitch_ghz', 'native_photons_per_unit', 'controls_file', 'prior', 'component_constants', 'prior_feedback', 'native_vector_rate_hz', 'field_full_scale_per_quadrature', 'gain', 'price', 'calibration', 'optical_model', 'geometry', 'noise', 'omissions', 'uncertainty', 'pump_caps', 'pump_source_span_limit_thz', 'criterion']
+checks 6 ['two_distinct_W_and_columns_tagged_first_relative_errors', 'two_distinct_W_diagnostic_fresh_weight_values', 'max_elliptic_vs_three_wave_ode_abs', 'rectangular_7x11_B3_complex_weak_rms', 'fft_10_vs_18_relative_dense_error_change', 'five_seed_panel']
+rows 101 ['cascade_total_wall_pj_for_B', 'cascade_fj_mac', 'family', 'evidence', 'native_photons_per_unit', 'samples_per_3K_fine_bins', 'target_max_abs_quadrature', 'R', 'K', 'B', 'seed', 'case', 'reflection_power_isolation_db', 'analysis_window_fraction', 'kappa_per_pj', 'useful_real_macs', 'independent_output_coordinates', 'first', 'cascade', 'first_with_sampled_noise', 'cascade_with_sampled_noise', 'null_first_row_abs_error', 'phase_radians', 'second_delivered_weight_pj', 'native_output_signal_pj', 'delivered_weight_pj', 'peak_weight_pj_per_lane', 'minimum_calibration_field', 'mode_noise_rms', 'selected_fraction_generated_idler', 'detected_photons_per_unit_before_calibration', 'incoming_distinct_real_W', 'incoming_fresh_real_settings_charged', 'sustained_independent_weight_values_per_s_fresh_each_vector', 'input_complex_coordinates', 'installed_nonlinear_guides', 'directional_guide_visits', 'simultaneous_guide_events', 'macs_per_directional_visit', 'macs_per_occupied_guide_event', 'conditional_gmac_s_per_installed_guide', 'source_pump_lines_per_end', 'source_pump_occupied_union_lines', 'source_union_fine_lattice_slots', 'source_union_span_thz', 'occupied_union_passing_caps', 'filled_lattice_passing_caps', 'native_input_and_output_span_thz', 'first_order_raw_idler_bins_per_direction', 'first_order_raw_idler_union_desired_pairings', 'first_order_raw_idler_union_including_reflections', 'two_layer_useful_real_macs', 'two_layer_directional_visits', 'two_layer_installed_nonlinear_guides', 'raw_idler_union_span_thz', 'intended_frequency_pairs_per_directional_visit', 'signal_pump_pair_terms_per_matrix_intended', 'selected_complex_modes_per_directional_visit', 'native_packet_ps', 'guide_packet_ps', 'guide_tick_ps', 'nominal_native_net_field_gain', 'wall_rails_pj_for_B', 'fresh_fj_mac', 'pump_only_fj_mac', 'parts_per_layer', 'partial_budget']
+finding 441 
+
+exec
+/bin/bash -lc "python - <<'PY'
+import json
+d=json.load(open('measurements.json'));print(d['settings']['geometry'],d['settings']['uncertainty']);print(d['finding'])
+for p in d['checks']['five_seed_panel']:print(p['family'],p['B'],p['native_photons_per_unit'],round(p['fresh_fj_mac'],2),*[tuple(round(100*x,2) for x in p[k+'_min_median_max']) for k in ('first_with_sampled_noise','cascade_with_sampled_noise')])
+for i,r in enumerate(d['rows']):
+ if 'first' not in r:print(i,str(r)[:320]) if r.get('R')==32 else None;continue
+ if i in (0,4,5,30,34,36,73) or i>=89 or r['analysis_window_fraction']"'!=1 or r['"'case']=='aligned':print(i,r['family'],r['R'],r['B'],r['case'],r['analysis_window_fraction'],*[round(r[k],3) for k in ('fresh_fj_mac','cascade_fj_mac','source_union_span_thz','selected_fraction_generated_idler')],r['installed_nonlinear_guides'],r['source_union_fine_lattice_slots'],round(r['first']['relative_complex_rms'],4), round(r['cascade_with_sampled_noise']['relative_complex_rms'],4))
+print({k:v for k,v in d['checks'].items() if k"'!='"'five_seed_panel'})
+PY
+sed -n '320,341p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+ succeeded in 0ms:
+One two-row program per direction. q[a*K+K-1-j]=A*W[row_a,j]. Selected coarse idler a*K+K-1. Reverse data and pump both shifted by +25/3 GHz, giving reverse idler shift +50/3 GHz. Single replicas are moved away from desired output modes in weak mixing. Comb extension conserves integrated photons by splitting each 40 ps packet into three equal-amplitude, contiguous delayed copies using a time switch. Demux + finite-window dual-balanced coherent read, sample/hold and native 40 ps I/Q writer. Guides are counted separately from directional visits. For B=2 service half the row blocks per 1 ns frame, using the two ends for different columns, with split/delayed copies for the second frame. Seed sweeps indicate finite-panel variation. Filter gate, crossfeed phases/levels, numerical refinement and kappa are independently varied. No yield statistics or rigorous worst-case precision bound.
+The reciprocal guide fits two independent directional jobs without amortizing pump light. At width 32 and 24 dB coherent leakage, a three-period receiver and frequency offsets reject first-order crossfeed. The longer packet triples the fresh pump rail. At 60,000 photons/unit the five-seed two-column median noisy cascade exceeds 10%; at 180,000 the final five-seed panel passes for both column counts. The +/-4 writer clips aligned outputs.
+ordinary 1 60000 1466.73 (14.73, 15.72, 16.67) (20.71, 24.38, 31.4)
+separate 1 60000 1466.73 (6.69, 7.11, 9.2) (7.62, 10.54, 14.15)
+tagged 1 60000 4279.23 (6.7, 7.11, 9.2) (7.61, 10.55, 14.15)
+ordinary 2 60000 1466.73 (14.76, 15.24, 17.01) (28.11, 31.22, 33.72)
+separate 2 60000 1466.73 (6.39, 8.61, 9.3) (8.67, 10.75, 14.51)
+tagged 2 60000 4279.23 (6.39, 8.62, 9.32) (8.69, 10.76, 14.52)
+separate 1 180000 1544.12 (4.47, 4.82, 6.08) (5.03, 7.01, 8.92)
+tagged 1 180000 4356.62 (4.47, 4.82, 6.08) (5.02, 7.02, 8.92)
+separate 2 180000 1544.12 (4.38, 5.45, 6.28) (5.92, 6.9, 9.48)
+tagged 2 180000 4356.62 (4.38, 5.46, 6.3) (5.94, 6.92, 9.49)
+0 separate 32 1 signed 1.0 1466.73 1455.18 1.575 0.033 16 64 0.0291 0.1054
+4 ordinary 32 2 signed 1.0 1466.73 1455.18 1.575 0.029 8 64 0.1483 0.3372
+5 tagged 32 2 signed 1.0 4279.23 4267.68 1.583 0.029 8 191 0.0362 0.1135
+30 tagged 8 1 archive_pair 1.0 17172.513 17126.316 0.383 0.098 2 47 0.0441 0.0842
+34 tagged 32 1 complex 1.0 4279.23 4267.68 1.583 0.035 8 191 0.0303 0.0919
+36 tagged 128 1 complex 1.0 1069.642 1066.755 6.383 0.008 32 767 0.0351 0.2055
+58 tagged 32 2 signed 0.3333333333333333 4279.23 4267.68 1.583 0.029 8 191 0.132 0.2832
+59 tagged 32 2 signed 0.99 4279.23 4267.68 1.583 0.029 8 191 0.0863 0.1239
+60 tagged 32 2 signed 0.95 4279.23 4267.68 1.583 0.029 8 191 0.1491 0.2119
+73 separate 32 1 signed 1.0 1544.124 1513.226 1.575 0.036 16 64 0.036 0.0835
+89 tagged 128 2 signed 1.0 1069.642 1066.755 6.383 0.009 32 767 0.0327 0.2115
+90 tagged 32 2 aligned 1.0 4279.23 4267.68 1.583 0.035 8 191 0.3961 0.4216
+95 {'family': 'serial_fwm_balanced', 'evidence': 'archived conditional pump + amplifier rails', 'R': 32, 'K': 32, 'B': 1, 'useful_real_macs': 1024, 'native_pitch_ghz': 25, 'native_photons_per_unit': 60000, 'partial_fj_mac': 336.23065244804707, 'nominal_net_power_gain_db': 0, 'scope': 'balanced factors, no arbitrary-matrix
+96 {'family': 'sfg_grouped', 'evidence': 'archived conditional pump + amplifier rails', 'R': 32, 'K': 32, 'B': 1, 'useful_real_macs': 1024, 'native_pitch_ghz': 25, 'native_photons_per_unit': 60000, 'partial_fj_mac': 745.4493404108315, 'nominal_net_power_gain_db': 0, 'scope': 'weak-conversion grouped circular, 1x slope', '
+{'two_distinct_W_and_columns_tagged_first_relative_errors': [0.032794740737391574, 0.02780717021619408], 'two_distinct_W_diagnostic_fresh_weight_values': 2048, 'max_elliptic_vs_three_wave_ode_abs': 1.5443202272535927e-13, 'rectangular_7x11_B3_complex_weak_rms': 3.0234948325610435e-09, 'fft_10_vs_18_relative_dense_error_change': 3.469446951953614e-17}
+
+def save(rows,checks):
+    settings=dict(seed=SEED,native_pitch_ghz=PITCH,native_photons_per_unit=PHOTONS,
+        controls_file='results/native-width-comparison/round-001/scaling.json',
+        prior=['archive/2026-11-25-mvm/notes/two_output_mvm.py',
+               'design/interleaved-ring.md','semantic/row-packing/proposal-001.json',
+               'semantic/row-packing/proposal-003.json','agent-rounds/round-0002/measurements.json',
+               'numerical/rows128/trials.jsonl record 91eea9a07d9c1004'],
+        component_constants=dict(TI=TI,TO=TO,nominal_kappa_per_pj=KAPPA,weight_field_scale=A,lo_photons_per_complex_mode=LO,
+            electronics_variance_electron_squared=200,weight_setting_fj=1,drive_fj_per_quadrature=60,balanced_read_fj=120,common_controls_mw=5),
+        prior_feedback='Prior row packing grew column span; mask-stationary storage incurred delay loss. Round 2 saved a full-field DFG result despite timeout. Here directions carry different row groups at B=1 or different columns at B=2, with no resident pump and optional internal offsets.',
+        native_vector_rate_hz=1e9,field_full_scale_per_quadrature=FULL_SCALE,
+        gain='No fitting to test X. One scalar complex calibration per row, computed from the undepleted full-basis response to the supplied pump. Known pump scale and both calibrated detector voltages drive the full native I/Q writer. Unity target field gain; output range +/-4 on each axis, any legal target beyond that range clips.',
+        price='Primary fresh W per B=1. Every column, including same W in a single B>1 product, is charged cold light AND 1 fJ per real setting. No pump return or amortization. Per-end bank and independent reverse light even at equal W. Optical carriers for a dual-rail IQ writer conservatively priced at two full-scale rails. One-layer isolated includes writing input and output; cascades physically pass the complete first regenerated comb to layer two without another input writer.',
+        calibration='0.008/pJ reference at 40 ps assumed; 120 ps per-joule slope kappa/3 for equal delivered energy. Fixed A=0.30. Direct power transmissions TI=TO=0.8 include routing and extension. Pump wall-to-guide .25; signal carrier wall efficiency .4; LO wall-to-detected .25. Rates, coupling, losses, settings and electronics are assumed.',
+        optical_model='Rectangular dispersionless common window. Waveguide with real reciprocal QPM phase-matches co-propagating triplets in both directions. Counter-running mixed triplets granted negligible QPM. Facet/router replicas are phase-coherent zero-differential-delay crossfeeds at data, pump and emitted idler; three-wave SFG including backconversion and depletion is solved locally before any idler projection. Periodic-field approximation resolves first-order and remixed frequencies by oversampling. Empirical isolation sweep, not a measured scattering matrix. Common directional insertion loss is already included in TI, TO and pump source efficiency. Any larger loss must be charged separately. Same-band nonlinear reflections and delayed multibounce cavities are unmodeled.',
+        geometry='One two-row program per direction. q[a*K+K-1-j]=A*W[row_a,j]. Selected coarse idler a*K+K-1. Reverse data and pump both shifted by +25/3 GHz, giving reverse idler shift +50/3 GHz. Single replicas are moved away from desired output modes in weak mixing. Comb extension conserves integrated photons by splitting each 40 ps packet into three equal-amplitude, contiguous delayed copies using a time switch. Demux + finite-window dual-balanced coherent read, sample/hold and native 40 ps I/Q writer. Guides are counted separately from directional visits. For B=2 service half the row blocks per 1 ns frame, using the two ends for different columns, with split/delayed copies for the second frame.',
+        noise='Seeded circular Gaussian high-LO heterodyne model with unit complex vacuum variance plus finite LO signal term and 200 electron-squared electronics variance divided by LO. Matched direct response only; reflects neither distributed quantum noise nor excess source noise. Re-prepare coherent native outputs at each writer. Sampled two-stage metric passes the complete first noisy field through the second layer.',
+        omissions='DMA, per-W scalar calibration computation and DAC/shaper cost above 1 fJ/setting, excess noise on lasers and drives, RF and energy of tag shifters, routing/deskew/extender switches beyond the 5 mW common allowance, finite mode sorters, thermal stabilization beyond allowance, bidirectional QPM bandwidth, walkoff, scattering dispersion, amplifier/receiver/writer compression and packaging. Installed guide rate assumes banks and ports accept one fresh pulse per 1 ns. Retaining only selected bins is physical post-guide filtering. This is conditional simulation, no optical demonstration.',
+        uncertainty='Seed sweeps indicate finite-panel variation. Filter gate, crossfeed phases/levels, numerical refinement and kappa are independently varied. No yield statistics or rigorous worst-case precision bound.',
+        pump_caps=list(CAPS),pump_source_span_limit_thz=6.5,
+        criterion='Report deterministic and sampled noisy full-complex single and pair relative RMS, 10% target. The heterogeneous archived controls have narrower energy boundaries and distinct noise models.')
+
+exec
+/bin/bash -lc "python - <<'PY'
+import json
+r=json.load(open('measurements.json'))['rows']
+for i in (5,67,70,88,89,90):
+ a=r[i];print(i,*[a.get(k) for k in ('family','B','fresh_fj_mac','cascade_fj_mac','source_pump_occupied_union_lines','conditional_gmac_s_per_installed_guide','target_max_abs_quadrature','case','cascade_with_sampled_noise')][:8],a['cascade_with_sampled_noise']['relative_complex_rms'])
+PY
+tail -c 930 brief.txt" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0003
+ succeeded in 0ms:
+5 tagged 2 4279.22973988503 4267.680490580733 128 128.0 1.9828201078137728 signed 0.11345670413989287
+67 tagged 2 4279.22973988503 4267.680490580733 128 128.0 1.9828201078137728 signed 0.11345670413989287
+70 tagged 2 4356.623734319403 4325.725986406514 128 128.0 1.9828201078137728 signed 0.07370488255297349
+88 tagged 1 1069.6419076275072 1066.754595301433 512 512.0 2.3440706223679504 signed 0.20534084253211843
+89 tagged 2 1069.6419076275072 1066.754595301433 512 512.0 2.940746509472838 signed 0.21151893902075247
+90 tagged 2 4279.22973988503 4267.680490580733 128 128.0 9.79795897113271 aligned 0.4216465456208651
+kel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+
+codex
+{
+  "name": "Frequency-tagged bidirectional two-row SFG multiplier",
+  "family": "Row-packed sum-frequency generation in a reciprocal, quasi-phase-matched waveguide with coherent I/Q regeneration.",
+  "parent": "The archived two-output SFG matrix-vector design and row-packing proposals 001 and 003. The matched controls use the same two-row program in separate guides or in an untagged bidirectional guide.",
+  "construction": "Each direction carries two reversed signed weight rows on its pump comb. For K input coordinates, idler bins K−1 and 2K−1 carry the two complex dot products. At B=1 the directions compute disjoint row pairs. At B=2 they apply the same row pair to independent columns, completing the matrix in two 1 ns frames. The reverse data and pump each shift by +25/3 GHz, shifting their idler by +50/3 GHz. Three contiguous copies extend the native 40 ps packet to 120 ps so the receiver can resolve the tags. Balanced I/Q detection, a weight-derived scalar calibration per row, and a 40 ps writer restore the 25 GHz native comb at nominal unity field gain. At width 32, eight installed guides produce 32 or 64 complex outputs in 8 or 16 bidirectional guide events for B=1 or 2, respectively. Each event earns 128 useful real MACs. Both cases charge fresh pump light and 1 fJ per weight setting per column.",
+  "falsifier": "The target was ≤10% relative complex RMS through two regenerated layers. At width 32, B=2 and 60,000 photons/unit, shortening the tagged receiver window to 95% gave 14.91% first-layer error even before sampled noise. An aligned input required 9.80 on one quadrature, clipped at the writer limit of ±4, and gave 39.61% first-layer error. At width 128 and 60,000 photons/unit, the signed B=1 and B=2 trials gave 20.53% and 21.15% noisy cascade error. Their 512 occupied pump lines fit the 516-line cap only if vacant slots are excluded; the full fine lattice requires 767 slots.",
+  "finding": "For dense signed 32×32 matrices at 24 dB modeled power isolation, five-seed median noisy cascade errors at 60,000 photons/unit were 10.55% and 10.76% for tagged B=1 and B=2, versus 24.38% and 31.22% untagged and 10.54% and 10.75% in separate guides. At 180,000 photons/unit all five tagged seeds passed for both B values. Median first-layer/cascade errors were 4.82%/7.02% for B=1 and 5.46%/6.92% for B=2, with worst cascades of 8.92% and 9.49%. Tagging halved installed guides from 16 to 8 at essentially the separate-guide precision, but the 120 ps packet tripled the fresh pump energy. Modeled isolated energy was 4,356.62 fJ/useful MAC versus 1,544.12 for separate guides at the higher photon level. The archived width-32 serial FWM figure of 336.23 fJ/MAC covers only pump and amplifier rails. These are conditional depleted-wave simulations with flat phase matching and zero-delay coherent leakage. The energy estimates omit tag-shifter drive, excess routing loss and weight-calibration computation.",
+  "next_test": "Measure bidirectional phase matching, complex leakage versus frequency and delay, and the effective 120 ps receiver window. Repeat the matched width-32 noisy cascade comparison at 180,000 photons/unit using those measurements and the measured tag-shifter and routing costs. Check the 10% criterion separately for in-range outputs and writer clipping."
+}
+tokens used
+14,213
+{
+  "name": "Frequency-tagged bidirectional two-row SFG multiplier",
+  "family": "Row-packed sum-frequency generation in a reciprocal, quasi-phase-matched waveguide with coherent I/Q regeneration.",
+  "parent": "The archived two-output SFG matrix-vector design and row-packing proposals 001 and 003. The matched controls use the same two-row program in separate guides or in an untagged bidirectional guide.",
+  "construction": "Each direction carries two reversed signed weight rows on its pump comb. For K input coordinates, idler bins K−1 and 2K−1 carry the two complex dot products. At B=1 the directions compute disjoint row pairs. At B=2 they apply the same row pair to independent columns, completing the matrix in two 1 ns frames. The reverse data and pump each shift by +25/3 GHz, shifting their idler by +50/3 GHz. Three contiguous copies extend the native 40 ps packet to 120 ps so the receiver can resolve the tags. Balanced I/Q detection, a weight-derived scalar calibration per row, and a 40 ps writer restore the 25 GHz native comb at nominal unity field gain. At width 32, eight installed guides produce 32 or 64 complex outputs in 8 or 16 bidirectional guide events for B=1 or 2, respectively. Each event earns 128 useful real MACs. Both cases charge fresh pump light and 1 fJ per weight setting per column.",
+  "falsifier": "The target was ≤10% relative complex RMS through two regenerated layers. At width 32, B=2 and 60,000 photons/unit, shortening the tagged receiver window to 95% gave 14.91% first-layer error even before sampled noise. An aligned input required 9.80 on one quadrature, clipped at the writer limit of ±4, and gave 39.61% first-layer error. At width 128 and 60,000 photons/unit, the signed B=1 and B=2 trials gave 20.53% and 21.15% noisy cascade error. Their 512 occupied pump lines fit the 516-line cap only if vacant slots are excluded; the full fine lattice requires 767 slots.",
+  "finding": "For dense signed 32×32 matrices at 24 dB modeled power isolation, five-seed median noisy cascade errors at 60,000 photons/unit were 10.55% and 10.76% for tagged B=1 and B=2, versus 24.38% and 31.22% untagged and 10.54% and 10.75% in separate guides. At 180,000 photons/unit all five tagged seeds passed for both B values. Median first-layer/cascade errors were 4.82%/7.02% for B=1 and 5.46%/6.92% for B=2, with worst cascades of 8.92% and 9.49%. Tagging halved installed guides from 16 to 8 at essentially the separate-guide precision, but the 120 ps packet tripled the fresh pump energy. Modeled isolated energy was 4,356.62 fJ/useful MAC versus 1,544.12 for separate guides at the higher photon level. The archived width-32 serial FWM figure of 336.23 fJ/MAC covers only pump and amplifier rails. These are conditional depleted-wave simulations with flat phase matching and zero-delay coherent leakage. The energy estimates omit tag-shifter drive, excess routing loss and weight-calibration computation.",
+  "next_test": "Measure bidirectional phase matching, complex leakage versus frequency and delay, and the effective 120 ps receiver window. Repeat the matched width-32 noisy cascade comparison at 180,000 photons/unit using those measurements and the measured tag-shifter and routing costs. Check the 10% criterion separately for in-range outputs and writer clipping."
+}

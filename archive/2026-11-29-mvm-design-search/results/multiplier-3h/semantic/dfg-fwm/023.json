@@ -1,0 +1,621 @@
+{
+  "number": 23,
+  "recorded_utc": "2026-11-26T07:19:59.186230+00:00",
+  "parent": 18,
+  "name": "W-only Kerr phase precompensation tested with four bright complex coupled fields",
+  "hypothesis": "A finite-band W-only compiler can counteract deterministic pump XPM/SPM, but data-dependent temporal phase and multiwave depletion remain. Ordinary co-polarized Kerr strengthens these effects compared to the ideal exclusive energy-exchange interaction.",
+  "construction": "Model ds/dz=i\u03ba a q p* + i\u03b3(|s|\u00b2+2\u03a3others|A|\u00b2)s, plus canonical permutations for idler and pumps. With common self/cross coefficients the total-intensity rotation is known from initial fields and restored before physical Fourier collection. For a weak signal derive h0(z)=z sinc(sqrt(|z|\u00b2+\u03b4\u00b2/4)) exp[i(2\u03b3(P+Q)+\u03b4/2)], \u03b4=\u03b3(Q\u2212P) for the writer-consuming orientation. Recompile the finite pump against target Fourier coefficients using this exact pump-only map, no held X. Then propagate the bright complex inputs and pumps through both actual cascaded modules, tracking their projected output modes.",
+  "falsifier": "Compare suppressed \u03c7\u00b3-phase terms, 10% and full co-polarized ratios with and without static finite-band compensation. Check all three Manley\u2013Rowe invariants, the weak analytical phase and bounded full-rank inputs. A global phase is not necessarily removable when it depends on retarded time or the unknown X. Multiple output bands beyond the designated BS family and chromatic dispersion are missing, so successful cells need additional verification.",
+  "constraints": "Same 25 GHz, brightness, two distributed native gains and 0.3 dB guide as 018. Relative co-polarized \u03b3/\u03ba=1/2; a 0.1 multiplier is a sensitivity for a different geometry, not a measured polarization factor. Source and pre/post phase mask energy remain unpriced. The static compiler may raise writer energy at fixed reference and counts that ratio. Original-mode survival is measured after exactly one loaded encounter; fixed/open-loop multiple-visit dynamics remain in 019.",
+  "tested": [
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 1.0,
+      "kerr_relative": 0.0,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.0019487377961991004,
+      "bounded_stress_error": 0.010070154270465469,
+      "single_first_small_signal_error": 1.8921004899693164e-06,
+      "first": {
+        "max_invariant": 4.459195957530524e-09,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999998,
+        "min_matched_weight_energy_ratio": 0.9514866877127618,
+        "min_matched_ref_energy_ratio": 1.0051996618682224
+      },
+      "second": {
+        "max_invariant": 1.0866838063391147e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0,
+        "min_matched_weight_energy_ratio": 0.9558821681740226,
+        "min_matched_ref_energy_ratio": 1.0053117098022337
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": 7.58852010954974e-17
+    },
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 1.0,
+      "kerr_relative": 0.1,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.38322498492018686,
+      "bounded_stress_error": 0.4549482847959431,
+      "single_first_small_signal_error": 0.1966891067151336,
+      "first": {
+        "max_invariant": 4.4618351744206895e-09,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999998,
+        "min_matched_weight_energy_ratio": 0.9504195921760208,
+        "min_matched_ref_energy_ratio": 0.9999924902936221
+      },
+      "second": {
+        "max_invariant": 1.0792590000261102e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0,
+        "min_matched_weight_energy_ratio": 0.9546315272414749,
+        "min_matched_ref_energy_ratio": 0.9977073509018197
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": 0.4554066404638711
+    },
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 1.0,
+      "kerr_relative": 0.1,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.004974052287605264,
+      "bounded_stress_error": 0.046079182888632844,
+      "single_first_small_signal_error": 8.142186674935278e-06,
+      "first": {
+        "max_invariant": 4.471363471061131e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0003497192149577,
+        "min_matched_weight_energy_ratio": 0.9504260372955582,
+        "min_matched_ref_energy_ratio": 0.999989294212833
+      },
+      "second": {
+        "max_invariant": 1.0808206608957871e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0006132653644786,
+        "min_matched_weight_energy_ratio": 0.9546257117149461,
+        "min_matched_ref_energy_ratio": 0.997700832926552
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": 0.04459837163586971
+    },
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 1.7185023295135697,
+      "bounded_stress_error": 1.4328559221205894,
+      "single_first_small_signal_error": 1.5940673656487019,
+      "first": {
+        "max_invariant": 5.8482684707247555e-09,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999998,
+        "min_matched_weight_energy_ratio": 0.8112458974444269,
+        "min_matched_ref_energy_ratio": 0.5603119072114198
+      },
+      "second": {
+        "max_invariant": 9.740660122954788e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0,
+        "min_matched_weight_energy_ratio": 0.7637356101220013,
+        "min_matched_ref_energy_ratio": 0.43212967572483285
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": -1.735107712485449
+    },
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.04854033983828912,
+      "bounded_stress_error": 0.44076803940557574,
+      "single_first_small_signal_error": 0.005919999575993573,
+      "first": {
+        "max_invariant": 6.725654670701676e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0291221791231933,
+        "min_matched_weight_energy_ratio": 0.8241909939615343,
+        "min_matched_ref_energy_ratio": 0.5878499037288518
+      },
+      "second": {
+        "max_invariant": 9.201022784798068e-09,
+        "mean_recompiled_writer_energy_ratio": 1.033603146629094,
+        "min_matched_weight_energy_ratio": 0.7731181096282761,
+        "min_matched_ref_energy_ratio": 0.45510932382595054
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": 0.44386691887740154
+    },
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "reference",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.07476942033021264,
+      "bounded_stress_error": 0.3972730119089792,
+      "single_first_small_signal_error": 0.02930775166274734,
+      "first": {
+        "max_invariant": 9.884268914623384e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0458666641819625,
+        "min_matched_weight_energy_ratio": 0.9105713029500401,
+        "min_matched_ref_energy_ratio": 0.5740253887717572
+      },
+      "second": {
+        "max_invariant": 1.4695221443105629e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0531153957788617,
+        "min_matched_weight_energy_ratio": 0.8089514862387805,
+        "min_matched_ref_energy_ratio": 0.4465150422974556
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": 0.4050717235576256
+    },
+    {
+      "n": 8,
+      "b": 2,
+      "cap": 32,
+      "kappa": 1.55,
+      "Epi2": 8.1923,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.018830098039742057,
+      "bounded_stress_error": 0.05577845395027615,
+      "single_first_small_signal_error": 0.005919999575966256,
+      "first": {
+        "max_invariant": 1.8665665325309334e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0291221791232124,
+        "min_matched_weight_energy_ratio": 0.8591164683275507,
+        "min_matched_ref_energy_ratio": 0.5873598423229812
+      },
+      "second": {
+        "max_invariant": 2.1017890751183267e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0336031466289866,
+        "min_matched_weight_energy_ratio": 0.8029633493031375,
+        "min_matched_ref_energy_ratio": 0.45309814664714093
+      },
+      "max_public_ideal_coordinate": 0.9999999999999999,
+      "max_measured_native_phase_error": 0.05403085693696232
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 1.0,
+      "kerr_relative": 0.0,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 0.0408361773767903,
+      "bounded_stress_error": 0.02527509802335087,
+      "single_first_small_signal_error": 0.002598259409933606,
+      "first": {
+        "max_invariant": 4.3885058203227086e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0000000000000004,
+        "min_matched_weight_energy_ratio": 0.974315789336587,
+        "min_matched_ref_energy_ratio": 1.003463537097212
+      },
+      "second": {
+        "max_invariant": 4.570621938309902e-09,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999999,
+        "min_matched_weight_energy_ratio": 0.9709391509206636,
+        "min_matched_ref_energy_ratio": 1.003351506785942
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": -0.006160781845613727
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 1.0,
+      "kerr_relative": 0.1,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 0.3923887267283952,
+      "bounded_stress_error": 0.3776394168112352,
+      "single_first_small_signal_error": 0.19296619841950688,
+      "first": {
+        "max_invariant": 4.394331681604045e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0000000000000004,
+        "min_matched_weight_energy_ratio": 0.9734729684432443,
+        "min_matched_ref_energy_ratio": 0.9967195495628384
+      },
+      "second": {
+        "max_invariant": 4.6982325303970675e-09,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999999,
+        "min_matched_weight_energy_ratio": 0.9682455214899455,
+        "min_matched_ref_energy_ratio": 0.9964305324576772
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": 0.37761746885480935
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 1.0,
+      "kerr_relative": 0.1,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 0.04137104150979849,
+      "bounded_stress_error": 0.028403512699585142,
+      "single_first_small_signal_error": 0.002739729447109853,
+      "first": {
+        "max_invariant": 4.371850741264227e-09,
+        "mean_recompiled_writer_energy_ratio": 1.001637038403199,
+        "min_matched_weight_energy_ratio": 0.9734747328878375,
+        "min_matched_ref_energy_ratio": 0.9966660080039155
+      },
+      "second": {
+        "max_invariant": 4.3928458241381e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0013901476833036,
+        "min_matched_weight_energy_ratio": 0.9684977593004206,
+        "min_matched_ref_energy_ratio": 0.9964440336874123
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": 0.01479480143111252
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 1.6621593896228484,
+      "bounded_stress_error": 1.614648431125807,
+      "single_first_small_signal_error": 1.5476584371005468,
+      "first": {
+        "max_invariant": 5.350343128272337e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0000000000000004,
+        "min_matched_weight_energy_ratio": 0.7346131304287612,
+        "min_matched_ref_energy_ratio": 0.5430121523067793
+      },
+      "second": {
+        "max_invariant": 6.8377819793391895e-09,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999999,
+        "min_matched_weight_energy_ratio": 0.6934741995302706,
+        "min_matched_ref_energy_ratio": 0.5457338381143324
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": -2.4859911558872954
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 0.09541404070775433,
+      "bounded_stress_error": 0.24155058116836953,
+      "single_first_small_signal_error": 0.05431796379405755,
+      "first": {
+        "max_invariant": 5.539135926007666e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0426616045127848,
+        "min_matched_weight_energy_ratio": 0.7889079795604356,
+        "min_matched_ref_energy_ratio": 0.577594022809803
+      },
+      "second": {
+        "max_invariant": 5.191017270863833e-09,
+        "mean_recompiled_writer_energy_ratio": 1.042089776707276,
+        "min_matched_weight_energy_ratio": 0.7308756648793014,
+        "min_matched_ref_energy_ratio": 0.5646744255806987
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": 0.19906853819045087
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "reference",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 0.2588152348295509,
+      "bounded_stress_error": 0.2798027096605473,
+      "single_first_small_signal_error": 0.1589895637443743,
+      "first": {
+        "max_invariant": 8.747369980929923e-09,
+        "mean_recompiled_writer_energy_ratio": 1.025939664801223,
+        "min_matched_weight_energy_ratio": 0.4075188743767282,
+        "min_matched_ref_energy_ratio": 0.6360013923730526
+      },
+      "second": {
+        "max_invariant": 1.7213666591727877e-08,
+        "mean_recompiled_writer_energy_ratio": 1.1012397118514308,
+        "min_matched_weight_energy_ratio": 0.3520844280852211,
+        "min_matched_ref_energy_ratio": 0.5747192233328798
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": 0.16516374563790334
+    },
+    {
+      "n": 16,
+      "b": 2,
+      "cap": 40,
+      "kappa": 1.65,
+      "Epi2": 8.1923,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "sign",
+      "code": "formal",
+      "ordinary_error": 0.08858238281479308,
+      "bounded_stress_error": 0.08161058091990417,
+      "single_first_small_signal_error": 0.05431796379377096,
+      "first": {
+        "max_invariant": 1.3012177383457685e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0426616045129085,
+        "min_matched_weight_energy_ratio": 0.8112126813290941,
+        "min_matched_ref_energy_ratio": 0.5749292330613209
+      },
+      "second": {
+        "max_invariant": 1.6011477839803102e-09,
+        "mean_recompiled_writer_energy_ratio": 1.0420897767076962,
+        "min_matched_weight_energy_ratio": 0.7457297508344278,
+        "min_matched_ref_energy_ratio": 0.5657612101671388
+      },
+      "max_public_ideal_coordinate": 1.0000000000000016,
+      "max_measured_native_phase_error": 0.02171252298949471
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 1.0,
+      "kerr_relative": 0.0,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.024449060908503673,
+      "bounded_stress_error": 0.1592517588423812,
+      "single_first_small_signal_error": 0.0033747852128394006,
+      "first": {
+        "max_invariant": 4.715702801977807e-08,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999999,
+        "min_matched_weight_energy_ratio": 0.8771944244725439,
+        "min_matched_ref_energy_ratio": 1.0038985906251021
+      },
+      "second": {
+        "max_invariant": 3.0382053694481685e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0,
+        "min_matched_weight_energy_ratio": 0.9180551705636661,
+        "min_matched_ref_energy_ratio": 1.0036985512703633
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 3.815890688782638e-17
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 1.0,
+      "kerr_relative": 0.1,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.38306099838404084,
+      "bounded_stress_error": 0.6751095655370228,
+      "single_first_small_signal_error": 0.20134258546854733,
+      "first": {
+        "max_invariant": 3.6279496361295084e-08,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999999,
+        "min_matched_weight_energy_ratio": 0.8718145925171398,
+        "min_matched_ref_energy_ratio": 0.9979083882945468
+      },
+      "second": {
+        "max_invariant": 2.4351870574854947e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0,
+        "min_matched_weight_energy_ratio": 0.9164328449873925,
+        "min_matched_ref_energy_ratio": 0.9953694998403112
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 0.722649877716414
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 1.0,
+      "kerr_relative": 0.1,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.02516896190713006,
+      "bounded_stress_error": 0.3266416276888828,
+      "single_first_small_signal_error": 0.0034958393049038493,
+      "first": {
+        "max_invariant": 3.630212868817766e-08,
+        "mean_recompiled_writer_energy_ratio": 1.001619068653181,
+        "min_matched_weight_energy_ratio": 0.8715977843142151,
+        "min_matched_ref_energy_ratio": 0.9978654704034217
+      },
+      "second": {
+        "max_invariant": 2.416351891320933e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0011290326906919,
+        "min_matched_weight_energy_ratio": 0.9158824434504701,
+        "min_matched_ref_energy_ratio": 0.9953906699908522
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 0.30356023864882514
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": false,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 1.6565285875384061,
+      "bounded_stress_error": 0.7275288085244342,
+      "single_first_small_signal_error": 1.5696573111516643,
+      "first": {
+        "max_invariant": 1.2759201510710158e-08,
+        "mean_recompiled_writer_energy_ratio": 0.9999999999999999,
+        "min_matched_weight_energy_ratio": 0.5761259543832277,
+        "min_matched_ref_energy_ratio": 0.45302056487358255
+      },
+      "second": {
+        "max_invariant": 1.4032587975692818e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0,
+        "min_matched_weight_energy_ratio": 0.7003210267690784,
+        "min_matched_ref_energy_ratio": 0.5070245740342847
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 0.35339377723196824
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.0870366280365207,
+      "bounded_stress_error": 1.7031988170634402,
+      "single_first_small_signal_error": 0.04070246717403807,
+      "first": {
+        "max_invariant": 1.2366098028853824e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0364769452362064,
+        "min_matched_weight_energy_ratio": 0.623359320396712,
+        "min_matched_ref_energy_ratio": 0.4729805413359374
+      },
+      "second": {
+        "max_invariant": 1.1977292116364234e-08,
+        "mean_recompiled_writer_energy_ratio": 1.042626472888369,
+        "min_matched_weight_energy_ratio": 0.7212630826181151,
+        "min_matched_ref_energy_ratio": 0.5178906646298129
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 2.6612819573730957
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 1.0,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "reference",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.316096261619327,
+      "bounded_stress_error": 1.1933600226277865,
+      "single_first_small_signal_error": 0.30391422234207943,
+      "first": {
+        "max_invariant": 4.8300311132047565e-08,
+        "mean_recompiled_writer_energy_ratio": 1.2557542752986188,
+        "min_matched_weight_energy_ratio": 0.021769301522086417,
+        "min_matched_ref_energy_ratio": 0.44076722748589053
+      },
+      "second": {
+        "max_invariant": 3.729831531851801e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0930721122543914,
+        "min_matched_weight_energy_ratio": 0.3243156759488896,
+        "min_matched_ref_energy_ratio": 0.5570717951790775
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 1.742036453202554
+    },
+    {
+      "n": 32,
+      "b": 3,
+      "cap": 128,
+      "kappa": 1.7,
+      "Epi2": 8.1923,
+      "kerr_relative": 1.0,
+      "static_compensation": true,
+      "sacrificial": "weight",
+      "case": "constant",
+      "code": "none",
+      "ordinary_error": 0.07200084388311644,
+      "bounded_stress_error": 0.40438255669609724,
+      "single_first_small_signal_error": 0.04070246717394899,
+      "first": {
+        "max_invariant": 2.004284073502794e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0364769452362337,
+        "min_matched_weight_energy_ratio": 0.7852201742222185,
+        "min_matched_ref_energy_ratio": 0.532052352327481
+      },
+      "second": {
+        "max_invariant": 1.9695999308066425e-08,
+        "mean_recompiled_writer_energy_ratio": 1.0426264728883348,
+        "min_matched_weight_energy_ratio": 0.7458921706070276,
+        "min_matched_ref_energy_ratio": 0.5205516331862639
+      },
+      "max_public_ideal_coordinate": 1.0000000000000009,
+      "max_measured_native_phase_error": 0.4030370836985265
+    }
+  ]
+}

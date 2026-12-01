@@ -1,0 +1,613 @@
+{
+  "sequence": 8,
+  "timestamp_utc": "2026-11-26T06:20:53.387063+00:00",
+  "parent": "proposal-007",
+  "name": "Recycle identical pump within each weighted rotation, even for one changing matrix",
+  "hypothesis": "For any Hankel generator H, k copies of exp(iH/k) equal exp(iH), reducing fresh pump at fixed integrated rotation while increasing restoration loss. Local pump residence is possible within the identical subvisits of a fresh matrix. Deterministic alternation can suppress quasi-static inter-band phase errors.",
+  "construction": "Use the learned two-band Hankel trajectory; choose integer counts per mask with a Lagrange multiplier for amplifier noise budget, then propagate exact relative color populations for each subvisit. Scheme none with within-factor pump storage True.",
+  "falsifier": "Differential phase is applied between every subvisit, then full independent two-stage field is tested, including global 8-/10-bit pump quantization. Echo requires a physical polarity reversal of differential route error. No credit against uncorrelated phase, filter leakage, pump depletion, or noise without testing.",
+  "assumptions": "Fresh columns use one cold launch for each distinct mask, 0.8 dB return plus 1% pump-mode loss when reusing it inside a rotation. Fixed 17-column cases assume one appropriately synchronized store for every mask; alternate long schedule costs 4360 short-loop trips between calls. 4x .008/pJ, wall source efficiency 25%. Inline gain replaces equal 0.5 dB loss each subvisit, with actual 1540nm data and its 860nm-pumped SFG idler photon energy, at an assumed 12.1% wall efficiency at BOTH colors. Terminal native unity restored. Noise figure quantum limited, no physical gain bandwidth, control, source timing, screening of spurious idlers or amplifier saturation verified.",
+  "rows": [
+    {
+      "width": 4,
+      "depth": 3,
+      "base_pump_teeth": 7,
+      "subvisits": [
+        43,
+        56,
+        63
+      ],
+      "visits": 162,
+      "noise_bound": 0.017637594286334525,
+      "conditional_noninterleaved_guides_1gvec_s": 52,
+      "partial_fresh": {
+        "pump": 495.7053184971529,
+        "inline_signal": 508.93274868817355,
+        "terminal": 7.326967894180284,
+        "total": 1011.9650350795067
+      },
+      "partial_fixed17_short": {
+        "pump": 458.76625324392364,
+        "inline_signal": 508.93274868817355,
+        "terminal": 7.326967894180284,
+        "total": 975.0259698262774
+      },
+      "partial_fixed17_long": {
+        "pump": 495.7053184971529,
+        "inline_signal": 508.93274868817355,
+        "terminal": 7.326967894180284,
+        "total": 1011.9650350795067
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 4.736614742597281e-08,
+          "two_stage": 6.203031020189841e-08
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.1478056373775014,
+          "two_stage": 1.6618270874417467
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.3458529450375959,
+          "two_stage": 0.9100952619643099
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.1402069870805207,
+          "two_stage": 0.3808832063199512
+        },
+        "0.01_rad_10_bits": {
+          "single": 0.6675594963494351,
+          "two_stage": 1.5540788566761365
+        }
+      }
+    },
+    {
+      "width": 4,
+      "depth": 4,
+      "base_pump_teeth": 7,
+      "subvisits": [
+        44,
+        27,
+        42,
+        36
+      ],
+      "visits": 149,
+      "noise_bound": 0.01693182506241159,
+      "conditional_noninterleaved_guides_1gvec_s": 48,
+      "partial_fresh": {
+        "pump": 436.40325011252025,
+        "inline_signal": 470.3777627797926,
+        "terminal": 7.326967894180284,
+        "total": 914.1079807864932
+      },
+      "partial_fixed17_short": {
+        "pump": 391.0554950625939,
+        "inline_signal": 470.3777627797926,
+        "terminal": 7.326967894180284,
+        "total": 868.7602257365667
+      },
+      "partial_fixed17_long": {
+        "pump": 436.4032501125202,
+        "inline_signal": 470.3777627797926,
+        "terminal": 7.326967894180284,
+        "total": 914.107980786493
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 1.7406389132003708e-08,
+          "two_stage": 3.5224713255106766e-08
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.2377968840174727,
+          "two_stage": 1.808441919417774
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.355420040456576,
+          "two_stage": 1.050289026158408
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.14343537253382765,
+          "two_stage": 0.43947661511492964
+        },
+        "0.01_rad_10_bits": {
+          "single": 0.6899759546290974,
+          "two_stage": 1.784708386494074
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 5,
+      "base_pump_teeth": 15,
+      "subvisits": [
+        41,
+        56,
+        44,
+        49,
+        43
+      ],
+      "visits": 233,
+      "noise_bound": 0.029436542979595266,
+      "conditional_noninterleaved_guides_1gvec_s": 75,
+      "partial_fresh": {
+        "pump": 346.83535698954694,
+        "inline_signal": 388.3400858310797,
+        "terminal": 5.753869756719379,
+        "total": 740.929312577346
+      },
+      "partial_fixed17_short": {
+        "pump": 317.1931381196089,
+        "inline_signal": 388.3400858310797,
+        "terminal": 5.753869756719379,
+        "total": 711.287093707408
+      },
+      "partial_fixed17_long": {
+        "pump": 346.83535698954694,
+        "inline_signal": 388.3400858310797,
+        "terminal": 5.753869756719379,
+        "total": 740.929312577346
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 9.670252127999726e-08,
+          "two_stage": 2.0557765251480775e-07
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.831852655106887,
+          "two_stage": 1.5615800628527314
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.5829256543227282,
+          "two_stage": 1.1585098663191677
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.23746972380228124,
+          "two_stage": 0.4914765836131052
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.1101833556030747,
+          "two_stage": 1.881200223255388
+        }
+      }
+    },
+    {
+      "width": 8,
+      "depth": 8,
+      "base_pump_teeth": 15,
+      "subvisits": [
+        31,
+        29,
+        26,
+        40,
+        28,
+        33,
+        27,
+        27
+      ],
+      "visits": 241,
+      "noise_bound": 0.029925356653976744,
+      "conditional_noninterleaved_guides_1gvec_s": 78,
+      "partial_fresh": {
+        "pump": 351.1548466990323,
+        "inline_signal": 401.56905512907036,
+        "terminal": 5.753869756719379,
+        "total": 758.4777715848221
+      },
+      "partial_fixed17_short": {
+        "pump": 306.9836927813236,
+        "inline_signal": 401.56905512907036,
+        "terminal": 5.753869756719379,
+        "total": 714.3066176671133
+      },
+      "partial_fixed17_long": {
+        "pump": 351.1548466990323,
+        "inline_signal": 401.56905512907036,
+        "terminal": 5.753869756719379,
+        "total": 758.4777715848221
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 6.822030862580531e-08,
+          "two_stage": 1.2025911408450285e-07
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.8615296295942578,
+          "two_stage": 1.6297258087320692
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.6472414963281665,
+          "two_stage": 1.1058863652328441
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.26457697497004196,
+          "two_stage": 0.4698735081777077
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.2116025325036792,
+          "two_stage": 1.7996059592885711
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 7,
+      "base_pump_teeth": 23,
+      "subvisits": [
+        30,
+        48,
+        57,
+        42,
+        48,
+        43,
+        37
+      ],
+      "visits": 305,
+      "noise_bound": 0.031081008644924607,
+      "conditional_noninterleaved_guides_1gvec_s": 98,
+      "partial_fresh": {
+        "pump": 307.0223143427839,
+        "inline_signal": 337.0071852025933,
+        "terminal": 3.58803764757091,
+        "total": 647.617537192948
+      },
+      "partial_fixed17_short": {
+        "pump": 279.2568247503846,
+        "inline_signal": 337.0071852025933,
+        "terminal": 3.58803764757091,
+        "total": 619.8520476005488
+      },
+      "partial_fixed17_long": {
+        "pump": 307.02231434278383,
+        "inline_signal": 337.0071852025933,
+        "terminal": 3.58803764757091,
+        "total": 647.617537192948
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 4.3145293046742086e-05,
+          "two_stage": 0.0001867098057682313
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.9480064097534904,
+          "two_stage": 1.1834941411618927
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.7763185722149304,
+          "two_stage": 1.3086199588380312
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.3219843936112465,
+          "two_stage": 0.5667348413592265
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.4117735156275069,
+          "two_stage": 1.9714142727196702
+        }
+      }
+    },
+    {
+      "width": 12,
+      "depth": 12,
+      "base_pump_teeth": 23,
+      "subvisits": [
+        25,
+        22,
+        25,
+        27,
+        29,
+        31,
+        23,
+        21,
+        29,
+        26,
+        22,
+        28
+      ],
+      "visits": 308,
+      "noise_bound": 0.031230789399465313,
+      "conditional_noninterleaved_guides_1gvec_s": 99,
+      "partial_fresh": {
+        "pump": 293.2287629269601,
+        "inline_signal": 337.696776653829,
+        "terminal": 3.58803764757091,
+        "total": 634.51357722836
+      },
+      "partial_fixed17_short": {
+        "pump": 250.99184517380553,
+        "inline_signal": 337.696776653829,
+        "terminal": 3.58803764757091,
+        "total": 592.2766594752054
+      },
+      "partial_fixed17_long": {
+        "pump": 293.2287629269601,
+        "inline_signal": 337.696776653829,
+        "terminal": 3.58803764757091,
+        "total": 634.51357722836
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 9.663156665807034e-08,
+          "two_stage": 1.439266611744681e-07
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.915879946766957,
+          "two_stage": 1.2542830534198994
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.7578387044369422,
+          "two_stage": 1.3255212732866073
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.3124855044435175,
+          "two_stage": 0.5806749429563
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.3804343464437785,
+          "two_stage": 1.9161487051991037
+        }
+      }
+    },
+    {
+      "width": 16,
+      "depth": 9,
+      "base_pump_teeth": 31,
+      "subvisits": [
+        35,
+        40,
+        42,
+        34,
+        33,
+        47,
+        38,
+        44,
+        34
+      ],
+      "visits": 347,
+      "noise_bound": 0.03366987426653737,
+      "conditional_noninterleaved_guides_1gvec_s": 112,
+      "partial_fresh": {
+        "pump": 256.51061225678393,
+        "inline_signal": 285.3212644168095,
+        "terminal": 2.7333244266350265,
+        "total": 544.5652011002285
+      },
+      "partial_fixed17_short": {
+        "pump": 230.50344462105906,
+        "inline_signal": 285.3212644168095,
+        "terminal": 2.7333244266350265,
+        "total": 518.5580334645036
+      },
+      "partial_fixed17_long": {
+        "pump": 256.51061225678393,
+        "inline_signal": 285.3212644168095,
+        "terminal": 2.7333244266350265,
+        "total": 544.5652011002285
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 0.0005623505901255494,
+          "two_stage": 0.0010031911798891575
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.8813913295974163,
+          "two_stage": 1.364802422015603
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.8512361434052467,
+          "two_stage": 1.4180290252013774
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.3557928919106413,
+          "two_stage": 0.6336505214917452
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.5126438006981036,
+          "two_stage": 1.9468914022174966
+        }
+      }
+    },
+    {
+      "width": 16,
+      "depth": 16,
+      "base_pump_teeth": 31,
+      "subvisits": [
+        25,
+        23,
+        21,
+        24,
+        24,
+        23,
+        23,
+        22,
+        21,
+        21,
+        26,
+        21,
+        22,
+        24,
+        24,
+        17
+      ],
+      "visits": 361,
+      "noise_bound": 0.03433179315548639,
+      "conditional_noninterleaved_guides_1gvec_s": 116,
+      "partial_fresh": {
+        "pump": 253.32658662471073,
+        "inline_signal": 295.87234357925223,
+        "terminal": 2.7333244266350265,
+        "total": 551.932254630598
+      },
+      "partial_fixed17_short": {
+        "pump": 212.590806180377,
+        "inline_signal": 295.87234357925223,
+        "terminal": 2.7333244266350265,
+        "total": 511.19647418626425
+      },
+      "partial_fixed17_long": {
+        "pump": 253.32658662471073,
+        "inline_signal": 295.87234357925223,
+        "terminal": 2.7333244266350265,
+        "total": 551.932254630598
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 1.2805196152104375e-07,
+          "two_stage": 1.6636529018364872e-07
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.9328190106605596,
+          "two_stage": 1.2660909011488157
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.8788566730700892,
+          "two_stage": 1.5112233406386264
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.365247446389659,
+          "two_stage": 0.6802188916044715
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.5627692565391733,
+          "two_stage": 1.954137844718455
+        }
+      }
+    },
+    {
+      "width": 24,
+      "depth": 13,
+      "base_pump_teeth": 47,
+      "subvisits": [
+        24,
+        29,
+        32,
+        35,
+        32,
+        33,
+        32,
+        32,
+        35,
+        34,
+        34,
+        27,
+        26
+      ],
+      "visits": 405,
+      "noise_bound": 0.038585959155933984,
+      "conditional_noninterleaved_guides_1gvec_s": 130,
+      "partial_fresh": {
+        "pump": 197.81982788032454,
+        "inline_signal": 222.28485065620748,
+        "terminal": 1.91720939133652,
+        "total": 422.02188792786853
+      },
+      "partial_fixed17_short": {
+        "pump": 173.6563500489739,
+        "inline_signal": 222.28485065620748,
+        "terminal": 1.91720939133652,
+        "total": 397.8584100965179
+      },
+      "partial_fixed17_long": {
+        "pump": 197.8198278803245,
+        "inline_signal": 222.28485065620748,
+        "terminal": 1.91720939133652,
+        "total": 422.02188792786853
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 0.011067787985132544,
+          "two_stage": 0.019657792351210124
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.8239993778728467,
+          "two_stage": 1.6885333502388755
+        },
+        "0.005_rad_8_bits": {
+          "single": 0.9779527058322872,
+          "two_stage": 1.6467547480101987
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.4158003620290327,
+          "two_stage": 0.767893210864102
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.6787264002391287,
+          "two_stage": 1.8846459515184908
+        }
+      }
+    },
+    {
+      "width": 24,
+      "depth": 24,
+      "base_pump_teeth": 47,
+      "subvisits": [
+        19,
+        17,
+        16,
+        18,
+        18,
+        18,
+        17,
+        15,
+        18,
+        17,
+        18,
+        14,
+        17,
+        17,
+        19,
+        18,
+        17,
+        19,
+        20,
+        18,
+        18,
+        19,
+        19,
+        19
+      ],
+      "visits": 425,
+      "noise_bound": 0.03951387146626903,
+      "conditional_noninterleaved_guides_1gvec_s": 136,
+      "partial_fresh": {
+        "pump": 192.73551554024885,
+        "inline_signal": 233.2841388946999,
+        "terminal": 1.91720939133652,
+        "total": 427.9368638262853
+      },
+      "partial_fixed17_short": {
+        "pump": 154.944934996204,
+        "inline_signal": 233.2841388946999,
+        "terminal": 1.91720939133652,
+        "total": 390.14628328224046
+      },
+      "partial_fixed17_long": {
+        "pump": 192.73551554024885,
+        "inline_signal": 233.2841388946999,
+        "terminal": 1.91720939133652,
+        "total": 427.9368638262853
+      },
+      "stress": {
+        "0_rad_0_bits": {
+          "single": 1.5455667665917739e-07,
+          "two_stage": 2.308925868753543e-07
+        },
+        "0.02_rad_0_bits": {
+          "single": 1.7949131938824532,
+          "two_stage": 1.920476006907459
+        },
+        "0.005_rad_8_bits": {
+          "single": 1.0142763487749893,
+          "two_stage": 1.738036735423672
+        },
+        "0.002_rad_8_bits": {
+          "single": 0.42794162523860874,
+          "two_stage": 0.8299296021178172
+        },
+        "0.01_rad_10_bits": {
+          "single": 1.7349770592802818,
+          "two_stage": 1.7842445334928538
+        }
+      }
+    }
+  ]
+}

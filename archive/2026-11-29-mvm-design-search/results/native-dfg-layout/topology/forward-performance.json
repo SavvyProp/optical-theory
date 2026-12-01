@@ -1,0 +1,99 @@
+{
+  "scope": "Simulation of the nominal 64 by 64, four-guide static-input DFG forward stage. First-stage and cascade errors are pooled relative RMS of the complex field from the post-SOA, post-filter packet versus the target. Full-packet RMS includes out-of-native-bin energy in the accepted window.",
+  "inputs": "Six independent row-normalized signed-real matrix pairs including two holdouts, 96 fresh native vectors per matrix per stream, three Monte Carlo streams. Two stages have +0.42 / +0.60 dB SOA bias trim.",
+  "conditions": {
+    "issue_period_ns": 1.2,
+    "pump_slope_per_pJ": 0.032,
+    "pump_source_wall_efficiency": 0.25,
+    "pump_return_loss_dB": 1.08,
+    "input_photons_per_unit_native_tooth": 180000
+  },
+  "core_energy": "Electrical pump energy and incremental SOA energy. Excludes fixed bias, control, clocking, stabilization, cooling and setup, or additional fiber and training hardware costs.",
+  "reproduction": "static_margin.py and static_margin.py --holdout use handoff.simulate with these first-stage diagnostics. Select the 29 dB, [0.42,0.60] rows.",
+  "rows": [
+    {
+      "seed": 9026,
+      "first_stage_native_rms": 0.09689021742522647,
+      "first_stage_full_packet_rms": 0.10770558023645631,
+      "pair_full_packet_rms": 0.17669742873459784,
+      "core_fj_mac": [
+        8.953058302845598,
+        9.3348234458733
+      ],
+      "min_projected_gain_db": [
+        0.20117444611429477,
+        0.06853147844912338
+      ]
+    },
+    {
+      "seed": 36117,
+      "first_stage_native_rms": 0.09349699264750391,
+      "first_stage_full_packet_rms": 0.10690195217055545,
+      "pair_full_packet_rms": 0.17414116765192045,
+      "core_fj_mac": [
+        8.889682831908601,
+        9.178689647629241
+      ],
+      "min_projected_gain_db": [
+        0.0551062196787909,
+        0.3657360249233018
+      ]
+    },
+    {
+      "seed": 101,
+      "first_stage_native_rms": 0.0953625315373567,
+      "first_stage_full_packet_rms": 0.10579969275953587,
+      "pair_full_packet_rms": 0.17604406103006462,
+      "core_fj_mac": [
+        8.91728488264463,
+        9.222721837997838
+      ],
+      "min_projected_gain_db": [
+        0.17178478819988405,
+        0.22458440019748863
+      ]
+    },
+    {
+      "seed": 9283,
+      "first_stage_native_rms": 0.09409089466808748,
+      "first_stage_full_packet_rms": 0.10711206708564702,
+      "pair_full_packet_rms": 0.16845072049390997,
+      "core_fj_mac": [
+        8.9489368370404,
+        9.471007441524675
+      ],
+      "min_projected_gain_db": [
+        0.17016770748384202,
+        0.27513037154828274
+      ]
+    },
+    {
+      "seed": 45017,
+      "first_stage_native_rms": 0.09294328979352019,
+      "first_stage_full_packet_rms": 0.10311077777866663,
+      "pair_full_packet_rms": 0.17249122902133882,
+      "core_fj_mac": [
+        8.955121367752357,
+        9.344436588280418
+      ],
+      "min_projected_gain_db": [
+        0.09066611826559255,
+        0.21539320769549836
+      ]
+    },
+    {
+      "seed": 66229,
+      "first_stage_native_rms": 0.09418055208221016,
+      "first_stage_full_packet_rms": 0.10510955121352146,
+      "pair_full_packet_rms": 0.17453482249078353,
+      "core_fj_mac": [
+        8.963547416448234,
+        9.413159240183157
+      ],
+      "min_projected_gain_db": [
+        0.15020328665103122,
+        0.17560380858955613
+      ]
+    }
+  ]
+}

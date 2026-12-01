@@ -1,0 +1,129 @@
+{
+  "id": "sfg-023",
+  "date_utc": "2026-11-26T07:31:53.102376+00:00",
+  "name": "finite-brightness-compiler",
+  "parent": "sfg-021, sfg-022",
+  "construction": "After small-signal all-basis compilation, use an independent random-signed orthogonal DCT frame at the actual operational photon level. The complete depleted trilinear propagator supplies estimated linear response across that input ensemble. Iteratively pre-emphasize residual pump masks, using a bounded Anderson inverse across the N\u00b2 complex pump degrees of freedom. Score on untouched uniform inputs and a distinct next W. Compare a deterministic covariance closure using all input basis fields and a common mean pump response.",
+  "falsifier": "Can the previously severe repeated-read distortion be reduced without installing extra physical guides or reducing received brightness?",
+  "representative": {
+    "width": 48,
+    "k": 2,
+    "lanes": 2,
+    "gain_db": 25,
+    "brightness": 100000,
+    "seed": 101,
+    "physical_reads": 2,
+    "coherent_copies": 1,
+    "inner_hop_loss_db": 0.05,
+    "anderson_depth": 5,
+    "independent_sign_dct_frames": 1,
+    "training_columns": 48,
+    "held_out_columns": 24,
+    "depleted_rounds": 4,
+    "reference_rounds": 20,
+    "results": [
+      {
+        "compiler": "rotation",
+        "history": [
+          [
+            0.2072992264685622,
+            0.12089780098591207,
+            0.053979783345424144,
+            0.03768224688333781,
+            0.02361868156535067,
+            0.018880029323401812,
+            0.021226074660898396,
+            0.014360683719261028,
+            0.01239468293191443,
+            0.014768770752699837,
+            0.011049425972130924,
+            0.009573466059099034,
+            0.009336781578980893,
+            0.008893810912046421,
+            0.008523820848884462,
+            0.009432475727481616,
+            0.010242352190834069,
+            0.00919859880364169,
+            0.007227970781593664,
+            0.005515919938100676,
+            0.004240160020683108
+          ],
+          [
+            0.20186046380806846,
+            0.11588307981397988,
+            0.04844730672440355,
+            0.031601717675767,
+            0.018064704614627555,
+            0.012828606803699384,
+            0.009789608239448345,
+            0.005612015834045992,
+            0.0041696652751278315,
+            0.0029427032573369205,
+            0.001993418405585402,
+            0.0013330567754715236,
+            0.0008846893029257669,
+            0.0005918084543014834,
+            0.0003951195053540584,
+            0.0002647350816216955,
+            0.00017777045912459408,
+            0.00011956609212983688,
+            8.044131390062004e-05,
+            5.4132672301737606e-05,
+            3.646255070898078e-05
+          ]
+        ],
+        "calls": [
+          21,
+          21
+        ],
+        "pair_det": 0.1403250797403997,
+        "single_det": 0.0930880351444073,
+        "pair_noisy": 0.15976264053380285,
+        "single_expected": 0.10891917255928836,
+        "freshW_fj": 18.599554728903342,
+        "same17_fj": 8.586027693781512,
+        "weight_pj": 7.52841068191108
+      },
+      {
+        "compiler": "finite-brightness ensemble",
+        "history": [
+          [
+            0.08847785386455544,
+            0.05349628578130305,
+            0.030681925547207237,
+            0.026151028614457655,
+            0.026663056244812185
+          ],
+          [
+            0.08964849661344157,
+            0.05301392698579694,
+            0.02743843573846329,
+            0.019791918967097224,
+            0.01712488341207267
+          ]
+        ],
+        "calls": [
+          5,
+          5
+        ],
+        "pair_det": 0.06505155706123368,
+        "single_det": 0.04804391005551385,
+        "pair_noisy": 0.1027384450923817,
+        "single_expected": 0.07420391605148567,
+        "freshW_fj": 20.711245308919473,
+        "same17_fj": 9.079874661753479,
+        "weight_pj": 8.74474445600037
+      }
+    ]
+  },
+  "parts": "Effective 2\u00d7 coherent visits, or 48 physical compute visits on two SFG guides at width 48. Two spectral lanes give 96 active teeth. A serial DFG terminal is charged. Entire correction is tied to W and needs numerical or optical control preparation.",
+  "native_port": "N physical complex teeth on the same 25 GHz spectrum, native optical carrier, 40 ps frame, sign convention and calibrated reference field. All pair probes propagate the actual output into another independently programmed W. A physical array with loaded gain margin is unverified.",
+  "energy": "All wall-energy figures are incomplete system estimates. They include 25% effective pump launch/refill and 12.1% incremental signal amplifier efficiency. Matrix W and the fixed terminal readout pump are stored separately. Shared means 17 adjacent eligible columns, with 0.8 dB complete nominal W return, 0.99 matched post-read power unless modeled through actual waveforms; fresh W launches every new matrix. Active source preparation, calibration, routing bias, phase locks and gain saturation are separate.No external energy assigned to the matrix-specific compiler or the independent nominal optics used to train it.",
+  "outcome": "For one N48 repeated-mask design, matched depletion training improves noisy paired RMS from 16.0% to 10.3% at 9.08 fJ/MAC 17-column partial rails. The sampled error is still above 10%. Replication can reduce error at extra cost and occupancy. The covariance approximation and larger test panel are recorded separately.",
+  "source": [
+    "nonlinear_compiler.py",
+    "depleted-compiler-panel.jsonl",
+    "moment_closure.py",
+    "moment-closure-panel.jsonl"
+  ]
+}

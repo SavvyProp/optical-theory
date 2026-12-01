@@ -1,0 +1,546 @@
+2026-11-26T08:34:37.667148Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a216fe-0ac2-74d2-8eed-2356b18ac905
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll read the brief, probe, and measurements in small excerpts and check the selected results against the recorded settings.
+exec
+/bin/bash -lc 'wc -lc brief.txt probe.py measurements.json && head -c 4800 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+exec
+/bin/bash -lc "rg -n '"'^(def |class |#|if __name__)'"' probe.py && head -c 2000 measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+ succeeded in 34ms:
+   21  6280 brief.txt
+  182  8920 probe.py
+  316  8952 measurements.json
+  519 24152 total
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/search-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/loaded-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/040.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/rate-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-status.json"].
+Recent verified-or-failed proposer rounds: [{"round": 10, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0010"}, {"round": 11, "name": "Reset-free electro-optic translation for a 16\u00d716 spatial mesh", "finding": "In conditional simulation, segmented ramps passed all ten complex-input matrix pairs at both B=1 and B=3. Median cascade RMS was 4.89% and 4.92%, respectively. Projected gain ranged from \u22120.12 to +0.09 dB with 9.30\u201311.25 dB recovery. Real-input trials passed 10/10 and 8/10. Median fresh energy was 4,566 fJ/useful MAC, about 98% from RF drive and terminations. On eight further matrix pairs with opposite 0.20 ps bank offsets, carrier-phase calibration reduced B=3 median cascade RMS from 34.6% to 5.00%. A further 0.05 ps drift left only 2/8 passing. The energy estimate excludes calibration, compilation, idle bias, clock distribution and external input launch.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0011"}, {"round": 12, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0012"}, {"round": 13, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0013"}, {"round": 14, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0014"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "9886d53014c98a8f", "width": 128, "family": "4x64 column-tiled real SFG straight", "energy_fj_mac": 79.16059137699033, "rms": 0.11883165664176241, "guides": 16, "scope": "isolated", "spectral_caps": [516]}, {"worker": "controls128", "id": "57fa4cbfdf339b20", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 71.84149304436735, "rms": 0.6434686008504854, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "75302913ff5b1c25", "width": 128, "family": "Coherently accumulated SFG Hankel sum", "energy_fj_mac": 12.417453857543213, "rms": 0.08996839697115593, "guides": 8, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "hankel256", "id": "cb3ab7f2ef40937c", "width": 256, "family": "Full-output Hankel with local charge accumulation", "energy_fj_mac": 5.173076016747717, "rms": 0.16335330978166754, "guides": 64, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "rows128", "id": "58ed1aaf182c9e94", "width": 128, "family": "2-row SFG iq straight", "energy_fj_mac": 19.401121497811012, "rms": 0.08328018002939144, "guides": 4, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "rows256", "id": "2ca2c018b5c404ab", "width": 256, "family": "2-row SFG iq ring", "energy_fj_mac": 14.844114770998921, "rms": 0.0987268287458006, "guides": 64, "scope": "isolated", "spectral_caps": [516]}, {"worker": "stripes128", "id": "f170f35fd77bceda", "width": 128, "family": "4x64 row SFG, same-pump-grid signed strip sum with split I/Q idler", "energy_fj_mac": 36.605687332603395, "rms": 0.09893373867600137, "guides": 16, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "stripes256", "id": "7148c67b4c4f7183", "width": 256, "family": "1x128 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 59.72473446623695, "rms": 0.09039424677321732, "guides": 256, "scope": "isolated", "spectral_caps": [128, 256, 516]}].
+Round
+ succeeded in 44ms:
+18:def device(laps, lanes, samples=512):
+39:def coefficients(w,laps,mode,samples):
+65:def mix(s,p,i,steps):
+79:def layer(mat,x,laps,lanes,mode,rng,detune,samples,steps,peak_limit):
+136:def metrics(y,t):
+146:def trial(seed,b,kind,laps,mode,lanes=2,detune=0.,samples=512,steps=3,peak_limit=1.e20):
+172:def save(rows,settings):
+176:if __name__=='__main__':
+{
+ "seed": 151126,
+ "settings": {
+  "N": 16,
+  "pitch_GHz": 25,
+  "packet_ps": 40.0,
+  "column_rate_Hz": 1000000000.0,
+  "brightness_photons": 60000,
+  "status": "Conditional dispersionless idler-only coherent feedback, finite rectangular packets, depleted three-wave interaction. No measured device.",
+  "pilot_finding": "Raw reversed-row versus calibrated pump comparison on the same dense IQ cascade."
+ },
+ "rows": [
+  {
+   "role": "new conditional field simulation",
+   "seed": 151126,
+   "B": 3,
+   "input": "IQ",
+   "laps": 16,
+   "lanes": 2,
+   "mode": "direct",
+   "detune_rad_lap": 0.0,
+   "samples": 512,
+   "steps": 3,
+   "peak_limit_W": 1e+20,
+   "first": {
+    "rms": 0.47316395830141816,
+    "column_rms": [
+     0.4626038040116957,
+     0.5549052410159568,
+     0.39703566366425214
+    ],
+    "projected_db": [
+     -0.4239243667193849,
+     -0.758899808626542,
+     0.3872369540246698
+    ],
+    "projected_phase": [
+     0.021649329934270045,
+     0.024699065787684247,
+     0.07174716421814475
+    ],
+    "full_gain_db": [
+     0.4855346551129483,
+     0.5691778439000873,
+     0.9462460305881262
+    ],
+    "abs_I_rms": 0.32131898272858883,
+    "abs_Q_rms": 0.27010710683031114,
+    "first_row_abs_error": [
+     0.2928237153839214,
+     0.2218438942000281,
+     0.1056259011891717
+    ]
+   },
+   "cascade": {
+    "rms": 0.56337246168619,
+    "column_rms": [
+     0.5062362666074245,
+     0.6687363982062702,
+     0.5707599816991435
+    ],
+    "projected_db": [
+     -0.524739715794,
+     -2.416546191597652,
+     -1.7526616270575057
+    ],
+    "projected_phase": [
+     -0.019851289905864506,
+     0.01416476522137228,
+     0.06568275712724311
+    ],
+    "full_gain_db": [
+     0.5639243646020087,
+     -0.17130099339044697,
+     -0.1918452970063496
+    ],
+    "abs_I_rms": 0.4166172871888514,
+    "abs_Q_rms": 0.3746595975789728,
+    "first_row_abs_error": [
+     1.4316399043180614,
+     0.6356482279300175,
+     0.5747460576016261
+    ]
+   },
+   "passes": false,
+   "stages": [
+exec
+/bin/bash -lc 'head -79 probe.py && tail -n 5 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+exec
+/bin/bash -lc "sed -n '80,182p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+exec
+/bin/bash -lc "rg -n '\": (true|false|[0-9.e+-]+,?"'$|"[''^"]*")'"' measurements.json | tail -145" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+ succeeded in 18ms:
+"""Causal idler-only SFG ring with through-going pump and data. Run with campaign Python -B."""
+import json
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+N, T, BRIGHT, SEED = 16, 40., 60000, 151126
+HS = 6.62607015e-34*299792458/1.540e-6*1.e12
+HP = HS*1540/860
+HI = HS+HP
+ANGLE, PRE, IN, OUT = .26, 4., .80, .80
+TAP, INTERNAL_DB, LO, SCALE = .12, .15, 20000., 4.
+NORM = np.linalg.norm
+
+
+@lru_cache(None)
+def device(laps, lanes, samples=512):
+    # Time-domain point coupler. One packet is exactly laps idler round trips.
+    size = samples//laps
+    t = (np.arange(samples)+.5)/samples
+    s = np.exp(2j*np.pi*np.arange(N)[:,None]*t)
+    f = np.arange(1-N,(lanes-1)*N+1)
+    p = np.exp(2j*np.pi*f[:,None]*t)
+    read = np.exp(-2j*np.pi*N*np.arange(lanes)[:,None]*t[:size])/size
+    rho = np.sqrt(1-TAP)*10**(-INTERNAL_DB/20)
+    reads = int(800*laps/T)
+    js = np.arange(1,reads+1)
+    lo = rho**(js-1)
+    lo /= NORM(lo)
+    read_scale = np.sqrt(TAP/laps)*np.sum(lo*rho**js)
+    # Weak, cold impulse response from each pump tone to every row/column element.
+    gate = np.repeat(rho**np.arange(laps-1,-1,-1),size)
+    filt = np.tile(read,(1,laps))*gate*read_scale
+    h = ((filt[:,None,:]*s[None,:,:])@p.T).reshape(lanes*N,-1)
+    return s,p,read,rho,js,lo,h
+
+
+def coefficients(w,laps,mode,samples):
+    lanes = w.shape[1]
+    s,p,read,r,js,lo,h = device(laps,lanes,samples)
+    goal = ANGLE*w.reshape(len(w),-1)
+    inv = np.linalg.inv(h)
+    if mode=='direct':
+        ix = (N*np.arange(lanes)[:,None]-np.arange(N)[None,:]+N-1).ravel()
+        c = np.empty_like(goal,dtype=complex)
+        c[:,ix] = goal/h[np.arange(len(ix)),ix]
+    else:
+        c = goal@inv.T
+    def transfer(c):
+        z = (c@p).reshape(len(w),laps,-1)
+        surv = r*np.cos(abs(z))
+        later = np.flip(np.cumprod(np.flip(surv[:,1:],axis=1),axis=1),axis=1)
+        product = np.concatenate((later,np.ones_like(z[:,:1]).real),axis=1)
+        drive = (z*np.sinc(abs(z)/np.pi)*product).reshape(len(w),-1)
+        recv = np.tile(read,(1,laps))*np.sqrt(TAP/laps)*np.sum(lo*r**js)
+        return ((recv[None,:,:]*drive[:,None,:])@s.T).reshape(len(w),-1)
+    if mode=='feedback':
+        for _ in range(7):
+            corr=(goal-transfer(c))@inv.T
+            c+=corr*np.minimum(.85,.25*NORM(c,axis=1)/np.maximum(1e-15,NORM(corr,axis=1)))[:,None]
+    return c, float(NORM(transfer(c)-goal)/NORM(goal)),float(np.linalg.cond(h))
+
+
+def mix(s,p,i,steps):
+    # Pump and signal are new on each lap, red and green data ports are distinct.
+    def rhs(s,p,i):
+        return -p.conj()*i,-s.conj()*i,s*p
+    for _ in range(steps):
+        d=1./steps
+        a,b,c=rhs(s,p,i)
+        e,f,g=rhs(s+d*a/2,p+d*b/2,i+d*c/2)
+        h,j,k=rhs(s+d*e/2,p+d*f/2,i+d*g/2)
+        l,m,n=rhs(s+d*h,p+d*j,i+d*k)
+        s,p,i=s+d*(a+2*e+2*h+l)/6,p+d*(b+2*f+2*j+m)/6,i+d*(c+2*g+2*k+n)/6
+    return s,p,i
+
+
+def layer(mat,x,laps,lanes,mode,rng,detune,samples,steps,peak_limit):
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+
+ succeeded in 31ms:
+    groups=N//lanes
+    s,p,read,r,js,lo,h=device(laps,lanes,samples)
+    c,fit,condition=coefficients(mat.reshape(groups,lanes,N),laps,mode,samples)
+    length=.8*(.299792458/2.2)*T/laps  # mm, 80% nonlinear circumference
+    slope=.008*(length/35.)**2
+    prog=(c@p).reshape(groups,laps,-1)
+    peak=np.max(abs(prog)**2,axis=(1,2))/(slope*T)
+    factor=np.minimum(1.,np.sqrt(peak_limit/np.maximum(peak,1.e-15)))
+    prog*=factor[:,None,None]
+    e_opt=np.sum(abs(c*factor[:,None])**2)/slope
+    photon=BRIGHT*HS*np.sum(abs(x)**2,axis=1)
+    gain=np.minimum(PRE,np.maximum(1.,4./photon))
+    preamp=np.mean((gain-1)*(photon+1.58*N*HS))/.121
+    def noise(shape):
+        return (rng.normal(size=shape)+1j*rng.normal(size=shape))/np.sqrt(2.)
+    x=(x*np.sqrt(gain[:,None])+noise(x.shape)*np.sqrt(1.58*(gain[:,None]-1)/BRIGHT))/np.sqrt(PRE)
+    ss=(x@s).reshape(len(x),laps,-1)
+    scale=np.sqrt(HP*slope*BRIGHT*PRE*IN/groups)
+    i=np.zeros((groups,len(x),ss.shape[-1]),complex)
+    generated=0.
+    balance=0.
+    prop=r*np.exp(1j*detune)
+    for j in range(laps):
+        u=ss[None,:,j,:]*scale
+        v=prog[:,None,j,:]
+        old=prop*i
+        a,b,i=mix(u,v,old,steps)
+        for f0,f1 in [(u,a),(v,b)]:
+            target=abs(f0)**2+abs(old)**2
+            balance=max(balance,np.max(abs(abs(f1)**2+abs(i)**2-target))/max(np.max(target),1e-30))
+        generated+=np.sum(abs(i)**2)*(1-r*r)
+    stored=np.sum(abs(i)**2)
+    # Only the tail, starting one lap after final mixing, enters the IQ receivers.
+    read_factor=np.sqrt(TAP/laps)*np.sum(lo*prop**js)
+    y=(i@read.T)*read_factor/scale
+    total_tail=np.mean(abs(i/scale)**2,axis=-1)*TAP/laps*np.sum(r**(2*js))
+    selected=np.sum(abs(y)**2)/max(np.sum(total_tail),1e-20)
+    photons=BRIGHT*PRE*IN/groups*OUT/lanes
+    var=(1+(photons*total_tail+200)/LO)/(photons*ANGLE**2)
+    raw=y/ANGLE+noise(y.shape)*np.sqrt(var[:,:,None])
+    raw=raw.transpose(1,0,2).reshape(len(x),N)
+    def dac(v):
+        return np.rint(np.clip(v,-SCALE,SCALE)*511/SCALE)*SCALE/511
+    out=dac(raw.real)+1j*dac(raw.imag)
+    rails=dict(cold_pump=1000*e_opt/.25/N**2,incoming_W=1.,pump_IQ_controls=2.,
+               signal_preamp=1000*preamp/N**2,writer_carrier=1000*2*SCALE**2*BRIGHT*HS/(.4*.8*N),
+               IQ_writer_drives=2*60/N,IQ_receiver=2*120/N,LO=1000*LO*HI/.25/N,clock_allowance=5000/N**2)
+    return out,dict(rails_fj_mac=rails,fresh_fj_mac=sum(rails.values()),fresh_pump_optical_pJ_column=e_opt,
+        programmed_peak_W=max(peak),launched_peak_W=max(peak*factor**2),minimum_pump_field_fraction=min(factor),
+        weak_condition=condition,compiled_basis_rms_before_power_cap=fit,read_tail_selected_power_fraction=selected,
+        selected_over_idler_loss_and_final_store=selected*stored*TAP*np.sum(r**(2*js))/
+               max(generated+r*r*stored,1e-25),per_step_invariant_residual=balance,
+        applied_preamp_db=(10*np.log10(gain)).tolist(),detected_photons_per_unit=photons*ANGLE**2,
+        raw_nominal_gain_dB=10*np.log10(photons*ANGLE**2/BRIGHT),clipped_components=int(np.sum(abs(raw.real)>SCALE)+np.sum(abs(raw.imag)>SCALE)))
+
+
+def metrics(y,t):
+    e=y-t
+    proj=np.sum(t.conj()*y,axis=1)/np.sum(abs(t)**2,axis=1)
+    return dict(rms=NORM(e)/NORM(t),column_rms=(NORM(e,axis=1)/NORM(t,axis=1)).tolist(),
+                projected_db=(20*np.log10(abs(proj))).tolist(),projected_phase=np.angle(proj).tolist(),
+                full_gain_db=(20*np.log10(NORM(y,axis=1)/NORM(t,axis=1))).tolist(),
+                abs_I_rms=np.mean(e.real**2)**.5,abs_Q_rms=np.mean(e.imag**2)**.5,
+                first_row_abs_error=abs(e[:,0]).tolist())
+
+
+def trial(seed,b,kind,laps,mode,lanes=2,detune=0.,samples=512,steps=3,peak_limit=1.e20):
+    rng=np.random.default_rng(seed)
+    w,v=rng.normal(size=(2,N,N))/np.sqrt(N)
+    x=rng.uniform(-np.sqrt(3),np.sqrt(3),(b,N)).astype(complex)
+    if kind in ('IQ','null','dark'):
+        x=(x+1j*rng.uniform(-np.sqrt(3),np.sqrt(3),x.shape))/np.sqrt(2)
+    if kind=='null':
+        x-=(x@w[0])[:,None]*w[0]/(w[0]@w[0])
+    if kind=='dark':
+        x[0]=np.sqrt(N)*np.linalg.svd(w)[2][-1]*(1+1j)/np.sqrt(2)
+    nr=np.random.default_rng([seed,b,505])
+    t=x@w.T
+    y,l1=layer(w,x,laps,lanes,mode,nr,detune,samples,steps,peak_limit)
+    z,l2=layer(v,y,laps,lanes,mode,nr,detune,samples,steps,peak_limit)
+    m1,m2=metrics(y,t),metrics(z,t@v.T)
+    good=all(max(q['column_rms'])<=.10 and max(abs(np.array(q['projected_db'])))<=1 for q in [m1,m2])
+    return dict(role='new conditional field simulation',seed=seed,B=b,input=kind,laps=laps,lanes=lanes,mode=mode,
+        detune_rad_lap=detune,samples=samples,steps=steps,peak_limit_W=peak_limit,first=m1,cascade=m2,
+        passes=bool(good),stages=[l1,l2],fresh_fj_mac=.5*(l1['fresh_fj_mac']+l2['fresh_fj_mac']),
+        useful_MACs_layer=N*N*b,outputs_layer=N*b,pump_words_layer=N*N*b,distinct_W_entries=N*N,
+        compute_packet_visits_layer=(N//lanes)*b,idler_encounters_layer=(N//lanes)*b*laps,
+        useful_MACs_per_packet_visit=N*lanes,installed_SFG_guides_per_layer=N//lanes,
+        useful_MAC_s_per_installed_guide=1.e9*N*lanes,pump_teeth=N*lanes,
+        raw_first_order_centers=N*lanes+N-1,raw_pump_signal_pairs_per_visit=N*N*lanes)
+
+
+def save(rows,settings):
+    (HERE/'measurements.json').write_text(json.dumps(dict(seed=SEED,settings=settings,rows=rows),indent=1,allow_nan=False)+'\n')
+
+
+if __name__=='__main__':
+    settings=dict(N=N,pitch_GHz=25,packet_ps=T,column_rate_Hz=1.e9,brightness_photons=BRIGHT,
+        status='Conditional dispersionless idler-only coherent feedback, finite rectangular packets, depleted three-wave interaction. No measured device.')
+    rows=[trial(SEED,3,'IQ',16,md) for md in ('direct','feedback')]
+    settings['pilot_finding']='Raw reversed-row versus calibrated pump comparison on the same dense IQ cascade.'
+    save(rows,settings)
+    print([(r['mode'],r['cascade']['rms'],r['fresh_fj_mac']) for r in rows],flush=True)
+
+ succeeded in 58ms:
+19:   "lanes": 2,
+20:   "mode": "direct",
+21:   "detune_rad_lap": 0.0,
+22:   "samples": 512,
+23:   "steps": 3,
+24:   "peak_limit_W": 1e+20,
+26:    "rms": 0.47316395830141816,
+47:    "abs_I_rms": 0.32131898272858883,
+48:    "abs_Q_rms": 0.27010710683031114,
+56:    "rms": 0.56337246168619,
+77:    "abs_I_rms": 0.4166172871888514,
+78:    "abs_Q_rms": 0.3746595975789728,
+85:   "passes": false,
+89:      "cold_pump": 9996918.392036844,
+90:      "incoming_W": 1.0,
+91:      "pump_IQ_controls": 2.0,
+92:      "signal_preamp": 11.228743939036914,
+93:      "writer_carrier": 48.371246521483634,
+94:      "IQ_writer_drives": 7.5,
+95:      "IQ_receiver": 15.0,
+96:      "LO": 1.7998603356831124,
+97:      "clock_allowance": 19.53125
+99:     "fresh_fj_mac": 9997024.823137641,
+100:     "fresh_pump_optical_pJ_column": 639802.777090358,
+101:     "programmed_peak_W": 8989.55083625376,
+102:     "launched_peak_W": 8989.55083625376,
+103:     "minimum_pump_field_fraction": 1.0,
+104:     "weak_condition": 3.3386759326508626,
+105:     "compiled_basis_rms_before_power_cap": 0.4089665161988333,
+106:     "read_tail_selected_power_fraction": 0.9400030918253541,
+107:     "selected_over_idler_loss_and_final_store": 0.27691879786770485,
+108:     "per_step_invariant_residual": 2.863618633469999e-07,
+114:     "detected_photons_per_unit": 648.96,
+115:     "raw_nominal_gain_dB": -19.659333214024393,
+116:     "clipped_components": 0
+120:      "cold_pump": 10937895.44607633,
+121:      "incoming_W": 1.0,
+122:      "pump_IQ_controls": 2.0,
+123:      "signal_preamp": 10.944457651201663,
+124:      "writer_carrier": 48.371246521483634,
+125:      "IQ_writer_drives": 7.5,
+126:      "IQ_receiver": 15.0,
+127:      "LO": 1.7998603356831124,
+128:      "clock_allowance": 19.53125
+130:     "fresh_fj_mac": 10938001.59289084,
+131:     "fresh_pump_optical_pJ_column": 700025.3085488852,
+132:     "programmed_peak_W": 15787.203198248224,
+133:     "launched_peak_W": 15787.203198248224,
+134:     "minimum_pump_field_fraction": 1.0,
+135:     "weak_condition": 3.3386759326508626,
+136:     "compiled_basis_rms_before_power_cap": 0.4104799598473979,
+137:     "read_tail_selected_power_fraction": 0.9842604625485227,
+138:     "selected_over_idler_loss_and_final_store": 0.2483917026233012,
+139:     "per_step_invariant_residual": 1.4193902156848472e-06,
+145:     "detected_photons_per_unit": 648.96,
+146:     "raw_nominal_gain_dB": -19.659333214024393,
+147:     "clipped_components": 0
+150:   "fresh_fj_mac": 10467513.20801424,
+151:   "useful_MACs_layer": 768,
+152:   "outputs_layer": 48,
+153:   "pump_words_layer": 768,
+154:   "distinct_W_entries": 256,
+155:   "compute_packet_visits_layer": 24,
+156:   "idler_encounters_layer": 384,
+157:   "useful_MACs_per_packet_visit": 32,
+158:   "installed_SFG_guides_per_layer": 8,
+159:   "useful_MAC_s_per_installed_guide": 32000000000.0,
+160:   "pump_teeth": 32,
+161:   "raw_first_order_centers": 47,
+162:   "raw_pump_signal_pairs_per_visit": 512
+165:   "role": "new conditional field simulation",
+166:   "seed": 151126,
+167:   "B": 3,
+168:   "input": "IQ",
+169:   "laps": 16,
+170:   "lanes": 2,
+171:   "mode": "feedback",
+172:   "detune_rad_lap": 0.0,
+173:   "samples": 512,
+174:   "steps": 3,
+175:   "peak_limit_W": 1e+20,
+177:    "rms": 0.07900885166219354,
+198:    "abs_I_rms": 0.048539671695313716,
+199:    "abs_Q_rms": 0.05056541432093321,
+207:    "rms": 0.24629005368235662,
+228:    "abs_I_rms": 0.17882769077702712,
+229:    "abs_Q_rms": 0.1673927341911713,
+236:   "passes": false,
+240:      "cold_pump": 39015199.47282032,
+241:      "incoming_W": 1.0,
+242:      "pump_IQ_controls": 2.0,
+243:      "signal_preamp": 11.228743939036914,
+244:      "writer_carrier": 48.371246521483634,
+245:      "IQ_writer_drives": 7.5,
+246:      "IQ_receiver": 15.0,
+247:      "LO": 1.7998603356831124,
+248:      "clock_allowance": 19.53125
+250:     "fresh_fj_mac": 39015305.90392112,
+251:     "fresh_pump_optical_pJ_column": 2496972.7662605005,
+252:     "programmed_peak_W": 187874.59089374577,
+253:     "launched_peak_W": 187874.59089374577,
+254:     "minimum_pump_field_fraction": 1.0,
+255:     "weak_condition": 3.3386759326508626,
+256:     "compiled_basis_rms_before_power_cap": 0.06786291896498149,
+257:     "read_tail_selected_power_fraction": 0.7808039707579886,
+258:     "selected_over_idler_loss_and_final_store": 0.11500909888118437,
+259:     "per_step_invariant_residual": 0.0007271005764388142,
+265:     "detected_photons_per_unit": 648.96,
+266:     "raw_nominal_gain_dB": -19.659333214024393,
+267:     "clipped_components": 0
+271:      "cold_pump": 81347706.47185455,
+272:      "incoming_W": 1.0,
+273:      "pump_IQ_controls": 2.0,
+274:      "signal_preamp": 9.233073424608326,
+275:      "writer_carrier": 48.371246521483634,
+276:      "IQ_writer_drives": 7.5,
+277:      "IQ_receiver": 15.0,
+278:      "LO": 1.7998603356831124,
+279:      "clock_allowance": 19.53125
+281:     "fresh_fj_mac": 81347810.90728483,
+282:     "fresh_pump_optical_pJ_column": 5206253.214198692,
+283:     "programmed_peak_W": 886046.0044386521,
+284:     "launched_peak_W": 886046.0044386521,
+285:     "minimum_pump_field_fraction": 1.0,
+286:     "weak_condition": 3.3386759326508626,
+287:     "compiled_basis_rms_before_power_cap": 0.24229865177160703,
+288:     "read_tail_selected_power_fraction": 0.8669723291243567,
+289:     "selected_over_idler_loss_and_final_store": 0.10300270911849806,
+290:     "per_step_invariant_residual": 0.13137361041372397,
+296:     "detected_photons_per_unit": 648.96,
+297:     "raw_nominal_gain_dB": -19.659333214024393,
+298:     "clipped_components": 0
+301:   "fresh_fj_mac": 60181558.40560298,
+302:   "useful_MACs_layer": 768,
+303:   "outputs_layer": 48,
+304:   "pump_words_layer": 768,
+305:   "distinct_W_entries": 256,
+306:   "compute_packet_visits_layer": 24,
+307:   "idler_encounters_layer": 384,
+308:   "useful_MACs_per_packet_visit": 32,
+309:   "installed_SFG_guides_per_layer": 8,
+310:   "useful_MAC_s_per_installed_guide": 32000000000.0,
+311:   "pump_teeth": 32,
+312:   "raw_first_order_centers": 47,
+313:   "raw_pump_signal_pairs_per_visit": 512
+
+exec
+/bin/bash -lc "sed -n '8,16p' brief.txt && sed -n '177,193p;207,223p' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0015
+ succeeded in 0ms:
+Round 15 exploration focus: Multi-output or multi-column SFG; test the useful independent products on a shared guide.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+    "rms": 0.07900885166219354,
+    "column_rms": [
+     0.09171402433929403,
+     0.06735508762997823,
+     0.06694296368004009
+    ],
+    "projected_db": [
+     -0.21891876780567407,
+     -0.14649077411500566,
+     0.0512939796490188
+    ],
+    "projected_phase": [
+     0.010581541496945823,
+     -0.014928436708702123,
+     -0.0059849147334230844
+    ],
+    "full_gain_db": [
+    "rms": 0.24629005368235662,
+    "column_rms": [
+     0.24724323678813978,
+     0.24569245032074508,
+     0.24463453382445274
+    ],
+    "projected_db": [
+     -1.0878866441240287,
+     -0.6147015238238362,
+     -0.7472923253763368
+    ],
+    "projected_phase": [
+     -0.07615874012731126,
+     0.0037209764344457085,
+     0.0802472881028489
+    ],
+    "full_gain_db": [
+
+codex
+{
+  "name": "Two-row SFG multiplier with idler-only ring feedback",
+  "family": "Multi-output sum-frequency generation (SFG) with coherent idler accumulation and IQ readout.",
+  "parent": "Two-row SFG with reversed-row pump encoding. The matched control uses direct pump weights in the same ring. The revision inverts the modeled ring response and applies seven pump-weight corrections.",
+  "construction": "Each 16×16 layer uses eight guides, two output rows per guide. A 40 ps packet carries 16 signal tones at 25 GHz pitch. The signal and 32 pump tones pass through while the idler circulates for 16 laps, with a 12% power tap and 0.15 dB internal loss per lap. A matched IQ receiver reads the 800 ps decay tail, and a quantized IQ writer drives the next layer. At B=3, each layer uses 768 fresh pump words for 256 distinct weights and produces 48 outputs in 24 guide visits. Each visit computes 32 useful MACs from 512 pump–signal tone pairs spanning 47 first-order frequency centers.",
+  "falsifier": "Every column must have relative RMS error ≤10% and projected gain within ±1 dB after both the first layer and the two-layer cascade. The corrected first layer passed all three columns. Its cascade failed RMS on all three (24.72%, 24.57%, 24.46%) and gain on the first (−1.088 dB). The direct control also failed.",
+  "finding": "One conditional, dispersionless field simulation used the same two dense signed real matrices, three complex input columns and noise draws in both modes (seed 151126, zero detuning, effectively uncapped pump). Pump correction reduced aggregate first-layer RMS from 47.32% to 7.90% and cascade RMS from 56.34% to 24.63%. Modeled fresh energy rose from 10.47 million to 60.18 million fJ/useful MAC, almost entirely from the pump. Corrected peak pump power reached 188 kW in layer one and 886 kW in layer two. The second layer's three-step integration had a 13.14% invariant residual, so its exact cascade error is numerically uncertain. The file contains no hardware measurement, B=1 trial or multi-seed result.",
+  "next_test": "Repeat the same matched seed with finer integration until the invariant residual and per-column cascade errors converge. Then apply a device-supported pump peak limit and test B=1 and B=3 across independent seeds and nonzero round-trip detuning."
+}
+tokens used
+13,392
+{
+  "name": "Two-row SFG multiplier with idler-only ring feedback",
+  "family": "Multi-output sum-frequency generation (SFG) with coherent idler accumulation and IQ readout.",
+  "parent": "Two-row SFG with reversed-row pump encoding. The matched control uses direct pump weights in the same ring. The revision inverts the modeled ring response and applies seven pump-weight corrections.",
+  "construction": "Each 16×16 layer uses eight guides, two output rows per guide. A 40 ps packet carries 16 signal tones at 25 GHz pitch. The signal and 32 pump tones pass through while the idler circulates for 16 laps, with a 12% power tap and 0.15 dB internal loss per lap. A matched IQ receiver reads the 800 ps decay tail, and a quantized IQ writer drives the next layer. At B=3, each layer uses 768 fresh pump words for 256 distinct weights and produces 48 outputs in 24 guide visits. Each visit computes 32 useful MACs from 512 pump–signal tone pairs spanning 47 first-order frequency centers.",
+  "falsifier": "Every column must have relative RMS error ≤10% and projected gain within ±1 dB after both the first layer and the two-layer cascade. The corrected first layer passed all three columns. Its cascade failed RMS on all three (24.72%, 24.57%, 24.46%) and gain on the first (−1.088 dB). The direct control also failed.",
+  "finding": "One conditional, dispersionless field simulation used the same two dense signed real matrices, three complex input columns and noise draws in both modes (seed 151126, zero detuning, effectively uncapped pump). Pump correction reduced aggregate first-layer RMS from 47.32% to 7.90% and cascade RMS from 56.34% to 24.63%. Modeled fresh energy rose from 10.47 million to 60.18 million fJ/useful MAC, almost entirely from the pump. Corrected peak pump power reached 188 kW in layer one and 886 kW in layer two. The second layer's three-step integration had a 13.14% invariant residual, so its exact cascade error is numerically uncertain. The file contains no hardware measurement, B=1 trial or multi-seed result.",
+  "next_test": "Repeat the same matched seed with finer integration until the invariant residual and per-column cascade errors converge. Then apply a device-supported pump peak limit and test B=1 and B=3 across independent seeds and nonzero round-trip detuning."
+}

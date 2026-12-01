@@ -1,0 +1,56 @@
+{
+  "scope": "Weak undepleted DFG transfer, single-pass distributed loss and quadratic dispersion. Finite-packet leakage, router loss, pump peaks, nonlinear depletion, noise, restoration gain, switching energy, installed area and sustainable rate require a physical replay.",
+  "material_card": "narrow_ridge_model",
+  "seed": 220028,
+  "rails": 8,
+  "coordinates_per_rail": 128,
+  "physical_teeth_per_rail": 132,
+  "tooth_pitch_ghz": 24.0,
+  "stride": 8,
+  "length_mm": 11.90105984819616,
+  "schedule": {
+    "shifted_input": "In slot r the physical signal tooth j carries the native field from (j-r) mod 132.",
+    "pump": "In class s, activate 2k for k=s mod 8 on the 24 GHz sum-frequency address grid. Complex pump coordinates are calibrated to the single-pass transfer including leakage to other outputs.",
+    "optical_route": "A cyclic wavelength relabeler (including wrap) supplies all 132 shifted copies. An interleaver routes each copy into eight wavelength classes. Filter generated teeth outside the native grid and WDM-multiplex the eight disjoint output classes. Sum eight source-rail contributions and 132 slots coherently. This model assumes a retained input and accumulator outside the nonlinear guide and known path phases. A wavelength-preserving AWGR alone cannot shift carrier frequencies.",
+    "pass_count": "Each shift copy traverses one long guide once per destination block and native class. The running sum and the stored input stay out of the long guide.",
+    "shifts_per_vector": 132,
+    "guides_per_128_by_128_block": 8,
+    "array_dfg_guides": 512,
+    "guide_visits_per_vector": 67584,
+    "useful_real_macs_per_vector": 1048576,
+    "useful_real_macs_per_guide_visit": 15.515151515151516,
+    "active_weight_teeth_per_residue": [
+      17,
+      17,
+      17,
+      17,
+      16,
+      16,
+      16,
+      16
+    ],
+    "occupied_pump_span_ghz_max_per_guide": 6144.0,
+    "programmed_complex_slots_per_array_matrix": 1115136
+  },
+  "weak_kernel": {
+    "convention": "Field relative to a lossless phase-matched pair of equal length, with output-only propagation phase referred to the receiver.",
+    "min_desired_pair_phase_only_power": 0.8850548206314237,
+    "min_desired_pair_power_with_guide_loss": 0.67404827519725,
+    "condition_number": 1.2756067919336591,
+    "minimum_singular_value": 0.7394795053797197,
+    "mean_inverse_squared_singular_value": 1.3380464209658784,
+    "arbitrary_complex_132_by_132_max_basis_residual": 8.80709387824676e-15
+  },
+  "native_cascade": [
+    {
+      "relative_all_1024_column_error": 2.3743662637856853e-14,
+      "maximum_single_basis_field_residual": 7.946892259495465e-15,
+      "relative_native_field_error_three_vectors": 2.385564752477037e-14
+    },
+    {
+      "relative_all_1024_column_error": 2.377210522178207e-14,
+      "maximum_single_basis_field_residual": 7.843614685175117e-15,
+      "relative_native_field_error_three_vectors": 3.341307274823677e-14
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "width": 256,
+  "branches_per_core": 16,
+  "pitch_ghz": 25.0,
+  "active_pump_addresses": 256,
+  "pump_span_thz": 6.375,
+  "raw_idler_bins": 511,
+  "raw_idler_span_thz": 12.75,
+  "aggregate_sfg_traversals": 256,
+  "useful_real_macs_per_sfg_traversal": 256,
+  "tests": [
+    {
+      "seed": 621126,
+      "max_abs_basis_error": [
+        2.9137647526729163e-14,
+        3.379337056640683e-14
+      ],
+      "two_stage_relative_error": 8.755608207881724e-14
+    },
+    {
+      "seed": 621127,
+      "max_abs_basis_error": [
+        2.999574775430977e-14,
+        4.279630827175667e-14
+      ],
+      "two_stage_relative_error": 8.83983273319306e-14
+    },
+    {
+      "seed": 621128,
+      "max_abs_basis_error": [
+        3.370274556912539e-14,
+        3.4031926162619367e-14
+      ],
+      "two_stage_relative_error": 9.087185838744193e-14
+    }
+  ],
+  "construction": "Full cyclic-diagonal SFG, 16 parallel branches, coherent fold of upper idlers onto lower idlers.",
+  "model": "models/grouped_circular.py:transfer",
+  "input_recipe": "For each numpy default_rng seed draw two independent 256x256 standard normal real matrices, normalize each row to Euclidean norm one. Compute both full basis transfers. Draw independent 256x4 real and imaginary standard normal arrays and compare the cascade to W2 @ W1 @ X.",
+  "scope": "Weak-field calculation with compensated hop loss, phase registration, ideal coherent fold and calibrated scalar amplitude. Physical DFG output conversion, gain under load, pump return, absolute energy, noise and throughput were not established by this test."
+}

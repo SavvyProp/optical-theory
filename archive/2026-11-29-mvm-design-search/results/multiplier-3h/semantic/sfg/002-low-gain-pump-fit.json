@@ -1,0 +1,49 @@
+{
+  "id": "sfg-002",
+  "date_utc": "2026-11-26T06:24:05.676341+00:00",
+  "name": "low-gain-pump-fit",
+  "parent": "sfg-001",
+  "construction": "Optimize every complex pump coefficient of the complete guarded, grouped cyclic SFG machine by L-BFGS against both quadratures of the full dense basis error. Check using actual pump depletion in two cascaded independently programmed matrices and random real columns. Sweep different branch counts before changing structure.",
+  "falsifier": "Can the additional optimization move the N=48 high-loss grouped circuit to the same fidelity at a 20 dB amplifier and a smaller refill bill?",
+  "test": {
+    "width": 48,
+    "branches": 3,
+    "gain_db": 20.0,
+    "seed": 261126,
+    "columns": 12,
+    "iters": 35,
+    "reg": 0.0001,
+    "lr": 0.9,
+    "upsample": 3,
+    "fit": [
+      {
+        "evals": 37,
+        "first": 0.2949127222018193,
+        "last": 0.1903923844773735,
+        "norm_ratio": 2.2606892883330705
+      },
+      {
+        "evals": 38,
+        "first": 0.2980306001591998,
+        "last": 0.19076999284233248,
+        "norm_ratio": 2.2675066576341067
+      }
+    ],
+    "single_det": 0.1934864455169883,
+    "pair_det": 0.3324076726639641,
+    "pair_noisy": 0.33816719426083425,
+    "expected_single_complex": 0.19808569402677362,
+    "fresh_fj_mac": 422.40048296188957,
+    "same17_fj_mac": 96.05907940763018,
+    "pump_wall_pj": 970.1712395082258,
+    "amp_wall_pj": 3.0394732359681362,
+    "relative_depleted_vs_fixed": 0.005156492216587585
+  },
+  "raw": [
+    "strong_fit.py",
+    "inverse-branches.jsonl"
+  ],
+  "native_port": "25 GHz N-tooth native, zero nominal calibrated amplitude loss; device loaded gain and saturation remain sensitivities.",
+  "parts": "N visits of K SFG guides, N pump and 2N-1 raw idler teeth, O(N) useful independent real MACs per traversal. Final coherent native band fold, translation and amplifier.",
+  "conclusion": "At 20 dB the optimizer stalls with too much basis and propagated error despite a much larger pump bill. Branch rearrangement alone also fails at N=48. This finite run does not establish an impossibility bound; physical packet recovery is a stronger next target."
+}

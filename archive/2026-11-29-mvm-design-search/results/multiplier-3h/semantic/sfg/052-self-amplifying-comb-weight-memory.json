@@ -1,0 +1,336 @@
+{
+  "id": "sfg-052",
+  "date_utc": "2026-11-26T08:54:54.176780+00:00",
+  "name": "self-amplifying-comb-weight-memory",
+  "parent": "sfg-019, sfg-028, sfg-029, sfg-047",
+  "construction": "Only the first optical W train is externally prepared. After each depleted SFG read, project and return the actual pump waveform. A broadband phase-insensitive optical amplifier restores its total optical energy instead of electrically or optically synthesizing every incoming complex W coefficient on every column. Compare fixed gain, per-mask calibration, a photon-counted scalar power servo, and periodic full W reloads. Propagate amplifier ASE and gain saturation in the stored optical waveform.",
+  "falsifier": "Can repeated W\u00d7X maintain matrix fidelity without externally recreating the template every read, and how much wall energy does a self-sustaining optical pump memory require?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. At least one actively pumped W-band amplifier per separately stored W train, optional scalar optical taps and a pump spectral projection filter. No W-specific full optical drive after the initial load in the no-reset variant.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. The W-band amplifier is additional to the physical native data-output amplifier and the monochromatic terminal control circuit. Both actual stages include 17 actual optical columns.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. The initial optical W load costs 25% wall efficiency; subsequent pump reservoir replacement uses the specified 20% or 35% incremental W-band amplifier efficiency and optional scalar meter. Added idle inversion and source preparation remain separate.",
+  "outcome": "N48 seed101 fixed self-gain with 20% efficiency and zero residual delay produced stage prices 9.42/9.29 fJ/MAC but 12.65% two-stage RMS, with mean stored-pump field errors of 4.9% and 5.5%. Restoring total pump energy alone allows coherent waveform errors to accumulate. Four-call reloads changed one tested case to about 11.1% RMS and 13.46/13.35 fJ/MAC.",
+  "source": [
+    "autonomous_pump_loop.py",
+    "autonomous-pump-loop-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "seed": 101,
+      "pump_loop_control": "fixed",
+      "cold_reset_period": 0,
+      "active_pump_efficiency": 0.2,
+      "weight_amp_saturation_pj": 10.0,
+      "residual_group_delay_ps": 0.0,
+      "actual_each_stage_fj": [
+        9.416111203403757,
+        9.2888899986709
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.7458173547836,
+        23.297855255451502
+      ],
+      "native_two_stage_weighted_rms": 0.12650635693755807,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.23702162032654728,
+          -0.13780350289131427,
+          0.1114651129307363,
+          0.3631253040843744,
+          0.3746261768931166
+        ],
+        [
+          -0.3786473788748025,
+          -0.2582826530854298,
+          0.013835592539191944,
+          0.2586956553366826,
+          0.3269631023304146
+        ]
+      ],
+      "pump_rail_history": [
+        {
+          "cold_seed_wall_pj": 43.84959015849449,
+          "memory_amplifier_wall_pj": 140.32751199866615,
+          "mean_pump_field_error": 0.04875702804618606,
+          "max_pump_field_error": 0.09683287157465752,
+          "estimated_amplifier_ase_photons_per_read": 36.25920233456845,
+          "scalar_meter_reads": 0.0
+        },
+        {
+          "cold_seed_wall_pj": 42.81122884600709,
+          "memory_amplifier_wall_pj": 136.276510358531,
+          "mean_pump_field_error": 0.05507714104940499,
+          "max_pump_field_error": 0.10418225960431232,
+          "estimated_amplifier_ase_photons_per_read": 36.19292101465857,
+          "scalar_meter_reads": 0.0
+        }
+      ],
+      "meter_electrical_cost_fj_per_mac_if_100fJ_per_read": 0.0
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "pump_loop_control": "template",
+      "cold_reset_period": 0,
+      "active_pump_efficiency": 0.2,
+      "weight_amp_saturation_pj": 10.0,
+      "residual_group_delay_ps": 0.0,
+      "actual_each_stage_fj": [
+        9.799889281651051,
+        9.710861165196215
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.817744324197516,
+        23.41663055306649
+      ],
+      "native_two_stage_weighted_rms": 0.12748300633653167,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.0010167888142938494,
+          0.1270567167183677,
+          0.2600735491969673,
+          0.3721019024475437,
+          0.4227560708097007
+        ],
+        [
+          -0.15271562586786464,
+          -0.09568472843463291,
+          0.12460403177994786,
+          0.2634017693486031,
+          0.33581059730286966
+        ]
+      ],
+      "pump_rail_history": [
+        {
+          "cold_seed_wall_pj": 43.84959015849449,
+          "memory_amplifier_wall_pj": 152.54209622945203,
+          "mean_pump_field_error": 0.039474680639920705,
+          "max_pump_field_error": 0.0663260669552459,
+          "estimated_amplifier_ase_photons_per_read": 37.57623254452323,
+          "scalar_meter_reads": 0.0
+        },
+        {
+          "cold_seed_wall_pj": 42.81122884600709,
+          "memory_amplifier_wall_pj": 148.1520861520107,
+          "mean_pump_field_error": 0.046506865939355956,
+          "max_pump_field_error": 0.08411540780581304,
+          "estimated_amplifier_ase_photons_per_read": 37.50496675918435,
+          "scalar_meter_reads": 0.0
+        }
+      ],
+      "meter_electrical_cost_fj_per_mac_if_100fJ_per_read": 0.0
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "pump_loop_control": "metered",
+      "cold_reset_period": 0,
+      "active_pump_efficiency": 0.2,
+      "weight_amp_saturation_pj": 10.0,
+      "residual_group_delay_ps": 0.0,
+      "actual_each_stage_fj": [
+        9.965898280280184,
+        9.909937326621748
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.81570436109921,
+        23.416271798332282
+      ],
+      "native_two_stage_weighted_rms": 0.12694565959219406,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.01977152760891996,
+          0.13004604754396082,
+          0.2581621086649635,
+          0.3804992194232162,
+          0.4001669560549146
+        ],
+        [
+          -0.13673749824230302,
+          -0.09528218295563814,
+          0.1092967274197483,
+          0.25160504505356995,
+          0.3257464533425244
+        ]
+      ],
+      "pump_rail_history": [
+        {
+          "cold_seed_wall_pj": 43.84959015849449,
+          "memory_amplifier_wall_pj": 159.12423796239236,
+          "mean_pump_field_error": 0.0396528220864344,
+          "max_pump_field_error": 0.06662248903634664,
+          "estimated_amplifier_ase_photons_per_read": 39.60994418943821,
+          "scalar_meter_reads": 384.0
+        },
+        {
+          "cold_seed_wall_pj": 42.81122884600709,
+          "memory_amplifier_wall_pj": 155.9635529481554,
+          "mean_pump_field_error": 0.04669168319612251,
+          "max_pump_field_error": 0.08669652500547066,
+          "estimated_amplifier_ase_photons_per_read": 39.769949170187296,
+          "scalar_meter_reads": 384.0
+        }
+      ],
+      "meter_electrical_cost_fj_per_mac_if_100fJ_per_read": 0.9803921568627451
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "pump_loop_control": "metered",
+      "cold_reset_period": 4,
+      "active_pump_efficiency": 0.2,
+      "weight_amp_saturation_pj": 3.0,
+      "residual_group_delay_ps": 0.0,
+      "actual_each_stage_fj": [
+        13.459675399450848,
+        13.348445188778475
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.84437174169208,
+        23.472489885003093
+      ],
+      "native_two_stage_weighted_rms": 0.11095171628347957,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.1961677796232038,
+          0.2362308538117695,
+          0.32941294223958884,
+          0.39809753426467454,
+          0.42194323166232217
+        ],
+        [
+          -0.042661340279301845,
+          0.01231552414682894,
+          0.1666529478454193,
+          0.3014267093556401,
+          0.3631864058930151
+        ]
+      ],
+      "pump_rail_history": [
+        {
+          "cold_seed_wall_pj": 219.24795079247244,
+          "memory_amplifier_wall_pj": 119.44729556902931,
+          "mean_pump_field_error": 0.017070093500554075,
+          "max_pump_field_error": 0.032066440758008775,
+          "estimated_amplifier_ase_photons_per_read": 29.6993409707346,
+          "scalar_meter_reads": 288.0
+        },
+        {
+          "cold_seed_wall_pj": 214.05614423003541,
+          "memory_amplifier_wall_pj": 117.19616349035957,
+          "mean_pump_field_error": 0.019614970681706846,
+          "max_pump_field_error": 0.03838290694181615,
+          "estimated_amplifier_ase_photons_per_read": 29.79511089555035,
+          "scalar_meter_reads": 288.0
+        }
+      ],
+      "meter_electrical_cost_fj_per_mac_if_100fJ_per_read": 0.7352941176470589
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "pump_loop_control": "metered",
+      "cold_reset_period": 8,
+      "active_pump_efficiency": 0.2,
+      "weight_amp_saturation_pj": 3.0,
+      "residual_group_delay_ps": 0.003,
+      "actual_each_stage_fj": [
+        11.83835088026893,
+        11.84859394337685
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.955371540373154,
+        23.656078621396645
+      ],
+      "native_two_stage_weighted_rms": 0.23916974118303222,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.018792771590288727,
+          0.16327000706697936,
+          0.47346719723997754,
+          0.6298434773285777,
+          0.9067276902988717
+        ],
+        [
+          -0.3669912484402118,
+          -0.25651238779975166,
+          0.20668842842347263,
+          0.40008623414300665,
+          0.48156920242497725
+        ]
+      ],
+      "pump_rail_history": [
+        {
+          "cold_seed_wall_pj": 131.5487704754835,
+          "memory_amplifier_wall_pj": 139.29479700396092,
+          "mean_pump_field_error": 0.14607043069584297,
+          "max_pump_field_error": 0.25870253857570946,
+          "estimated_amplifier_ase_photons_per_read": 34.65487088063631,
+          "scalar_meter_reads": 336.0
+        },
+        {
+          "cold_seed_wall_pj": 128.4336865380213,
+          "memory_amplifier_wall_pj": 136.8816439754201,
+          "mean_pump_field_error": 0.14573311787674956,
+          "max_pump_field_error": 0.26177792633714797,
+          "estimated_amplifier_ase_photons_per_read": 34.86757640887189,
+          "scalar_meter_reads": 336.0
+        }
+      ],
+      "meter_electrical_cost_fj_per_mac_if_100fJ_per_read": 0.8578431372549019
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "pump_loop_control": "metered",
+      "cold_reset_period": 4,
+      "active_pump_efficiency": 0.35,
+      "weight_amp_saturation_pj": 10.0,
+      "residual_group_delay_ps": 0.001,
+      "actual_each_stage_fj": [
+        12.160160724958253,
+        12.076556575227395
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.85188085166364,
+        23.482695021999973
+      ],
+      "native_two_stage_weighted_rms": 0.11560902403297835,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.205663335705257,
+          0.23642068137706507,
+          0.33796254047709273,
+          0.41852974995243053,
+          0.44425527410860693
+        ],
+        [
+          -0.04552073797550176,
+          0.010827090850301323,
+          0.1636923579728737,
+          0.31521606467901,
+          0.400615619211349
+        ]
+      ],
+      "pump_rail_history": [
+        {
+          "cold_seed_wall_pj": 219.24795079247244,
+          "memory_amplifier_wall_pj": 68.25378797913739,
+          "mean_pump_field_error": 0.027338034505051356,
+          "max_pump_field_error": 0.04704502827948545,
+          "estimated_amplifier_ase_photons_per_read": 29.72235413372821,
+          "scalar_meter_reads": 288.0
+        },
+        {
+          "cold_seed_wall_pj": 214.05614423003541,
+          "memory_amplifier_wall_pj": 66.97911546889712,
+          "mean_pump_field_error": 0.0288874431103434,
+          "max_pump_field_error": 0.053626388137803675,
+          "estimated_amplifier_ase_photons_per_read": 29.842748694108444,
+          "scalar_meter_reads": 288.0
+        }
+      ],
+      "meter_electrical_cost_fj_per_mac_if_100fJ_per_read": 0.7352941176470589
+    }
+  ]
+}

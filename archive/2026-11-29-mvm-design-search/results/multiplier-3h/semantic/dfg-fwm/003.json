@@ -1,0 +1,1601 @@
+{
+  "number": 3,
+  "recorded_utc": "2026-11-26T06:16:40.273554+00:00",
+  "parent": 2,
+  "name": "Population-imbalanced reference for Bragg-scattering singular trips",
+  "hypothesis": "At fixed programmable BS coupling, increase photons in the pump depleted by each exchange and lower the stimulated reference inversely. Choose the initial population bias according to a mode's isotropic or worst aligned signal bound.",
+  "construction": "Program p,q so p*q sets a given pulse area and p\u00b2\u2212q\u00b2 equals the expected extracted photons. For each of 2N compiler slots propagate all four real mode magnitudes through their coupled-wave equations and restore arbitrary complex input phase. Steps on both rails every 16 positions; same native-grid light into an independent second stage.",
+  "falsifier": "Ideal pulse-area field transfer with a depleted control must survive random and legally aligned signed inputs; successive scalar projections in the previous linear program must reproduce the complete native field at compatible gain. Reject underloaded strong-control assumptions when Manley-Rowe conservation or aligned field error fails.",
+  "scope": "Optimistically single programmable Schmidt pair with no parasitic Kerr phase. Pi/2 pump energy is a device sensitivity at 40ps, not an experimental transfer anchor. Absolute energies omit bias, cold encoding, residual shaping errors, loading and phase lock. Noise outside the earlier phase-insensitive checkpoint covariance is not included.",
+  "resident": "17 independent columns of W\u00d7X: sum residual (max unit energy minus net photons exchanged, no credit for amplified pump) and 0.8 dB compatible return/column. Both shaped and fixed beam must remain in original mode, which this scalar solver assumes. A changed W requires fresh programmed pulses; time-skipped 4360-lap retrieval tends to fresh.",
+  "sources": [
+    "https://doi.org/10.1103/PhysRevA.91.012323",
+    "models/mvm_scaling_comparison.py"
+  ],
+  "tested": [
+    {
+      "width": 8,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.010653233385286544,
+      "pair_dense_deterministic": 0.016706919841140536,
+      "pair_complex_deterministic": 0.0028715591369824593,
+      "first_aligned_deterministic": 0.22692510815641395,
+      "pair_aligned_deterministic": 0.23368920797183304,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 76.69007048278571,
+      "partial_resident17_fj_mac_scalar_recovery": 24.853413341954223,
+      "layers": [
+        {
+          "in_guide_pump_pj": 1.1243016720360304,
+          "in_guide_depleted_pj_by_vector": 0.06483839410809651,
+          "mean_pump_depletion_fraction": 0.057669925893358134,
+          "mr_conservation_residual": 6.656202816532826e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 1.1579757620309623,
+          "in_guide_depleted_pj_by_vector": 0.07257609678222404,
+          "mean_pump_depletion_fraction": 0.06267497054941248,
+          "mr_conservation_residual": 1.8748916947487547e-07,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.007272917745893108,
+      "pair_dense_deterministic": 0.011050205180697041,
+      "pair_complex_deterministic": 0.0011811707148287433,
+      "first_aligned_deterministic": 0.20965699456763442,
+      "pair_aligned_deterministic": 0.2138311079794279,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 76.79541317991165,
+      "partial_resident17_fj_mac_scalar_recovery": 24.905268329200567,
+      "layers": [
+        {
+          "in_guide_pump_pj": 1.1259871551900453,
+          "in_guide_depleted_pj_by_vector": 0.0654306689503963,
+          "mean_pump_depletion_fraction": 0.05810960511299335,
+          "mr_conservation_residual": 6.997647806061745e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 1.1597463303370283,
+          "in_guide_depleted_pj_by_vector": 0.07358487946719382,
+          "mean_pump_depletion_fraction": 0.0634491160198883,
+          "mr_conservation_residual": 1.6742785715186445e-07,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.01475329830819358,
+      "pair_dense_deterministic": 0.028741519022235144,
+      "pair_complex_deterministic": 0.022925377071787194,
+      "first_aligned_deterministic": 0.027008938806554656,
+      "pair_aligned_deterministic": 0.048921691259008575,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 97.69543608294435,
+      "partial_resident17_fj_mac_scalar_recovery": 30.02480184915963,
+      "layers": [
+        {
+          "in_guide_pump_pj": 1.4603875216385687,
+          "in_guide_depleted_pj_by_vector": 0.07730157591475853,
+          "mean_pump_depletion_fraction": 0.0529322352932908,
+          "mr_conservation_residual": 4.795839434200883e-06,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 1.6016705652107392,
+          "in_guide_depleted_pj_by_vector": 0.07359541946883724,
+          "mean_pump_depletion_fraction": 0.04594916149885913,
+          "mr_conservation_residual": 7.091476576424085e-07,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.0008796740006386549,
+      "pair_dense_deterministic": 0.0015222453733626086,
+      "pair_complex_deterministic": 0.00026950743660906525,
+      "first_aligned_deterministic": 0.012984297273833273,
+      "pair_aligned_deterministic": 0.01362100582682412,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 217.22777948728952,
+      "partial_resident17_fj_mac_scalar_recovery": 56.2106125414352,
+      "layers": [
+        {
+          "in_guide_pump_pj": 3.372905016108091,
+          "in_guide_depleted_pj_by_vector": 0.08195639201655402,
+          "mean_pump_depletion_fraction": 0.024298458339369843,
+          "mr_conservation_residual": 1.5790803058458933e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 3.473927286092887,
+          "in_guide_depleted_pj_by_vector": 0.07913604218892435,
+          "mean_pump_depletion_fraction": 0.022779993843201122,
+          "mr_conservation_residual": 1.1619708039182785e-07,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.0006131047819383307,
+      "pair_dense_deterministic": 0.0010212213557553044,
+      "pair_complex_deterministic": 8.495597768266268e-05,
+      "first_aligned_deterministic": 0.011575949417067162,
+      "pair_aligned_deterministic": 0.011955352875312512,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 217.2629223460118,
+      "partial_resident17_fj_mac_scalar_recovery": 56.227188656102165,
+      "layers": [
+        {
+          "in_guide_pump_pj": 3.373467301847648,
+          "in_guide_depleted_pj_by_vector": 0.08213920144335624,
+          "mean_pump_depletion_fraction": 0.024348598665346066,
+          "mr_conservation_residual": 1.5115526635712944e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 3.4745179548637495,
+          "in_guide_depleted_pj_by_vector": 0.0792119236733581,
+          "mean_pump_depletion_fraction": 0.022797960667457345,
+          "mr_conservation_residual": 1.1868297462376023e-07,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.003193486157335344,
+      "pair_dense_deterministic": 0.0064725690156929245,
+      "pair_complex_deterministic": 0.003134785434461579,
+      "first_aligned_deterministic": 0.005204548919354754,
+      "pair_aligned_deterministic": 0.009355433243956587,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 225.63695213966878,
+      "partial_resident17_fj_mac_scalar_recovery": 58.106461769196564,
+      "layers": [
+        {
+          "in_guide_pump_pj": 3.507451778546159,
+          "in_guide_depleted_pj_by_vector": 0.08338062367678631,
+          "mean_pump_depletion_fraction": 0.023772421957957073,
+          "mr_conservation_residual": 3.621721810064144e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 3.650516185713449,
+          "in_guide_depleted_pj_by_vector": 0.07991923456990851,
+          "mean_pump_depletion_fraction": 0.021892584638489768,
+          "mr_conservation_residual": 1.5628849168895072e-07,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 7.588085355155725e-05,
+      "pair_dense_deterministic": 0.00013321056560346362,
+      "pair_complex_deterministic": 2.406087422821896e-05,
+      "first_aligned_deterministic": 0.0007874282831588163,
+      "pair_aligned_deterministic": 0.0008494495444558444,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 709.1097610030528,
+      "partial_resident17_fj_mac_scalar_recovery": 163.1013477345372,
+      "layers": [
+        {
+          "in_guide_pump_pj": 11.243016720360304,
+          "in_guide_depleted_pj_by_vector": 0.08342628369171853,
+          "mean_pump_depletion_fraction": 0.007420275693501324,
+          "mr_conservation_residual": 1.0376718079612432e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 11.579757620309623,
+          "in_guide_depleted_pj_by_vector": 0.07954393729656847,
+          "mean_pump_depletion_fraction": 0.006869222992807478,
+          "mr_conservation_residual": 4.312914231810107e-08,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 5.3099413252447244e-05,
+      "pair_dense_deterministic": 8.965125346639642e-05,
+      "pair_complex_deterministic": 7.540120715470188e-06,
+      "first_aligned_deterministic": 0.0007122024573313538,
+      "pair_aligned_deterministic": 0.0007497230448848484,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 709.1203048396138,
+      "partial_resident17_fj_mac_scalar_recovery": 163.10375652507562,
+      "layers": [
+        {
+          "in_guide_pump_pj": 11.243185421745281,
+          "in_guide_depleted_pj_by_vector": 0.08342871697607732,
+          "mean_pump_depletion_fraction": 0.00742038077702775,
+          "mr_conservation_residual": 1.0431386785366913e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 11.579934837332463,
+          "in_guide_depleted_pj_by_vector": 0.07954870968760784,
+          "mean_pump_depletion_fraction": 0.006869529993480738,
+          "mr_conservation_residual": 4.3208045199606964e-08,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.0003144045348938444,
+      "pair_dense_deterministic": 0.0006211222980222948,
+      "pair_complex_deterministic": 0.00029131762862266946,
+      "first_aligned_deterministic": 0.0005149944857966245,
+      "pair_aligned_deterministic": 0.0009078213883311475,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 711.713958341029,
+      "partial_resident17_fj_mac_scalar_recovery": 163.66812120289626,
+      "layers": [
+        {
+          "in_guide_pump_pj": 11.284683877767922,
+          "in_guide_depleted_pj_by_vector": 0.08345156273575577,
+          "mean_pump_depletion_fraction": 0.007395117456516846,
+          "mr_conservation_residual": 1.1419805981970302e-07,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 11.634311205087704,
+          "in_guide_depleted_pj_by_vector": 0.07961717434692855,
+          "mean_pump_depletion_fraction": 0.00684330794865723,
+          "mr_conservation_residual": 4.423793576828207e-08,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 8.405301256454324e-06,
+      "pair_dense_deterministic": 1.4785314922975875e-05,
+      "pair_complex_deterministic": 2.6934595417438053e-06,
+      "first_aligned_deterministic": 8.411372408810954e-05,
+      "pair_aligned_deterministic": 9.118146119645214e-05,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 2114.486851048091,
+      "partial_resident17_fj_mac_scalar_recovery": 468.29879733378226,
+      "layers": [
+        {
+          "in_guide_pump_pj": 33.72905016108091,
+          "in_guide_depleted_pj_by_vector": 0.08344321664377914,
+          "mean_pump_depletion_fraction": 0.0024739272598924868,
+          "mr_conservation_residual": 4.061472446274109e-08,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 34.73927286092887,
+          "in_guide_depleted_pj_by_vector": 0.07956796269254726,
+          "mean_pump_depletion_fraction": 0.0022904325893947264,
+          "mr_conservation_residual": 1.5024539165431006e-08,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 5.884375422657955e-06,
+      "pair_dense_deterministic": 9.95716261372181e-06,
+      "pair_complex_deterministic": 8.364622043899894e-07,
+      "first_aligned_deterministic": 7.623421510855836e-05,
+      "pair_aligned_deterministic": 8.055681152953942e-05,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 2114.4903656889715,
+      "partial_resident17_fj_mac_scalar_recovery": 468.2995666148149,
+      "layers": [
+        {
+          "in_guide_pump_pj": 33.729106395335,
+          "in_guide_depleted_pj_by_vector": 0.08344333987327358,
+          "mean_pump_depletion_fraction": 0.002473926788787219,
+          "mr_conservation_residual": 4.0637590547986064e-08,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 34.73933193375027,
+          "in_guide_depleted_pj_by_vector": 0.07956847062369786,
+          "mean_pump_depletion_fraction": 0.0022904433158196335,
+          "mr_conservation_residual": 1.5027578687023538e-08,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 8,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 3.519156235120369e-05,
+      "pair_dense_deterministic": 6.936086898801151e-05,
+      "pair_complex_deterministic": 3.243512801271246e-05,
+      "first_aligned_deterministic": 5.77236118573617e-05,
+      "pair_aligned_deterministic": 0.0001015269304317069,
+      "gain_db_station_max": 7.058185188091174,
+      "partial_fresh_fj_mac": 2115.357535683677,
+      "partial_resident17_fj_mac_scalar_recovery": 468.4879676600888,
+      "layers": [
+        {
+          "in_guide_pump_pj": 33.74298111525029,
+          "in_guide_depleted_pj_by_vector": 0.083445043745749,
+          "mean_pump_depletion_fraction": 0.0024729600345843672,
+          "mr_conservation_residual": 4.1032601513814834e-08,
+          "terminal_gain_db": 7.058185188091174
+        },
+        {
+          "in_guide_pump_pj": 34.75750745660959,
+          "in_guide_depleted_pj_by_vector": 0.07957612214726473,
+          "mean_pump_depletion_fraction": 0.0022894657289969826,
+          "mr_conservation_residual": 1.5066183648895456e-08,
+          "terminal_gain_db": 6.408189118734233
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 6.421215980533816,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.004039330576690805,
+      "pair_dense_deterministic": 0.017199740128029436,
+      "pair_complex_deterministic": 0.013182571086506608,
+      "first_aligned_deterministic": 0.41024795699676797,
+      "pair_aligned_deterministic": 0.34746198932838956,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 19.307381110728908,
+      "partial_resident17_fj_mac_scalar_recovery": 6.8203662846983555,
+      "layers": [
+        {
+          "in_guide_pump_pj": 4.259004319620046,
+          "in_guide_depleted_pj_by_vector": 0.17555160061353592,
+          "mean_pump_depletion_fraction": 0.04121892992801595,
+          "mr_conservation_residual": 1.555099763390415e-05,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 4.2486520722607315,
+          "in_guide_depleted_pj_by_vector": 0.180611982811286,
+          "mean_pump_depletion_fraction": 0.04251041971417098,
+          "mr_conservation_residual": 6.240161529585405e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.670645487213104,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.002411724928677566,
+      "pair_dense_deterministic": 0.013412040724789716,
+      "pair_complex_deterministic": 0.008576565622380817,
+      "first_aligned_deterministic": 0.3989886121849518,
+      "pair_aligned_deterministic": 0.33717085134548125,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 19.322629531562015,
+      "partial_resident17_fj_mac_scalar_recovery": 6.826979948542898,
+      "layers": [
+        {
+          "in_guide_pump_pj": 4.262907915353321,
+          "in_guide_depleted_pj_by_vector": 0.17663149329254613,
+          "mean_pump_depletion_fraction": 0.04143450827459556,
+          "mr_conservation_residual": 1.6808301597044145e-05,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 4.252562655510437,
+          "in_guide_depleted_pj_by_vector": 0.18253954097306788,
+          "mean_pump_depletion_fraction": 0.04292459765090929,
+          "mr_conservation_residual": 6.386453027298609e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.670645487213104,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.06110394566532641,
+      "pair_dense_deterministic": 0.12792038818661647,
+      "pair_complex_deterministic": 0.19900359598364364,
+      "first_aligned_deterministic": 0.1226188187713422,
+      "pair_aligned_deterministic": 0.4053464237488101,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 46.94149307207415,
+      "partial_resident17_fj_mac_scalar_recovery": 12.830934711564453,
+      "layers": [
+        {
+          "in_guide_pump_pj": 11.333336981724427,
+          "in_guide_depleted_pj_by_vector": 0.17864114571959824,
+          "mean_pump_depletion_fraction": 0.015762448959884105,
+          "mr_conservation_residual": 1.3837081171053587e-06,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 11.592423763074029,
+          "in_guide_depleted_pj_by_vector": 0.1434703876554629,
+          "mean_pump_depletion_fraction": 0.012376220071635654,
+          "mr_conservation_residual": 3.0713761156661e-06,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.670645487213104,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.0004147261651803825,
+      "pair_dense_deterministic": 0.001667998785431837,
+      "pair_complex_deterministic": 0.0010384212520521841,
+      "first_aligned_deterministic": 0.01829311232633885,
+      "pair_aligned_deterministic": 0.030059314170229185,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 52.58085235776051,
+      "partial_resident17_fj_mac_scalar_recovery": 14.101201407558307,
+      "layers": [
+        {
+          "in_guide_pump_pj": 12.777012958860137,
+          "in_guide_depleted_pj_by_vector": 0.1935542629138293,
+          "mean_pump_depletion_fraction": 0.01514863165100027,
+          "mr_conservation_residual": 6.623571227429149e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 12.745956216782194,
+          "in_guide_depleted_pj_by_vector": 0.23944610405079475,
+          "mean_pump_depletion_fraction": 0.018786044764183617,
+          "mr_conservation_residual": 6.141056801370867e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131005,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.00024676310155438225,
+      "pair_dense_deterministic": 0.0012913635580522758,
+      "pair_complex_deterministic": 0.000670581199150544,
+      "first_aligned_deterministic": 0.01754486945940387,
+      "pair_aligned_deterministic": 0.028648464911319147,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 52.585938747107164,
+      "partial_resident17_fj_mac_scalar_recovery": 14.102511349636192,
+      "layers": [
+        {
+          "in_guide_pump_pj": 12.77831507453288,
+          "in_guide_depleted_pj_by_vector": 0.19362142018517095,
+          "mean_pump_depletion_fraction": 0.015152343564532815,
+          "mr_conservation_residual": 6.622065992564853e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 12.747260665876121,
+          "in_guide_depleted_pj_by_vector": 0.24002572191328886,
+          "mean_pump_depletion_fraction": 0.0188295923496589,
+          "mr_conservation_residual": 6.11592831250297e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131005,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.009806537652711259,
+      "pair_dense_deterministic": 0.020756684786330793,
+      "pair_complex_deterministic": 0.015310645466083983,
+      "first_aligned_deterministic": 0.010766509136789365,
+      "pair_aligned_deterministic": 0.030950822491845727,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 68.30346042615577,
+      "partial_resident17_fj_mac_scalar_recovery": 17.58687589928116,
+      "layers": [
+        {
+          "in_guide_pump_pj": 16.802000624369324,
+          "in_guide_depleted_pj_by_vector": 0.21686976080459885,
+          "mean_pump_depletion_fraction": 0.01290737726137534,
+          "mr_conservation_residual": 5.0551612571839144e-06,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 16.973893597535312,
+          "in_guide_depleted_pj_by_vector": 0.24217456143930208,
+          "mean_pump_depletion_fraction": 0.014267472577680523,
+          "mr_conservation_residual": 1.107582218925098e-06,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131005,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 3.704623102833016e-05,
+      "pair_dense_deterministic": 0.00014678893420854046,
+      "pair_complex_deterministic": 8.8580116307634e-05,
+      "first_aligned_deterministic": 0.0007896853473348057,
+      "pair_aligned_deterministic": 0.0009852475027190516,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 169.03800172237112,
+      "partial_resident17_fj_mac_scalar_recovery": 39.49134867290375,
+      "layers": [
+        {
+          "in_guide_pump_pj": 42.590043196200455,
+          "in_guide_depleted_pj_by_vector": 0.22622446105432475,
+          "mean_pump_depletion_fraction": 0.005311674844098461,
+          "mr_conservation_residual": 1.362366804228345e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 42.486520722607324,
+          "in_guide_depleted_pj_by_vector": 0.25283492983914646,
+          "mean_pump_depletion_fraction": 0.005950944571100442,
+          "mr_conservation_residual": 1.3649998724452347e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131076,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 2.2051616078480423e-05,
+      "pair_dense_deterministic": 0.00011364514935231974,
+      "pair_complex_deterministic": 5.722763683342092e-05,
+      "first_aligned_deterministic": 0.0007644977430335724,
+      "pair_aligned_deterministic": 0.0009164810881880723,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 169.0395277616781,
+      "partial_resident17_fj_mac_scalar_recovery": 39.49201543283291,
+      "layers": [
+        {
+          "in_guide_pump_pj": 42.59043386226304,
+          "in_guide_depleted_pj_by_vector": 0.22633412907529743,
+          "mean_pump_depletion_fraction": 0.005314201067010947,
+          "mr_conservation_residual": 1.3777671415472486e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 42.48691208884153,
+          "in_guide_depleted_pj_by_vector": 0.2528534025180022,
+          "mean_pump_depletion_fraction": 0.005951324539408217,
+          "mr_conservation_residual": 1.373541907531986e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131076,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.0009899271858838515,
+      "pair_dense_deterministic": 0.0021986206817533193,
+      "pair_complex_deterministic": 0.002047085234852917,
+      "first_aligned_deterministic": 0.0011908852820372465,
+      "pair_aligned_deterministic": 0.0037690957116300293,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 174.7339643805137,
+      "partial_resident17_fj_mac_scalar_recovery": 40.73606979622412,
+      "layers": [
+        {
+          "in_guide_pump_pj": 44.04820963668495,
+          "in_guide_depleted_pj_by_vector": 0.22876402821809919,
+          "mean_pump_depletion_fraction": 0.00519349208753257,
+          "mr_conservation_residual": 3.2937771611899667e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 44.03418427478168,
+          "in_guide_depleted_pj_by_vector": 0.2534247521921507,
+          "mean_pump_depletion_fraction": 0.005755182169623765,
+          "mr_conservation_residual": 1.973135869039128e-07,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131076,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 4.1254290316809614e-06,
+      "pair_dense_deterministic": 1.629659593813789e-05,
+      "pair_complex_deterministic": 9.815467928760748e-06,
+      "first_aligned_deterministic": 8.182680466633264e-05,
+      "pair_aligned_deterministic": 9.787521852898897e-05,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 501.77271419268726,
+      "partial_resident17_fj_mac_scalar_recovery": 111.75737008247067,
+      "layers": [
+        {
+          "in_guide_pump_pj": 127.77012958860138,
+          "in_guide_depleted_pj_by_vector": 0.22890059597177853,
+          "mean_pump_depletion_fraction": 0.0017915031996038548,
+          "mr_conservation_residual": 1.0524329612363022e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 127.45956216782199,
+          "in_guide_depleted_pj_by_vector": 0.25306911237584495,
+          "mean_pump_depletion_fraction": 0.0019854854988646266,
+          "mr_conservation_residual": 6.371425917035086e-08,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131076,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 2.458158283477859e-06,
+      "pair_dense_deterministic": 1.2617519150523333e-05,
+      "pair_complex_deterministic": 6.343059515053697e-06,
+      "first_aligned_deterministic": 7.931127252492984e-05,
+      "pair_aligned_deterministic": 9.081659677001525e-05,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 501.7732228760469,
+      "partial_resident17_fj_mac_scalar_recovery": 111.75748528785573,
+      "layers": [
+        {
+          "in_guide_pump_pj": 127.77025981154145,
+          "in_guide_depleted_pj_by_vector": 0.22890214534754943,
+          "mean_pump_depletion_fraction": 0.0017915134999739021,
+          "mr_conservation_residual": 1.05432496280669e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 127.45969262415682,
+          "in_guide_depleted_pj_by_vector": 0.2530703355288332,
+          "mean_pump_depletion_fraction": 0.0019854930630898915,
+          "mr_conservation_residual": 6.375559523948388e-08,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131076,
+      "pair_gain_check": true
+    },
+    {
+      "width": 32,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.00011104057877375044,
+      "pair_dense_deterministic": 0.00024722669697595516,
+      "pair_complex_deterministic": 0.00023745329711517013,
+      "first_aligned_deterministic": 0.00013487228185441008,
+      "pair_aligned_deterministic": 0.0004340889706716079,
+      "gain_db_station_max": 11.359246009067235,
+      "partial_fresh_fj_mac": 503.719587904841,
+      "partial_resident17_fj_mac_scalar_recovery": 112.18027851503015,
+      "layers": [
+        {
+          "in_guide_pump_pj": 128.26852925891274,
+          "in_guide_depleted_pj_by_vector": 0.22893934885568237,
+          "mean_pump_depletion_fraction": 0.001784844265217725,
+          "mr_conservation_residual": 1.1629350686836238e-07,
+          "terminal_gain_db": 11.359246009067235
+        },
+        {
+          "in_guide_pump_pj": 127.98974235514062,
+          "in_guide_depleted_pj_by_vector": 0.25313790617884535,
+          "mean_pump_depletion_fraction": 0.0019777983885337375,
+          "mr_conservation_residual": 6.618483951049105e-08,
+          "terminal_gain_db": 11.435319475771928
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.6706454872131076,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.013543654003822314,
+      "pair_dense_deterministic": 0.03388721294099752,
+      "pair_complex_deterministic": 0.00674455924463927,
+      "first_aligned_deterministic": 1.0737498208251535,
+      "pair_aligned_deterministic": 1.0861248983911762,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 10.419535107840636,
+      "partial_resident17_fj_mac_scalar_recovery": 4.240447121041652,
+      "layers": [
+        {
+          "in_guide_pump_pj": 8.425894389055035,
+          "in_guide_depleted_pj_by_vector": 0.3432536643636953,
+          "mean_pump_depletion_fraction": 0.040737950004401995,
+          "mr_conservation_residual": 3.253482527908433e-06,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 8.441746480980196,
+          "in_guide_depleted_pj_by_vector": 0.35798577652525526,
+          "mean_pump_depletion_fraction": 0.04240660120886365,
+          "mr_conservation_residual": 6.820061419787324e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.009993048293703845,
+      "pair_dense_deterministic": 0.02593075352601976,
+      "pair_complex_deterministic": 0.0028432980012701265,
+      "first_aligned_deterministic": 1.0690254939168347,
+      "pair_aligned_deterministic": 1.0845025404436592,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 10.42745014146125,
+      "partial_resident17_fj_mac_scalar_recovery": 4.2428726969469714,
+      "layers": [
+        {
+          "in_guide_pump_pj": 8.433999383482544,
+          "in_guide_depleted_pj_by_vector": 0.3441780983944429,
+          "mean_pump_depletion_fraction": 0.04080840924277206,
+          "mr_conservation_residual": 3.1331053139905998e-06,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 8.449856937022863,
+          "in_guide_depleted_pj_by_vector": 0.36134206571893396,
+          "mean_pump_depletion_fraction": 0.04276309864321153,
+          "mr_conservation_residual": 6.838412356603015e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.32348961991776537,
+      "pair_dense_deterministic": 0.46409195236412887,
+      "pair_complex_deterministic": 0.31991703210136935,
+      "first_aligned_deterministic": 0.6844180309772235,
+      "pair_aligned_deterministic": 0.8008784584217431,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 43.884944812773234,
+      "partial_resident17_fj_mac_scalar_recovery": 11.39931956929836,
+      "layers": [
+        {
+          "in_guide_pump_pj": 42.694473926906014,
+          "in_guide_depleted_pj_by_vector": 0.2012066161110659,
+          "mean_pump_depletion_fraction": 0.00471270863895727,
+          "mr_conservation_residual": 6.3060969033299676e-06,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 42.25520763539042,
+          "in_guide_depleted_pj_by_vector": 0.17612571352504366,
+          "mean_pump_depletion_fraction": 0.004168142186042209,
+          "mr_conservation_residual": 2.8611446485241836e-06,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.0012267009105466345,
+      "pair_dense_deterministic": 0.003246799370019727,
+      "pair_complex_deterministic": 0.0007121427268861576,
+      "first_aligned_deterministic": 0.21636297121629694,
+      "pair_aligned_deterministic": 0.2322328293198806,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 26.87636008646376,
+      "partial_resident17_fj_mac_scalar_recovery": 7.839238575247324,
+      "layers": [
+        {
+          "in_guide_pump_pj": 25.27768316716511,
+          "in_guide_depleted_pj_by_vector": 0.3759154732620397,
+          "mean_pump_depletion_fraction": 0.01487143702118799,
+          "mr_conservation_residual": 8.062484424010462e-06,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 25.325239442940585,
+          "in_guide_depleted_pj_by_vector": 0.455054103028469,
+          "mean_pump_depletion_fraction": 0.01796840278859892,
+          "mr_conservation_residual": 1.4218457661792392e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.0009086932442468435,
+      "pair_dense_deterministic": 0.002481873775103104,
+      "pair_complex_deterministic": 0.00030167449813596687,
+      "first_aligned_deterministic": 0.21324830604390943,
+      "pair_aligned_deterministic": 0.22837275195463547,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 26.879000365865917,
+      "partial_resident17_fj_mac_scalar_recovery": 7.840077340889863,
+      "layers": [
+        {
+          "in_guide_pump_pj": 25.280386813272923,
+          "in_guide_depleted_pj_by_vector": 0.3762626246070798,
+          "mean_pump_depletion_fraction": 0.014883578617140906,
+          "mr_conservation_residual": 7.791630248283914e-06,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 25.327944906473277,
+          "in_guide_depleted_pj_by_vector": 0.45641584538110797,
+          "mean_pump_depletion_fraction": 0.018020247875083537,
+          "mr_conservation_residual": 1.4759435663340646e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.024466833376486977,
+      "pair_dense_deterministic": 0.04166532619030008,
+      "pair_complex_deterministic": 0.03476739343095851,
+      "first_aligned_deterministic": 0.0320261755798772,
+      "pair_aligned_deterministic": 0.12714772699431223,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 50.69398026170678,
+      "partial_resident17_fj_mac_scalar_recovery": 13.016758413301966,
+      "layers": [
+        {
+          "in_guide_pump_pj": 49.66692622661396,
+          "in_guide_depleted_pj_by_vector": 0.3827198266163167,
+          "mean_pump_depletion_fraction": 0.00770572805069698,
+          "mr_conservation_residual": 8.439786208368e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 49.33631722370698,
+          "in_guide_depleted_pj_by_vector": 0.4792952750634562,
+          "mean_pump_depletion_fraction": 0.009714857168810855,
+          "mr_conservation_residual": 1.0420576468014992e-06,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.00010751690437599997,
+      "pair_dense_deterministic": 0.00028395979084256144,
+      "pair_complex_deterministic": 6.371952364574388e-05,
+      "first_aligned_deterministic": 0.006267473363677411,
+      "pair_aligned_deterministic": 0.00903871252814062,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 84.4752475116447,
+      "partial_resident17_fj_mac_scalar_recovery": 20.38040436750811,
+      "layers": [
+        {
+          "in_guide_pump_pj": 84.2589438905504,
+          "in_guide_depleted_pj_by_vector": 0.4188059047704631,
+          "mean_pump_depletion_fraction": 0.004970462308600476,
+          "mr_conservation_residual": 6.572718988116537e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 84.41746480980196,
+          "in_guide_depleted_pj_by_vector": 0.5345419395577706,
+          "mean_pump_depletion_fraction": 0.006332125002357372,
+          "mr_conservation_residual": 1.1371509214982684e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 7.975215531629192e-05,
+      "pair_dense_deterministic": 0.00021750759904712107,
+      "pair_complex_deterministic": 2.702432093520433e-05,
+      "first_aligned_deterministic": 0.00616978718631464,
+      "pair_aligned_deterministic": 0.00878431346793844,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 84.47603966163175,
+      "partial_resident17_fj_mac_scalar_recovery": 20.38093267130619,
+      "layers": [
+        {
+          "in_guide_pump_pj": 84.25975505213714,
+          "in_guide_depleted_pj_by_vector": 0.4192719387337487,
+          "mean_pump_depletion_fraction": 0.004975945378363812,
+          "mr_conservation_residual": 6.573932894017576e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 84.41827651650945,
+          "in_guide_depleted_pj_by_vector": 0.5346171263187098,
+          "mean_pump_depletion_fraction": 0.006332954762635509,
+          "mr_conservation_residual": 1.1408907172002763e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.0034600976905035602,
+      "pair_dense_deterministic": 0.007747528861647062,
+      "pair_complex_deterministic": 0.004513195672867384,
+      "first_aligned_deterministic": 0.004106034450615429,
+      "pair_aligned_deterministic": 0.017511289315204282,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 95.31615675263117,
+      "partial_resident17_fj_mac_scalar_recovery": 22.760126028913977,
+      "layers": [
+        {
+          "in_guide_pump_pj": 95.36003495332055,
+          "in_guide_depleted_pj_by_vector": 0.45212459464729593,
+          "mean_pump_depletion_fraction": 0.004741237719434712,
+          "mr_conservation_residual": 8.031269125122829e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 95.34617307853733,
+          "in_guide_depleted_pj_by_vector": 0.5397662138655337,
+          "mean_pump_depletion_fraction": 0.005661120907505373,
+          "mr_conservation_residual": 1.4861889103729752e-07,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 1.1929354713666704e-05,
+      "pair_dense_deterministic": 3.149452853227422e-05,
+      "pair_complex_deterministic": 7.1035182011716505e-06,
+      "first_aligned_deterministic": 0.0004625878907796287,
+      "pair_aligned_deterministic": 0.0007607200328734893,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 249.0434972978758,
+      "partial_resident17_fj_mac_scalar_recovery": 56.145660819256165,
+      "layers": [
+        {
+          "in_guide_pump_pj": 252.77683167165105,
+          "in_guide_depleted_pj_by_vector": 0.45417302722691283,
+          "mean_pump_depletion_fraction": 0.0017967351842469049,
+          "mr_conservation_residual": 1.4096051280194858e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 253.2523944294058,
+          "in_guide_depleted_pj_by_vector": 0.5368161881361435,
+          "mean_pump_depletion_fraction": 0.0021196885002632473,
+          "mr_conservation_residual": 4.6251178980760046e-08,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 8.851375022592123e-06,
+      "pair_dense_deterministic": 2.413379384575626e-05,
+      "pair_complex_deterministic": 3.0228704311159477e-06,
+      "first_aligned_deterministic": 0.0004568248816371853,
+      "pair_aligned_deterministic": 0.0007383260861566395,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 249.04376134981092,
+      "partial_resident17_fj_mac_scalar_recovery": 56.14573064117305,
+      "layers": [
+        {
+          "in_guide_pump_pj": 252.77710206083262,
+          "in_guide_depleted_pj_by_vector": 0.45418935117124004,
+          "mean_pump_depletion_fraction": 0.0017967978407392934,
+          "mr_conservation_residual": 1.414411880386138e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 253.25266500029116,
+          "in_guide_depleted_pj_by_vector": 0.5368214607460664,
+          "mean_pump_depletion_fraction": 0.002119707055187156,
+          "mr_conservation_residual": 4.626709475707039e-08,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 64,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.0003993757453501591,
+      "pair_dense_deterministic": 0.000903001732038423,
+      "pair_complex_deterministic": 0.0005140058033671147,
+      "first_aligned_deterministic": 0.0004911135716021022,
+      "pair_aligned_deterministic": 0.002247224121590709,
+      "gain_db_station_max": 11.640278511800858,
+      "partial_fresh_fj_mac": 252.9880409578414,
+      "partial_resident17_fj_mac_scalar_recovery": 57.002793230252706,
+      "layers": [
+        {
+          "in_guide_pump_pj": 256.81604437945583,
+          "in_guide_depleted_pj_by_vector": 0.4548551382672452,
+          "mean_pump_depletion_fraction": 0.0017711320932705388,
+          "mr_conservation_residual": 2.0149933954975904e-07,
+          "terminal_gain_db": 11.640278511800858
+        },
+        {
+          "in_guide_pump_pj": 257.23337230648394,
+          "in_guide_depleted_pj_by_vector": 0.5374201989163364,
+          "mean_pump_depletion_fraction": 0.0020892320234250955,
+          "mr_conservation_residual": 4.757113117442491e-08,
+          "terminal_gain_db": 11.61883281261725
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 2.1911226185290786,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.03784492242918074,
+      "pair_dense_deterministic": 0.04057711547111979,
+      "pair_complex_deterministic": 0.007458906282568932,
+      "first_aligned_deterministic": 1.007706288125217,
+      "pair_aligned_deterministic": 1.0264498057537461,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 6.032806729813102,
+      "partial_resident17_fj_mac_scalar_recovery": 2.9715773927952993,
+      "layers": [
+        {
+          "in_guide_pump_pj": 16.709489894542752,
+          "in_guide_depleted_pj_by_vector": 0.6923579424743751,
+          "mean_pump_depletion_fraction": 0.04143501368647383,
+          "mr_conservation_residual": 1.0842122346656012e-05,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 16.87162806981599,
+          "in_guide_depleted_pj_by_vector": 0.6776453773210163,
+          "mean_pump_depletion_fraction": 0.04016478875167659,
+          "mr_conservation_residual": 3.487357199164506e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.03051687597420681,
+      "pair_dense_deterministic": 0.03200714104595387,
+      "pair_complex_deterministic": 0.0037324789805645133,
+      "first_aligned_deterministic": 1.0145217345768465,
+      "pair_aligned_deterministic": 1.0341486935447672,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 6.036800682987858,
+      "partial_resident17_fj_mac_scalar_recovery": 2.9734117360753185,
+      "layers": [
+        {
+          "in_guide_pump_pj": 16.72584912674655,
+          "in_guide_depleted_pj_by_vector": 0.6974175453982959,
+          "mean_pump_depletion_fraction": 0.04169698890103256,
+          "mr_conservation_residual": 1.2281636318215423e-05,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 16.888211664283755,
+          "in_guide_depleted_pj_by_vector": 0.6863997119516329,
+          "mean_pump_depletion_fraction": 0.040643717973009176,
+          "mr_conservation_residual": 3.230193167082831e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 0.1,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.735268800534319,
+      "pair_dense_deterministic": 0.8029025306961278,
+      "pair_complex_deterministic": 0.5483505846367536,
+      "first_aligned_deterministic": 0.67068420203818,
+      "pair_aligned_deterministic": 1.0361755270991293,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 42.513234890532594,
+      "partial_resident17_fj_mac_scalar_recovery": 10.852754027286755,
+      "layers": [
+        {
+          "in_guide_pump_pj": 166.1333236408498,
+          "in_guide_depleted_pj_by_vector": 0.4776200578695346,
+          "mean_pump_depletion_fraction": 0.0028749202592374713,
+          "mr_conservation_residual": 1.387643872879914e-05,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 169.3938349348308,
+          "in_guide_depleted_pj_by_vector": 0.22720454605202917,
+          "mean_pump_depletion_fraction": 0.0013412799004133727,
+          "mr_conservation_residual": 1.3503244504468166e-05,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.003085968287327881,
+      "pair_dense_deterministic": 0.003424992271454983,
+      "pair_complex_deterministic": 0.0007572243999994794,
+      "first_aligned_deterministic": 0.7946748240875405,
+      "pair_aligned_deterministic": 0.8119242126650458,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 14.191737342382808,
+      "partial_resident17_fj_mac_scalar_recovery": 4.745036950182103,
+      "layers": [
+        {
+          "in_guide_pump_pj": 50.12846968362827,
+          "in_guide_depleted_pj_by_vector": 0.7009260285888675,
+          "mean_pump_depletion_fraction": 0.013982593783783246,
+          "mr_conservation_residual": 7.774662504931447e-07,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 50.614884209447965,
+          "in_guide_depleted_pj_by_vector": 0.6901272440067585,
+          "mean_pump_depletion_fraction": 0.01363486758462122,
+          "mr_conservation_residual": 1.3118587689251774e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.0024869796985754187,
+      "pair_dense_deterministic": 0.002671189494034034,
+      "pair_complex_deterministic": 0.0003775364950158444,
+      "first_aligned_deterministic": 0.7918269002769681,
+      "pair_aligned_deterministic": 0.809027243187905,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 14.193069653487568,
+      "partial_resident17_fj_mac_scalar_recovery": 4.7453348458627875,
+      "layers": [
+        {
+          "in_guide_pump_pj": 50.133926829913364,
+          "in_guide_depleted_pj_by_vector": 0.7009708497860269,
+          "mean_pump_depletion_fraction": 0.013981965788639944,
+          "mr_conservation_residual": 7.800160070491408e-07,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 50.62041622308843,
+          "in_guide_depleted_pj_by_vector": 0.6909478015758421,
+          "mean_pump_depletion_fraction": 0.01364958752078958,
+          "mr_conservation_residual": 1.347822877790657e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 0.3,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.11643708360171266,
+      "pair_dense_deterministic": 0.1254157303904677,
+      "pair_complex_deterministic": 0.060630683514720514,
+      "first_aligned_deterministic": 0.4084989015135072,
+      "pair_aligned_deterministic": 0.49092073789658464,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 44.44903393672785,
+      "partial_resident17_fj_mac_scalar_recovery": 11.335442538023052,
+      "layers": [
+        {
+          "in_guide_pump_pj": 174.06235653406557,
+          "in_guide_depleted_pj_by_vector": 0.8036083487293657,
+          "mean_pump_depletion_fraction": 0.00461678426473614,
+          "mr_conservation_residual": 2.123314564716291e-06,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 177.32672170643406,
+          "in_guide_depleted_pj_by_vector": 0.6862732761803236,
+          "mean_pump_depletion_fraction": 0.003870106375261677,
+          "mr_conservation_residual": 4.688370740058675e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.00025932078500236243,
+      "pair_dense_deterministic": 0.00029083977572328914,
+      "pair_complex_deterministic": 6.742681745419116e-05,
+      "first_aligned_deterministic": 0.0487986672125593,
+      "pair_aligned_deterministic": 0.0542475958974594,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 42.747994486376776,
+      "partial_resident17_fj_mac_scalar_recovery": 10.96519931367928,
+      "layers": [
+        {
+          "in_guide_pump_pj": 167.09489894542756,
+          "in_guide_depleted_pj_by_vector": 0.7992157273305752,
+          "mean_pump_depletion_fraction": 0.004783004941351294,
+          "mr_conservation_residual": 1.1468047021379324e-06,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 168.7162806981599,
+          "in_guide_depleted_pj_by_vector": 1.0769918560088383,
+          "mean_pump_depletion_fraction": 0.006383449490186542,
+          "mr_conservation_residual": 1.3882141297211373e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 0.00020982662014840928,
+      "pair_dense_deterministic": 0.00022704593077195419,
+      "pair_complex_deterministic": 3.361858247717649e-05,
+      "first_aligned_deterministic": 0.048329258218402525,
+      "pair_aligned_deterministic": 0.05357399347062949,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 42.74839421367999,
+      "partial_resident17_fj_mac_scalar_recovery": 10.965282667178622,
+      "layers": [
+        {
+          "in_guide_pump_pj": 167.0965362284615,
+          "in_guide_depleted_pj_by_vector": 0.7991976620044734,
+          "mean_pump_depletion_fraction": 0.004782849962322237,
+          "mr_conservation_residual": 1.1392190298642264e-06,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 168.71794044413636,
+          "in_guide_depleted_pj_by_vector": 1.0775773519998573,
+          "mean_pump_depletion_fraction": 0.006386856958798939,
+          "mr_conservation_residual": 1.3970183204597066e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 1.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.010247945370430006,
+      "pair_dense_deterministic": 0.014738218395377438,
+      "pair_complex_deterministic": 0.008698146717130468,
+      "first_aligned_deterministic": 0.01166312277863379,
+      "pair_aligned_deterministic": 0.02690760131277087,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 60.6804914880927,
+      "partial_resident17_fj_mac_scalar_recovery": 14.872457311423995,
+      "layers": [
+        {
+          "in_guide_pump_pj": 240.546406664456,
+          "in_guide_depleted_pj_by_vector": 0.8670990738226789,
+          "mean_pump_depletion_fraction": 0.0036047059935184,
+          "mr_conservation_residual": 8.0639911098891e-06,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 244.07816896051332,
+          "in_guide_depleted_pj_by_vector": 1.1117337865470622,
+          "mean_pump_depletion_fraction": 0.004554826805206479,
+          "mr_conservation_residual": 3.0004704238108214e-07,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282507,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 0.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 2.8635367078380445e-05,
+      "pair_dense_deterministic": 3.2159056536797794e-05,
+      "pair_complex_deterministic": 7.512214686493569e-06,
+      "first_aligned_deterministic": 0.0014406407524639301,
+      "pair_aligned_deterministic": 0.0019947944921132237,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 124.3373006120738,
+      "partial_resident17_fj_mac_scalar_recovery": 28.7050554391951,
+      "layers": [
+        {
+          "in_guide_pump_pj": 501.2846968362826,
+          "in_guide_depleted_pj_by_vector": 0.9124211351876955,
+          "mean_pump_depletion_fraction": 0.001820165548531972,
+          "mr_conservation_residual": 2.763626199694788e-07,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 506.1488420944796,
+          "in_guide_depleted_pj_by_vector": 1.1261761602329312,
+          "mean_pump_depletion_fraction": 0.002224990094954549,
+          "mr_conservation_residual": 7.35212043279729e-08,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282436,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "isotropic",
+      "first_dense_deterministic": 2.318029264012867e-05,
+      "pair_dense_deterministic": 2.5108705937611574e-05,
+      "pair_complex_deterministic": 3.7500041064660735e-06,
+      "first_aligned_deterministic": 0.0014290049945908851,
+      "pair_aligned_deterministic": 0.00195735608415084,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 124.3374338555039,
+      "partial_resident17_fj_mac_scalar_recovery": 28.705136090025334,
+      "layers": [
+        {
+          "in_guide_pump_pj": 501.2852426013723,
+          "in_guide_depleted_pj_by_vector": 0.9126917223932158,
+          "mean_pump_depletion_fraction": 0.0018207033537570117,
+          "mr_conservation_residual": 2.753909427288462e-07,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 506.14939534729723,
+          "in_guide_depleted_pj_by_vector": 1.1261994042066366,
+          "mean_pump_depletion_fraction": 0.002225033586050001,
+          "mr_conservation_residual": 7.357371130290906e-08,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282436,
+      "pair_gain_check": true
+    },
+    {
+      "width": 128,
+      "pi2_pj": 3.0,
+      "stride": 16,
+      "bias_factor": 1.0,
+      "bias_type": "aligned",
+      "first_dense_deterministic": 0.00137093738522524,
+      "pair_dense_deterministic": 0.0018794550833275572,
+      "pair_complex_deterministic": 0.0010264768902595927,
+      "first_aligned_deterministic": 0.0015032131666567292,
+      "pair_aligned_deterministic": 0.0072239944085230575,
+      "gain_db_station_max": 11.870181879727754,
+      "partial_fresh_fj_mac": 131.91613194632959,
+      "partial_resident17_fj_mac_scalar_recovery": 30.356190351578427,
+      "layers": [
+        {
+          "in_guide_pump_pj": 532.3275899813942,
+          "in_guide_depleted_pj_by_vector": 0.9400961086911003,
+          "mean_pump_depletion_fraction": 0.0017660104912540007,
+          "mr_conservation_residual": 4.574897485969019e-07,
+          "terminal_gain_db": 11.870181879727754
+        },
+        {
+          "in_guide_pump_pj": 538.0989417501664,
+          "in_guide_depleted_pj_by_vector": 1.1299530873422943,
+          "mean_pump_depletion_fraction": 0.0020998983637974134,
+          "mr_conservation_residual": 8.122845553753148e-08,
+          "terminal_gain_db": 11.617121107825826
+        }
+      ],
+      "amplifier_energy_weak_fj_mac": 1.9533414235282436,
+      "pair_gain_check": true
+    }
+  ]
+}

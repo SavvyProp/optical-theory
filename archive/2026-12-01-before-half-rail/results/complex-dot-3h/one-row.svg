@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 516" role="img" aria-labelledby="title description">
+ <title id="title">How one row of a complex optical matrix makes one output tooth</title>
+ <desc id="description">Three drawn difference-frequency guides stand for the first, second and final 128-column contributions of one matrix row. Each receives its own input rail from above and its own weight comb from below. The intermediate-frequency partial sum connects the guides horizontally. The common output band converter serves successive rail words. Independent rows occupy separate output teeth.</desc>
+ <defs>
+  <marker id="blue" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#175383"/></marker>
+  <marker id="green" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#086b58"/></marker>
+  <marker id="purple" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#764788"/></marker>
+  <pattern id="poling" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e3efe9"/><rect width="3" height="9" fill="#a4c8b6"/></pattern>
+  <g id="guide"><rect x="-48" y="-9" width="96" height="18" rx="4" fill="url(#poling)" stroke="#28654f" stroke-width="2"/></g>
+  <g id="tooth" fill="none" stroke="currentColor" stroke-width="2"><path d="M-29 0h58M-24 0v-9m8 9v-17m8 17v-12m8 12v-23m8 23v-14m8 14v-19m8 19v-8"/></g>
+  <style>
+   text{font-family:Inter,Arial,sans-serif;fill:#172c30}
+   .title{font-size:29px;font-weight:650}.sub{font-size:17px}.head{font-size:18px;font-weight:640}.small{font-size:15px}
+   .signal{fill:none;stroke:#175383;stroke-width:3}.sum{fill:none;stroke:#086b58;stroke-width:4}.weight{fill:none;stroke:#764788;stroke-width:3}
+  </style>
+ </defs>
+ <rect width="1160" height="516" fill="#fff"/>
+ <text x="40" y="48" class="title">One matrix row produces one complex output tooth</text>
+ <text x="40" y="80" class="sub">Each striped DFG guide pairs 128 input teeth with the 128 weights from the same columns of row i.</text>
+ <g text-anchor="middle">
+  <text x="122" y="133" class="head">Input rail 1</text><text x="122" y="155" class="small">columns 1–128</text>
+  <text x="362" y="133" class="head">Input rail 2</text><text x="362" y="155" class="small">columns 129–256</text>
+  <text x="669" y="133" class="head">Last input rail</text><text x="669" y="155" class="small">last 128 columns</text>
+  <use href="#tooth" transform="translate(122 193)" color="#175383"/><use href="#tooth" transform="translate(362 193)" color="#175383"/><use href="#tooth" transform="translate(669 193)" color="#175383"/>
+  <path class="signal" marker-end="url(#blue)" d="M122 201v44"/><path class="signal" marker-end="url(#blue)" d="M362 201v44"/><path class="signal" marker-end="url(#blue)" d="M669 201v44"/>
+  <use href="#guide" transform="translate(122 260)"/><use href="#guide" transform="translate(362 260)"/><use href="#guide" transform="translate(669 260)"/>
+  <path class="sum" marker-end="url(#green)" d="M172 260h135"/><path class="sum" d="M412 260h52m85 0h65" marker-end="url(#green)"/>
+  <circle cx="484" cy="260" r="2.8" fill="#086b58"/><circle cx="503" cy="260" r="2.8" fill="#086b58"/><circle cx="522" cy="260" r="2.8" fill="#086b58"/>
+  <text x="240" y="240" class="small">partial sum</text><text x="504" y="239" class="small">remaining rails</text>
+  <path class="weight" marker-end="url(#purple)" d="M122 323v-46"/><path class="weight" marker-end="url(#purple)" d="M362 323v-46"/><path class="weight" marker-end="url(#purple)" d="M669 323v-46"/>
+  <g fill="none" stroke="#764788" stroke-width="1.8"><path d="M149 271q20 42-26 43"/><path d="M389 271q20 42-26 43"/><path d="M696 271q20 42-26 43"/></g>
+  <text x="122" y="350" class="head" style="fill:#764788">Weight loop 1</text><text x="362" y="350" class="head" style="fill:#764788">Weight loop 2</text><text x="669" y="350" class="head" style="fill:#764788">Last weight loop</text>
+  <text x="122" y="372" class="small">row i, columns 1–128</text><text x="362" y="372" class="small">row i, columns 129–256</text><text x="669" y="372" class="small">row i, last 128 columns</text>
+ </g>
+ <path class="sum" marker-end="url(#green)" d="M718 260h115"/>
+ <text x="774" y="288" class="small" text-anchor="middle">full row sum*</text>
+ <text x="807" y="149" class="small" text-anchor="middle">Filtered teeth</text>
+ <text x="807" y="169" class="small" text-anchor="middle">from other rows</text>
+ <path d="M780 183v24q0 12 13 17t17 17q0 19 20 19M796 183v24q0 11 6 16" fill="none" stroke="#548779" stroke-width="2.5"/>
+ <path class="sum" d="M833 260h36"/>
+ <text x="930" y="149" class="small" text-anchor="middle" style="fill:#764788">Converter pump</text>
+ <path class="weight" marker-end="url(#purple)" d="M930 164v80"/>
+ <use href="#guide" transform="translate(920 260)"/>
+ <text x="921" y="305" class="head" text-anchor="middle">Shared output DFG</text>
+ <text x="921" y="327" class="small" text-anchor="middle">one guide for the comb</text>
+ <path class="signal" marker-end="url(#blue)" d="M970 260h94"/><use href="#tooth" transform="translate(1108 260)" color="#9faeb6"/>
+ <path d="M1108 260v-23" stroke="#175383" stroke-width="3"/>
+ <text x="1090" y="296" class="small" text-anchor="middle">yᵢ in output comb</text>
+ <path d="M40 401h1080" stroke="#c4d0cd"/>
+ <text x="40" y="432" class="sub">512 × 512 uses four such contributions per row. 1024 × 1024 uses eight.</text>
+ <text x="40" y="461" class="small">With 128 rows at once, the row paths take 4 or 8 steps, respectively. At 64 rows, they take 8 or 16 steps.</text>
+ <text x="40" y="490" class="small">*The intermediate band carries the conjugated sum. The converter conjugates it again and returns yᵢ on the input frequency grid.</text>
+</svg>

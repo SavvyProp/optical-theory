@@ -1,0 +1,1192 @@
+{
+  "name": "Two DFGs with logarithmic difference-frequency selection and row-addressed native-comb accumulation",
+  "falsifier": "Two independent loaded three-wave stages with actual first-stage output entering the second. Finite square packets, continuous optical filter response, returned loaded pumps, saturated gain and optical vacuum are tested at multiple widths. Rank-one and sparse probes test arbitrary-matrix extrapolation.",
+  "last_updated_utc": "2026-11-27T15:18:09.791303+00:00",
+  "count_semantics": "Each JSONL row is one two-stage configuration/seed/probe simulation with deterministic and sampled-vacuum calculations; repeated operating points across probes are intentional.",
+  "per_dataset_counts": {
+    "block-input-validation.jsonl": 144,
+    "bypass-validation.jsonl": 72,
+    "continuous-validation.jsonl": 60,
+    "dfg-trials.jsonl": 304,
+    "dfg-validation.jsonl": 48,
+    "gain-bank-validation.jsonl": 128,
+    "guard-copy-validation.jsonl": 144,
+    "guarded-validation.jsonl": 252,
+    "holdout-final.jsonl": 144,
+    "packed-trials.jsonl": 220,
+    "packed-validation.jsonl": 24,
+    "parity-calibration.jsonl": 24,
+    "parity-holdout.jsonl": 30,
+    "parity-reuse.jsonl": 20,
+    "parity-stress.jsonl": 10,
+    "parity-validation.jsonl": 80,
+    "passive-exact-replay.jsonl": 6,
+    "passive-read-validation.jsonl": 76,
+    "release-validation.jsonl": 168,
+    "train-validation.jsonl": 56
+  },
+  "total_records": 2010,
+  "rows": [
+    {
+      "matrix_workload": "fresh",
+      "cap_mm2_exclusive": 50,
+      "number_of_passing_samples": 22,
+      "minimum_sample_energy_result": {
+        "source": "passive-exact-replay.jsonl",
+        "config": {
+          "width": 32,
+          "group": 1,
+          "groups": 6,
+          "brightness": 180000,
+          "slope": 4.0,
+          "write_angle": 0.6,
+          "tag_angle": 0.4,
+          "input_tap": 0.62,
+          "margin_db": 0.2,
+          "loop_db": 0.35,
+          "pump_return_db": 0.3,
+          "selector_db_per_level": 0.06,
+          "selector_phase_rms": 0.002,
+          "samples_per_tooth": 4,
+          "packed_rows": 2,
+          "stride_factor": 1,
+          "return_filter": "release_only",
+          "steps": 6,
+          "matrix_seed": 41677,
+          "waveform_seed": 94741,
+          "matter_seed": 41537,
+          "compensation": true,
+          "complex_probes": true,
+          "calibrate_stage": true,
+          "calibration_samples": 2,
+          "calibration_percentile": 50.0,
+          "resident_matrix_train": false,
+          "shared_pump_path": true,
+          "pump_extra_loss_db_m": 0.0,
+          "data_extra_loss_db_m": 0.0,
+          "amplifier_parallelism": 4,
+          "passive_accumulator": true,
+          "input_refill_block": 1,
+          "output_guard_center": 0.55,
+          "native_margin_fraction": 0.125,
+          "input_class": "uniform",
+          "matrix_class": "real_dense",
+          "odd_power_leakage": 0.0001,
+          "modal_overlap_error": 0.0,
+          "modal_detuning_rad": 0.0,
+          "architecture": "guided parity selected double DFG"
+        },
+        "nominal_area_mm2": 47.429300288351406,
+        "energy_fj_mac": 2728.1019841542225,
+        "both_stage_energy_fj_mac": [
+          2728.1019841542225,
+          2724.2094108023193
+        ],
+        "minimum_stage_projected_gain_db": 0.0406718537390417,
+        "native_noisy_two_stage_rms": 0.08969625781843824,
+        "full_noisy_two_stage_rms": 0.09782716225486136,
+        "native_mean_two_stage_rms": 0.06395787909249764,
+        "full_mean_two_stage_rms": 0.07098965740968628,
+        "pulses_per_weight_setting": 1,
+        "component_energy": [
+          {
+            "two_program_modes": 2073.7419954055395,
+            "two_tag_modes": 570.4888724528007,
+            "input_gain": 63.40654680237531,
+            "read_gain": 0.0,
+            "output_gain": 20.46456949350666
+          },
+          {
+            "two_program_modes": 2070.8271621103177,
+            "two_tag_modes": 570.4888724528007,
+            "input_gain": 60.86303342379826,
+            "read_gain": 0.0,
+            "output_gain": 22.03034281540232
+          }
+        ]
+      }
+    },
+    {
+      "matrix_workload": "fresh",
+      "cap_mm2_exclusive": 100,
+      "number_of_passing_samples": 25,
+      "minimum_sample_energy_result": {
+        "source": "passive-exact-replay.jsonl",
+        "config": {
+          "width": 32,
+          "group": 1,
+          "groups": 6,
+          "brightness": 180000,
+          "slope": 4.0,
+          "write_angle": 0.6,
+          "tag_angle": 0.4,
+          "input_tap": 0.62,
+          "margin_db": 0.2,
+          "loop_db": 0.35,
+          "pump_return_db": 0.3,
+          "selector_db_per_level": 0.06,
+          "selector_phase_rms": 0.002,
+          "samples_per_tooth": 4,
+          "packed_rows": 2,
+          "stride_factor": 1,
+          "return_filter": "release_only",
+          "steps": 6,
+          "matrix_seed": 41677,
+          "waveform_seed": 94741,
+          "matter_seed": 41537,
+          "compensation": true,
+          "complex_probes": true,
+          "calibrate_stage": true,
+          "calibration_samples": 2,
+          "calibration_percentile": 50.0,
+          "resident_matrix_train": false,
+          "shared_pump_path": true,
+          "pump_extra_loss_db_m": 0.0,
+          "data_extra_loss_db_m": 0.0,
+          "amplifier_parallelism": 4,
+          "passive_accumulator": true,
+          "input_refill_block": 1,
+          "output_guard_center": 0.55,
+          "native_margin_fraction": 0.125,
+          "input_class": "uniform",
+          "matrix_class": "real_dense",
+          "odd_power_leakage": 0.0001,
+          "modal_overlap_error": 0.0,
+          "modal_detuning_rad": 0.0,
+          "architecture": "guided parity selected double DFG"
+        },
+        "nominal_area_mm2": 47.429300288351406,
+        "energy_fj_mac": 2728.1019841542225,
+        "both_stage_energy_fj_mac": [
+          2728.1019841542225,
+          2724.2094108023193
+        ],
+        "minimum_stage_projected_gain_db": 0.0406718537390417,
+        "native_noisy_two_stage_rms": 0.08969625781843824,
+        "full_noisy_two_stage_rms": 0.09782716225486136,
+        "native_mean_two_stage_rms": 0.06395787909249764,
+        "full_mean_two_stage_rms": 0.07098965740968628,
+        "pulses_per_weight_setting": 1,
+        "component_energy": [
+          {
+            "two_program_modes": 2073.7419954055395,
+            "two_tag_modes": 570.4888724528007,
+            "input_gain": 63.40654680237531,
+            "read_gain": 0.0,
+            "output_gain": 20.46456949350666
+          },
+          {
+            "two_program_modes": 2070.8271621103177,
+            "two_tag_modes": 570.4888724528007,
+            "input_gain": 60.86303342379826,
+            "read_gain": 0.0,
+            "output_gain": 22.03034281540232
+          }
+        ]
+      }
+    },
+    {
+      "matrix_workload": "shared",
+      "cap_mm2_exclusive": 50,
+      "number_of_passing_samples": 0,
+      "minimum_sample_energy_result": null
+    },
+    {
+      "matrix_workload": "shared",
+      "cap_mm2_exclusive": 100,
+      "number_of_passing_samples": 5,
+      "minimum_sample_energy_result": {
+        "source": "passive-exact-replay.jsonl",
+        "config": {
+          "width": 32,
+          "group": 4,
+          "groups": 1,
+          "brightness": 180000,
+          "slope": 4.0,
+          "write_angle": 0.6,
+          "tag_angle": 0.4,
+          "input_tap": 0.62,
+          "margin_db": 0.2,
+          "loop_db": 0.35,
+          "pump_return_db": 0.3,
+          "selector_db_per_level": 0.06,
+          "selector_phase_rms": 0.002,
+          "samples_per_tooth": 4,
+          "packed_rows": 2,
+          "stride_factor": 1,
+          "return_filter": "release_only",
+          "steps": 6,
+          "matrix_seed": 89147,
+          "waveform_seed": 94741,
+          "matter_seed": 41537,
+          "compensation": true,
+          "complex_probes": true,
+          "calibrate_stage": true,
+          "calibration_samples": 8,
+          "calibration_percentile": 50.0,
+          "resident_matrix_train": false,
+          "shared_pump_path": true,
+          "pump_extra_loss_db_m": 0.0,
+          "data_extra_loss_db_m": 0.0,
+          "amplifier_parallelism": 4,
+          "passive_accumulator": true,
+          "input_refill_block": 1,
+          "output_guard_center": 0.55,
+          "native_margin_fraction": 0.125,
+          "input_class": "uniform",
+          "matrix_class": "complex_dense",
+          "odd_power_leakage": 0.0001,
+          "modal_overlap_error": 0.0,
+          "modal_detuning_rad": 0.0,
+          "architecture": "guided parity selected double DFG"
+        },
+        "nominal_area_mm2": 60.934685948116936,
+        "energy_fj_mac": 884.7859967510043,
+        "both_stage_energy_fj_mac": [
+          877.9655252991712,
+          884.7859967510043
+        ],
+        "minimum_stage_projected_gain_db": 0.0158157480887523,
+        "native_noisy_two_stage_rms": 0.09188386764913883,
+        "full_noisy_two_stage_rms": 0.09772329626264042,
+        "native_mean_two_stage_rms": 0.07541122186182232,
+        "full_mean_two_stage_rms": 0.0806412522737646,
+        "pulses_per_weight_setting": 4,
+        "component_energy": [
+          {
+            "two_program_modes": 620.0894088925652,
+            "two_tag_modes": 171.18047712274898,
+            "input_gain": 63.90394880174034,
+            "read_gain": 0.0,
+            "output_gain": 22.791690482116636
+          },
+          {
+            "two_program_modes": 621.2382849209927,
+            "two_tag_modes": 171.18047712274898,
+            "input_gain": 67.34259209432668,
+            "read_gain": 0.0,
+            "output_gain": 25.024642612936006
+          }
+        ]
+      }
+    }
+  ],
+  "loaded_full_waveform_records": 1162,
+  "loaded_full_waveform_sample_passes": 30,
+  "full_waveform_preferred_10fj_samples": 0,
+  "other_ideal_projection_only_passes": 1,
+  "compact_guarded_geometry": {
+    "width": 32,
+    "shared_columns": 1,
+    "packed_rows": 1,
+    "unique_photonic_lane_count": 1,
+    "gain_dies_per_bank": 4,
+    "slot_ps": 320.0,
+    "data_and_accumulator_roundtrip_ps": 320.0,
+    "pump_return_ps": null,
+    "resident_matrix_train": false,
+    "one_time_multiplexed_weight_and_tag_return": false,
+    "packet_limited_rate_Mvector_s": 97.65625,
+    "pulse_schedule": "K native inputs arrive on consecutive slots once per complete K-column batch",
+    "per_column_latency_ns": 10.08,
+    "footprint": {
+      "devices": {
+        "DFG_waveguides": {
+          "count": 2,
+          "site_mm2_each": 1.25,
+          "all_sites_mm2": 2.5
+        },
+        "EO_switches_including_variable_input_tap": {
+          "count": 7,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 7.0
+        },
+        "triplexer": {
+          "count": 4,
+          "site_mm2_each": 0.35,
+          "all_sites_mm2": 1.4
+        },
+        "native_and_returned_pump_band_filters": {
+          "count": 1,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 0.75
+        },
+        "gain_die_for_input_queue_read_queue_and_final_native": {
+          "count": 12,
+          "site_mm2_each": 0.75,
+          "all_sites_mm2": 9.0
+        },
+        "balanced_input_splitters_and_output_combiners_on_gain_banks": {
+          "count": 18,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.6300000000000001
+        },
+        "relative_phase_trims_on_parallel_gain_banks": {
+          "count": 9,
+          "site_mm2_each": 0.18,
+          "all_sites_mm2": 1.6199999999999999
+        },
+        "loop_scalar_gain_phase_trim": {
+          "count": 2,
+          "site_mm2_each": 1.0,
+          "all_sites_mm2": 2.0
+        },
+        "seed_couplers_and_input_guard_splitter": {
+          "count": 1,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.035
+        },
+        "idler_selector_directional_couplers": {
+          "count": 10,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.35000000000000003
+        },
+        "idler_selector_carrier_trims": {
+          "count": 5,
+          "site_mm2_each": 0.06,
+          "all_sites_mm2": 0.3
+        },
+        "monitor_access_dumps": {
+          "count": 1,
+          "site_mm2_each": 1.5,
+          "all_sites_mm2": 1.5
+        },
+        "passive_three_path_output_splitter_and_combiner": {
+          "count": 4,
+          "site_mm2_each": 0.035,
+          "all_sites_mm2": 0.14
+        },
+        "guard_path_carrier_phase_trim": {
+          "count": 2,
+          "site_mm2_each": 0.18,
+          "all_sites_mm2": 0.36
+        }
+      },
+      "passive_delays": {
+        "native_input_guard_copy": {
+          "copies": 1,
+          "passive_mm_each": 5.450771963636363,
+          "all_sites_mm2": 0.3541020762015333
+        },
+        "intermediate_idler_to_later_address_tag": {
+          "copies": 1,
+          "passive_mm_each": 21.803087854545453,
+          "all_sites_mm2": 0.6664083048061331
+        },
+        "circulating_input_queue": {
+          "copies": 1,
+          "passive_mm_each": 35.606175709090905,
+          "all_sites_mm2": 0.9300278642440467
+        },
+        "native_accumulator_queue": {
+          "copies": 1,
+          "passive_mm_each": 30.606175709090905,
+          "all_sites_mm2": 0.8345348983889095
+        },
+        "resident_weight_and_tag_returns": {
+          "copies": 0,
+          "passive_mm_each": 34.606175709090905,
+          "all_sites_mm2": 0.0
+        },
+        "one_period_output_guard_arm": {
+          "copies": 1,
+          "passive_mm_each": 5.450771963636363,
+          "all_sites_mm2": 0.3541020762015333
+        },
+        "two_period_output_guard_arm": {
+          "copies": 1,
+          "passive_mm_each": 10.901543927272726,
+          "all_sites_mm2": 0.45820415240306656
+        },
+        "individual_selector_differential_arms": {
+          "lengths_mm": [
+            2.7253859818181816,
+            1.3626929909090908,
+            0.6813464954545454,
+            0.3406732477272727,
+            0.17033662386363635
+          ],
+          "all_sites_mm2": 1.3508488863202353
+        }
+      },
+      "device_sites_mm2": 27.585,
+      "passive_delay_sites_mm2": 4.948228258565457,
+      "access_routing_and_separation_mm2": 9.759968477569636,
+      "photonic_allocation_including_bare_gain_dies_mm2": 42.293196736135094
+    },
+    "area_mm2": 42.293196736135094,
+    "area_lower_bound_mm2": null,
+    "area_status": "preferred",
+    "area_basis": "nominal_component_floorplan",
+    "area_complete": true,
+    "device_sites_mm2": 27.585,
+    "passive_delay_sites_mm2": 4.948228258565457,
+    "access_routing_and_separation_mm2": 9.759968477569636
+  },
+  "independent_final_stress": [
+    {
+      "probe": "complex_dense / uniform",
+      "width": 32,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.07789913529141809,
+        0.10575200645882396
+      ],
+      "gain_db_range": [
+        -0.2759483188533013,
+        0.10667629924567071
+      ]
+    },
+    {
+      "probe": "complex_dense / uniform",
+      "width": 64,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.10173600569158796,
+        0.17248362706339831
+      ],
+      "gain_db_range": [
+        -0.4812792973140374,
+        -0.06711670555168776
+      ]
+    },
+    {
+      "probe": "identity / uniform",
+      "width": 32,
+      "samples": 12,
+      "passing": 5,
+      "complete_field_error_range": [
+        0.08572651047504135,
+        0.11148201635599478
+      ],
+      "gain_db_range": [
+        -0.12894956708530056,
+        0.22725226964295506
+      ]
+    },
+    {
+      "probe": "identity / uniform",
+      "width": 64,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.10220477215557514,
+        0.16995570857484785
+      ],
+      "gain_db_range": [
+        -0.6584008330544956,
+        0.10735639968408499
+      ]
+    },
+    {
+      "probe": "rank_one / uniform",
+      "width": 32,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.0894692230462272,
+        0.17788086366034603
+      ],
+      "gain_db_range": [
+        -1.3415443660045816,
+        -0.0344399290126305
+      ]
+    },
+    {
+      "probe": "rank_one / uniform",
+      "width": 64,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.2834018009390382,
+        0.5184645914778967
+      ],
+      "gain_db_range": [
+        -4.425877294709069,
+        -0.9217229980423904
+      ]
+    },
+    {
+      "probe": "real_dense / equal_power_one_hot",
+      "width": 32,
+      "samples": 12,
+      "passing": 1,
+      "complete_field_error_range": [
+        0.07829693644997804,
+        0.11614027418023803
+      ],
+      "gain_db_range": [
+        -0.7579146381653422,
+        0.018531853919063097
+      ]
+    },
+    {
+      "probe": "real_dense / equal_power_one_hot",
+      "width": 64,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.096150072581779,
+        0.15897440596809434
+      ],
+      "gain_db_range": [
+        -0.5275393068255537,
+        -0.12588227486175313
+      ]
+    },
+    {
+      "probe": "real_dense / uniform",
+      "width": 32,
+      "samples": 12,
+      "passing": 6,
+      "complete_field_error_range": [
+        0.07381988574122753,
+        0.10329891691499545
+      ],
+      "gain_db_range": [
+        -0.3575898614402076,
+        0.1205455743265349
+      ]
+    },
+    {
+      "probe": "real_dense / uniform",
+      "width": 64,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.08953855774385379,
+        0.18033974119370746
+      ],
+      "gain_db_range": [
+        -0.7149289547011249,
+        0.09875136836986267
+      ]
+    },
+    {
+      "probe": "real_dense / unit_one_hot",
+      "width": 32,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        0.36742358157423705,
+        0.6670036704882841
+      ],
+      "gain_db_range": [
+        0.6183589407430287,
+        1.509370118156007
+      ]
+    },
+    {
+      "probe": "real_dense / unit_one_hot",
+      "width": 64,
+      "samples": 12,
+      "passing": 0,
+      "complete_field_error_range": [
+        1.0208291945561863,
+        2.5917201767247686
+      ],
+      "gain_db_range": [
+        2.0144223677744058,
+        4.462211443354987
+      ]
+    }
+  ],
+  "independent_two_mode_holdouts": [
+    {
+      "shared_columns": 1,
+      "matrix_class": "complex_dense",
+      "input_class": "uniform",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.09594719088316964,
+        0.1196598983407308
+      ],
+      "gain_db_range": [
+        -0.03443064081597397,
+        0.0952993359530277
+      ]
+    },
+    {
+      "shared_columns": 1,
+      "matrix_class": "rank_one",
+      "input_class": "uniform",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.07286509472330621,
+        0.4693993341927808
+      ],
+      "gain_db_range": [
+        -0.6762575119219548,
+        0.10425678164830976
+      ]
+    },
+    {
+      "shared_columns": 1,
+      "matrix_class": "real_dense",
+      "input_class": "equal_power_one_hot",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.10357968183989365,
+        0.11249806741402094
+      ],
+      "gain_db_range": [
+        -0.04363973915245954,
+        0.1384245123938193
+      ]
+    },
+    {
+      "shared_columns": 1,
+      "matrix_class": "real_dense",
+      "input_class": "uniform",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.10736568921556167,
+        0.11738681949127344
+      ],
+      "gain_db_range": [
+        0.06010612381875095,
+        0.17950329305459917
+      ]
+    },
+    {
+      "shared_columns": 1,
+      "matrix_class": "real_dense",
+      "input_class": "unit_one_hot",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.4148651144311649,
+        0.4587600114391515
+      ],
+      "gain_db_range": [
+        0.3432420757477486,
+        0.4678936522049657
+      ]
+    },
+    {
+      "shared_columns": 4,
+      "matrix_class": "complex_dense",
+      "input_class": "uniform",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.10524291583819065,
+        0.11117439052536346
+      ],
+      "gain_db_range": [
+        -0.10955028347999662,
+        0.004765785626906504
+      ]
+    },
+    {
+      "shared_columns": 4,
+      "matrix_class": "rank_one",
+      "input_class": "uniform",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.10273133030544832,
+        0.4107192632165969
+      ],
+      "gain_db_range": [
+        0.1562994804185795,
+        0.3105765257042143
+      ]
+    },
+    {
+      "shared_columns": 4,
+      "matrix_class": "real_dense",
+      "input_class": "equal_power_one_hot",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.11324874954600318,
+        0.12465584428110436
+      ],
+      "gain_db_range": [
+        -0.009754649664092814,
+        0.14372505651246056
+      ]
+    },
+    {
+      "shared_columns": 4,
+      "matrix_class": "real_dense",
+      "input_class": "uniform",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.11126704307688544,
+        0.13069861832854676
+      ],
+      "gain_db_range": [
+        -0.024727195245217243,
+        0.22075676406747774
+      ]
+    },
+    {
+      "shared_columns": 4,
+      "matrix_class": "real_dense",
+      "input_class": "unit_one_hot",
+      "number_of_held_out_seeds": 3,
+      "passes": 0,
+      "full_field_rms_range": [
+        0.47560970643214,
+        0.5224957162045349
+      ],
+      "gain_db_range": [
+        0.5050928664849315,
+        0.6115753079299403
+      ]
+    }
+  ],
+  "physical_layouts_and_separate_mode_return_sensitivity": "compact-layout-replays.json",
+  "material_comparison": "The optimal nominal parity mixer assumes phase matching and equal even/odd nonlinear overlap. Measured waveguided KTP parity conservation does not establish that tuning in PPLN. See parity-stress.jsonl and parity-calibration.jsonl.",
+  "resident_weight_train_K_sweep": [
+    {
+      "source": "train-validation.jsonl",
+      "config": {
+        "width": 64,
+        "group": 4,
+        "groups": 1,
+        "brightness": 190000,
+        "slope": 4.0,
+        "write_angle": 0.52,
+        "tag_angle": 0.33,
+        "input_tap": 0.54,
+        "margin_db": 0.35,
+        "loop_db": 0.35,
+        "pump_return_db": 0.3,
+        "selector_db_per_level": 0.06,
+        "selector_phase_rms": 0.002,
+        "samples_per_tooth": 4,
+        "packed_rows": 4,
+        "stride_factor": 1,
+        "return_filter": "continuous",
+        "steps": 6,
+        "matrix_seed": 13641,
+        "waveform_seed": 68205,
+        "matter_seed": 259179,
+        "compensation": true,
+        "complex_probes": true,
+        "calibrate_stage": false,
+        "resident_matrix_train": true,
+        "shared_pump_path": true,
+        "pump_extra_loss_db_m": 2.0,
+        "data_extra_loss_db_m": 2.0
+      },
+      "nominal_area_mm2": 54.048445152206085,
+      "energy_fj_mac": 456.0673465851677,
+      "both_stage_energy_fj_mac": [
+        455.77822896392604,
+        456.0673465851677
+      ],
+      "minimum_stage_projected_gain_db": -0.6396281528008463,
+      "native_noisy_two_stage_rms": 0.2590225663560355,
+      "full_noisy_two_stage_rms": 0.28244301959297224,
+      "native_mean_two_stage_rms": 0.22923632474031785,
+      "full_mean_two_stage_rms": 0.23037988510612023,
+      "pulses_per_weight_setting": 4,
+      "component_energy": [
+        {
+          "shaped_program": 345.12320039831377,
+          "row_tag": 79.98184405851961,
+          "x_queue_gain": 27.612678566711114,
+          "accumulator_gain": 0.0,
+          "output_gain": 3.0605059403815393
+        },
+        {
+          "shaped_program": 346.64946150517585,
+          "row_tag": 79.98184405851961,
+          "x_queue_gain": 26.665242932802624,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.770798088669596
+        }
+      ]
+    },
+    {
+      "source": "train-validation.jsonl",
+      "config": {
+        "width": 64,
+        "group": 8,
+        "groups": 1,
+        "brightness": 190000,
+        "slope": 4.0,
+        "write_angle": 0.52,
+        "tag_angle": 0.33,
+        "input_tap": 0.54,
+        "margin_db": 0.35,
+        "loop_db": 0.35,
+        "pump_return_db": 0.3,
+        "selector_db_per_level": 0.06,
+        "selector_phase_rms": 0.002,
+        "samples_per_tooth": 4,
+        "packed_rows": 4,
+        "stride_factor": 1,
+        "return_filter": "continuous",
+        "steps": 6,
+        "matrix_seed": 13641,
+        "waveform_seed": 68205,
+        "matter_seed": 259179,
+        "compensation": true,
+        "complex_probes": true,
+        "calibrate_stage": false,
+        "resident_matrix_train": true,
+        "shared_pump_path": true,
+        "pump_extra_loss_db_m": 2.0,
+        "data_extra_loss_db_m": 2.0
+      },
+      "nominal_area_mm2": 54.048445152206085,
+      "energy_fj_mac": 382.1381647020548,
+      "both_stage_energy_fj_mac": [
+        382.1381647020548,
+        381.60300084267413
+      ],
+      "minimum_stage_projected_gain_db": -0.7631662466216982,
+      "native_noisy_two_stage_rms": 0.2661303279885111,
+      "full_noisy_two_stage_rms": 0.2881949941772635,
+      "native_mean_two_stage_rms": 0.23478123966176828,
+      "full_mean_two_stage_rms": 0.2358552235985696,
+      "pulses_per_weight_setting": 8,
+      "component_energy": [
+        {
+          "shaped_program": 285.06522599900376,
+          "row_tag": 66.06348812842768,
+          "x_queue_gain": 27.976613288841826,
+          "accumulator_gain": 0.0,
+          "output_gain": 3.032837285781563
+        },
+        {
+          "shaped_program": 286.3258887619215,
+          "row_tag": 66.06348812842768,
+          "x_queue_gain": 26.474010073792584,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.7396138785323814
+        }
+      ]
+    },
+    {
+      "source": "train-validation.jsonl",
+      "config": {
+        "width": 64,
+        "group": 16,
+        "groups": 1,
+        "brightness": 190000,
+        "slope": 4.0,
+        "write_angle": 0.52,
+        "tag_angle": 0.33,
+        "input_tap": 0.54,
+        "margin_db": 0.35,
+        "loop_db": 0.35,
+        "pump_return_db": 0.3,
+        "selector_db_per_level": 0.06,
+        "selector_phase_rms": 0.002,
+        "samples_per_tooth": 4,
+        "packed_rows": 4,
+        "stride_factor": 1,
+        "return_filter": "continuous",
+        "steps": 6,
+        "matrix_seed": 13641,
+        "waveform_seed": 68205,
+        "matter_seed": 259179,
+        "compensation": true,
+        "complex_probes": true,
+        "calibrate_stage": false,
+        "resident_matrix_train": true,
+        "shared_pump_path": true,
+        "pump_extra_loss_db_m": 2.0,
+        "data_extra_loss_db_m": 2.0
+      },
+      "nominal_area_mm2": 54.048445152206085,
+      "energy_fj_mac": 344.70088790956555,
+      "both_stage_energy_fj_mac": [
+        344.70088790956555,
+        343.9042443876871
+      ],
+      "minimum_stage_projected_gain_db": -1.0168089274548973,
+      "native_noisy_two_stage_rms": 0.2746838561930308,
+      "full_noisy_two_stage_rms": 0.29651639860634665,
+      "native_mean_two_stage_rms": 0.24335767706441674,
+      "full_mean_two_stage_rms": 0.24424422318355357,
+      "pulses_per_weight_setting": 16,
+      "component_energy": [
+        {
+          "shaped_program": 255.03623879934872,
+          "row_tag": 59.10431016338172,
+          "x_queue_gain": 27.58719883461504,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.9731401122200523
+        },
+        {
+          "shaped_program": 256.1641023902943,
+          "row_tag": 59.10431016338172,
+          "x_queue_gain": 26.05484537528472,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.5809864587263207
+        }
+      ]
+    },
+    {
+      "source": "train-validation.jsonl",
+      "config": {
+        "width": 64,
+        "group": 32,
+        "groups": 1,
+        "brightness": 190000,
+        "slope": 4.0,
+        "write_angle": 0.52,
+        "tag_angle": 0.33,
+        "input_tap": 0.54,
+        "margin_db": 0.35,
+        "loop_db": 0.35,
+        "pump_return_db": 0.3,
+        "selector_db_per_level": 0.06,
+        "selector_phase_rms": 0.002,
+        "samples_per_tooth": 4,
+        "packed_rows": 4,
+        "stride_factor": 1,
+        "return_filter": "continuous",
+        "steps": 6,
+        "matrix_seed": 13641,
+        "waveform_seed": 68205,
+        "matter_seed": 259179,
+        "compensation": true,
+        "complex_probes": true,
+        "calibrate_stage": false,
+        "resident_matrix_train": true,
+        "shared_pump_path": true,
+        "pump_extra_loss_db_m": 2.0,
+        "data_extra_loss_db_m": 2.0
+      },
+      "nominal_area_mm2": 54.048445152206085,
+      "energy_fj_mac": 326.1032330130753,
+      "both_stage_energy_fj_mac": [
+        326.1032330130753,
+        325.59915245739086
+      ],
+      "minimum_stage_projected_gain_db": -1.1694952677944253,
+      "native_noisy_two_stage_rms": 0.2608308616801617,
+      "full_noisy_two_stage_rms": 0.2835346385833497,
+      "native_mean_two_stage_rms": 0.22726475740643437,
+      "full_mean_two_stage_rms": 0.22824876252246878,
+      "pulses_per_weight_setting": 32,
+      "component_energy": [
+        {
+          "shaped_program": 240.02174519952126,
+          "row_tag": 55.624721180858735,
+          "x_queue_gain": 27.451931209901066,
+          "accumulator_gain": 0.0,
+          "output_gain": 3.0048354227942498
+        },
+        {
+          "shaped_program": 241.08320920448068,
+          "row_tag": 55.624721180858735,
+          "x_queue_gain": 26.286448287064093,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.604773784987367
+        }
+      ]
+    },
+    {
+      "source": "train-validation.jsonl",
+      "config": {
+        "width": 64,
+        "group": 64,
+        "groups": 1,
+        "brightness": 190000,
+        "slope": 4.0,
+        "write_angle": 0.52,
+        "tag_angle": 0.33,
+        "input_tap": 0.54,
+        "margin_db": 0.35,
+        "loop_db": 0.35,
+        "pump_return_db": 0.3,
+        "selector_db_per_level": 0.06,
+        "selector_phase_rms": 0.002,
+        "samples_per_tooth": 4,
+        "packed_rows": 4,
+        "stride_factor": 1,
+        "return_filter": "continuous",
+        "steps": 6,
+        "matrix_seed": 13641,
+        "waveform_seed": 68205,
+        "matter_seed": 259179,
+        "compensation": true,
+        "complex_probes": true,
+        "calibrate_stage": false,
+        "resident_matrix_train": true,
+        "shared_pump_path": true,
+        "pump_extra_loss_db_m": 2.0,
+        "data_extra_loss_db_m": 2.0
+      },
+      "nominal_area_mm2": 54.048445152206085,
+      "energy_fj_mac": 316.8080479527194,
+      "both_stage_energy_fj_mac": [
+        316.8080479527194,
+        315.4301363578582
+      ],
+      "minimum_stage_projected_gain_db": -1.6348689925540056,
+      "native_noisy_two_stage_rms": 0.26492129198316494,
+      "full_noisy_two_stage_rms": 0.2876286477596503,
+      "native_mean_two_stage_rms": 0.23122315526896556,
+      "full_mean_two_stage_rms": 0.2321964459278089,
+      "pulses_per_weight_setting": 64,
+      "component_energy": [
+        {
+          "shaped_program": 232.51449839960753,
+          "row_tag": 53.88492668959724,
+          "x_queue_gain": 27.529798697355332,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.878824166159236
+        },
+        {
+          "shaped_program": 233.5427626115739,
+          "row_tag": 53.88492668959724,
+          "x_queue_gain": 25.435999674297236,
+          "accumulator_gain": 0.0,
+          "output_gain": 2.566447382389867
+        }
+      ]
+    }
+  ],
+  "archived_FWM_control": [
+    {
+      "width": 64,
+      "columns": 1,
+      "vector_rate_Gvec_s": 0.048828125,
+      "lanes": 1,
+      "sign_managed_FWM_sections": 3,
+      "queue_passive_mm_per_rail": 0.0,
+      "conditional_queue_sites_only_mm2": 0,
+      "full_area_mm2": null,
+      "documented_spectral_reversal_paths": 64,
+      "energy_fj_mac_range": [
+        29.020117555400095,
+        29.020117555400095
+      ],
+      "two_stage_rms_range": [
+        0.06114935118129764,
+        0.06114935118129764
+      ],
+      "evidence": "proposal-066 / proposal-074 / proposal-075",
+      "areas_missing": "Wavelength reversal, Walsh masks, pumps, filters, amplifiers, routing and interfaces",
+      "scaling_eligibility": "Explicit wavelength reversal uses N paths per lane; violates sublinear rule"
+    },
+    {
+      "width": 64,
+      "columns": 12,
+      "vector_rate_Gvec_s": 0.048828125,
+      "lanes": 1,
+      "sign_managed_FWM_sections": 3,
+      "queue_passive_mm_per_rail": 479.6679327999999,
+      "conditional_queue_sites_only_mm2": 28.23294811720478,
+      "full_area_mm2": null,
+      "documented_spectral_reversal_paths": 64,
+      "energy_fj_mac_range": [
+        10.58949442413635,
+        10.951266461082568
+      ],
+      "two_stage_rms_range": [
+        0.0834776892478461,
+        0.0894590297642015
+      ],
+      "evidence": "proposal-066 / proposal-074 / proposal-075",
+      "areas_missing": "Wavelength reversal, Walsh masks, pumps, filters, amplifiers, routing and interfaces",
+      "scaling_eligibility": "Explicit wavelength reversal uses N paths per lane; violates sublinear rule"
+    },
+    {
+      "width": 64,
+      "columns": 1,
+      "vector_rate_Gvec_s": 0.25,
+      "lanes": 6,
+      "sign_managed_FWM_sections": 18,
+      "queue_passive_mm_per_rail": 0.0,
+      "conditional_queue_sites_only_mm2": 0,
+      "full_area_mm2": null,
+      "documented_spectral_reversal_paths": 384,
+      "energy_fj_mac_range": [
+        29.020117555400095,
+        29.020117555400095
+      ],
+      "two_stage_rms_range": [
+        0.06114935118129764,
+        0.06114935118129764
+      ],
+      "evidence": "proposal-066 / proposal-074 / proposal-075",
+      "areas_missing": "Wavelength reversal, Walsh masks, pumps, filters, amplifiers, routing and interfaces",
+      "scaling_eligibility": "Explicit wavelength reversal uses N paths per lane; violates sublinear rule"
+    },
+    {
+      "width": 64,
+      "columns": 12,
+      "vector_rate_Gvec_s": 0.25,
+      "lanes": 6,
+      "sign_managed_FWM_sections": 18,
+      "queue_passive_mm_per_rail": 479.6679327999999,
+      "conditional_queue_sites_only_mm2": 169.39768870322868,
+      "full_area_mm2": null,
+      "documented_spectral_reversal_paths": 384,
+      "energy_fj_mac_range": [
+        10.58949442413635,
+        10.951266461082568
+      ],
+      "two_stage_rms_range": [
+        0.0834776892478461,
+        0.0894590297642015
+      ],
+      "evidence": "proposal-066 / proposal-074 / proposal-075",
+      "areas_missing": "Wavelength reversal, Walsh masks, pumps, filters, amplifiers, routing and interfaces",
+      "scaling_eligibility": "Explicit wavelength reversal uses N paths per lane; violates sublinear rule"
+    },
+    {
+      "width": 64,
+      "columns": 1,
+      "vector_rate_Gvec_s": 1.0,
+      "lanes": 21,
+      "sign_managed_FWM_sections": 63,
+      "queue_passive_mm_per_rail": 0.0,
+      "conditional_queue_sites_only_mm2": 0,
+      "full_area_mm2": null,
+      "documented_spectral_reversal_paths": 1344,
+      "energy_fj_mac_range": [
+        29.020117555400095,
+        29.020117555400095
+      ],
+      "two_stage_rms_range": [
+        0.06114935118129764,
+        0.06114935118129764
+      ],
+      "evidence": "proposal-066 / proposal-074 / proposal-075",
+      "areas_missing": "Wavelength reversal, Walsh masks, pumps, filters, amplifiers, routing and interfaces",
+      "scaling_eligibility": "Explicit wavelength reversal uses N paths per lane; violates sublinear rule"
+    },
+    {
+      "width": 64,
+      "columns": 12,
+      "vector_rate_Gvec_s": 1.0,
+      "lanes": 21,
+      "sign_managed_FWM_sections": 63,
+      "queue_passive_mm_per_rail": 479.6679327999999,
+      "conditional_queue_sites_only_mm2": 592.8919104613004,
+      "full_area_mm2": null,
+      "documented_spectral_reversal_paths": 1344,
+      "energy_fj_mac_range": [
+        10.58949442413635,
+        10.951266461082568
+      ],
+      "two_stage_rms_range": [
+        0.0834776892478461,
+        0.0894590297642015
+      ],
+      "evidence": "proposal-066 / proposal-074 / proposal-075",
+      "areas_missing": "Wavelength reversal, Walsh masks, pumps, filters, amplifiers, routing and interfaces",
+      "scaling_eligibility": "Explicit wavelength reversal uses N paths per lane; violates sublinear rule"
+    }
+  ],
+  "scope": "Direct physical component reservation at supplied optical ports, including bare gain dies and waveguide timing. No place and route or validated device impulse response. Dynamic energy is conditional; chip bias, control electronics and source programming are unpriced."
+}

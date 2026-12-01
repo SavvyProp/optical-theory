@@ -1,0 +1,4569 @@
+{
+  "experiment": "spatial-wdm-dfg-ring",
+  "seed": 20261128,
+  "area_evidence": "optimistic priced-site bound",
+  "rows": [
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 8,
+      "native_port": {
+        "width": 8,
+        "spatial_modes": 1,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 1,
+      "installed_guide_frequency_pairs": 15,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 8,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 1800.0,
+        "rate_gvec_s": 0.5555555555555556,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 64,
+      "schedule_guide_transits": 8,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 7.57,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 1,
+            "mm2_each": 1.25,
+            "mm2": 1.25
+          },
+          "triplexer": {
+            "count": 2,
+            "mm2_each": 0.35,
+            "mm2": 0.7
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 4,
+            "mm2_each": 1.0,
+            "mm2": 4.0
+          },
+          "carrier_trim": {
+            "count": 2,
+            "mm2_each": 0.06,
+            "mm2": 0.12
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.07111111111111111,
+        "useful_tops_per_mm2": 0.009393805959195655,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 6,
+            "useful_tops": 0.42666666666666664,
+            "useful_tops_per_budget_mm2": 0.008533333333333332,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 13,
+            "useful_tops": 0.9244444444444444,
+            "useful_tops_per_budget_mm2": 0.009244444444444444,
+            "unused_mm2": 1.59
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 1,
+        "signal_registers": 1,
+        "idler_registers": 1,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 1,
+        "onchip_pump_fiber_interfaces": 2,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 9.837047764289802e-16,
+      "cascade_relative_error": 1.2151355803085717e-15,
+      "exterior_max_abs": 1.0069805896137973e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 8,
+      "native_port": {
+        "width": 8,
+        "spatial_modes": 1,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 30,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 4,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 1000.0,
+        "rate_gvec_s": 1.0,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 64,
+      "schedule_guide_transits": 8,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 13.71,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 2,
+            "mm2_each": 0.035,
+            "mm2": 0.07
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.128,
+        "useful_tops_per_mm2": 0.009336250911743253,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 0.384,
+            "useful_tops_per_budget_mm2": 0.00768,
+            "unused_mm2": 8.87
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 7,
+            "useful_tops": 0.896,
+            "useful_tops_per_budget_mm2": 0.008960000000000001,
+            "unused_mm2": 4.03
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 2,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.5,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 9.648220510938692e-16,
+      "cascade_relative_error": 1.188500958125293e-15,
+      "exterior_max_abs": 1.0065868789741793e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 16,
+      "native_port": {
+        "width": 16,
+        "spatial_modes": 1,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 1,
+      "installed_guide_frequency_pairs": 31,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 16,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 3400.0,
+        "rate_gvec_s": 0.29411764705882354,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 256,
+      "schedule_guide_transits": 16,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 7.57,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 1,
+            "mm2_each": 1.25,
+            "mm2": 1.25
+          },
+          "triplexer": {
+            "count": 2,
+            "mm2_each": 0.35,
+            "mm2": 0.7
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 4,
+            "mm2_each": 1.0,
+            "mm2": 4.0
+          },
+          "carrier_trim": {
+            "count": 2,
+            "mm2_each": 0.06,
+            "mm2": 0.12
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.15058823529411766,
+        "useful_tops_per_mm2": 0.019892765560649624,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 6,
+            "useful_tops": 0.9035294117647059,
+            "useful_tops_per_budget_mm2": 0.01807058823529412,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 13,
+            "useful_tops": 1.9576470588235295,
+            "useful_tops_per_budget_mm2": 0.019576470588235296,
+            "unused_mm2": 1.59
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 1,
+        "signal_registers": 1,
+        "idler_registers": 1,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 1,
+        "onchip_pump_fiber_interfaces": 2,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 2.000663625421712e-15,
+      "cascade_relative_error": 2.512010212660791e-15,
+      "exterior_max_abs": 9.99054578946193e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 16,
+      "native_port": {
+        "width": 16,
+        "spatial_modes": 1,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 62,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 8,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 1800.0,
+        "rate_gvec_s": 0.5555555555555556,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 256,
+      "schedule_guide_transits": 16,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 13.71,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 2,
+            "mm2_each": 0.035,
+            "mm2": 0.07
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.28444444444444444,
+        "useful_tops_per_mm2": 0.02074722424831834,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 0.8533333333333333,
+            "useful_tops_per_budget_mm2": 0.017066666666666664,
+            "unused_mm2": 8.87
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 7,
+            "useful_tops": 1.991111111111111,
+            "useful_tops_per_budget_mm2": 0.019911111111111112,
+            "unused_mm2": 4.03
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 2,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.25,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 2.0017030294451105e-15,
+      "cascade_relative_error": 2.5274168441200195e-15,
+      "exterior_max_abs": 1.0061754542905345e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 32,
+      "native_port": {
+        "width": 32,
+        "spatial_modes": 1,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 1,
+      "installed_guide_frequency_pairs": 63,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 6600.0,
+        "rate_gvec_s": 0.15151515151515152,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 1024,
+      "schedule_guide_transits": 32,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 7.57,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 1,
+            "mm2_each": 1.25,
+            "mm2": 1.25
+          },
+          "triplexer": {
+            "count": 2,
+            "mm2_each": 0.35,
+            "mm2": 0.7
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 4,
+            "mm2_each": 1.0,
+            "mm2": 4.0
+          },
+          "carrier_trim": {
+            "count": 2,
+            "mm2_each": 0.06,
+            "mm2": 0.12
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.3103030303030303,
+        "useful_tops_per_mm2": 0.04099115327649013,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 6,
+            "useful_tops": 1.8618181818181818,
+            "useful_tops_per_budget_mm2": 0.03723636363636364,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 13,
+            "useful_tops": 4.033939393939394,
+            "useful_tops_per_budget_mm2": 0.04033939393939394,
+            "unused_mm2": 1.59
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 1,
+        "signal_registers": 1,
+        "idler_registers": 1,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 1,
+        "onchip_pump_fiber_interfaces": 2,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.03125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.28778676866282e-15,
+      "cascade_relative_error": 5.39310180209473e-15,
+      "exterior_max_abs": 1.9993449677352803e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 32,
+      "native_port": {
+        "width": 32,
+        "spatial_modes": 1,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 126,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 16,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 3400.0,
+        "rate_gvec_s": 0.29411764705882354,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 1024,
+      "schedule_guide_transits": 32,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 13.71,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 2,
+            "mm2_each": 0.035,
+            "mm2": 0.07
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.6023529411764706,
+        "useful_tops_per_mm2": 0.043935298408203545,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 1.8070588235294118,
+            "useful_tops_per_budget_mm2": 0.03614117647058824,
+            "unused_mm2": 8.87
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 7,
+            "useful_tops": 4.216470588235294,
+            "useful_tops_per_budget_mm2": 0.042164705882352944,
+            "unused_mm2": 4.03
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 2,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.284056825551543e-15,
+      "cascade_relative_error": 5.395413991021746e-15,
+      "exterior_max_abs": 2.017052149304105e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 1,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 1,
+      "installed_guide_frequency_pairs": 127,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 13000.0,
+        "rate_gvec_s": 0.07692307692307693,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 64,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 7.57,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 1,
+            "mm2_each": 1.25,
+            "mm2": 1.25
+          },
+          "triplexer": {
+            "count": 2,
+            "mm2_each": 0.35,
+            "mm2": 0.7
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 4,
+            "mm2_each": 1.0,
+            "mm2": 4.0
+          },
+          "carrier_trim": {
+            "count": 2,
+            "mm2_each": 0.06,
+            "mm2": 0.12
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.6301538461538462,
+        "useful_tops_per_mm2": 0.0832435728076415,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 6,
+            "useful_tops": 3.7809230769230773,
+            "useful_tops_per_budget_mm2": 0.07561846153846155,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 13,
+            "useful_tops": 8.192,
+            "useful_tops_per_budget_mm2": 0.08192,
+            "unused_mm2": 1.59
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 1,
+        "signal_registers": 1,
+        "idler_registers": 1,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 1,
+        "onchip_pump_fiber_interfaces": 2,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.015625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.076437065703025e-15,
+      "cascade_relative_error": 1.0271665610039266e-14,
+      "exterior_max_abs": 3.2387070639818613e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 1,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 254,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 0,
+        "final_clear_slots": 1,
+        "issue_period_ps": 6600.0,
+        "rate_gvec_s": 0.15151515151515152,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 64,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 13.71,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 2,
+            "mm2_each": 0.035,
+            "mm2": 0.07
+          },
+          "mode_and_band_filter": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          },
+          "gain_die": {
+            "count": 1,
+            "mm2_each": 0.75,
+            "mm2": 0.75
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 1.2412121212121212,
+        "useful_tops_per_mm2": 0.09053334217448003,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 3.7236363636363636,
+            "useful_tops_per_budget_mm2": 0.07447272727272727,
+            "unused_mm2": 8.87
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 7,
+            "useful_tops": 8.688484848484848,
+            "useful_tops_per_budget_mm2": 0.08688484848484848,
+            "unused_mm2": 4.03
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 1,
+        "distinct_native_output_ports": 1,
+        "output_restoring_amplifiers": 1,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 2,
+        "spatial_ring_hops_per_exchange": 0
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.077211141626824e-15,
+      "cascade_relative_error": 1.0273079092712884e-14,
+      "exterior_max_abs": 3.292557012751807e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 16,
+      "native_port": {
+        "width": 16,
+        "spatial_modes": 2,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 30,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 16,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 3800.0,
+        "rate_gvec_s": 0.2631578947368421,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 256,
+      "schedule_guide_transits": 32,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 15.14,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.13473684210526315,
+        "useful_tops_per_mm2": 0.008899395119237988,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 0.40421052631578946,
+            "useful_tops_per_budget_mm2": 0.00808421052631579,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 6,
+            "useful_tops": 0.8084210526315789,
+            "useful_tops_per_budget_mm2": 0.00808421052631579,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 2
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 9.305842241094035e-16,
+      "cascade_relative_error": 1.1677533031420207e-15,
+      "exterior_max_abs": 7.175084803244586e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 16,
+      "native_port": {
+        "width": 16,
+        "spatial_modes": 2,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 60,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 8,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 2200.0,
+        "rate_gvec_s": 0.45454545454545453,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 256,
+      "schedule_guide_transits": 32,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 27.42,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 4,
+            "mm2_each": 0.035,
+            "mm2": 0.14
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.23272727272727273,
+        "useful_tops_per_mm2": 0.008487500828857502,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 0.23272727272727273,
+            "useful_tops_per_budget_mm2": 0.004654545454545455,
+            "unused_mm2": 22.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 0.6981818181818182,
+            "useful_tops_per_budget_mm2": 0.006981818181818183,
+            "unused_mm2": 17.74
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 4,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.5,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 9.238454908710222e-16,
+      "cascade_relative_error": 1.1685323234681625e-15,
+      "exterior_max_abs": 7.242152439498204e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 32,
+      "native_port": {
+        "width": 32,
+        "spatial_modes": 2,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 62,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 7000.0,
+        "rate_gvec_s": 0.14285714285714285,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 1024,
+      "schedule_guide_transits": 64,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 15.14,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.29257142857142854,
+        "useful_tops_per_mm2": 0.019324400830345347,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 0.8777142857142857,
+            "useful_tops_per_budget_mm2": 0.017554285714285713,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 6,
+            "useful_tops": 1.7554285714285713,
+            "useful_tops_per_budget_mm2": 0.017554285714285713,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 2
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 2.0461913122812607e-15,
+      "cascade_relative_error": 2.589245193805137e-15,
+      "exterior_max_abs": 1.132324142608895e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 32,
+      "native_port": {
+        "width": 32,
+        "spatial_modes": 2,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 124,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 16,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 3800.0,
+        "rate_gvec_s": 0.2631578947368421,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 1024,
+      "schedule_guide_transits": 64,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 27.42,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 4,
+            "mm2_each": 0.035,
+            "mm2": 0.14
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.5389473684210526,
+        "useful_tops_per_mm2": 0.019655265077354215,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 0.5389473684210526,
+            "useful_tops_per_budget_mm2": 0.010778947368421053,
+            "unused_mm2": 22.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 1.6168421052631579,
+            "useful_tops_per_budget_mm2": 0.01616842105263158,
+            "unused_mm2": 17.74
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 4,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.25,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 2.041721266781345e-15,
+      "cascade_relative_error": 2.5916645165081103e-15,
+      "exterior_max_abs": 1.1204025068793749e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 2,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 126,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 13400.0,
+        "rate_gvec_s": 0.07462686567164178,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 128,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 15.14,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.6113432835820894,
+        "useful_tops_per_mm2": 0.040379345018632065,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 1.8340298507462682,
+            "useful_tops_per_budget_mm2": 0.03668059701492536,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 6,
+            "useful_tops": 3.6680597014925365,
+            "useful_tops_per_budget_mm2": 0.03668059701492536,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 2
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.03125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.280518040137791e-15,
+      "cascade_relative_error": 5.323268870364974e-15,
+      "exterior_max_abs": 1.495131274115624e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 2,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 252,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 7000.0,
+        "rate_gvec_s": 0.14285714285714285,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 128,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 27.42,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 4,
+            "mm2_each": 0.035,
+            "mm2": 0.14
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 1.1702857142857142,
+        "useful_tops_per_mm2": 0.042680004167969146,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 1.1702857142857142,
+            "useful_tops_per_budget_mm2": 0.023405714285714283,
+            "unused_mm2": 22.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 3.5108571428571427,
+            "useful_tops_per_budget_mm2": 0.035108571428571426,
+            "unused_mm2": 17.74
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 4,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.2776912103741694e-15,
+      "cascade_relative_error": 5.322008948368702e-15,
+      "exterior_max_abs": 1.5306327820089168e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 128,
+      "native_port": {
+        "width": 128,
+        "spatial_modes": 2,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 2,
+      "installed_guide_frequency_pairs": 254,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 128,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 26200.0,
+        "rate_gvec_s": 0.03816793893129771,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 16384,
+      "schedule_guide_transits": 256,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 15.14,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 2,
+            "mm2_each": 1.25,
+            "mm2": 2.5
+          },
+          "triplexer": {
+            "count": 4,
+            "mm2_each": 0.35,
+            "mm2": 1.4
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 8,
+            "mm2_each": 1.0,
+            "mm2": 8.0
+          },
+          "carrier_trim": {
+            "count": 4,
+            "mm2_each": 0.06,
+            "mm2": 0.24
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 1.2506870229007634,
+        "useful_tops_per_mm2": 0.08260812568697248,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 3,
+            "useful_tops": 3.7520610687022904,
+            "useful_tops_per_budget_mm2": 0.07504122137404581,
+            "unused_mm2": 4.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 6,
+            "useful_tops": 7.504122137404581,
+            "useful_tops_per_budget_mm2": 0.07504122137404581,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 2,
+        "signal_registers": 2,
+        "idler_registers": 2,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 2,
+        "onchip_pump_fiber_interfaces": 4,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 2
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.015625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.159405354252702e-15,
+      "cascade_relative_error": 1.0256940283217949e-14,
+      "exterior_max_abs": 2.3735202440117158e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 128,
+      "native_port": {
+        "width": 128,
+        "spatial_modes": 2,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 508,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 2,
+        "final_clear_slots": 1,
+        "issue_period_ps": 13400.0,
+        "rate_gvec_s": 0.07462686567164178,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 16384,
+      "schedule_guide_transits": 256,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 27.42,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 4,
+            "mm2_each": 0.035,
+            "mm2": 0.14
+          },
+          "mode_and_band_filter": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          },
+          "gain_die": {
+            "count": 2,
+            "mm2_each": 0.75,
+            "mm2": 1.5
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 2.445373134328358,
+        "useful_tops_per_mm2": 0.08918209826142807,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 2.445373134328358,
+            "useful_tops_per_budget_mm2": 0.048907462686567156,
+            "unused_mm2": 22.58
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 7.336119402985073,
+            "useful_tops_per_budget_mm2": 0.07336119402985072,
+            "unused_mm2": 17.74
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 2,
+        "distinct_native_output_ports": 2,
+        "output_restoring_amplifiers": 2,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 4,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.156445705903475e-15,
+      "cascade_relative_error": 1.0256476976235042e-14,
+      "exterior_max_abs": 2.3930695687533167e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 32,
+      "native_port": {
+        "width": 32,
+        "spatial_modes": 4,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 60,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 7400.0,
+        "rate_gvec_s": 0.13513513513513514,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 1024,
+      "schedule_guide_transits": 128,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 30.28,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.27675675675675676,
+        "useful_tops_per_mm2": 0.009139919311649827,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 0.27675675675675676,
+            "useful_tops_per_budget_mm2": 0.005535135135135135,
+            "unused_mm2": 19.72
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 0.8302702702702702,
+            "useful_tops_per_budget_mm2": 0.008302702702702702,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.84380458442153e-16,
+      "cascade_relative_error": 1.1584706647097906e-15,
+      "exterior_max_abs": 5.859363784956411e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 32,
+      "native_port": {
+        "width": 32,
+        "spatial_modes": 4,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 120,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 16,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 4200.0,
+        "rate_gvec_s": 0.23809523809523808,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 1024,
+      "schedule_guide_transits": 128,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 54.84,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 8,
+            "mm2_each": 0.035,
+            "mm2": 0.28
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.4876190476190476,
+        "useful_tops_per_mm2": 0.008891667534993574,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 0.4876190476190476,
+            "useful_tops_per_budget_mm2": 0.004876190476190476,
+            "unused_mm2": 45.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 8,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.5,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.824228051993917e-16,
+      "cascade_relative_error": 1.1557569773512094e-15,
+      "exterior_max_abs": 6.006891562427233e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 4,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 124,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 13800.0,
+        "rate_gvec_s": 0.07246376811594203,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 256,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 30.28,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.5936231884057971,
+        "useful_tops_per_mm2": 0.019604464610495278,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 0.5936231884057971,
+            "useful_tops_per_budget_mm2": 0.011872463768115942,
+            "unused_mm2": 19.72
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 1.7808695652173911,
+            "useful_tops_per_budget_mm2": 0.01780869565217391,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 1.983919705489162e-15,
+      "cascade_relative_error": 2.5129965860163217e-15,
+      "exterior_max_abs": 8.205998485432833e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 4,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 248,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 7400.0,
+        "rate_gvec_s": 0.13513513513513514,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 256,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 54.84,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 8,
+            "mm2_each": 0.035,
+            "mm2": 0.28
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 1.107027027027027,
+        "useful_tops_per_mm2": 0.02018648845782325,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 1.107027027027027,
+            "useful_tops_per_budget_mm2": 0.01107027027027027,
+            "unused_mm2": 45.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 8,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.25,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 1.9803828322733906e-15,
+      "cascade_relative_error": 2.5092839181981826e-15,
+      "exterior_max_abs": 8.19829614849144e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 128,
+      "native_port": {
+        "width": 128,
+        "spatial_modes": 4,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 252,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 128,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 26600.0,
+        "rate_gvec_s": 0.03759398496240601,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 16384,
+      "schedule_guide_transits": 512,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 30.28,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 1.2318796992481202,
+        "useful_tops_per_mm2": 0.04068294911651652,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 1.2318796992481202,
+            "useful_tops_per_budget_mm2": 0.024637593984962406,
+            "unused_mm2": 19.72
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 3.695639097744361,
+            "useful_tops_per_budget_mm2": 0.03695639097744361,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.03125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.239367304000855e-15,
+      "cascade_relative_error": 5.215437113796796e-15,
+      "exterior_max_abs": 1.5474551782918877e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 128,
+      "native_port": {
+        "width": 128,
+        "spatial_modes": 4,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 504,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 13800.0,
+        "rate_gvec_s": 0.07246376811594203,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 16384,
+      "schedule_guide_transits": 512,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 54.84,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 8,
+            "mm2_each": 0.035,
+            "mm2": 0.28
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 2.3744927536231883,
+        "useful_tops_per_mm2": 0.043298554953012186,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 2.3744927536231883,
+            "useful_tops_per_budget_mm2": 0.023744927536231884,
+            "unused_mm2": 45.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 8,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.237313199084055e-15,
+      "cascade_relative_error": 5.212552591626843e-15,
+      "exterior_max_abs": 1.5491083148154408e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 256,
+      "native_port": {
+        "width": 256,
+        "spatial_modes": 4,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 4,
+      "installed_guide_frequency_pairs": 508,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 256,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 52200.0,
+        "rate_gvec_s": 0.019157088122605363,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 65536,
+      "schedule_guide_transits": 1024,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 30.28,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 4,
+            "mm2_each": 1.25,
+            "mm2": 5.0
+          },
+          "triplexer": {
+            "count": 8,
+            "mm2_each": 0.35,
+            "mm2": 2.8
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 16,
+            "mm2_each": 1.0,
+            "mm2": 16.0
+          },
+          "carrier_trim": {
+            "count": 8,
+            "mm2_each": 0.06,
+            "mm2": 0.48
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 2.51095785440613,
+        "useful_tops_per_mm2": 0.08292463191565819,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 1,
+            "useful_tops": 2.51095785440613,
+            "useful_tops_per_budget_mm2": 0.05021915708812261,
+            "unused_mm2": 19.72
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 3,
+            "useful_tops": 7.5328735632183905,
+            "useful_tops_per_budget_mm2": 0.07532873563218391,
+            "unused_mm2": 9.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 4,
+        "signal_registers": 4,
+        "idler_registers": 4,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 4,
+        "onchip_pump_fiber_interfaces": 8,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 4
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.015625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.185161748883714e-15,
+      "cascade_relative_error": 1.0277920271479744e-14,
+      "exterior_max_abs": 2.198531105859147e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 256,
+      "native_port": {
+        "width": 256,
+        "spatial_modes": 4,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 1016,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 128,
+        "spatial_exchange_slots": 4,
+        "final_clear_slots": 1,
+        "issue_period_ps": 26600.0,
+        "rate_gvec_s": 0.03759398496240601,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 65536,
+      "schedule_guide_transits": 1024,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 54.84,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 8,
+            "mm2_each": 0.035,
+            "mm2": 0.28
+          },
+          "mode_and_band_filter": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          },
+          "gain_die": {
+            "count": 4,
+            "mm2_each": 0.75,
+            "mm2": 3.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 4.927518796992481,
+        "useful_tops_per_mm2": 0.08985264035361927,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 4.927518796992481,
+            "useful_tops_per_budget_mm2": 0.04927518796992481,
+            "unused_mm2": 45.16
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 4,
+        "distinct_native_output_ports": 4,
+        "output_restoring_amplifiers": 4,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 8,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.182879171508238e-15,
+      "cascade_relative_error": 1.0273394673277292e-14,
+      "exterior_max_abs": 2.213383113592651e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 8,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 120,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 14600.0,
+        "rate_gvec_s": 0.0684931506849315,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 512,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 60.56,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.5610958904109589,
+        "useful_tops_per_mm2": 0.009265123685782015,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 0.5610958904109589,
+            "useful_tops_per_budget_mm2": 0.0056109589041095885,
+            "unused_mm2": 39.44
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.998122178599362e-16,
+      "cascade_relative_error": 1.1808924588036133e-15,
+      "exterior_max_abs": 4.728641307189922e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 64,
+      "native_port": {
+        "width": 64,
+        "spatial_modes": 8,
+        "teeth_per_mode": 8,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 15,
+      "pump_span_thz": 0.35,
+      "raw_idler_teeth_per_mode": 22,
+      "pump_frequency_union_teeth": 15,
+      "simultaneous_independent_pump_spectra": 16,
+      "installed_guide_frequency_pairs": 240,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 32,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 8200.0,
+        "rate_gvec_s": 0.12195121951219512,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 4096,
+      "schedule_guide_transits": 512,
+      "useful_macs_per_guide_transit": 8,
+      "area": {
+        "area_lower_bound_mm2": 109.68,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 16,
+            "mm2_each": 1.25,
+            "mm2": 20.0
+          },
+          "triplexer": {
+            "count": 32,
+            "mm2_each": 0.35,
+            "mm2": 11.2
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 64,
+            "mm2_each": 1.0,
+            "mm2": 64.0
+          },
+          "carrier_trim": {
+            "count": 32,
+            "mm2_each": 0.06,
+            "mm2": 1.92
+          },
+          "local_couplers": {
+            "count": 16,
+            "mm2_each": 0.035,
+            "mm2": 0.56
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 0.9990243902439024,
+        "useful_tops_per_mm2": 0.009108537474871467,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 100.0
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 16,
+        "signal_registers": 16,
+        "idler_registers": 16,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 16,
+        "onchip_pump_fiber_interfaces": 32,
+        "passive_tree_couplers": 16,
+        "spatial_ring_hops_per_exchange": 16
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.5,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.966427990628841e-16,
+      "cascade_relative_error": 1.1732357683086221e-15,
+      "exterior_max_abs": 4.82837680106845e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 128,
+      "native_port": {
+        "width": 128,
+        "spatial_modes": 8,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 248,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 128,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 27400.0,
+        "rate_gvec_s": 0.0364963503649635,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 16384,
+      "schedule_guide_transits": 1024,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 60.56,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 1.195912408759124,
+        "useful_tops_per_mm2": 0.01974756289232371,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 1.195912408759124,
+            "useful_tops_per_budget_mm2": 0.01195912408759124,
+            "unused_mm2": 39.44
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 1.9804779218843893e-15,
+      "cascade_relative_error": 2.509257949171822e-15,
+      "exterior_max_abs": 6.107373475595654e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 128,
+      "native_port": {
+        "width": 128,
+        "spatial_modes": 8,
+        "teeth_per_mode": 16,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 31,
+      "pump_span_thz": 0.75,
+      "raw_idler_teeth_per_mode": 46,
+      "pump_frequency_union_teeth": 31,
+      "simultaneous_independent_pump_spectra": 16,
+      "installed_guide_frequency_pairs": 496,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 64,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 14600.0,
+        "rate_gvec_s": 0.0684931506849315,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 16384,
+      "schedule_guide_transits": 1024,
+      "useful_macs_per_guide_transit": 16,
+      "area": {
+        "area_lower_bound_mm2": 109.68,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 16,
+            "mm2_each": 1.25,
+            "mm2": 20.0
+          },
+          "triplexer": {
+            "count": 32,
+            "mm2_each": 0.35,
+            "mm2": 11.2
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 64,
+            "mm2_each": 1.0,
+            "mm2": 64.0
+          },
+          "carrier_trim": {
+            "count": 32,
+            "mm2_each": 0.06,
+            "mm2": 1.92
+          },
+          "local_couplers": {
+            "count": 16,
+            "mm2_each": 0.035,
+            "mm2": 0.56
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 2.2443835616438355,
+        "useful_tops_per_mm2": 0.02046301569697151,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 100.0
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 16,
+        "signal_registers": 16,
+        "idler_registers": 16,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 16,
+        "onchip_pump_fiber_interfaces": 32,
+        "passive_tree_couplers": 16,
+        "spatial_ring_hops_per_exchange": 16
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.25,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 1.977667675987213e-15,
+      "cascade_relative_error": 2.5074529426491385e-15,
+      "exterior_max_abs": 6.082033288116171e-16,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 256,
+      "native_port": {
+        "width": 256,
+        "spatial_modes": 8,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 504,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 256,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 53000.0,
+        "rate_gvec_s": 0.018867924528301886,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 65536,
+      "schedule_guide_transits": 2048,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 60.56,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 2.4730566037735846,
+        "useful_tops_per_mm2": 0.040836469679220354,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 2.4730566037735846,
+            "useful_tops_per_budget_mm2": 0.024730566037735845,
+            "unused_mm2": 39.44
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.03125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.257769481585873e-15,
+      "cascade_relative_error": 5.252313969738677e-15,
+      "exterior_max_abs": 1.0483601721918454e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 256,
+      "native_port": {
+        "width": 256,
+        "spatial_modes": 8,
+        "teeth_per_mode": 32,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 63,
+      "pump_span_thz": 1.55,
+      "raw_idler_teeth_per_mode": 94,
+      "pump_frequency_union_teeth": 63,
+      "simultaneous_independent_pump_spectra": 16,
+      "installed_guide_frequency_pairs": 1008,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 128,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 27400.0,
+        "rate_gvec_s": 0.0364963503649635,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 65536,
+      "schedule_guide_transits": 2048,
+      "useful_macs_per_guide_transit": 32,
+      "area": {
+        "area_lower_bound_mm2": 109.68,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 16,
+            "mm2_each": 1.25,
+            "mm2": 20.0
+          },
+          "triplexer": {
+            "count": 32,
+            "mm2_each": 0.35,
+            "mm2": 11.2
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 64,
+            "mm2_each": 1.0,
+            "mm2": 64.0
+          },
+          "carrier_trim": {
+            "count": 32,
+            "mm2_each": 0.06,
+            "mm2": 1.92
+          },
+          "local_couplers": {
+            "count": 16,
+            "mm2_each": 0.035,
+            "mm2": 0.56
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 4.783649635036496,
+        "useful_tops_per_mm2": 0.04361460279938453,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 100.0
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 16,
+        "signal_registers": 16,
+        "idler_registers": 16,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 16,
+        "onchip_pump_fiber_interfaces": 32,
+        "passive_tree_couplers": 16,
+        "spatial_ring_hops_per_exchange": 16
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.125,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 4.256015515829808e-15,
+      "cascade_relative_error": 5.246845281555433e-15,
+      "exterior_max_abs": 1.060210896669965e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 512,
+      "native_port": {
+        "width": 512,
+        "spatial_modes": 8,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 1,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 8,
+      "installed_guide_frequency_pairs": 1016,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 512,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 104200.0,
+        "rate_gvec_s": 0.009596928982725527,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 262144,
+      "schedule_guide_transits": 4096,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 60.56,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 8,
+            "mm2_each": 1.25,
+            "mm2": 10.0
+          },
+          "triplexer": {
+            "count": 16,
+            "mm2_each": 0.35,
+            "mm2": 5.6
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 32,
+            "mm2_each": 1.0,
+            "mm2": 32.0
+          },
+          "carrier_trim": {
+            "count": 16,
+            "mm2_each": 0.06,
+            "mm2": 0.96
+          },
+          "local_couplers": {
+            "count": 0,
+            "mm2_each": 0.035,
+            "mm2": 0.0
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 5.031554702495201,
+        "useful_tops_per_mm2": 0.08308379627634084,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 1,
+            "useful_tops": 5.031554702495201,
+            "useful_tops_per_budget_mm2": 0.050315547024952015,
+            "unused_mm2": 39.44
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 8,
+        "signal_registers": 8,
+        "idler_registers": 8,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 8,
+        "onchip_pump_fiber_interfaces": 16,
+        "passive_tree_couplers": 0,
+        "spatial_ring_hops_per_exchange": 8
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 0.0,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.015625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.178244603585322e-15,
+      "cascade_relative_error": 1.03243815070388e-14,
+      "exterior_max_abs": 1.5238322210103992e-15,
+      "complex_field_pass": true
+    },
+    {
+      "experiment": "spatial-wdm-dfg-ring",
+      "status": "screened",
+      "width": 512,
+      "native_port": {
+        "width": 512,
+        "spatial_modes": 8,
+        "teeth_per_mode": 64,
+        "pitch_ghz": 25.0,
+        "coordinate_order": "coordinate m*K+j, tooth j on physical waveguide m",
+        "comb": "identical contiguous carrier grid and signed-real phase on every waveguide",
+        "handoff": "same waveguide order, tooth order, polarization, unit field and packet envelope up to common latency in the ideal screen",
+        "pulse_period_ps": 40.0,
+        "output_uses_identical_encoding": true
+      },
+      "parallel_guides": 2,
+      "pump_teeth": 127,
+      "pump_span_thz": 3.15,
+      "raw_idler_teeth_per_mode": 190,
+      "pump_frequency_union_teeth": 127,
+      "simultaneous_independent_pump_spectra": 16,
+      "installed_guide_frequency_pairs": 2032,
+      "within_pump_budget": true,
+      "schedule": {
+        "slot_ps": 200.0,
+        "packet_ps": 40.0,
+        "guard_ps": 12.0,
+        "packet_and_guard_fit": true,
+        "nonlinear_visits_per_guide": 256,
+        "spatial_exchange_slots": 8,
+        "final_clear_slots": 1,
+        "issue_period_ps": 53000.0,
+        "rate_gvec_s": 0.018867924528301886,
+        "throughput_evidence": "conditional nonoverlapping schedule with one input vector in flight"
+      },
+      "useful_real_macs_per_vector": 262144,
+      "schedule_guide_transits": 4096,
+      "useful_macs_per_guide_transit": 64,
+      "area": {
+        "area_lower_bound_mm2": 109.68,
+        "area_mm2": null,
+        "area_complete": false,
+        "source": "results/multiplier-3h/post-window-width/fourier64-footprint.json",
+        "components": {
+          "ppln": {
+            "count": 16,
+            "mm2_each": 1.25,
+            "mm2": 20.0
+          },
+          "triplexer": {
+            "count": 32,
+            "mm2_each": 0.35,
+            "mm2": 11.2
+          },
+          "eo_gate_including_guard_and_register_selectors": {
+            "count": 64,
+            "mm2_each": 1.0,
+            "mm2": 64.0
+          },
+          "carrier_trim": {
+            "count": 32,
+            "mm2_each": 0.06,
+            "mm2": 1.92
+          },
+          "local_couplers": {
+            "count": 16,
+            "mm2_each": 0.035,
+            "mm2": 0.56
+          },
+          "mode_and_band_filter": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          },
+          "gain_die": {
+            "count": 8,
+            "mm2_each": 0.75,
+            "mm2": 6.0
+          }
+        },
+        "unpriced": [
+          "signal/idler storage delays and their guards",
+          "inter-mode links and exclusive routing",
+          "pump fiber interfaces",
+          "additional mode filters or control devices required in layout"
+        ]
+      },
+      "density": {
+        "useful_tops": 9.892226415094338,
+        "useful_tops_per_mm2": 0.0901917069209914,
+        "density_basis": "optimistic_upper_bound",
+        "area_complete": false,
+        "fixed_area": [
+          {
+            "budget_mm2": 50.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 50.0
+          },
+          {
+            "budget_mm2": 100.0,
+            "copies": 0,
+            "useful_tops": 0.0,
+            "useful_tops_per_budget_mm2": 0.0,
+            "unused_mm2": 100.0
+          }
+        ]
+      },
+      "parts": {
+        "nonlinear_guides": 16,
+        "signal_registers": 16,
+        "idler_registers": 16,
+        "distinct_native_input_ports": 8,
+        "distinct_native_output_ports": 8,
+        "output_restoring_amplifiers": 8,
+        "offchip_pump_returns": 16,
+        "onchip_pump_fiber_interfaces": 32,
+        "passive_tree_couplers": 16,
+        "spatial_ring_hops_per_exchange": 16
+      },
+      "scaling": {
+        "site_count_law": "O(M*P) plus routing and delay length",
+        "fixed_K_fixed_P_increasing_M": "linear in N; fails sublinear part-count objective",
+        "fixed_M_fixed_P_increasing_K": "fixed counted sites; pump span and visits increase",
+        "balanced_M_and_K_fixed_P": "O(sqrt(N)) counted sites; pump span and visits increase"
+      },
+      "energy_fj_per_mac": null,
+      "loaded_field_rms": null,
+      "loaded_gain_db": null,
+      "passive_split_plus_combine_compensation_db": 6.020599913279624,
+      "normalized_program_squared_norm_per_matrix_squared_norm": 0.0625,
+      "evidence": "Ideal weak DFG with periodic signal ramps; all basis fields and exterior idlers enter stage two. Conditional rate and density assume synchronized mode exchange. Loss, gain, nonlinear depletion, phase errors, clocks and pump recovery have no loaded budget.",
+      "single_stage_relative_error": 8.17625154717624e-15,
+      "cascade_relative_error": 1.0321235640710638e-14,
+      "exterior_max_abs": 1.5385557741862112e-15,
+      "complex_field_pass": true
+    }
+  ],
+  "fixed_area_rankings": [
+    {
+      "budget_mm2": 50.0,
+      "ranked_row_indices": [
+        6,
+        14,
+        7,
+        22,
+        15,
+        4,
+        12,
+        5,
+        20,
+        13,
+        2,
+        10,
+        3,
+        18,
+        11,
+        0,
+        8,
+        1,
+        16,
+        9,
+        31,
+        23,
+        30,
+        29,
+        21,
+        28,
+        27,
+        19,
+        26,
+        24,
+        25,
+        17
+      ]
+    },
+    {
+      "budget_mm2": 100.0,
+      "ranked_row_indices": [
+        7,
+        6,
+        22,
+        14,
+        15,
+        30,
+        23,
+        5,
+        4,
+        20,
+        12,
+        13,
+        28,
+        21,
+        3,
+        2,
+        18,
+        10,
+        11,
+        26,
+        19,
+        0,
+        1,
+        16,
+        8,
+        9,
+        24,
+        17,
+        31,
+        29,
+        27,
+        25
+      ]
+    }
+  ],
+  "largest_native_matrix_by_area": [
+    {
+      "budget_mm2": 50.0,
+      "complete_layout": null,
+      "site_floor_only": {
+        "row_index": 22,
+        "width": 256,
+        "area_mm2": 30.28,
+        "area_complete": false,
+        "rate_gvec_s": 0.019157088122605363,
+        "spatial_modes": 4,
+        "teeth_per_mode": 64,
+        "parallel_guides": 1,
+        "pump_teeth": 127,
+        "evidence": "Ideal signed-real dense compiler and two-stage field check; conditional issue rate.",
+        "independent_coefficients": 65536
+      }
+    },
+    {
+      "budget_mm2": 100.0,
+      "complete_layout": null,
+      "site_floor_only": {
+        "row_index": 30,
+        "width": 512,
+        "area_mm2": 60.56,
+        "area_complete": false,
+        "rate_gvec_s": 0.009596928982725527,
+        "spatial_modes": 8,
+        "teeth_per_mode": 64,
+        "parallel_guides": 1,
+        "pump_teeth": 127,
+        "evidence": "Ideal signed-real dense compiler and two-stage field check; conditional issue rate.",
+        "independent_coefficients": 262144
+      }
+    }
+  ],
+  "ranked_by_useful_tops_per_mm2": [
+    7,
+    31,
+    23,
+    15,
+    6,
+    30,
+    22,
+    14,
+    5,
+    29,
+    21,
+    13,
+    4,
+    28,
+    20,
+    12,
+    3,
+    27,
+    19,
+    2,
+    26,
+    11,
+    18,
+    10,
+    0,
+    1,
+    24,
+    16,
+    25,
+    8,
+    17,
+    9
+  ]
+}

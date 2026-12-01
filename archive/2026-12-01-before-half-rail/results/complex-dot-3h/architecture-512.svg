@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1580" height="818" viewBox="0 0 1580 818" role="img" aria-labelledby="title desc">
+  <title id="title">512 × 512 complex optical multiplier</title>
+  <desc id="desc">4 independent input combs enter from above. Each has 128 complex teeth and 1 pumped input amplifier(s) per rail. Passive splitters and delays provide sixteen copies per rail on each step. A copy travels down eight different rows. Each horizontal row accumulates 4 independent 128-term dot products. One private off-chip loop with 4 weight packets serves each matrix guide. One selected pump return is enlarged. The row filters collect one tooth per row onto a shared bus, followed by 3 output guide(s), a shutter, and a timed switch tree with delays to deliver 4 aligned native output combs.</desc>
+  <metadata>Operating point: design-512-lowest-energy.json</metadata>
+  <defs>
+    <pattern id="poling" width="7" height="13" patternUnits="userSpaceOnUse">
+      <rect width="7" height="13" fill="#edf6f1"/><rect width="2.7" height="13" fill="#9bc5ad"/>
+    </pattern>
+    <marker id="nativeArrow" viewBox="0 0 8 8" markerWidth="4.8" markerHeight="4.8" refX="7.1" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#185a86"/></marker>
+    <marker id="otherArrow" viewBox="0 0 8 8" markerWidth="4.5" markerHeight="4.5" refX="7.1" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7798ab"/></marker>
+    <marker id="rowArrow" viewBox="0 0 8 8" markerWidth="4.8" markerHeight="4.8" refX="7.1" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0a6957"/></marker>
+    <marker id="pumpArrow" viewBox="0 0 8 8" markerWidth="4.8" markerHeight="4.8" refX="7.1" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#793d82"/></marker>
+    <g id="matrixGuide"><rect x="-20" y="-7.5" width="40" height="15" rx="2.5" fill="url(#poling)" stroke="#27624e" stroke-width="1.7"/></g>
+    <g id="weightReturn"><path d="M13 7.8Q30 10 26 18Q22 26 13 20Q7 16 7 8.7" class="p fine" marker-end="url(#pumpArrow)"/></g>
+    <g id="gainDown"><path d="M-7.5 -7H7.5L0 7.5Z" fill="#e0edf5" stroke="#185a86" stroke-width="1.8"/></g>
+    <g id="gainRight"><path d="M-13 -9V9L13 0Z" fill="#e0edf5" stroke="#185a86" stroke-width="2.1"/></g>
+    <g id="teeth"><path d="M-19 0H19M-15 0V-6M-10 0V-12M-5 0V-8M0 0V-16M5 0V-10M10 0V-13M15 0V-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="rowFilter"><path d="M-18 0H-13C-9 0 -9 -6 -5 -6H3Q5 -6 5 -9V-10Q5 -12 7 -12H10Q12 -12 12 -9V-5Q12 0 16 0H18M-13 0C-8 0 -8 5 -4 5H9C13 5 13 0 16 0" class="r fine"/></g>
+    <g id="shutter"><path class="n" d="M-17 0C-12 0 -11 -8 -5 -8H6C12 -8 12 0 17 0M-17 0C-12 0 -11 8 -5 8H6C12 8 12 0 17 0"/><path class="electrode" d="M-4 -12H5M-4 -15H5"/></g>
+    <g id="switch"><path class="n fine" d="M-8 0Q-5 0 -3 -3H2Q5 -3 8 0M-8 0Q-5 0 -3 3H2Q5 3 8 0"/><path class="electrode" d="M-3 -6H3"/></g>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,"DejaVu Sans",sans-serif;fill:#152f39}
+    .title{font-size:34px;font-weight:700}.lead{font-size:19px}.section{font-size:19px;font-weight:700}
+    .head{font-size:16px;font-weight:700}.label{font-size:16px}.small{font-size:14px}.mini{font-size:13px}
+    .n,.r,.p,.other,.electrode,.base,.rule{fill:none;stroke-linejoin:round;stroke-linecap:round}
+    .n{stroke:#185a86;stroke-width:2.5}.r{stroke:#0a6957;stroke-width:2.8}.p{stroke:#793d82;stroke-width:2.3}
+    .other{stroke:#7798ab;stroke-width:1.7}.fine{stroke-width:1.65}.electrode{stroke:#425b64;stroke-width:1.5}
+    .base{stroke:#70838a;stroke-width:1.7}.rule{stroke:#cedbdc;stroke-width:1}
+  </style>
+  <rect width="1580" height="818" fill="white"/>
+    <text x="32" y="48" class="title" text-anchor="start">512 × 512 complex optical multiplier</text>
+    <text x="32" y="80" class="lead" text-anchor="start">4 input rails with 128 complex teeth each. The circuit computes 128 rows per step.</text>
+    <path d="M937 73h32" class="n" marker-end="url(#nativeArrow)"/>
+    <text x="980" y="79" class="label" text-anchor="start">Native signal</text>
+    <path d="M1133 73h32" class="r" marker-end="url(#rowArrow)"/>
+    <text x="1176" y="79" class="label" text-anchor="start">Row partial sum</text>
+    <path d="M1355 73h32" class="p" marker-end="url(#pumpArrow)"/>
+    <text x="1398" y="79" class="label" text-anchor="start">Optical pump</text>
+    <path d="M32 100H1547" class="rule"/>
+  <g id="independent-input-rails">
+  <g id="input-rail-1">
+    <text x="202" y="133" class="head" text-anchor="middle" style="fill:#185a86">Rail 1</text>
+    <text x="202" y="153" class="small" text-anchor="middle">1–128</text>
+    <use xlink:href="#teeth" transform="translate(202 179)" color="#185a86"/>
+    <path d="M202 180v33" class="n"/>
+    <use xlink:href="#gainDown" transform="translate(202 220)"/>
+    <path d="M188 213l8 6" class="p fine" marker-end="url(#pumpArrow)"/>
+    <path d="M202 228v13" class="n"/>
+    <path d="M202 240C202 247 194 247 194 253V257Q194 260 190 260H189Q186 260 186 263Q186 266 189 266H191Q194 266 194 270V277" class="n fine"/>
+    <path d="M202 240C202 247 210 247 210 253V280" class="other" marker-end="url(#otherArrow)"/>
+    <path d="M194 277V286C194 300 202 296 202 313V373" class="n"/>
+    <path d="M202 321v14" class="n" marker-end="url(#nativeArrow)"/>
+  </g>
+  <g id="input-rail-2">
+    <text x="401" y="133" class="head" text-anchor="middle" style="fill:#185a86">Rail 2</text>
+    <text x="401" y="153" class="small" text-anchor="middle">129–256</text>
+    <use xlink:href="#teeth" transform="translate(401 179)" color="#185a86"/>
+    <path d="M401 180v33" class="n"/>
+    <use xlink:href="#gainDown" transform="translate(401 220)"/>
+    <path d="M387 213l8 6" class="p fine" marker-end="url(#pumpArrow)"/>
+    <path d="M401 228v13" class="n"/>
+    <path d="M401 240C401 247 393 247 393 253V257Q393 260 389 260H388Q385 260 385 263Q385 266 388 266H390Q393 266 393 270V277" class="n fine"/>
+    <path d="M401 240C401 247 409 247 409 253V280" class="other" marker-end="url(#otherArrow)"/>
+    <path d="M393 277V286C393 300 401 296 401 313V373" class="n"/>
+    <path d="M401 321v14" class="n" marker-end="url(#nativeArrow)"/>
+  </g>
+  <g id="input-rail-3">
+    <text x="601" y="133" class="head" text-anchor="middle" style="fill:#185a86">Rail 3</text>
+    <text x="601" y="153" class="small" text-anchor="middle">257–384</text>
+    <use xlink:href="#teeth" transform="translate(601 179)" color="#185a86"/>
+    <path d="M601 180v33" class="n"/>
+    <use xlink:href="#gainDown" transform="translate(601 220)"/>
+    <path d="M587 213l8 6" class="p fine" marker-end="url(#pumpArrow)"/>
+    <path d="M601 228v13" class="n"/>
+    <path d="M601 240C601 247 593 247 593 253V257Q593 260 589 260H588Q585 260 585 263Q585 266 588 266H590Q593 266 593 270V277" class="n fine"/>
+    <path d="M601 240C601 247 609 247 609 253V280" class="other" marker-end="url(#otherArrow)"/>
+    <path d="M593 277V286C593 300 601 296 601 313V373" class="n"/>
+    <path d="M601 321v14" class="n" marker-end="url(#nativeArrow)"/>
+  </g>
+  <g id="input-rail-4">
+    <text x="800" y="133" class="head" text-anchor="middle" style="fill:#185a86">Rail 4</text>
+    <text x="800" y="153" class="small" text-anchor="middle">385–512</text>
+    <use xlink:href="#teeth" transform="translate(800 179)" color="#185a86"/>
+    <path d="M800 180v33" class="n"/>
+    <use xlink:href="#gainDown" transform="translate(800 220)"/>
+    <path d="M786 213l8 6" class="p fine" marker-end="url(#pumpArrow)"/>
+    <path d="M800 228v13" class="n"/>
+    <path d="M800 240C800 247 792 247 792 253V257Q792 260 788 260H787Q784 260 784 263Q784 266 787 266H789Q792 266 792 270V277" class="n fine"/>
+    <path d="M800 240C800 247 808 247 808 253V280" class="other" marker-end="url(#otherArrow)"/>
+    <path d="M792 277V286C792 300 800 296 800 313V373" class="n"/>
+    <path d="M800 321v14" class="n" marker-end="url(#nativeArrow)"/>
+  </g>
+    <text x="32" y="134" class="head" text-anchor="start">Input columns</text>
+    <text x="32" y="156" class="small" text-anchor="start" style="fill:#465f67">128 teeth per rail</text>
+    <text x="32" y="211" class="head" text-anchor="start">Input gain</text>
+    <text x="32" y="232" class="small" text-anchor="start" style="fill:#465f67">1 × 8 dB per rail</text>
+    <text x="32" y="257" class="head" text-anchor="start">Passive splitters</text>
+    <text x="32" y="277" class="label" text-anchor="start">and fixed delays</text>
+    <text x="32" y="305" class="small" text-anchor="start" style="fill:#185a86">16 copies per rail</text>
+  </g>
+  <g id="matrix-row-bank">
+    <rect x="25" y="359" width="805" height="44" rx="7" fill="#edf5f0"/>
+    <path d="M202 355V373M202 389V440M202 456V476M202 512V537M202 553V573" class="n"/>
+    <path d="M202 476v36" class="n fine" stroke-dasharray="2.5 6"/>
+    <path d="M202 402v14" class="n" marker-end="url(#nativeArrow)"/>
+    <path d="M198 574h8" class="base"/>
+    <path d="M401 355V373M401 389V440M401 456V476M401 512V537M401 553V573" class="n"/>
+    <path d="M401 476v36" class="n fine" stroke-dasharray="2.5 6"/>
+    <path d="M401 402v14" class="n" marker-end="url(#nativeArrow)"/>
+    <path d="M397 574h8" class="base"/>
+    <path d="M601 355V373M601 389V440M601 456V476M601 512V537M601 553V573" class="n"/>
+    <path d="M601 476v36" class="n fine" stroke-dasharray="2.5 6"/>
+    <path d="M601 402v14" class="n" marker-end="url(#nativeArrow)"/>
+    <path d="M597 574h8" class="base"/>
+    <path d="M800 355V373M800 389V440M800 456V476M800 512V537M800 553V573" class="n"/>
+    <path d="M800 476v36" class="n fine" stroke-dasharray="2.5 6"/>
+    <path d="M800 402v14" class="n" marker-end="url(#nativeArrow)"/>
+    <path d="M796 574h8" class="base"/>
+    <text x="32" y="344" class="small" text-anchor="start" style="fill:#465f67">Step 1 shown</text>
+    <text x="32" y="500" class="small" text-anchor="start" style="fill:#465f67">Rows 3–7</text>
+  <g id="physical-row-path-1">
+    <text x="32" y="386" class="section" text-anchor="start" style="fill:#0a6957">Row 1</text>
+    <text x="128" y="386" class="small" text-anchor="end" style="fill:#0a6957">0</text>
+    <path d="M135 381H182" class="r" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(202 381)"/>
+    <use xlink:href="#weightReturn" transform="translate(202 381)"/>
+    <path d="M222 381H381" class="r"/>
+    <path d="M295.5 381h11" class="r fine" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(401 381)"/>
+    <use xlink:href="#weightReturn" transform="translate(401 381)"/>
+    <path d="M421 381H581" class="r"/>
+    <use xlink:href="#matrixGuide" transform="translate(601 381)"/>
+    <use xlink:href="#weightReturn" transform="translate(601 381)"/>
+    <path d="M621 381H780" class="r"/>
+    <path d="M694.5 381h11" class="r fine" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(800 381)"/>
+    <rect x="777" y="371" width="46" height="20" rx="4" fill="none" stroke="#793d82" stroke-width="1.5"/>
+    <path d="M820 381H847" class="r"/>
+  </g>
+  <g id="physical-row-path-2">
+    <text x="32" y="453" class="section" text-anchor="start" style="fill:#0a6957">Row 2</text>
+    <text x="128" y="453" class="small" text-anchor="end" style="fill:#0a6957">0</text>
+    <path d="M135 448H182" class="r" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(202 448)"/>
+    <use xlink:href="#weightReturn" transform="translate(202 448)"/>
+    <path d="M222 448H381" class="r"/>
+    <path d="M295.5 448h11" class="r fine" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(401 448)"/>
+    <use xlink:href="#weightReturn" transform="translate(401 448)"/>
+    <path d="M421 448H581" class="r"/>
+    <use xlink:href="#matrixGuide" transform="translate(601 448)"/>
+    <use xlink:href="#weightReturn" transform="translate(601 448)"/>
+    <path d="M621 448H780" class="r"/>
+    <path d="M694.5 448h11" class="r fine" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(800 448)"/>
+    <use xlink:href="#weightReturn" transform="translate(800 448)"/>
+    <path d="M820 448H847" class="r"/>
+  </g>
+  <g id="physical-row-path-8">
+    <text x="32" y="550" class="section" text-anchor="start" style="fill:#0a6957">Row 8</text>
+    <text x="128" y="550" class="small" text-anchor="end" style="fill:#0a6957">0</text>
+    <path d="M135 545H182" class="r" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(202 545)"/>
+    <use xlink:href="#weightReturn" transform="translate(202 545)"/>
+    <path d="M222 545H381" class="r"/>
+    <path d="M295.5 545h11" class="r fine" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(401 545)"/>
+    <use xlink:href="#weightReturn" transform="translate(401 545)"/>
+    <path d="M421 545H581" class="r"/>
+    <use xlink:href="#matrixGuide" transform="translate(601 545)"/>
+    <use xlink:href="#weightReturn" transform="translate(601 545)"/>
+    <path d="M621 545H780" class="r"/>
+    <path d="M694.5 545h11" class="r fine" marker-end="url(#rowArrow)"/>
+    <use xlink:href="#matrixGuide" transform="translate(800 545)"/>
+    <use xlink:href="#weightReturn" transform="translate(800 545)"/>
+    <path d="M820 545H847" class="r"/>
+  </g>
+    <text x="32" y="607" class="label" text-anchor="start">One input copy runs down eight rows. Each row builds its own sum across the input rails.</text>
+    <text x="32" y="630" class="label" text-anchor="start" style="fill:#465f67">The other 15 copies feed rows 9–128. Each striped guide has an independent weight pump.</text>
+  </g>
+  <g id="enlarged-weight-return">
+    <text x="878" y="133" class="section" text-anchor="start" style="fill:#793d82">Weight memory for the highlighted guide</text>
+    <text x="878" y="157" class="label" text-anchor="start">Each of the 512 matrix guides has its own loop.</text>
+    <path d="M818 375C849 373 867 365 877 337Q894 298 920 298H1500Q1518 298 1518 280V221Q1518 207 1503 207H1487" class="p"/>
+    <path d="M1335 298h47" class="p" marker-end="url(#pumpArrow)"/>
+    <text x="1342" y="287" class="small" text-anchor="middle" style="fill:#793d82">Residual weight pump</text>
+    <rect x="1217" y="174" width="270" height="57" rx="7" fill="#fbf6fb" stroke="#a97dae" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="1352" y="193" class="head" text-anchor="middle" style="fill:#793d82">Off-chip fiber delay</text>
+    <path d="M1487 207H1452q-4 0 -4 4v6q0 4 -4 4h-18q-4 0 -4 -4v-6q0 -4 -4 -4h-24q-4 0 -4 4v6q0 4 -4 4h-18q-4 0 -4 -4v-6q0 -4 -4 -4h-24q-4 0 -4 4v6q0 4 -4 4h-18q-4 0 -4 -4v-6q0 -4 -4 -4H1217" class="p"/>
+    <path d="M1264 207h-26" class="p" marker-end="url(#pumpArrow)"/>
+    <path d="M1217 207H1199C1180 207 1181 235 1162 235H1112" class="p"/>
+    <path d="M1309 251H1210C1189 251 1192 240 1170 240H1147C1131 240 1128 251 1117 251" class="p fine"/>
+    <use xlink:href="#teeth" transform="translate(1331 251)" color="#793d82"/>
+    <text x="1365" y="257" class="small" text-anchor="start" style="fill:#793d82">Refill comb</text>
+    <text x="1158" y="271" class="small" text-anchor="middle" style="fill:#793d82">Coherent refill coupler</text>
+    <path d="M1112 235H932Q906 235 896 250L853 304Q838 324 807 373" class="p" marker-end="url(#pumpArrow)"/>
+    <text x="969" y="222" class="small" text-anchor="middle" style="fill:#793d82">Weight packet to guide</text>
+    <text x="906" y="285" class="small" text-anchor="start" style="fill:#793d82">4 stored packets × 128 weight teeth</text>
+  </g>
+  <g id="coherent-wavelength-collector">
+    <path d="M847 381H853" class="r"/>
+    <use xlink:href="#rowFilter" transform="translate(871 381)"/>
+    <path d="M847 448H853" class="r"/>
+    <use xlink:href="#rowFilter" transform="translate(871 448)"/>
+    <path d="M847 545H853" class="r"/>
+    <use xlink:href="#rowFilter" transform="translate(871 545)"/>
+    <path d="M889 381C911 381 905 448 925 448M889 448H949M889 545C916 545 903 448 932 448" class="r"/>
+    <text x="829" y="587" class="small" text-anchor="end" style="fill:#0a6957">Other 125 filtered row teeth</text>
+    <path d="M837 582h39C923 582 907 448 939 448" class="r fine" stroke-dasharray="4 4"/>
+    <path d="M934 448h16" class="r" marker-end="url(#rowArrow)"/>
+    <text x="883" y="612" class="head" text-anchor="middle" style="fill:#0a6957">Row filters</text>
+    <text x="883" y="633" class="small" text-anchor="middle" style="fill:#0a6957">1 tooth per row</text>
+  </g>
+  <g id="shared-conversion-and-gain">
+    <text x="1065" y="352" class="section" text-anchor="middle">Shared output path</text>
+    <text x="1065" y="375" class="label" text-anchor="middle">13 dB per guide</text>
+    <path d="M949 448h17" class="r"/>
+    <use xlink:href="#matrixGuide" transform="translate(987 448)"/>
+    <path d="M1007 448H1052M1078 448H1125M1151 448H1183" class="n"/>
+    <use xlink:href="#gainRight" transform="translate(1065 448)"/>
+    <use xlink:href="#gainRight" transform="translate(1138 448)"/>
+    <path d="M987 406v30" class="p" marker-end="url(#pumpArrow)"/>
+    <text x="987" y="481" class="head" text-anchor="middle">DFG</text>
+    <text x="987" y="501" class="small" text-anchor="middle" style="fill:#465f67">6.0 mm</text>
+    <path d="M1065 406v30" class="p" marker-end="url(#pumpArrow)"/>
+    <text x="1065" y="481" class="head" text-anchor="middle">Gain</text>
+    <text x="1065" y="501" class="small" text-anchor="middle" style="fill:#465f67">6.0 mm</text>
+    <path d="M1138 406v30" class="p" marker-end="url(#pumpArrow)"/>
+    <text x="1138" y="481" class="head" text-anchor="middle">Gain</text>
+    <text x="1138" y="501" class="small" text-anchor="middle" style="fill:#465f67">2.1 mm</text>
+  <g id="native-output-band-and-mode-selection">
+    <path d="M1154 459C1159 459 1159 452 1164 452H1171C1176 452 1177 459 1180 459" class="other"/>
+    <path d="M1168 458V579Q1168 590 1157 590H1133" class="rule"/>
+    <text x="1113" y="613" class="small" text-anchor="middle" style="fill:#465f67">Native-band filter and mode coupler</text>
+  </g>
+    <text x="1068" y="550" class="small" text-anchor="middle">DFG conjugates the row fields</text>
+    <text x="1068" y="570" class="small" text-anchor="middle">and restores their native teeth.</text>
+  </g>
+  <g id="output-shutter-switches-and-delays">
+    <use xlink:href="#shutter" transform="translate(1200 448)"/>
+    <text x="1200" y="423" class="small" text-anchor="middle">Gate</text>
+    <path d="M1217 448H1248" class="n" marker-end="url(#nativeArrow)"/>
+    <use xlink:href="#switch" transform="translate(1256 448.0)"/>
+    <path d="M1264 448C1274 448 1274 398 1285 398" class="n fine"/>
+    <path d="M1285 398h2q2 0 2 -2v-3q0 -2 2 -2h3q2 0 2 2v3q0 2 2 2H1315" class="n fine"/>
+    <use xlink:href="#switch" transform="translate(1323 398.0)"/>
+    <path d="M1331 398C1341 398 1341 373 1352 373" class="n fine"/>
+    <path d="M1352 373h2q2 0 2 -2v-3q0 -2 2 -2h3q2 0 2 2v3q0 2 2 2H1410" class="n fine"/>
+    <path d="M1331 398C1341 398 1341 423 1352 423" class="n fine"/>
+    <path d="M1352 423H1410" class="n fine"/>
+    <path d="M1264 448C1274 448 1274 498 1285 498" class="n fine"/>
+    <path d="M1285 498H1315" class="n fine"/>
+    <use xlink:href="#switch" transform="translate(1323 498.0)"/>
+    <path d="M1331 498C1341 498 1341 473 1352 473" class="n fine"/>
+    <path d="M1352 473h2q2 0 2 -2v-3q0 -2 2 -2h3q2 0 2 2v3q0 2 2 2H1410" class="n fine"/>
+    <path d="M1331 498C1341 498 1341 523 1352 523" class="n fine"/>
+    <path d="M1352 523H1410" class="n fine"/>
+    <text x="1446" y="319" class="section" text-anchor="start">Native output</text>
+    <text x="1446" y="339" class="small" text-anchor="start" style="fill:#465f67">128 teeth per rail</text>
+    <path d="M1410 373h24" class="n fine" marker-end="url(#nativeArrow)"/>
+    <text x="1446" y="378.0" class="head" text-anchor="start" style="fill:#185a86">Rail 1</text>
+    <text x="1500" y="378.0" class="small" text-anchor="start">1–128</text>
+    <path d="M1410 423h24" class="n fine" marker-end="url(#nativeArrow)"/>
+    <text x="1446" y="428.0" class="head" text-anchor="start" style="fill:#185a86">Rail 2</text>
+    <text x="1500" y="428.0" class="small" text-anchor="start">129–256</text>
+    <path d="M1410 473h24" class="n fine" marker-end="url(#nativeArrow)"/>
+    <text x="1446" y="478.0" class="head" text-anchor="start" style="fill:#185a86">Rail 3</text>
+    <text x="1500" y="478.0" class="small" text-anchor="start">257–384</text>
+    <path d="M1410 523h24" class="n fine" marker-end="url(#nativeArrow)"/>
+    <text x="1446" y="528.0" class="head" text-anchor="start" style="fill:#185a86">Rail 4</text>
+    <text x="1500" y="528.0" class="small" text-anchor="start">385–512</text>
+    <text x="1360" y="578" class="head" text-anchor="middle">Timed 1→4 optical switch tree</text>
+    <text x="1360" y="599" class="small" text-anchor="middle" style="fill:#465f67">Fixed delays align all output rails.</text>
+  </g>
+  <g id="row-schedule">
+    <path d="M32 652H1547" class="rule"/>
+    <text x="32" y="683" class="section" text-anchor="start">Rows written on each step</text>
+    <text x="333" y="683" class="label" text-anchor="start" style="fill:#465f67">Delayed copies of the same input vector meet a new set of weights on each step.</text>
+    <text x="1547" y="683" class="label" text-anchor="end">166.7 ps between steps</text>
+    <rect x="32" y="699" width="378.75" height="60" fill="#eff5f4"/>
+    <path d="M32 699v60" class="rule"/>
+    <text x="44.0" y="722" class="small" text-anchor="start" style="fill:#465f67">Step 1 → rail 1</text>
+    <text x="44.0" y="747" class="head" text-anchor="start" style="fill:#0a6957">Rows 1–128</text>
+    <rect x="410.75" y="699" width="378.75" height="60" fill="#f6f8f8"/>
+    <path d="M410.75 699v60" class="rule"/>
+    <text x="422.75" y="722" class="small" text-anchor="start" style="fill:#465f67">Step 2 → rail 2</text>
+    <text x="422.75" y="747" class="head" text-anchor="start" style="fill:#0a6957">Rows 129–256</text>
+    <rect x="789.5" y="699" width="378.75" height="60" fill="#eff5f4"/>
+    <path d="M789.5 699v60" class="rule"/>
+    <text x="801.5" y="722" class="small" text-anchor="start" style="fill:#465f67">Step 3 → rail 3</text>
+    <text x="801.5" y="747" class="head" text-anchor="start" style="fill:#0a6957">Rows 257–384</text>
+    <rect x="1168.25" y="699" width="378.75" height="60" fill="#f6f8f8"/>
+    <path d="M1168.25 699v60" class="rule"/>
+    <text x="1180.25" y="722" class="small" text-anchor="start" style="fill:#465f67">Step 4 → rail 4</text>
+    <text x="1180.25" y="747" class="head" text-anchor="start" style="fill:#0a6957">Rows 385–512</text>
+    <text x="32" y="794" class="label" text-anchor="start">512 weighted DFG guides (8.5 mm each) + 4 input gain guides + 3 output guides = 519 nonlinear guides.</text>
+  </g>
+</svg>

@@ -1,0 +1,201 @@
+{
+  "proposed_at_utc": "2026-11-29T07:47:10+00:00",
+  "author": "device-evidence follow-up",
+  "rationale": "Kashiwazaki et al. report external degenerate gain of 32.3 dB at 1551.6 nm with a 1.35 W continuous 775 nm second-harmonic pump. The authors measured approximately 0.7 dB coupling on each high-band side of their packaged PPLN module; its 2.3 dB total high-band insertion includes on-chip propagation, which the MVM processes separately. Test two facets at 0.7 dB plus 0.3 dB of external loop losses and 0.7 dB fresh ingress at 10% wall source, against the baseline 3.3 dB loop / 1.5 dB ingress with exactly the same optical gain settings, feedback, seed, input brightness and other hardware terms. This extrapolates the aligned lens+spot-size converter to the dense nanoridge device, its accepting polarization and ~6.38 THz pump span. A second pair holds other gain settings fixed and limits the nominal row pump to 32.3 dB, shifts more gain ahead of the fanout and retains the same type-II model. Low row gain may make the matrix pump exceed the weak compilation ceiling. Device gain feasibility and measured insertion still need full chip confirmation.",
+  "sources": [
+    {
+      "url": "https://www.ntt-review.jp/archive/ntttechnical.php?contents=ntr202111ra1_s.html",
+      "meaning": "Original authors provide coupling loss, external versus unsigned on/off gain, and pump power; sections 2 and 3.1."
+    },
+    {
+      "url": "https://doi.org/10.1364/OE.434601",
+      "meaning": "Peer-reviewed direct PSA module demonstration, over 30 dB gain, 1 dB NF and greater than 65 nm 3 dB gain bandwidth."
+    }
+  ],
+  "candidates": [
+    {
+      "family": "Exact matched package pair at original amp settings",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 9,
+        "input_mm": 0.85,
+        "row_db": 43,
+        "row_mm": 4.5,
+        "rf_mm": 4.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.15,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 3.3,
+        "amplifier_return_db": 3.3,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 1.5
+        }
+      }
+    },
+    {
+      "family": "Exact matched package pair at original amp settings",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 9,
+        "input_mm": 0.85,
+        "row_db": 43,
+        "row_mm": 4.5,
+        "rf_mm": 4.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.15,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 1.7,
+        "amplifier_return_db": 1.7,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 0.7
+        }
+      }
+    },
+    {
+      "family": "Exact matched package pair at higher distributed gain",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 11,
+        "input_mm": 0.95,
+        "row_db": 46.5,
+        "row_mm": 4.1,
+        "rf_mm": 3.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.35,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 3.3,
+        "amplifier_return_db": 3.3,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 1.5
+        }
+      }
+    },
+    {
+      "family": "Exact matched package pair at higher distributed gain",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 11,
+        "input_mm": 0.95,
+        "row_db": 46.5,
+        "row_mm": 4.1,
+        "rf_mm": 3.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.35,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 1.7,
+        "amplifier_return_db": 1.7,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 0.7
+        }
+      }
+    },
+    {
+      "family": "Matched reference for the empirical row limit",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 14,
+        "input_mm": 0.95,
+        "row_db": 43,
+        "row_mm": 4.5,
+        "rf_mm": 3.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.7,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 3.3,
+        "amplifier_return_db": 3.3,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 1.5
+        }
+      }
+    },
+    {
+      "family": "32.3 dB nominal row limit, gain shifted to input",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 14,
+        "input_mm": 0.95,
+        "row_db": 32.3,
+        "row_mm": 4.5,
+        "rf_mm": 3.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.7,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 3.3,
+        "amplifier_return_db": 3.3,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 1.5
+        }
+      }
+    },
+    {
+      "family": "32.3 dB nominal row limit, gain shifted to input",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 14,
+        "input_mm": 0.95,
+        "row_db": 32.3,
+        "row_mm": 4.5,
+        "rf_mm": 3.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.7,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 1.7,
+        "amplifier_return_db": 1.7,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 0.7
+        }
+      }
+    },
+    {
+      "family": "32.3 dB nominal row limit, lower front load sensitivity",
+      "config": {
+        "material_card": "reference_moderate_loss_fig2_gvd",
+        "length_mm": 0.63,
+        "input_db": 12,
+        "input_mm": 0.85,
+        "row_db": 32.3,
+        "row_mm": 4.5,
+        "rf_mm": 3.5,
+        "rf_group": 2,
+        "brightness": 500000,
+        "mask_db": 1.4,
+        "feedback": 0.7,
+        "amplifier_feedback": 0.5662897437165507,
+        "return_db": 3.3,
+        "amplifier_return_db": 3.3,
+        "pricing": {
+          "pump_source_efficiency": 0.1,
+          "pump_delivery_db": 1.5
+        }
+      }
+    }
+  ]
+}

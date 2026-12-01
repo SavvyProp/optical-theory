@@ -1,0 +1,95 @@
+{
+  "id": "sfg-020",
+  "date_utc": "2026-11-26T07:10:04.646218+00:00",
+  "name": "polarization-multiplexed-sfg",
+  "parent": "sfg-008, sfg-015",
+  "construction": "Place two programmable N-tooth pump masks in orthogonal polarizations in one spatial beam at exactly the same optical frequencies. A single signal polarization makes two independently accumulated polarized SFG idlers. Propagate both data, pump and idler polarizations with a six-field trilinear solver, including partial undesired cross-polarization backconversion. Register and recombine polarizations before a two-group serial native terminal; vary the second effective nonlinear amplitude relative to the first.",
+  "falsifier": "Can two independent products per spectral tooth survive unequal tensor strengths and parasitic mode coupling without doubling optical span?",
+  "selected": {
+    "48": {
+      "width": 48,
+      "branches": 2,
+      "db": 25,
+      "port_photons": 100000,
+      "seed": 261126,
+      "relative_amplitude_vertical": 1.0,
+      "relative_cross_polarization_leakage": 0.0,
+      "principal_slope": 4.0,
+      "second_slope": 4.0,
+      "pump_distinct_optical_frequencies": 48,
+      "pump_polarization_frequency_pairs": 96,
+      "pump_span_thz": 1.175,
+      "separate_idler_polarizations": 2,
+      "raw_idler_frequency_span": 2.35,
+      "compute_visits": 24,
+      "compute_guides": 2,
+      "serial_terminal_guides": 1,
+      "terminal_visits": 6,
+      "terminal_teeth_train": 2,
+      "terminal_target": 0.65,
+      "spurious_data_polarization_fractions": [
+        0.0,
+        0.0
+      ],
+      "strong_basis_rms": [
+        0.0007138964080995239,
+        0.0006585066090646329
+      ],
+      "expected_single": 0.06476245488247116,
+      "pair_noisy": 0.09440199178990315,
+      "pair_deterministic": 0.04462505107113708,
+      "weight_opt_pj": 16.89394523991489,
+      "terminal_pump_opt_pj": 5.165349360423947,
+      "all_cold_fj": 40.51126539414722,
+      "fresh_W_shared_terminal_fj": 34.396943787870335,
+      "same17_all_fj": 11.666136785357109
+    },
+    "64": {
+      "width": 64,
+      "branches": 2,
+      "db": 25,
+      "port_photons": 100000,
+      "seed": 261126,
+      "relative_amplitude_vertical": 0.6,
+      "relative_cross_polarization_leakage": 0.0,
+      "principal_slope": 4.0,
+      "second_slope": 1.44,
+      "pump_distinct_optical_frequencies": 64,
+      "pump_polarization_frequency_pairs": 128,
+      "pump_span_thz": 1.5750000000000002,
+      "separate_idler_polarizations": 2,
+      "raw_idler_frequency_span": 3.1500000000000004,
+      "compute_visits": 32,
+      "compute_guides": 2,
+      "serial_terminal_guides": 1,
+      "terminal_visits": 6,
+      "terminal_teeth_train": 2,
+      "terminal_target": 0.65,
+      "spurious_data_polarization_fractions": [
+        0.0,
+        0.0
+      ],
+      "strong_basis_rms": [
+        0.029133276331389173,
+        0.004948598865427034
+      ],
+      "expected_single": 0.06966862493553841,
+      "pair_noisy": 0.09632581834320975,
+      "pair_deterministic": 0.057361230078756764,
+      "weight_opt_pj": 59.208543658021945,
+      "terminal_pump_opt_pj": 5.165349360423947,
+      "all_cold_fj": 64.5255391022453,
+      "fresh_W_shared_terminal_fj": 61.08623319871455,
+      "same17_all_fj": 16.27460972541626
+    }
+  },
+  "parts": "At N48: 48 distinct weight frequencies and 96 independent frequency\u2013polarization channels, 1.175 THz pump span. Two SFG compute guides, polarization beam split/rotators, two-band serial terminal and one DFG guide. 24 compute transits and 96 useful MACs per compute traversal.",
+  "native_port": "Native carrier, 25 GHz spacing, same T=40 ps packet and phase convention. M/N tooth counts follow output/input dimensions. Nominal external gain is calibrated; hardware loaded gain and application-independent accuracy are unverified.",
+  "energy": "The electrical estimate covers delivered compute and terminal DFG pumps at 25%, and signal-amplifier incremental light at 12.1%. Fresh W with terminal shared is 17 distinct W over one fixed native converter program. Same17 is 17 eligible reads of the same W; W and fixed pumps are separate. Compiler, controller, bias, locking and active routing power are additional.",
+  "outcome": "At equal nonlinear amplitudes N48 gives 11.67 resident / 34.40 fresh-W fJ/MAC at 9.4% sampled RMS with substantially less spectral span than frequency-packing two lanes. A weaker polarization coefficient increases needed energy; performance assumes simultaneous phase matching and its effective per-process slope. The referenced experimental result establishes a related phase-matching mechanism, not these nondegenerate bandwidth or tensor values.",
+  "source": [
+    "polarization_lanes.py",
+    "polarization-panel.jsonl"
+  ],
+  "physics_source": "Briggs et al., simultaneous type-I/type-II phase matching in one thin-film LN guide verified by polarization-dependent SHG, https://doi.org/10.1364/OE.430438"
+}

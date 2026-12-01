@@ -1,0 +1,69 @@
+{
+  "id": "sfg-001",
+  "date_utc": "2026-11-26T06:12:21.583601+00:00",
+  "parent": "grouped-circular finite-packet, prior width-48 native run",
+  "name": "Matrix-specific strong-pump inverse on full-output grouped SFG",
+  "construction": "For each fresh arbitrary signed-real target, start from the cyclic Fourier pump compiler; substitute an exact time-local SU(2) rotation for each interaction under an undepleted pump and include both incoming fields, guards, fold, branch losses and fixed phase ramps. Recover its complex basis operator and iteratively recompile target minus modeled operator as a pump correction; accept best operator iterate. Propagate independent test vectors and distinct second matrix through a depleted three-wave model, without fitting to those outputs. All batched columns of W X use the same compiled masks.",
+  "falsifier": "The compiled rotations may fail to reach target at low gain, or stronger pump and depletion may erase the gain in held-out full-field accuracy.",
+  "result": {
+    "n": 48,
+    "branches": 3,
+    "model": "exact fixed-pump inverse then full three-wave test",
+    "seed": 261126,
+    "heldout_columns": 12,
+    "db": 24.0,
+    "slope": 4.0,
+    "history": [
+      [
+        0.13025461939761387,
+        0.06717446171289379,
+        0.038750754501784085,
+        0.023584243918025508,
+        0.014737174519424948,
+        0.009319332271131232,
+        0.005916124357511569,
+        0.0037535538289854126,
+        0.0023746727557644636,
+        0.0014964520073845345
+      ],
+      [
+        0.13213895195149303,
+        0.06931604244185367,
+        0.041064479798514686,
+        0.025982082002836457,
+        0.017104535634209685,
+        0.011528640315784362,
+        0.007861024493004212,
+        0.005372863137750069,
+        0.003656141691192307,
+        0.002465843155072347
+      ]
+    ],
+    "pump_teeth": 48,
+    "idler_teeth": 95,
+    "total_visits": 48,
+    "compute_guides": 3,
+    "useful_macs_per_transit": 48,
+    "fresh_fj_mac": 105.31091123626213,
+    "matching17_fj_mac": 24.72271822446418,
+    "fresh_pump_wall_pj": 239.5783870892886,
+    "pump_ratio_to_weak": 1.4022973631357447,
+    "deterministic_single": 0.006900699837973536,
+    "deterministic_pair": 0.011739077689350529,
+    "noisy_pair_complex": 0.0961436501481151,
+    "expected_single_complex": 0.06781499458190839,
+    "control_single": 0.1375371049627083,
+    "control_pair": 0.2393818602661627
+  },
+  "widths_and_gains": [
+    16,
+    24,
+    48
+  ],
+  "panel": "inverse-panel.jsonl",
+  "reproducer": "inverse_program.py",
+  "fits_reference_amp_20db": false,
+  "loaded_native_gain_verified": false,
+  "physical_scope": "Partial electrical pump plus added coherent light; external peak gain and saturation, coherent routing/translation, active calibration and numerical compiler authority open. 24 dB is a sensitivity. Signal never detected in the data path. Energy and errors only sampled on two independently supplied matrices and 12 new columns. Reuse figures assume 17 consecutive eligible reads of this weight train, 0.8 dB complete return, 99% return mode, 25% effective refill; different weights have fresh costs.",
+  "conclusion": "At width 48 and 24 dB the two-stage deterministic error decreases sharply from its matched weak-compiler control. Expected single-stage noisy complex RMS and one sampled two-stage RMS are below 10%; at 20 dB the current fixed-point inverse stalls. Retain radius/independent seed tests and introduce branch/phase-conditioning rather than assuming universality at this pump."
+}

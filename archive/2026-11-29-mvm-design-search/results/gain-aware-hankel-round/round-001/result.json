@@ -1,0 +1,720 @@
+{
+  "experiment": "circulant-stored-field-optical-fold",
+  "status": "screened",
+  "seed": 261126,
+  "field_tolerance": 1e-10,
+  "passes_field_spectrum_and_gain": false,
+  "tooth_cap": 64,
+  "pump_pitch_ghz": 25.0,
+  "pump_span_limit_thz": 6.5,
+  "widths": [
+    {
+      "width": 8,
+      "status": "screened",
+      "guide_visits": 8,
+      "pump_teeth": 8,
+      "raw_idler_teeth": 15,
+      "raw_idler_span_thz": 0.35,
+      "pump_span_thz": 0.175,
+      "within_pump_budget": true,
+      "single_stage_relative_error": 1.786169284091261e-15,
+      "cascade_relative_error": 2.5893833582772635e-15,
+      "complex_field_pass": true,
+      "operating_point": {
+        "width": 8,
+        "data_hop_db": 0.4,
+        "idler_hop_db": 0.5,
+        "worst_loss_weighted_pump_norm": 2.068255820029233,
+        "charged_pump_periods": 2,
+        "data_guard_split_power": 0.5,
+        "fold_output_power": 0.5,
+        "native_packet_ps": 40.0,
+        "internal_pump_ps": 80.0,
+        "raw_upper_to_lower_shift_ghz": 200.0,
+        "normalization_power_loss_db": 12.186942420887931,
+        "full_10fj_allowance_spent_on_shaped_pump_pj": 0.16,
+        "test_amplifier_db": 20.0,
+        "slope_sensitivity": {
+          "1": {
+            "loaded_slope_assumed_per_pj": 0.008,
+            "optimistic_preamp_gain_db_at_pump_ceiling": -41.11484272440925,
+            "minimum_amp_gain_db_at_pump_ceiling": 41.11484272440925,
+            "available_minus_required_db": -21.11484272440925,
+            "required_pump_only_fj_mac_with_test_amp": 1292.6598875182708,
+            "variable_amp_noise_energy_lower_bounds": {
+              "1.0": {
+                "optimal_amp_db": 41.02524123140693,
+                "pump_and_added_coherent_light_lower_fj_mac": 20.415303892032547
+              },
+              "0.121": {
+                "optimal_amp_db": 36.4391681813698,
+                "pump_and_added_coherent_light_lower_fj_mac": 58.68118337224831
+              }
+            }
+          },
+          "4": {
+            "loaded_slope_assumed_per_pj": 0.032,
+            "optimistic_preamp_gain_db_at_pump_ceiling": -35.094242811129625,
+            "minimum_amp_gain_db_at_pump_ceiling": 35.094242811129625,
+            "available_minus_required_db": -15.094242811129625,
+            "required_pump_only_fj_mac_with_test_amp": 323.1649718795677,
+            "variable_amp_noise_energy_lower_bounds": {
+              "1.0": {
+                "optimal_amp_db": 38.01494131539529,
+                "pump_and_added_coherent_light_lower_fj_mac": 10.206845854074201
+              },
+              "0.121": {
+                "optimal_amp_db": 33.4288685605,
+                "pump_and_added_coherent_light_lower_fj_mac": 29.333931248942545
+              }
+            }
+          }
+        },
+        "guide_visits": 8,
+        "macs_per_visit": 8,
+        "pump_teeth": 8,
+        "raw_idler_teeth": 15,
+        "data_receivers": 0,
+        "guides_per_serial_core": 1,
+        "final_amplifiers_per_core": 1,
+        "min_installed_guides_at_1gvec_s_visit_occupancy": 2,
+        "single_core_rate_ceiling_gvec_s": 0.390625,
+        "min_serial_core_replicas_at_1gvec_s": 3,
+        "sources": [
+          "design/hankel-accumulation.md (0.008/pJ and 25% pump efficiency)",
+          "models/search_hankel.py:mask_schedule (section, return and idler losses, scheduling)",
+          "models/coherent_system.py:Design (20 dB conditional amplifier, 1540 nm)",
+          "models/search_native_dfg.py:evaluate (12.1% conditional amplifier wall efficiency)"
+        ],
+        "scope": [
+          "Power and energy bound the worst unit-row target of this compiler, including the one-column program with flat mask energies. They assume weak simultaneous SFG at the archived slope per useful Fourier period at the actual packet duration, flat spectral response and ideal ingress, carrier translation and output routing.",
+          "An external T-long packet is split in two, one copy delayed by T and phase-registered through a time mux to make 2T at half the field power per useful period. After a final T-long extraction and spectral reversal-free N-bin wrap, the unused partner of the last bin is vacuum at the same 50:50 fold. Native field is restored with a single phase-insensitive amplifier. Mode filters, a differential delay, a fold translator, final phase ramp, extraction/translation and phase locks remain to be engineered.",
+          "Throughput bounds charge a 160 ps guard for switching, at least two pump periods per visit, and a 320 ps single-guide flight-and-return floor. A full schedule can require additional guides, delay and switch loss.",
+          "The optimistic pump ceiling leaves no budget for input light, controls, gain, additional routing, gain trimming, translation or noise. The variable-G bound prices pump and the amplifier's added coherent light only, granting a quantum-limited amp, unit-RMS outputs and 10% signed-field noise. Duty, saturation, real amplifier noise, and nonlinear backconversion/depletion require separate checks."
+        ],
+        "energy_fj_per_mac": null,
+        "loaded_native_gain_verified": false
+      },
+      "native_gain": {
+        "experiment": "circulant-stored-field-optical-fold",
+        "width": 8,
+        "target_net_gain_db": 0.0,
+        "status": "unverified",
+        "meets_gain_budget": false,
+        "source": null,
+        "required_restoration_db": null,
+        "gain_margin_db": null,
+        "linear_output_margin_db": null,
+        "restoration_fj_per_mac": null,
+        "operating_net_gain_db": null,
+        "identity_depth_at_10pct_rms": null
+      },
+      "passes_field_spectrum_and_gain": false
+    },
+    {
+      "width": 24,
+      "status": "screened",
+      "guide_visits": 24,
+      "pump_teeth": 24,
+      "raw_idler_teeth": 47,
+      "raw_idler_span_thz": 1.15,
+      "pump_span_thz": 0.575,
+      "within_pump_budget": true,
+      "single_stage_relative_error": 1.2100197083786893e-14,
+      "cascade_relative_error": 1.354492899372831e-14,
+      "complex_field_pass": true,
+      "operating_point": {
+        "width": 24,
+        "data_hop_db": 0.4,
+        "idler_hop_db": 0.5,
+        "worst_loss_weighted_pump_norm": 10.977478981777766,
+        "charged_pump_periods": 2,
+        "data_guard_split_power": 0.5,
+        "fold_output_power": 0.5,
+        "native_packet_ps": 40.0,
+        "internal_pump_ps": 80.0,
+        "raw_upper_to_lower_shift_ghz": 600.0,
+        "normalization_power_loss_db": 19.43592601239635,
+        "full_10fj_allowance_spent_on_shaped_pump_pj": 1.44,
+        "test_amplifier_db": 20.0,
+        "slope_sensitivity": {
+          "1": {
+            "loaded_slope_assumed_per_pj": 0.008,
+            "optimistic_preamp_gain_db_at_pump_ceiling": -38.82140122152442,
+            "minimum_amp_gain_db_at_pump_ceiling": 38.82140122152442,
+            "available_minus_required_db": -18.821401221524418,
+            "required_pump_only_fj_mac_with_test_amp": 762.3249292901226,
+            "variable_amp_noise_energy_lower_bounds": {
+              "1.0": {
+                "optimal_amp_db": 42.264126747674815,
+                "pump_and_added_coherent_light_lower_fj_mac": 9.05173140575294
+              },
+              "0.121": {
+                "optimal_amp_db": 37.67805365486445,
+                "pump_and_added_coherent_light_lower_fj_mac": 26.01900180422288
+              }
+            }
+          },
+          "4": {
+            "loaded_slope_assumed_per_pj": 0.032,
+            "optimistic_preamp_gain_db_at_pump_ceiling": -32.80080130824479,
+            "minimum_amp_gain_db_at_pump_ceiling": 32.80080130824479,
+            "available_minus_required_db": -12.800801308244793,
+            "required_pump_only_fj_mac_with_test_amp": 190.58123232253064,
+            "variable_amp_noise_energy_lower_bounds": {
+              "1.0": {
+                "optimal_amp_db": 39.25382681399915,
+                "pump_and_added_coherent_light_lower_fj_mac": 4.525596997661922
+              },
+              "0.121": {
+                "optimal_amp_db": 34.66775388801092,
+                "pump_and_added_coherent_light_lower_fj_mac": 13.007280568678336
+              }
+            }
+          }
+        },
+        "guide_visits": 24,
+        "macs_per_visit": 24,
+        "pump_teeth": 24,
+        "raw_idler_teeth": 47,
+        "data_receivers": 0,
+        "guides_per_serial_core": 1,
+        "final_amplifiers_per_core": 1,
+        "min_installed_guides_at_1gvec_s_visit_occupancy": 6,
+        "single_core_rate_ceiling_gvec_s": 0.13020833333333334,
+        "min_serial_core_replicas_at_1gvec_s": 8,
+        "sources": [
+          "design/hankel-accumulation.md (0.008/pJ and 25% pump efficiency)",
+          "models/search_hankel.py:mask_schedule (section, return and idler losses, scheduling)",
+          "models/coherent_system.py:Design (20 dB conditional amplifier, 1540 nm)",
+          "models/search_native_dfg.py:evaluate (12.1% conditional amplifier wall efficiency)"
+        ],
+        "scope": [
+          "Power and energy bound the worst unit-row target of this compiler, including the one-column program with flat mask energies. They assume weak simultaneous SFG at the archived slope per useful Fourier period at the actual packet duration, flat spectral response and ideal ingress, carrier translation and output routing.",
+          "An external T-long packet is split in two, one copy delayed by T and phase-registered through a time mux to make 2T at half the field power per useful period. After a final T-long extraction and spectral reversal-free N-bin wrap, the unused partner of the last bin is vacuum at the same 50:50 fold. Native field is restored with a single phase-insensitive amplifier. Mode filters, a differential delay, a fold translator, final phase ramp, extraction/translation and phase locks remain to be engineered.",
+          "Throughput bounds charge a 160 ps guard for switching, at least two pump periods per visit, and a 320 ps single-guide flight-and-return floor. A full schedule can require additional guides, delay and switch loss.",
+          "The optimistic pump ceiling leaves no budget for input light, controls, gain, additional routing, gain trimming, translation or noise. The variable-G bound prices pump and the amplifier's added coherent light only, granting a quantum-limited amp, unit-RMS outputs and 10% signed-field noise. Duty, saturation, real amplifier noise, and nonlinear backconversion/depletion require separate checks."
+        ],
+        "energy_fj_per_mac": null,
+        "loaded_native_gain_verified": false
+      },
+      "native_gain": {
+        "experiment": "circulant-stored-field-optical-fold",
+        "width": 24,
+        "target_net_gain_db": 0.0,
+        "status": "unverified",
+        "meets_gain_budget": false,
+        "source": null,
+        "required_restoration_db": null,
+        "gain_margin_db": null,
+        "linear_output_margin_db": null,
+        "restoration_fj_per_mac": null,
+        "operating_net_gain_db": null,
+        "identity_depth_at_10pct_rms": null
+      },
+      "passes_field_spectrum_and_gain": false
+    },
+    {
+      "width": 48,
+      "status": "screened",
+      "guide_visits": 48,
+      "pump_teeth": 48,
+      "raw_idler_teeth": 95,
+      "raw_idler_span_thz": 2.35,
+      "pump_span_thz": 1.175,
+      "within_pump_budget": true,
+      "single_stage_relative_error": 1.5251860474781654e-14,
+      "cascade_relative_error": 2.0611876975526477e-14,
+      "complex_field_pass": true,
+      "operating_point": {
+        "width": 48,
+        "data_hop_db": 0.4,
+        "idler_hop_db": 0.5,
+        "worst_loss_weighted_pump_norm": 137.04855764393767,
+        "charged_pump_periods": 2,
+        "data_guard_split_power": 0.5,
+        "fold_output_power": 0.5,
+        "native_packet_ps": 40.0,
+        "internal_pump_ps": 80.0,
+        "raw_upper_to_lower_shift_ghz": 1200.0,
+        "normalization_power_loss_db": 30.39964456195625,
+        "full_10fj_allowance_spent_on_shaped_pump_pj": 5.76,
+        "test_amplifier_db": 20.0,
+        "slope_sensitivity": {
+          "1": {
+            "loaded_slope_assumed_per_pj": 0.008,
+            "optimistic_preamp_gain_db_at_pump_ceiling": -43.76451985780469,
+            "minimum_amp_gain_db_at_pump_ceiling": 43.76451985780469,
+            "available_minus_required_db": -23.764519857804693,
+            "required_pump_only_fj_mac_with_test_amp": 2379.315236873918,
+            "variable_amp_noise_energy_lower_bounds": {
+              "1.0": {
+                "optimal_amp_db": 46.24083603770642,
+                "pump_and_added_coherent_light_lower_fj_mac": 11.308058779578467
+              },
+              "0.121": {
+                "optimal_amp_db": 41.65476289819688,
+                "pump_and_added_coherent_light_lower_fj_mac": 32.506935032557614
+              }
+            }
+          },
+          "4": {
+            "loaded_slope_assumed_per_pj": 0.032,
+            "optimistic_preamp_gain_db_at_pump_ceiling": -37.74391994452507,
+            "minimum_amp_gain_db_at_pump_ceiling": 37.74391994452507,
+            "available_minus_required_db": -17.743919944525068,
+            "required_pump_only_fj_mac_with_test_amp": 594.8288092184795,
+            "variable_amp_noise_energy_lower_bounds": {
+              "1.0": {
+                "optimal_amp_db": 43.230536084745424,
+                "pump_and_added_coherent_light_lower_fj_mac": 5.653895030005087
+              },
+              "0.121": {
+                "optimal_amp_db": 38.64446297196053,
+                "pump_and_added_coherent_light_lower_fj_mac": 16.252357179049426
+              }
+            }
+          }
+        },
+        "guide_visits": 48,
+        "macs_per_visit": 48,
+        "pump_teeth": 48,
+        "raw_idler_teeth": 95,
+        "data_receivers": 0,
+        "guides_per_serial_core": 1,
+        "final_amplifiers_per_core": 1,
+        "min_installed_guides_at_1gvec_s_visit_occupancy": 12,
+        "single_core_rate_ceiling_gvec_s": 0.06510416666666667,
+        "min_serial_core_replicas_at_1gvec_s": 16,
+        "sources": [
+          "design/hankel-accumulation.md (0.008/pJ and 25% pump efficiency)",
+          "models/search_hankel.py:mask_schedule (section, return and idler losses, scheduling)",
+          "models/coherent_system.py:Design (20 dB conditional amplifier, 1540 nm)",
+          "models/search_native_dfg.py:evaluate (12.1% conditional amplifier wall efficiency)"
+        ],
+        "scope": [
+          "Power and energy bound the worst unit-row target of this compiler, including the one-column program with flat mask energies. They assume weak simultaneous SFG at the archived slope per useful Fourier period at the actual packet duration, flat spectral response and ideal ingress, carrier translation and output routing.",
+          "An external T-long packet is split in two, one copy delayed by T and phase-registered through a time mux to make 2T at half the field power per useful period. After a final T-long extraction and spectral reversal-free N-bin wrap, the unused partner of the last bin is vacuum at the same 50:50 fold. Native field is restored with a single phase-insensitive amplifier. Mode filters, a differential delay, a fold translator, final phase ramp, extraction/translation and phase locks remain to be engineered.",
+          "Throughput bounds charge a 160 ps guard for switching, at least two pump periods per visit, and a 320 ps single-guide flight-and-return floor. A full schedule can require additional guides, delay and switch loss.",
+          "The optimistic pump ceiling leaves no budget for input light, controls, gain, additional routing, gain trimming, translation or noise. The variable-G bound prices pump and the amplifier's added coherent light only, granting a quantum-limited amp, unit-RMS outputs and 10% signed-field noise. Duty, saturation, real amplifier noise, and nonlinear backconversion/depletion require separate checks."
+        ],
+        "energy_fj_per_mac": null,
+        "loaded_native_gain_verified": false
+      },
+      "native_gain": {
+        "experiment": "circulant-stored-field-optical-fold",
+        "width": 48,
+        "target_net_gain_db": 0.0,
+        "status": "unverified",
+        "meets_gain_budget": false,
+        "source": null,
+        "required_restoration_db": null,
+        "gain_margin_db": null,
+        "linear_output_margin_db": null,
+        "restoration_fj_per_mac": null,
+        "operating_net_gain_db": null,
+        "identity_depth_at_10pct_rms": null
+      },
+      "passes_field_spectrum_and_gain": false
+    }
+  ],
+  "swap": {
+    "single_stage_relative_error": 2.220446049250313e-16,
+    "cascade_relative_error": 4.440892098500626e-16,
+    "first_stage_real": [
+      0.0,
+      1.0000000000000002
+    ],
+    "first_stage_imag": [
+      0.0,
+      0.0
+    ],
+    "second_stage_real": [
+      1.0000000000000004,
+      0.0
+    ],
+    "second_stage_imag": [
+      0.0,
+      0.0
+    ],
+    "complex_field_pass": true
+  },
+  "physical": {
+    "energy_fj_per_mac": null,
+    "optical_handoff_verified": false,
+    "required_net_gain_db": 0.0,
+    "meets_gain_budget_at_all_widths": false,
+    "assumptions": [
+      "Weak linear SFG in the supplied weight field, with ideal phase and timing.",
+      "The arithmetic test assumes ideal filtering, carrier alignment, tooth order and unit field gain. The separate gain check uses the stated loaded optical budget at each width.",
+      "Full complex fields enter the next independent stage without a quadrature projection."
+    ],
+    "native_width_sweep": {
+      "tooth_cap": 64,
+      "pitch_ghz": 25.0,
+      "pump_span_limit_thz": 6.5,
+      "eligible_count": 63,
+      "min_width": 2,
+      "max_width": 64,
+      "best_by_slope": {
+        "1": {
+          "fixed_20db_pump_only": {
+            "width": 19,
+            "lower_fj_mac": 721.1094046521155,
+            "pump_span_thz": 0.45,
+            "raw_idler_span_thz": 0.9
+          },
+          "variable_amp_1.0": {
+            "width": 29,
+            "lower_fj_mac": 8.855617069890675,
+            "pump_span_thz": 0.7,
+            "raw_idler_span_thz": 1.4
+          },
+          "variable_amp_0.121": {
+            "width": 29,
+            "lower_fj_mac": 25.455712063211646,
+            "pump_span_thz": 0.7,
+            "raw_idler_span_thz": 1.4
+          }
+        },
+        "4": {
+          "fixed_20db_pump_only": {
+            "width": 19,
+            "lower_fj_mac": 180.27735116302887,
+            "pump_span_thz": 0.45,
+            "raw_idler_span_thz": 0.9
+          },
+          "variable_amp_1.0": {
+            "width": 29,
+            "lower_fj_mac": 4.427586155164305,
+            "pump_span_thz": 0.7,
+            "raw_idler_span_thz": 1.4
+          },
+          "variable_amp_0.121": {
+            "width": 29,
+            "lower_fj_mac": 12.726018441776427,
+            "pump_span_thz": 0.7,
+            "raw_idler_span_thz": 1.4
+          }
+        }
+      },
+      "same_span_limit_on_raw_idlers": {
+        "eligible_count": 63,
+        "max_width": 64,
+        "best_by_slope": {
+          "1": {
+            "fixed_20db_pump_only": {
+              "width": 19,
+              "lower_fj_mac": 721.1094046521155,
+              "pump_span_thz": 0.45,
+              "raw_idler_span_thz": 0.9
+            },
+            "variable_amp_1.0": {
+              "width": 29,
+              "lower_fj_mac": 8.855617069890675,
+              "pump_span_thz": 0.7,
+              "raw_idler_span_thz": 1.4
+            },
+            "variable_amp_0.121": {
+              "width": 29,
+              "lower_fj_mac": 25.455712063211646,
+              "pump_span_thz": 0.7,
+              "raw_idler_span_thz": 1.4
+            }
+          },
+          "4": {
+            "fixed_20db_pump_only": {
+              "width": 19,
+              "lower_fj_mac": 180.27735116302887,
+              "pump_span_thz": 0.45,
+              "raw_idler_span_thz": 0.9
+            },
+            "variable_amp_1.0": {
+              "width": 29,
+              "lower_fj_mac": 4.427586155164305,
+              "pump_span_thz": 0.7,
+              "raw_idler_span_thz": 1.4
+            },
+            "variable_amp_0.121": {
+              "width": 29,
+              "lower_fj_mac": 12.726018441776427,
+              "pump_span_thz": 0.7,
+              "raw_idler_span_thz": 1.4
+            }
+          }
+        }
+      }
+    },
+    "unpriced": "Usable conversion and phase registration with both combs circulating, loaded amplifier gain, bandwidth and linear output limit, switching, frequency translation, optical controls, and the complete wall-plug ledger."
+  },
+  "repeated_hankel_baseline": {
+    "experiment": "repeated-hankel-product",
+    "status": "serial-product control",
+    "architecture": "One reusable conjugating guide, independent Hankel pump on every visit",
+    "target_provenance": "Per-width tests use two independent 5%-perturbed archived factor programs. The separate width-eight test inverse-programs supplied dense matrices.",
+    "ideal_port": "Alternating A/B data bands at equal pitch. Even depth returns to A. The ideal field check grants common unity gain and ideal filtering on every visit.",
+    "reused_nonlinear_data_guides": 1,
+    "signal_receivers_in_core": 0,
+    "reference": "A and B swap each visit. DFG uses the same programmed pump band in both directions (f_h = f_A + f_B). FWM uses the same programmed pump band plus one fixed optical reference (f_R + f_h = f_A + f_B). The factors are independently programmed every visit. The tooth cap counts programmable weight teeth; the FWM reference is one additional optical line.",
+    "balanced_fwm_assumptions": {
+      "source": "archive/2026-11-25-mvm/notes/hankel_product_energy.py",
+      "in_guide_reference_mw": 75.0,
+      "in_guide_total_weight_mw": 33.333333333333336,
+      "reference_source_efficiency": 0.4,
+      "net_weight_delivery_efficiency": 0.09501255528725866,
+      "added_signal_efficiency": 0.121,
+      "dc_efficiency": 0.95,
+      "native_input_and_output_pj_per_tooth": 0.0625,
+      "circulating_pj_per_tooth": 0.008,
+      "pulse_scaling": "The 20 ps data and weight packets and 24 ps reference are scaled by the native packet duration divided by 20 ps, at fixed control-beam powers. Assumes unchanged weak transfer, ideal phase matching and ideal filtering. The external port returns to its input energy for a unitary target.",
+      "normalization": "These energy and noise numbers use equal-power weight teeth with a balanced unitary factor on every visit. At fixed total pump power a general target factor H(h) becomes sqrt(eta) H(h)/||h||_2, requiring factor-specific restoration. The supplied fits use uncalibrated taps.",
+      "comparison": "This FWM point uses a different pump power, source efficiency, pulse normalization and packet energy from the stored circular SFG stress test. It excludes input encoding, fixed bias, extra routing loss, switching, trimming and cooling. Noise excludes extraction, pump noise and distortion. Neither the fitted factors nor a loaded native interface are priced."
+    },
+    "seed": 261126,
+    "tooth_cap": 64,
+    "pump_pitch_ghz": 25.0,
+    "pump_span_limit_thz": 6.5,
+    "widths": [
+      {
+        "width": 8,
+        "guide_visits": 6,
+        "pump_teeth": 15,
+        "pump_span_thz": 0.35,
+        "retained_teeth_per_visit": 8,
+        "raw_first_order_idler_teeth": 22,
+        "useful_dense_macs_per_guide_traversal": 10.666666666666666,
+        "selected_cross_terms_per_guide_traversal": 64,
+        "conditional_balanced_fwm": {
+          "model": "Balanced factors only, archive partial electrical ledger",
+          "packet_ps": 40.0,
+          "weight_pulse_ps": 40.0,
+          "reference_pulse_ps": 48.0,
+          "native_input_pj": 0.5,
+          "nominal_native_output_pj": 0.5,
+          "circulating_pj": 0.064,
+          "nominal_net_gain_db": 0.0,
+          "balanced_selected_power_fraction": 0.24960000000000002,
+          "nominal_restoration_db_per_visit": 6.0275541898961364,
+          "rail_energy_pj_before_dc": {
+            "reference": 53.99999999999999,
+            "programmed_weights": 84.1993984459527,
+            "signal_restoration": 2.3814347107438016,
+            "extraction": 3.603305785123967
+          },
+          "conditional_partial_electrical_pj_per_vector": 151.77277783349524,
+          "conditional_partial_fj_per_dense_mac": 2371.449653648363,
+          "balanced_added_field_rms_before_extraction": 0.02563082501112776
+        },
+        "within_pump_budget": true,
+        "single_stage_factor_product_relative_error": 4.2192758628342973e-16,
+        "cascade_factor_product_relative_error": 6.756047105511974e-16,
+        "factor_product_complex_field_pass": true,
+        "target_provenance": "factor-generated for the factor_product errors",
+        "independently_supplied_dense_matrices_tested": 2,
+        "native_gain": {
+          "experiment": "repeated-hankel-product",
+          "width": 8,
+          "target_net_gain_db": 0.0,
+          "status": "unverified",
+          "meets_gain_budget": false,
+          "source": null,
+          "required_restoration_db": null,
+          "gain_margin_db": null,
+          "linear_output_margin_db": null,
+          "restoration_fj_per_mac": null,
+          "operating_net_gain_db": null,
+          "identity_depth_at_10pct_rms": null
+        },
+        "passes_field_spectrum_and_gain": false,
+        "proposal_on_same_factor_generated_targets": {
+          "single_stage_relative_error": 1.356850529909131e-15,
+          "cascade_relative_error": 2.0020278371371282e-15,
+          "complex_field_pass": true
+        }
+      },
+      {
+        "width": 24,
+        "guide_visits": 14,
+        "pump_teeth": 47,
+        "pump_span_thz": 1.15,
+        "retained_teeth_per_visit": 24,
+        "raw_first_order_idler_teeth": 70,
+        "useful_dense_macs_per_guide_traversal": 41.142857142857146,
+        "selected_cross_terms_per_guide_traversal": 576,
+        "conditional_balanced_fwm": {
+          "model": "Balanced factors only, archive partial electrical ledger",
+          "packet_ps": 40.0,
+          "weight_pulse_ps": 40.0,
+          "reference_pulse_ps": 48.0,
+          "native_input_pj": 1.5,
+          "nominal_native_output_pj": 1.5,
+          "circulating_pj": 0.192,
+          "nominal_net_gain_db": 0.0,
+          "balanced_selected_power_fraction": 0.23897872340425536,
+          "nominal_restoration_db_per_visit": 6.216407631499874,
+          "rail_energy_pj_before_dc": {
+            "reference": 126.00000000000001,
+            "programmed_weights": 196.4652630405563,
+            "signal_restoration": 16.9059933180939,
+            "extraction": 10.809917355371901
+          },
+          "conditional_partial_electrical_pj_per_vector": 368.6117618042338,
+          "conditional_partial_fj_per_dense_mac": 639.9509753545726,
+          "balanced_added_field_rms_before_extraction": 0.03994998403760032
+        },
+        "within_pump_budget": true,
+        "single_stage_factor_product_relative_error": 1.1706724200001563e-15,
+        "cascade_factor_product_relative_error": 1.857118278904563e-15,
+        "factor_product_complex_field_pass": true,
+        "target_provenance": "factor-generated for the factor_product errors",
+        "independently_supplied_dense_matrices_tested": 0,
+        "native_gain": {
+          "experiment": "repeated-hankel-product",
+          "width": 24,
+          "target_net_gain_db": 0.0,
+          "status": "unverified",
+          "meets_gain_budget": false,
+          "source": null,
+          "required_restoration_db": null,
+          "gain_margin_db": null,
+          "linear_output_margin_db": null,
+          "restoration_fj_per_mac": null,
+          "operating_net_gain_db": null,
+          "identity_depth_at_10pct_rms": null
+        },
+        "passes_field_spectrum_and_gain": false,
+        "proposal_on_same_factor_generated_targets": {
+          "single_stage_relative_error": 1.042185364580116e-14,
+          "cascade_relative_error": 1.65934663653231e-14,
+          "complex_field_pass": true
+        }
+      },
+      {
+        "width": 48,
+        "guide_visits": 26,
+        "pump_teeth": 95,
+        "pump_span_thz": 2.35,
+        "retained_teeth_per_visit": 48,
+        "raw_first_order_idler_teeth": 142,
+        "useful_dense_macs_per_guide_traversal": 88.61538461538461,
+        "selected_cross_terms_per_guide_traversal": 2304,
+        "conditional_balanced_fwm": {
+          "model": "Balanced factors only, archive partial electrical ledger",
+          "packet_ps": 40.0,
+          "weight_pulse_ps": 40.0,
+          "reference_pulse_ps": 48.0,
+          "native_input_pj": 3.0,
+          "nominal_native_output_pj": 3.0,
+          "circulating_pj": 0.384,
+          "nominal_net_gain_db": 0.0,
+          "balanced_selected_power_fraction": 0.23646315789473688,
+          "nominal_restoration_db_per_visit": 6.262365148391364,
+          "rail_energy_pj_before_dc": {
+            "reference": 233.99999999999997,
+            "programmed_weights": 364.86405993246166,
+            "signal_restoration": 63.00125480643758,
+            "extraction": 21.619834710743802
+          },
+          "conditional_partial_electrical_pj_per_vector": 719.4580520522559,
+          "conditional_partial_fj_per_dense_mac": 312.2647795365694,
+          "balanced_added_field_rms_before_extraction": 0.054711230287010394
+        },
+        "within_pump_budget": false,
+        "single_stage_factor_product_relative_error": 1.8218812773130614e-15,
+        "cascade_factor_product_relative_error": 2.4762304721978035e-15,
+        "factor_product_complex_field_pass": true,
+        "target_provenance": "factor-generated for the factor_product errors",
+        "independently_supplied_dense_matrices_tested": 0,
+        "native_gain": {
+          "experiment": "repeated-hankel-product",
+          "width": 48,
+          "target_net_gain_db": 0.0,
+          "status": "unverified",
+          "meets_gain_budget": false,
+          "source": null,
+          "required_restoration_db": null,
+          "gain_margin_db": null,
+          "linear_output_margin_db": null,
+          "restoration_fj_per_mac": null,
+          "operating_net_gain_db": null,
+          "identity_depth_at_10pct_rms": null
+        },
+        "passes_field_spectrum_and_gain": false,
+        "proposal_on_same_factor_generated_targets": {
+          "single_stage_relative_error": 1.974427653989362e-14,
+          "cascade_relative_error": 3.2686258891121035e-14,
+          "complex_field_pass": true
+        }
+      }
+    ],
+    "supplied_dense_test": {
+      "width": 8,
+      "guide_visits": 6,
+      "factor_programs": [
+        {
+          "function_evaluations": 72,
+          "numerical_solver_exit_code": 1,
+          "relative_dense_fit_error": 3.6000704198736285e-15,
+          "largest_abs_tap": 1.5738518827139023,
+          "worst_factor_condition_number": 29.62255679013559,
+          "largest_prefix_field_operator_norm": 3.5614918063370484,
+          "max_pump_squared_tap_norm": 4.765498785642262,
+          "weak_flat_fwm_required_factor_restoration_range_db": [
+            8.410187135783673,
+            10.078625101405834
+          ]
+        },
+        {
+          "function_evaluations": 126,
+          "numerical_solver_exit_code": 3,
+          "relative_dense_fit_error": 1.3001308251061495e-14,
+          "largest_abs_tap": 1.2119631264874173,
+          "worst_factor_condition_number": 30.979491020405455,
+          "largest_prefix_field_operator_norm": 6.03179027825466,
+          "max_pump_squared_tap_norm": 4.1641445449402505,
+          "weak_flat_fwm_required_factor_restoration_range_db": [
+            7.842377274535095,
+            9.492799431679305
+          ]
+        }
+      ],
+      "compiler": "Real bounded least squares, one deterministic start per matrix, 200 evaluations maximum per fit, individual tap magnitudes <=2 in uncalibrated field units.",
+      "target_provenance": "Same two independent row-normalized dense targets as architecture_screen.",
+      "single_stage_relative_error": 1.285242684569335e-14,
+      "cascade_relative_error": 1.2611743835228871e-14,
+      "complex_field_pass": true,
+      "scope": "Two specific fitted targets in the normalized weak-field operator. No universal inverse-programming, semiconductor amplifier load or physical energy certificate."
+    },
+    "physical": {
+      "energy_fj_per_mac": null,
+      "optical_handoff_verified": false,
+      "required_net_gain_db": 0.0,
+      "meets_gain_budget_at_all_widths": false
+    },
+    "passes_field_spectrum_and_gain": false,
+    "historical_fwm": {
+      "width": 128,
+      "guide_visits": 66,
+      "reused_nonlinear_guides": 1,
+      "pump_teeth": 255,
+      "pitch_ghz": 50.0,
+      "pump_span_thz": 12.7,
+      "packet_ps": 20.0,
+      "reference_mw": 75.0,
+      "total_weight_mw": 33.333333333333336,
+      "circulating_pj": 1.024,
+      "input_pj": 8.0,
+      "nominal_output_pj": 10.071403294353338,
+      "balanced_pass_transmission": 0.23491764705882354,
+      "nominal_restoration_db_per_visit": 6.290843577119628,
+      "archived_partial_wall_pj_per_vector": 1328.633568519455,
+      "archived_partial_fj_per_mac": 81.09335745358001,
+      "balanced_added_field_rms_before_extraction": 0.08743532529706267,
+      "archived_raw_deterministic_field_rms_on_factor_product": 0.7421,
+      "archived_calibrated_deterministic_field_rms_on_factor_product": 0.4275,
+      "archived_fitted_field_multiplier": 2.9825,
+      "excludes": "Input encoding, unallocated bias, switching, trimming and cooling. Program-dependent distortion and balanced-factor noise use separate tests.",
+      "source": "archive/2026-11-25-mvm/notes/scattering_multipliers.md#reducing-the-energy-of-the-66-pass-cell"
+    }
+  }
+}

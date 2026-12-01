@@ -1,0 +1,50 @@
+{
+  "id": "sfg-037",
+  "date_utc": "2026-11-26T08:16:57.934177+00:00",
+  "name": "composite-sfg-grating-and-extra-mask-sweeps",
+  "parent": "sfg-023, sfg-024, sfg-026",
+  "construction": "Use a single physically segmented SFG guide with fixed complex quasi-phase-matching phases and optimized fractional lengths to linearize its pump response, including the surviving data phase. Separately test longer schedules of independent overlapping ordinary-diagonal Fourier masks optimized jointly on the full basis. Both tests target high pump rotations without per-input electronics.",
+  "falsifier": "Can a fixed longitudinal device reduce matrix-specific predistortion, or can redundant chronological masks overcome hard correlated operators?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Composite designs require patterned three- or five-section gratings. Each extra independent sweep multiplies compute visits, programmable tones and loop loss.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "At N48 raw-W direct control, the best tested one- and three-section cases for seed101 both gave 19.48% pair RMS at 7.48 shared and 15.79 fresh. The five-section attempt gave 19.82% at 20.74 shared. For the independently optimized N48 correlated test, adding a second sweep increased one pair from 38.4% to 64.9%. More physical controls alone did not recover arbitrary-matrix precision in this finite optimizer.",
+  "source": [
+    "composite_sfg.py",
+    "composite-panel.jsonl",
+    "extra_control_sweeps.py",
+    "extra-sweeps-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "width": 48,
+      "sections": 1,
+      "theta_target": 0.7,
+      "effective_weak_amplitude": 1.0,
+      "matrix_independent_scale": 1.15,
+      "pair_noisy": 0.19484111734980558,
+      "freshW_fj": 15.790047402430424,
+      "same17_fj": 7.479736289808454
+    },
+    {
+      "width": 48,
+      "sections": 3,
+      "theta_target": 0.65,
+      "effective_weak_amplitude": 0.999999999998163,
+      "matrix_independent_scale": 1.15,
+      "pair_noisy": 0.19484111749582814,
+      "freshW_fj": 15.790047402469824,
+      "same17_fj": 7.479736289817315
+    },
+    {
+      "width": 48,
+      "sections": 5,
+      "theta_target": 0.8,
+      "effective_weak_amplitude": 0.39230768899745316,
+      "matrix_independent_scale": 1.15,
+      "pair_noisy": 0.19823668141605244,
+      "freshW_fj": 74.73903481897571,
+      "same17_fj": 20.742779465876655
+    }
+  ]
+}

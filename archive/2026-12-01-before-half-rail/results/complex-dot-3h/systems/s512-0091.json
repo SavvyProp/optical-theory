@@ -1,0 +1,215 @@
+{
+ "design": {
+  "size": 512,
+  "width": 128,
+  "rows": 128,
+  "signal_reuse": 4,
+  "matrix_length": 10.5,
+  "front_db": 8,
+  "output_db": 36,
+  "front_length": 0.9,
+  "out_length": 4.2,
+  "output_split": 0,
+  "out_first_length": 4.0,
+  "conjugate_first": false,
+  "gap": 24,
+  "gain_guard": 2.5,
+  "gain_coupling": 0.64,
+  "matrix_coupling": 0.74,
+  "gain_loading": 1.0,
+  "brightness": 500000.0,
+  "roll": 0.22,
+  "reuse": 96,
+  "mask_trim_db": 1.3,
+  "material": "reference_low_loss_fig2_gvd",
+  "hold": 3,
+  "release": 1.58,
+  "pad_ps": 1.5,
+  "slot_words": 4,
+  "min_issue_ns": 0.0,
+  "input_replay": "butterfly",
+  "burst": 4,
+  "read_tap": 0.65,
+  "loop_gain_db": 0.0,
+  "loop_gain_length": 3.0,
+  "gate_mm": 9.0,
+  "gate_width": 40.7,
+  "gate_position": "after",
+  "tap_width": 58.0,
+  "input_beta2": -13.0,
+  "end_cal": "temporal",
+  "filter_type": "butterworth",
+  "fir_taps": 17,
+  "order": 4,
+  "filter_extra": 15,
+  "shot_excess": 0.0,
+  "phase_rad": 0.008,
+  "qpm_error": 0.0,
+  "return_db": 1.7,
+  "residual_gdd": true,
+  "filter_phase": 0.0,
+  "filter_delay_fs": 0.0
+ },
+ "simulation": {
+  "seed": 493711,
+  "calls": 3,
+  "stages": 1,
+  "nodes": 9,
+  "iterations": 3,
+  "workers": 4,
+  "chunksize": 8,
+  "fs_multiple": 4,
+  "periods": 7,
+  "words": 5,
+  "noise": true,
+  "challenge": "dense",
+  "input_amplitude": 1.0,
+  "input_pattern": "dense"
+ },
+ "stages": [
+  {
+   "port_calibration": {
+    "input_condition": 1.1639288887986077,
+    "output_condition": 1.204817114569895,
+    "output_unwanted_linear": 8.294338057599802e-05,
+    "input_unwanted_conjugate": 0.0001173497337218033
+   },
+   "before_converter_coordinates": {
+    "rms": 0.223415407229739,
+    "per_vector_rms": [
+     0.23386483869287414,
+     0.2159885908283013,
+     0.21896543776082122
+    ],
+    "min_gain_db": 0.8179167793385447,
+    "mean_gain_db": 0.9991037805908477,
+    "max_phase_deg": 1.218685408859534,
+    "fitted_rms": 0.16490247480811399
+   },
+   "front_coordinates": {
+    "rms": 0.10085382514047056,
+    "per_vector_rms": [
+     0.07465878534007228,
+     0.10127511344468709,
+     0.12055898094708377
+    ],
+    "min_gain_db": -0.9865025955637747,
+    "mean_gain_db": -0.7774159581483704,
+    "max_phase_deg": 1.0184613358677514,
+    "fitted_rms": 0.051113129577599115
+   },
+   "fj_per_cmac": 20.76754119373846,
+   "energy_fj_per_cmac": {
+    "matrix": 13.508225897956876,
+    "input_amplifier": 4.832833754773701,
+    "output_converter": 2.190680590220046,
+    "input_RF": 0.0,
+    "output_RF": 0.23580095078783464
+   },
+   "matrix_cold_pj": 16054.89536312351,
+   "matrix_hot_pj": 3409.3762119694866,
+   "matrix_peak_w": 1.3949728164008692,
+   "depletion": 0.002008129035672274,
+   "return_drift": 0.0032879453164722976,
+   "signal_backaction": 0.05888931795480688,
+   "calibration_error": 0.0019744606048364703,
+   "mean_matrix_spontaneous_photons": 0.013177361387438753,
+   "max_matrix_spontaneous_photons": 0.022761616350436272,
+   "return_input_relative_errors": [],
+   "return_amplifier": null,
+   "foreign_rms": 0.0,
+   "input_amplifier": {
+    "cold_pj": 5234.399682865242,
+    "hot_pj": 1225.1352001160933,
+    "amortized_pj": 1266.898371811397,
+    "peak_w": 19.522355059943067,
+    "guides": 4,
+    "calls": 3
+   },
+   "output_converter": {
+    "cold_pj": 2178.2315541111966,
+    "hot_pj": 557.3900065219221,
+    "amortized_pj": 574.2737726426437,
+    "peak_w": 7.818870805746533,
+    "guides": 4,
+    "calls": 3
+   },
+   "resources": {
+    "matrix_guides": 512,
+    "amplifier_guides": 8,
+    "total_guides": 520,
+    "weight_loops": 512,
+    "weight_packets_per_loop": 4,
+    "pump_ports": 1040,
+    "issue_ns": 0.6666666666666666,
+    "slot_ps": 166.66666666666666,
+    "complex_tmac_s": 393.216,
+    "sites_mm2": 163.8023757284091,
+    "site_breakdown_mm2": {
+     "matrix_tracks": 53.76,
+     "guide_access": 6.144,
+     "weight_phase_trims": 1.536,
+     "pump_landings": 39.624,
+     "gain_guides": 11.6024,
+     "sideband_filters": 12.0,
+     "input_couplers": 0.16319999999999998,
+     "input_delays": 4.287043430303029,
+     "input_switches": 0.0,
+     "collector": 1.2712521223484847,
+     "output_alignment": 1.2936438121212122,
+     "output_switches": 6.93,
+     "row_alignment": 25.190836363636354
+    },
+    "four_edge_port_floor_mm2": 1107.1590760000001,
+    "output_rf_pj": 61.81380444332613,
+    "input_rf_pj": 0.0,
+    "input_replay_loops": 0,
+    "spatial_signal_copies": 32,
+    "signal_uses_per_copy": 4,
+    "temporal_and_fanout_couplers": 136,
+    "collector_couplers": 514,
+    "eo_sites": 7,
+    "taps": 256,
+    "component_mm2": 2324.426237171104
+   },
+   "seconds": 15.423271903768182,
+   "optical_field": {
+    "rms": 0.21541485415101572,
+    "per_vector_rms": [
+     0.21046579632699225,
+     0.2144931932250893,
+     0.22121259153033715
+    ],
+    "min_gain_db": -0.3376735143761923,
+    "mean_gain_db": -0.05651633560274993,
+    "max_phase_deg": 0.598417618351083,
+    "fitted_rms": 0.21420605935385215
+   },
+   "stage_transfer": {
+    "rms": 0.21541156062336303,
+    "per_vector_rms": [
+     0.21048642773183499,
+     0.21445861264185204,
+     0.221213036888888
+    ],
+    "min_gain_db": -0.3377070937043944,
+    "mean_gain_db": -0.056430625271700785,
+    "max_phase_deg": 0.5991537095168736,
+    "fitted_rms": 0.2141963636691099
+   },
+   "coordinates": {
+    "rms": 0.12765264706944165,
+    "per_vector_rms": [
+     0.11912302925376592,
+     0.13048888876144388,
+     0.1334034570670107
+    ],
+    "min_gain_db": -0.3376735143761923,
+    "mean_gain_db": -0.05651633560274993,
+    "max_phase_deg": 0.5984176183510832,
+    "fitted_rms": 0.1242910507377782
+   },
+   "guard_energy_ratio": 0.010913167628826865
+  }
+ ]
+}

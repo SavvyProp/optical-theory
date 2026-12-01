@@ -1,0 +1,912 @@
+{
+  "sequence": 41,
+  "timestamp_utc": "2026-11-26T07:29:35.133453+00:00",
+  "parent": "038/039/036",
+  "name": "Compensate data self phase with a data-only opposite Kerr section and reuse the physical intensity mask across full columns",
+  "construction": "Route the signal through the pumped XPM guide, then remove the weight pump and send only the signal through a matched negative effective self-Kerr section, e.g. dispersive cascaded SHG. For unchanged local intensity and matched coefficients, native signal self phase cancels while its desired programmed cross phase remains. A lithium-niobate channel-waveguide measurement reports sign-adjustable cascaded phase shifts (https://opg.optica.org/ol/abstract.cfm?uri=ol-19-23-1949); broadband matching to the main nonlinear segment is unverified. Process all six input columns while reusing each one optimally compiled finite physical pump. The returned pump receives the actual signal-dependent phase, experiences a finite spectral filter and optional residual dispersion, and gets scalar energy replenishment only.",
+  "hypothesis": "A separate signal-only defocusing section could correct XPM's data nonlinearity. Even a strongly distorted pump optical phase can be reused if its *temporal intensity* remains correct; finite filtering and dispersion test whether that observable is actually preserved.",
+  "falsifier": "Compare fresh source, ideal cancellation, 1%/5% mismatch, dispersive phase between Kerr sections, genuinely returned pulse across independently supplied columns, finite guards, and reverse chronological order. Full continuous-time finite-bin propagation uses 60k photons/unit. Measure both ordinary complex pump overlap and useful intensity distortion.",
+  "assumptions": "Near-telecom XPM coefficient from 038 anchor only. Each nonlinear section costs its own 0.5dB compensated pass at 12.1% wall; data SPM half the cross coefficient. Weight source 25% wall, .8dB+1% return. A static inverse phase profile cancels the programmed pump's own nominal SPM on return, which itself needs a time-domain device not yet priced. Native encoder spectral copy/decoder, unknown baseline coupling, broadband sign matching, bias, data quantum noise/saturation and stored-column routing are unqualified; energy is partial. Unfiltered pump is a mathematical test of intensity preservation, not finite-band evidence.",
+  "rows": [
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "fresh_ordinary",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": null,
+      "mask_visits": 17,
+      "main_guides_per_layer": 1,
+      "true_pair_error": 1.6339837567497035,
+      "full_width_macs_per_nonlinear_visit": 3.764705882352941,
+      "partial_fj_mac": 3030.6608103239714,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 3105.142055424274,
+          "inline_gain_fj_mac": 14.087001333919863,
+          "terminal": 5.354128289915643,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 3124.5831850481095
+        },
+        {
+          "weight_pump_fj_mac": 2919.795824466845,
+          "inline_gain_fj_mac": 12.916924604397662,
+          "terminal": 4.025686528591046,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2936.7384355998333
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "fresh_compensated",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": null,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.042709332873806134,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 3047.9304776965237,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 3105.142055424274,
+          "inline_gain_fj_mac": 29.313288885837107,
+          "terminal": 6.021419281328729,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 3140.47676359144
+        },
+        {
+          "weight_pump_fj_mac": 2919.795824466845,
+          "inline_gain_fj_mac": 30.348849653500917,
+          "terminal": 5.2395176812613204,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2955.3841918016074
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "fresh_1pct",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": null,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.05450751711565105,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 3047.9189513797646,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 3105.142055424274,
+          "inline_gain_fj_mac": 29.312423459159234,
+          "terminal": 6.019463441316419,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 3140.4739423247497
+        },
+        {
+          "weight_pump_fj_mac": 2919.795824466845,
+          "inline_gain_fj_mac": 30.33765811575351,
+          "terminal": 5.230477852181148,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2955.3639604347795
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "fresh_5pct",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": null,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.19367215353065367,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 3047.8656192221547,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 3105.142055424274,
+          "inline_gain_fj_mac": 29.3067373438185,
+          "terminal": 6.010525818301075,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 3140.4593185863937
+        },
+        {
+          "weight_pump_fj_mac": 2919.795824466845,
+          "inline_gain_fj_mac": 30.28390821673489,
+          "terminal": 5.192187174336168,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2955.2719198579157
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "fresh_1pct_gdd",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": null,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.09661084460359742,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 3047.886162085671,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 3105.142055424274,
+          "inline_gain_fj_mac": 29.369726189520733,
+          "terminal": 6.001248202174438,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 3140.5130298159693
+        },
+        {
+          "weight_pump_fj_mac": 2919.795824466845,
+          "inline_gain_fj_mac": 30.293711676155123,
+          "terminal": 5.169758212373125,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2955.2592943553727
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "same_unfiltered",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": null,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.04270933287380595,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 980.7588938960255,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 974.3777061151891,
+          "inline_gain_fj_mac": 29.313288885837107,
+          "terminal": 6.02141928132873,
+          "min_pump_original_field_fidelity": 0.8651654760206503,
+          "max_useful_intensity_error": 1.0296070541270952e-15,
+          "total_partial": 1009.7124142823549
+        },
+        {
+          "weight_pump_fj_mac": 916.2170061749338,
+          "inline_gain_fj_mac": 30.348849653500906,
+          "terminal": 5.239517681261322,
+          "min_pump_original_field_fidelity": 0.8262503962716389,
+          "max_useful_intensity_error": 1.0929175681484339e-15,
+          "total_partial": 951.805373509696
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "same_source_guard",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": 0,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.06411520474668042,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 980.5638786067291,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 974.4162300544257,
+          "inline_gain_fj_mac": 29.23916134380673,
+          "terminal": 5.993318005895378,
+          "min_pump_original_field_fidelity": 0.8650932748310448,
+          "max_useful_intensity_error": 0.026150606605029103,
+          "total_partial": 1009.6487094041278
+        },
+        {
+          "weight_pump_fj_mac": 916.3434674287155,
+          "inline_gain_fj_mac": 29.978500296102805,
+          "terminal": 5.157080084512234,
+          "min_pump_original_field_fidelity": 0.8243878680007358,
+          "max_useful_intensity_error": 0.054371023920871786,
+          "total_partial": 951.4790478093305
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "same_add16",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": 16,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.04317123921711724,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 980.7554855364144,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 974.3790243056077,
+          "inline_gain_fj_mac": 29.312140556365424,
+          "terminal": 6.021057314653511,
+          "min_pump_original_field_fidelity": 0.8651992951426716,
+          "max_useful_intensity_error": 0.003126926080617256,
+          "total_partial": 1009.7122221766266
+        },
+        {
+          "weight_pump_fj_mac": 916.2238014507205,
+          "inline_gain_fj_mac": 30.337578288609482,
+          "terminal": 5.237369156872133,
+          "min_pump_original_field_fidelity": 0.8270286538017351,
+          "max_useful_intensity_error": 0.009970008964505471,
+          "total_partial": 951.7987488962021
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "same_add16_gdd",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": 16,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.08658598399824609,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 980.7310118152748,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 974.3788356842533,
+          "inline_gain_fj_mac": 29.31147571552209,
+          "terminal": 6.011305406491147,
+          "min_pump_original_field_fidelity": 0.8683230909138304,
+          "max_useful_intensity_error": 0.004128872500807195,
+          "total_partial": 1009.7016168062665
+        },
+        {
+          "weight_pump_fj_mac": 916.2226441944919,
+          "inline_gain_fj_mac": 30.288120095767127,
+          "terminal": 5.2496425340239465,
+          "min_pump_original_field_fidelity": 0.8307761245099404,
+          "max_useful_intensity_error": 0.009887179489774675,
+          "total_partial": 951.7604068242829
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "columns": 6,
+      "scenario": "same_add16_gdd_reverse",
+      "occupied_input_pump_teeth": 127,
+      "pump_guard_each_side": 16,
+      "mask_visits": 17,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.08227648372912509,
+      "full_width_macs_per_nonlinear_visit": 1.8823529411764706,
+      "partial_fj_mac": 980.776570658988,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 974.3781408706706,
+          "inline_gain_fj_mac": 29.31111423687965,
+          "terminal": 6.029011110200577,
+          "min_pump_original_field_fidelity": 0.8997432345616134,
+          "max_useful_intensity_error": 0.002585593867293877,
+          "total_partial": 1009.7182662177509
+        },
+        {
+          "weight_pump_fj_mac": 916.2174970326804,
+          "inline_gain_fj_mac": 30.384809729420947,
+          "terminal": 5.23256833812374,
+          "min_pump_original_field_fidelity": 0.8913580696300955,
+          "max_useful_intensity_error": 0.0026300425812261076,
+          "total_partial": 951.8348751002251
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "fresh_ordinary",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": null,
+      "mask_visits": 25,
+      "main_guides_per_layer": 1,
+      "true_pair_error": 0.9823671101332617,
+      "full_width_macs_per_nonlinear_visit": 5.76,
+      "partial_fj_mac": 2089.479665893712,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 2118.3981005153946,
+          "inline_gain_fj_mac": 11.357409231214977,
+          "terminal": 2.2344015229939216,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2131.9899112696035
+        },
+        {
+          "weight_pump_fj_mac": 2037.1029278405902,
+          "inline_gain_fj_mac": 8.129566292897024,
+          "terminal": 1.7369263843335403,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2046.9694205178207
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "fresh_compensated",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": null,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.054964006334118874,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 2105.730117030447,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 2118.3981005153946,
+          "inline_gain_fj_mac": 25.891210544400924,
+          "terminal": 3.033002530139326,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2147.3223135899348
+        },
+        {
+          "weight_pump_fj_mac": 2037.1029278405902,
+          "inline_gain_fj_mac": 23.927543915716754,
+          "terminal": 3.107448714652523,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2064.137920470959
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "fresh_1pct",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": null,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.07871973696341093,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 2105.7247385302057,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 2118.3981005153946,
+          "inline_gain_fj_mac": 25.88733871231091,
+          "terminal": 3.032566975818328,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2147.318006203524
+        },
+        {
+          "weight_pump_fj_mac": 2037.1029278405902,
+          "inline_gain_fj_mac": 23.920704715810878,
+          "terminal": 3.1078383004865158,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2064.1314708568875
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "fresh_5pct",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": null,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.3416858284348053,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 2105.680410819982,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 2118.3981005153946,
+          "inline_gain_fj_mac": 25.864624161943283,
+          "terminal": 3.028132804530433,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2147.290857481868
+        },
+        {
+          "weight_pump_fj_mac": 2037.1029278405902,
+          "inline_gain_fj_mac": 23.86451728417032,
+          "terminal": 3.1025190333364105,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2064.069964158097
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "fresh_1pct_gdd",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": null,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.18335868804713226,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 2105.579401924069,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 2118.3981005153946,
+          "inline_gain_fj_mac": 25.94258777793282,
+          "terminal": 2.998070264720379,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2147.3387585580476
+        },
+        {
+          "weight_pump_fj_mac": 2037.1029278405902,
+          "inline_gain_fj_mac": 23.679618157664077,
+          "terminal": 3.0374992918357813,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 2063.82004529009
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "same_unfiltered",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": null,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.0549640063341206,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 679.9670944868069,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 664.7424964707233,
+          "inline_gain_fj_mac": 25.891210544400927,
+          "terminal": 3.0330025301393273,
+          "min_pump_original_field_fidelity": 0.7966404194631903,
+          "max_useful_intensity_error": 1.1316102685400236e-15,
+          "total_partial": 693.6667095452635
+        },
+        {
+          "weight_pump_fj_mac": 639.2324867979811,
+          "inline_gain_fj_mac": 23.927543915716768,
+          "terminal": 3.107448714652522,
+          "min_pump_original_field_fidelity": 0.7942241138236962,
+          "max_useful_intensity_error": 1.1149110760557937e-15,
+          "total_partial": 666.2674794283504
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "same_source_guard",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": 0,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.20946812125565975,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 678.6406559639302,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 664.8575060031418,
+          "inline_gain_fj_mac": 25.019208708042516,
+          "terminal": 2.915094935250052,
+          "min_pump_original_field_fidelity": 0.7970703816380461,
+          "max_useful_intensity_error": 0.0836508329619522,
+          "total_partial": 692.7918096464343
+        },
+        {
+          "weight_pump_fj_mac": 639.6174675323484,
+          "inline_gain_fj_mac": 22.034422280096265,
+          "terminal": 2.837612468981326,
+          "min_pump_original_field_fidelity": 0.8219415926018203,
+          "max_useful_intensity_error": 0.14713912368402257,
+          "total_partial": 664.489502281426
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "same_add16",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": 16,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.11219084039031317,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 679.708749873021,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 664.7548602054286,
+          "inline_gain_fj_mac": 25.743855374703795,
+          "terminal": 3.008477930655199,
+          "min_pump_original_field_fidelity": 0.7966426001919469,
+          "max_useful_intensity_error": 0.022684507537298323,
+          "total_partial": 693.5071935107876
+        },
+        {
+          "weight_pump_fj_mac": 639.3603960842188,
+          "inline_gain_fj_mac": 23.480440352185298,
+          "terminal": 3.069469798850397,
+          "min_pump_original_field_fidelity": 0.8050534070855099,
+          "max_useful_intensity_error": 0.10708968938662672,
+          "total_partial": 665.9103062352544
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "same_add16_gdd",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": 16,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.16622820276955894,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 679.69521669151,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 664.7532855938244,
+          "inline_gain_fj_mac": 25.753749347594482,
+          "terminal": 3.003885756911334,
+          "min_pump_original_field_fidelity": 0.8018078077972735,
+          "max_useful_intensity_error": 0.021074519679580288,
+          "total_partial": 693.5109206983303
+        },
+        {
+          "weight_pump_fj_mac": 639.3527830038157,
+          "inline_gain_fj_mac": 23.467863034219842,
+          "terminal": 3.0588666466540926,
+          "min_pump_original_field_fidelity": 0.8086347724352964,
+          "max_useful_intensity_error": 0.1046750228413044,
+          "total_partial": 665.8795126846896
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "columns": 6,
+      "scenario": "same_add16_gdd_reverse",
+      "occupied_input_pump_teeth": 191,
+      "pump_guard_each_side": 16,
+      "mask_visits": 25,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.14121694967097081,
+      "full_width_macs_per_nonlinear_visit": 2.88,
+      "partial_fj_mac": 679.9549824077817,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 664.7543363773266,
+          "inline_gain_fj_mac": 25.83235688191633,
+          "terminal": 3.038544684547129,
+          "min_pump_original_field_fidelity": 0.7962685652901977,
+          "max_useful_intensity_error": 0.022569452993975562,
+          "total_partial": 693.62523794379
+        },
+        {
+          "weight_pump_fj_mac": 639.2385885305407,
+          "inline_gain_fj_mac": 23.927312868185524,
+          "terminal": 3.1188254730471003,
+          "min_pump_original_field_fidelity": 0.7959393855112322,
+          "max_useful_intensity_error": 0.013656851898153048,
+          "total_partial": 666.2847268717733
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "fresh_ordinary",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": null,
+      "mask_visits": 33,
+      "main_guides_per_layer": 1,
+      "true_pair_error": 1.2738306472532774,
+      "full_width_macs_per_nonlinear_visit": 7.757575757575758,
+      "partial_fj_mac": 1645.9894187323384,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 1646.8145066461427,
+          "inline_gain_fj_mac": 10.236825057990234,
+          "terminal": 1.4686868488127003,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1658.5200185529457
+        },
+        {
+          "weight_pump_fj_mac": 1625.791819892948,
+          "inline_gain_fj_mac": 6.520655990694614,
+          "terminal": 1.1463430280885334,
+          "min_pump_original_field_fidelity": 0.9999999999999998,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1633.4588189117312
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "fresh_compensated",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": null,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.06807522579752152,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 1666.414190190124,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 1646.8145066461427,
+          "inline_gain_fj_mac": 28.3670000057524,
+          "terminal": 2.612689600601428,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1677.7941962524965
+        },
+        {
+          "weight_pump_fj_mac": 1625.791819892948,
+          "inline_gain_fj_mac": 26.61366764739255,
+          "terminal": 2.6286965874110533,
+          "min_pump_original_field_fidelity": 0.9999999999999998,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1655.0341841277516
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "fresh_1pct",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": null,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.13792078716443043,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 1666.364916089394,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 1646.8145066461427,
+          "inline_gain_fj_mac": 28.355782722960466,
+          "terminal": 2.606318347940453,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1677.7766077170436
+        },
+        {
+          "weight_pump_fj_mac": 1625.791819892948,
+          "inline_gain_fj_mac": 26.53580148920069,
+          "terminal": 2.6256030795958267,
+          "min_pump_original_field_fidelity": 0.9999999999999998,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1654.9532244617444
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "fresh_5pct",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": null,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.6644984646523774,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 1666.0928878787104,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 1646.8145066461427,
+          "inline_gain_fj_mac": 28.27691731686591,
+          "terminal": 2.574268894454298,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1677.6656928574628
+        },
+        {
+          "weight_pump_fj_mac": 1625.791819892948,
+          "inline_gain_fj_mac": 26.13295844126944,
+          "terminal": 2.5953045657407703,
+          "min_pump_original_field_fidelity": 0.9999999999999998,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1654.5200828999582
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "fresh_1pct_gdd",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": null,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.42833615383195295,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 1665.5827407866127,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 1646.8145066461427,
+          "inline_gain_fj_mac": 28.249873633511438,
+          "terminal": 2.498892157122871,
+          "min_pump_original_field_fidelity": 1.0,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1677.563272436777
+        },
+        {
+          "weight_pump_fj_mac": 1625.791819892948,
+          "inline_gain_fj_mac": 25.36829226433935,
+          "terminal": 2.442096979160991,
+          "min_pump_original_field_fidelity": 0.9999999999999998,
+          "max_useful_intensity_error": 0.0,
+          "total_partial": 1653.6022091364484
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "same_unfiltered",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": null,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.06807522579752562,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 543.5745961477708,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 516.761975053613,
+          "inline_gain_fj_mac": 28.367000005752402,
+          "terminal": 2.6126896006014255,
+          "min_pump_original_field_fidelity": 0.6453393249344256,
+          "max_useful_intensity_error": 1.1602671037629093e-15,
+          "total_partial": 547.7416646599669
+        },
+        {
+          "weight_pump_fj_mac": 510.1651634007712,
+          "inline_gain_fj_mac": 26.613667647392507,
+          "terminal": 2.628696587411046,
+          "min_pump_original_field_fidelity": 0.6939781119327006,
+          "max_useful_intensity_error": 1.1320426397317945e-15,
+          "total_partial": 539.4075276355748
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "same_source_guard",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": 0,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.48483516156262185,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 537.7535604704271,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 517.6165402639796,
+          "inline_gain_fj_mac": 23.73195209576934,
+          "terminal": 2.0428939655292297,
+          "min_pump_original_field_fidelity": 0.6671787854575107,
+          "max_useful_intensity_error": 0.19480016474878944,
+          "total_partial": 543.3913863252781
+        },
+        {
+          "weight_pump_fj_mac": 510.38819440358765,
+          "inline_gain_fj_mac": 19.9362562204595,
+          "terminal": 1.7912839915291718,
+          "min_pump_original_field_fidelity": 0.7607246891919803,
+          "max_useful_intensity_error": 0.06845795554965636,
+          "total_partial": 532.1157346155763
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "same_add16",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": 16,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.27365341935257775,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 540.7426481157329,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 516.9851001598089,
+          "inline_gain_fj_mac": 26.62340115194014,
+          "terminal": 2.3120213954567057,
+          "min_pump_original_field_fidelity": 0.6549069517981208,
+          "max_useful_intensity_error": 0.11075181064971346,
+          "total_partial": 545.9205227072057
+        },
+        {
+          "weight_pump_fj_mac": 510.22846503792147,
+          "inline_gain_fj_mac": 23.16757131086573,
+          "terminal": 2.168737175472998,
+          "min_pump_original_field_fidelity": 0.7142917053333699,
+          "max_useful_intensity_error": 0.036316911776851944,
+          "total_partial": 535.5647735242602
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "same_add16_gdd",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": 16,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.3789540458146544,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 540.968585713832,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 516.9626746789518,
+          "inline_gain_fj_mac": 26.722211977750934,
+          "terminal": 2.3421812366659354,
+          "min_pump_original_field_fidelity": 0.6604105750322261,
+          "max_useful_intensity_error": 0.10869774197980513,
+          "total_partial": 546.0270678933687
+        },
+        {
+          "weight_pump_fj_mac": 510.2237889798273,
+          "inline_gain_fj_mac": 23.471500247840922,
+          "terminal": 2.21481430662699,
+          "min_pump_original_field_fidelity": 0.713999132742441,
+          "max_useful_intensity_error": 0.035262361703666915,
+          "total_partial": 535.9101035342952
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "columns": 6,
+      "scenario": "same_add16_gdd_reverse",
+      "occupied_input_pump_teeth": 255,
+      "pump_guard_each_side": 16,
+      "mask_visits": 33,
+      "main_guides_per_layer": 2,
+      "true_pair_error": 0.3712836229286026,
+      "full_width_macs_per_nonlinear_visit": 3.878787878787879,
+      "partial_fj_mac": 541.3830896375143,
+      "stages": [
+        {
+          "weight_pump_fj_mac": 516.9931437966529,
+          "inline_gain_fj_mac": 26.36325647300194,
+          "terminal": 2.4819631987734883,
+          "min_pump_original_field_fidelity": 0.6630881141280406,
+          "max_useful_intensity_error": 0.09859821485429195,
+          "total_partial": 545.8383634684284
+        },
+        {
+          "weight_pump_fj_mac": 510.3878366588101,
+          "inline_gain_fj_mac": 24.066258764673425,
+          "terminal": 2.473720383116677,
+          "min_pump_original_field_fidelity": 0.6679778235244846,
+          "max_useful_intensity_error": 0.1302202841568359,
+          "total_partial": 536.9278158066002
+        }
+      ]
+    }
+  ]
+}

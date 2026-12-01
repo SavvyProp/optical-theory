@@ -1,0 +1,4044 @@
+{
+  "sequence": 59,
+  "timestamp_utc": "2026-11-26T08:47:40.993256+00:00",
+  "parent": "025/055/057/058",
+  "name": "Fold the two input spectra so one programmable FWM comb makes an exactly matching full Hankel QND accumulator",
+  "construction": "A passive splitter duplicates the signed native x into two spatial rails at x/\u221a2; reverse the spectral order of its Bragg rail only. The native accumulator is a third optical mode on the exact same carrier. Program ONE upper comb P_(i+j), because every Bragg difference now has exactly the same index as the pair-creation sum. One fixed upper reference R and a separate lower reference S drive G_ij=\u03ba_B P_(i+j)R* and H_ij=\u03ba_S P_(i+j)S; choose \u03ba_B R=\u03ba_S S. For real pulses q_B\u2032=\u2212G\u1d40 b, q_S\u2032=G\u1d40 b and b\u2032=G(q_B+q_S), so signed q_B+q_S is conserved in every individual mask. Walsh-expand W along its anti-diagonals. All selected products accumulate with no coherent fan-in penalty or Trotter approximation. The external data P quadrature cancels between the split copies and output P inherits only independent dark-port vacuum. Native result exits from accumulator spatial mode through a passive port route.",
+  "hypothesis": "Folding the source maps resolves the physical difference-vs-sum index obstruction in 055 and 058, enables exact full-window products one mask at a time, and reduces source union to 2N frequencies. The programmed P comb can be stiffened by choosing smaller fixed scalar bias while preserving nominal product; both fixed reference pulses can be re-fed and actively restored without waveform synthesis.",
+  "falsifier": "Explicit finite evolution of three signal bands, 2N\u22121 programmable pump teeth, and BOTH shared scalar references, signed independent input vectors through two separately supplied dense W, widths to 256, 9-bit taps, 0.3% Bragg/parametric mismatch, nonzero raw guards on both input rails and output. Trace actual pump shapes, both reference gain/depletion, original q_B+q_S and conserved total photon number. Charge fresh program pulses, both references and all three fields\u2019 optical gain; model complete ideal added Gaussian noise in X/P including the dark splitter vacuum.",
+  "assumptions": "\u03b2 from archive telecom CW Bragg and pair conversion assigned to transform-limited packets as in 058; full near-degenerate \u03c7\u00b3 mode engineering and guide efficiency remain unknown. Mirror spectral reversal, switch, 1\u21922 routing, calibrated \u00b1 phase masks, temporal delays and isolation of parasitic Kerr channels unpriced. Unlike arbitrarily splitting N ways, only one fixed two-way input split occurs and both halves contribute to the useful signed amplitude. Fresh programmable comb charged each mask; fixed R/S pulses have explicit cold fill and actual energy-only short return. Per-band optical support and total union span checked at chosen FSR; raw nonlinear support wider than simulated finite guards is still an independent stress.",
+  "rows": [
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.20459901975831657,
+      "undepleted_noise": 0.009862213916110873,
+      "summed_proxy": 0.20483657424735247,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 147.67348937446326,
+      "stages": [
+        {
+          "fresh_program": 68.44887639215202,
+          "two_fixed_reference": 68.84666422443257,
+          "active_gain": 11.961622679006409,
+          "terminal": 0.0,
+          "total_fj_mac": 149.257163295591,
+          "R_pj": 0.8047180498868894,
+          "S_pj": 1.1164917120731157,
+          "program_distortion": 0.1586631888304029,
+          "R_relative_change": 0.009744993537677524,
+          "S_relative_change": 0.014494573675674163,
+          "photon_invariant_error": 3.230206521017606e-08,
+          "reused_signed_input_error": 0.0013039267119479474,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 68.44547440139432,
+          "two_fixed_reference": 68.78948685920844,
+          "active_gain": 8.854854192732795,
+          "terminal": 0.0,
+          "total_fj_mac": 146.08981545333555,
+          "R_pj": 0.8046780544404689,
+          "S_pj": 1.1164362211040049,
+          "program_distortion": 0.15036254630748405,
+          "R_relative_change": 0.006076253864744319,
+          "S_relative_change": 0.008432541058527874,
+          "photon_invariant_error": 1.935642592105014e-08,
+          "reused_signed_input_error": 0.0010134435627477602,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.057835491638878946,
+      "undepleted_noise": 0.02098208421179389,
+      "summed_proxy": 0.06152391365137337,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 142.70971785183212,
+      "stages": [
+        {
+          "fresh_program": 68.44887639215202,
+          "two_fixed_reference": 68.57284487357758,
+          "active_gain": 3.1531312256506583,
+          "terminal": 2.827780480164966,
+          "total_fj_mac": 143.0026329715452,
+          "R_pj": 0.8047180498868894,
+          "S_pj": 1.1164917120731157,
+          "program_distortion": 0.04340805232597514,
+          "R_relative_change": 0.002577388810676884,
+          "S_relative_change": 0.0044037920441564946,
+          "photon_invariant_error": 2.81614087728104e-09,
+          "reused_signed_input_error": 0.0006623230223967799,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 68.44547440139432,
+          "two_fixed_reference": 68.56417233546169,
+          "active_gain": 2.7677233398560883,
+          "terminal": 2.639432655406955,
+          "total_fj_mac": 142.41680273211904,
+          "R_pj": 0.8046780544404689,
+          "S_pj": 1.1164362211040049,
+          "program_distortion": 0.047584975528564125,
+          "R_relative_change": 0.0019870298851823857,
+          "S_relative_change": 0.0027408011290582365,
+          "photon_invariant_error": 2.333132725735401e-09,
+          "reused_signed_input_error": 0.0009940599541264287,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.016404419782540192,
+      "undepleted_noise": 0.03757708799802395,
+      "summed_proxy": 0.04100173814380351,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 141.48141435162935,
+      "stages": [
+        {
+          "fresh_program": 68.44887639215202,
+          "two_fixed_reference": 68.49074538103183,
+          "active_gain": 1.022581652421497,
+          "terminal": 3.6215820234529086,
+          "total_fj_mac": 141.58378544905824,
+          "R_pj": 0.8047180498868894,
+          "S_pj": 1.1164917120731157,
+          "program_distortion": 0.014187026895862554,
+          "R_relative_change": 0.0008352880879850741,
+          "S_relative_change": 0.0014763984688208037,
+          "photon_invariant_error": 3.020473001376907e-10,
+          "reused_signed_input_error": 0.0008625262089120534,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 68.44547440139432,
+          "two_fixed_reference": 68.4868479868742,
+          "active_gain": 0.9363511712367537,
+          "terminal": 3.510369694695174,
+          "total_fj_mac": 141.37904325420047,
+          "R_pj": 0.8046780544404689,
+          "S_pj": 1.1164362211040049,
+          "program_distortion": 0.016271845292889307,
+          "R_relative_change": 0.0006779787608537231,
+          "S_relative_change": 0.000979056774390054,
+          "photon_invariant_error": 2.781327486869424e-10,
+          "reused_signed_input_error": 0.0011281173970564514,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.008183824492533187,
+      "undepleted_noise": 0.0674986147442669,
+      "summed_proxy": 0.06799292592409559,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 141.07500858796692,
+      "stages": [
+        {
+          "fresh_program": 68.44887639215202,
+          "two_fixed_reference": 68.46219533677633,
+          "active_gain": 0.32098020597697324,
+          "terminal": 3.892500527322646,
+          "total_fj_mac": 141.12455246222797,
+          "R_pj": 0.8047180498868894,
+          "S_pj": 1.1164917120731157,
+          "program_distortion": 0.004464113137718125,
+          "R_relative_change": 0.0002620985508212935,
+          "S_relative_change": 0.0004684719082297254,
+          "photon_invariant_error": 2.7416179309383965e-11,
+          "reused_signed_input_error": 0.0009568432173437694,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 68.44547440139432,
+          "two_fixed_reference": 68.45878277347185,
+          "active_gain": 0.29807257456610586,
+          "terminal": 3.8231349642735992,
+          "total_fj_mac": 141.0254647137059,
+          "R_pj": 0.8046780544404689,
+          "S_pj": 1.1164362211040049,
+          "program_distortion": 0.005209284585600545,
+          "R_relative_change": 0.00021637681300453815,
+          "S_relative_change": 0.0003174498449851834,
+          "photon_invariant_error": 2.75577574769975e-11,
+          "reused_signed_input_error": 0.0011898062139795381,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.008374959633810488,
+      "undepleted_noise": 0.027296942191768436,
+      "summed_proxy": 0.028552810752861143,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 583.884804850278,
+      "stages": [
+        {
+          "fresh_program": 570.4073032679335,
+          "two_fixed_reference": 8.292902939070693,
+          "active_gain": 1.9216567903255224,
+          "terminal": 3.380699399406248,
+          "total_fj_mac": 584.0025623967359,
+          "R_pj": 0.09656616598642673,
+          "S_pj": 0.1339790054487739,
+          "program_distortion": 0.003186644844056766,
+          "R_relative_change": 0.013086279232617496,
+          "S_relative_change": 0.023311672964116667,
+          "photon_invariant_error": 2.0773711032665538e-10,
+          "reused_signed_input_error": 0.0021188475011841264,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 570.3789533449527,
+          "two_fixed_reference": 8.292621651679676,
+          "active_gain": 1.7803049756926699,
+          "terminal": 3.31516733149505,
+          "total_fj_mac": 583.7670473038202,
+          "R_pj": 0.09656136653285627,
+          "S_pj": 0.13397234653248055,
+          "program_distortion": 0.0037172783145611203,
+          "R_relative_change": 0.01074380048287092,
+          "S_relative_change": 0.01581544217930322,
+          "photon_invariant_error": 1.3459350317803815e-10,
+          "reused_signed_input_error": 0.0017215457537143235,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.011350604891238727,
+      "undepleted_noise": 0.027296942191768436,
+      "summed_proxy": 0.029562802377612316,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 224.76407169234537,
+      "stages": [
+        {
+          "fresh_program": 195.56821826329147,
+          "two_fixed_reference": 24.03599260901681,
+          "active_gain": 1.9199874458431347,
+          "terminal": 3.3639891007365113,
+          "total_fj_mac": 224.88818741888792,
+          "R_pj": 0.2816513174604113,
+          "S_pj": 0.3907720992255904,
+          "program_distortion": 0.009315612635190445,
+          "R_relative_change": 0.004481289435632038,
+          "S_relative_change": 0.007953653096805265,
+          "photon_invariant_error": 5.298062279631261e-10,
+          "reused_signed_input_error": 0.0006664698838992917,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 195.55849828969806,
+          "two_fixed_reference": 24.034323372695873,
+          "active_gain": 1.7682334800295534,
+          "terminal": 3.278900823379345,
+          "total_fj_mac": 224.6399559658028,
+          "R_pj": 0.2816373190541641,
+          "S_pj": 0.3907526773864016,
+          "program_distortion": 0.010768842159945339,
+          "R_relative_change": 0.0036597500789162817,
+          "S_relative_change": 0.005328992661988179,
+          "photon_invariant_error": 5.314403134604539e-10,
+          "reused_signed_input_error": 0.0009528526666596124,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.10210420798298965,
+      "undepleted_noise": 0.027296942191768436,
+      "summed_proxy": 0.10569007683247446,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 232.83623516990636,
+      "stages": [
+        {
+          "fresh_program": 22.816292130717343,
+          "two_fixed_reference": 205.4168482994443,
+          "active_gain": 1.865050629114378,
+          "terminal": 3.053087974450421,
+          "total_fj_mac": 233.15127903372644,
+          "R_pj": 2.414154149660668,
+          "S_pj": 3.349475136219346,
+          "program_distortion": 0.07644300224713235,
+          "R_relative_change": 0.000508113869286473,
+          "S_relative_change": 0.0008362380320363872,
+          "photon_invariant_error": 1.1215974858893726e-09,
+          "reused_signed_input_error": 0.0008608813801223306,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 22.815158133798104,
+          "two_fixed_reference": 205.40146362587865,
+          "active_gain": 1.5623125976354897,
+          "terminal": 2.7422569487740427,
+          "total_fj_mac": 232.52119130608628,
+          "R_pj": 2.4140341633214066,
+          "S_pj": 3.3493086633120144,
+          "program_distortion": 0.08040734024845593,
+          "R_relative_change": 0.00037007467806556596,
+          "S_relative_change": 0.0005084032947178461,
+          "photon_invariant_error": 7.936147102463456e-10,
+          "reused_signed_input_error": 0.0011129424801264757,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.00810151483932662,
+      "undepleted_noise": 0.027296942191768436,
+      "summed_proxy": 0.02847380543082672,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 444.33269967494596,
+      "stages": [
+        {
+          "fresh_program": 391.13643652658294,
+          "two_fixed_reference": 47.99393294760557,
+          "active_gain": 1.9248722952870225,
+          "terminal": 3.3894927619076793,
+          "total_fj_mac": 444.4447345313832,
+          "R_pj": 0.5633026349208226,
+          "S_pj": 0.7815441984511808,
+          "program_distortion": 0.004679793581292071,
+          "R_relative_change": 0.0022456842061443385,
+          "S_relative_change": 0.004009956113128524,
+          "photon_invariant_error": 1.2712902877131096e-10,
+          "reused_signed_input_error": 0.0007016733709881654,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 391.1169965793961,
+          "two_fixed_reference": 47.99147918298793,
+          "active_gain": 1.7857893065730341,
+          "terminal": 3.326399749551784,
+          "total_fj_mac": 444.2206648185088,
+          "R_pj": 0.5632746381083282,
+          "S_pj": 0.7815053547728033,
+          "program_distortion": 0.005456689346329251,
+          "R_relative_change": 0.0018510373838869804,
+          "S_relative_change": 0.0027152550599827056,
+          "photon_invariant_error": 1.323063082025714e-10,
+          "reused_signed_input_error": 0.0010265397054178415,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.008921910920266599,
+      "undepleted_noise": 0.03757708799802395,
+      "summed_proxy": 0.03862173011246917,
+      "source_live_teeth": 32,
+      "conditional_fj_mac": 159.63046782587023,
+      "stages": [
+        {
+          "fresh_program": 138.06782318443632,
+          "two_fixed_reference": 16.961947377310086,
+          "active_gain": 1.025635518316294,
+          "terminal": 3.657145035772995,
+          "total_fj_mac": 159.7125511158357,
+          "R_pj": 0.3989491907441794,
+          "S_pj": 0.553514942366163,
+          "program_distortion": 0.0070624315070475195,
+          "R_relative_change": 0.0016895996119888563,
+          "S_relative_change": 0.0030095493035596503,
+          "photon_invariant_error": 2.0101328259831225e-10,
+          "reused_signed_input_error": 0.0007567885259923678,
+          "main_guide_visits": 16
+        },
+        {
+          "fresh_program": 138.06096104902718,
+          "two_fixed_reference": 16.960926968546403,
+          "active_gain": 0.9484727517646221,
+          "terminal": 3.5780237665665173,
+          "total_fj_mac": 159.54838453590475,
+          "R_pj": 0.39892936249379385,
+          "S_pj": 0.5534874320136569,
+          "program_distortion": 0.008201267597290346,
+          "R_relative_change": 0.0013874941663022658,
+          "S_relative_change": 0.002027227561026371,
+          "photon_invariant_error": 2.0601930327613736e-10,
+          "reused_signed_input_error": 0.001063108290429747,
+          "main_guide_visits": 16
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.38592752611410747,
+      "undepleted_noise": 0.01249095037921503,
+      "summed_proxy": 0.38612961457771033,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 53.70981368682237,
+      "stages": [
+        {
+          "fresh_program": 22.78702071316498,
+          "two_fixed_reference": 22.97734171505033,
+          "active_gain": 9.61164112744205,
+          "terminal": 0.0,
+          "total_fj_mac": 55.376003555657356,
+          "R_pj": 0.6039478637224178,
+          "S_pj": 0.8379366965425,
+          "program_distortion": 0.27916624023678066,
+          "R_relative_change": 0.00783751980320201,
+          "S_relative_change": 0.011156879733088192,
+          "photon_invariant_error": 7.976634012517587e-09,
+          "reused_signed_input_error": 0.0009122849384364254,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 22.787632923156725,
+          "two_fixed_reference": 22.93437906878208,
+          "active_gain": 6.3216118260485965,
+          "terminal": 0.0,
+          "total_fj_mac": 52.043623817987395,
+          "R_pj": 0.603964089753952,
+          "S_pj": 0.83795920906068,
+          "program_distortion": 0.1851576433971454,
+          "R_relative_change": 0.007934145134626286,
+          "S_relative_change": 0.011575418492921624,
+          "photon_invariant_error": 6.611066652443966e-09,
+          "reused_signed_input_error": 0.0009801487176441458,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.1422269767015101,
+      "undepleted_noise": 0.025900474472854724,
+      "summed_proxy": 0.1445660661413006,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 49.52724907518372,
+      "stages": [
+        {
+          "fresh_program": 22.78702071316498,
+          "two_fixed_reference": 22.861156776733054,
+          "active_gain": 2.689473347879933,
+          "terminal": 1.3135007507041816,
+          "total_fj_mac": 49.65115158848214,
+          "R_pj": 0.6039478637224178,
+          "S_pj": 0.8379366965425,
+          "program_distortion": 0.08633160960604011,
+          "R_relative_change": 0.0023493845686676043,
+          "S_relative_change": 0.004228854230921834,
+          "photon_invariant_error": 1.0598023394047822e-09,
+          "reused_signed_input_error": 0.0009110961090155547,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 22.787632923156725,
+          "two_fixed_reference": 22.85666846044722,
+          "active_gain": 2.5536779382934993,
+          "terminal": 1.20536723998785,
+          "total_fj_mac": 49.40334656188529,
+          "R_pj": 0.603964089753952,
+          "S_pj": 0.83795920906068,
+          "program_distortion": 0.07859658354239213,
+          "R_relative_change": 0.002936530129510566,
+          "S_relative_change": 0.005321807232964618,
+          "photon_invariant_error": 1.4565736263221148e-09,
+          "reused_signed_input_error": 0.0009282406257743191,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.04866854643780907,
+      "undepleted_noise": 0.04614612657768937,
+      "summed_proxy": 0.06706781948515478,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 48.3026608992659,
+      "stages": [
+        {
+          "fresh_program": 22.78702071316498,
+          "two_fixed_reference": 22.813715037186988,
+          "active_gain": 0.8886620175026771,
+          "terminal": 1.786516480307301,
+          "total_fj_mac": 48.275914248161946,
+          "R_pj": 0.6039478637224178,
+          "S_pj": 0.8379366965425,
+          "program_distortion": 0.02912357173929765,
+          "R_relative_change": 0.0008703521456670742,
+          "S_relative_change": 0.0015908934651062963,
+          "photon_invariant_error": 1.4294940193817017e-10,
+          "reused_signed_input_error": 0.0011549761442737724,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 22.787632923156725,
+          "two_fixed_reference": 22.814679185708375,
+          "active_gain": 0.9318854896541336,
+          "terminal": 1.7952099518506242,
+          "total_fj_mac": 48.32940755036986,
+          "R_pj": 0.603964089753952,
+          "S_pj": 0.83795920906068,
+          "program_distortion": 0.029310515874639252,
+          "R_relative_change": 0.0010227495112553756,
+          "S_relative_change": 0.0020637223583684257,
+          "photon_invariant_error": 2.8209125343960356e-10,
+          "reused_signed_input_error": 0.0010902329255167897,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.013979442854017652,
+      "undepleted_noise": 0.08275604761245454,
+      "summed_proxy": 0.08392847096750654,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 47.87533089302212,
+      "stages": [
+        {
+          "fresh_program": 22.78702071316498,
+          "two_fixed_reference": 22.795701154031747,
+          "active_gain": 0.2807791822339883,
+          "terminal": 1.9588480947086326,
+          "total_fj_mac": 47.822349144139345,
+          "R_pj": 0.6039478637224178,
+          "S_pj": 0.8379366965425,
+          "program_distortion": 0.009261976553333854,
+          "R_relative_change": 0.0002859530569865505,
+          "S_relative_change": 0.0005245627698049517,
+          "photon_invariant_error": 1.4925357084203528e-11,
+          "reused_signed_input_error": 0.0012648736388685198,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 22.787632923156725,
+          "two_fixed_reference": 22.796727546599318,
+          "active_gain": 0.3047204118067826,
+          "terminal": 2.03923176034206,
+          "total_fj_mac": 47.92831264190489,
+          "R_pj": 0.603964089753952,
+          "S_pj": 0.83795920906068,
+          "program_distortion": 0.009661923270570394,
+          "R_relative_change": 0.0003281423875047473,
+          "S_relative_change": 0.0006910604926442568,
+          "photon_invariant_error": 3.358228574162895e-11,
+          "reused_signed_input_error": 0.0011893724679898313,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.015681986729613476,
+      "undepleted_noise": 0.033592322359622076,
+      "summed_proxy": 0.03707248075460474,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 196.16982104244602,
+      "stages": [
+        {
+          "fresh_program": 189.89183927637484,
+          "two_fixed_reference": 2.7861338437563945,
+          "active_gain": 1.6824703325658465,
+          "terminal": 1.7032388487604433,
+          "total_fj_mac": 196.06368230145753,
+          "R_pj": 0.07247374364669014,
+          "S_pj": 0.10055240358510001,
+          "program_distortion": 0.006575444779176005,
+          "R_relative_change": 0.014248692937809913,
+          "S_relative_change": 0.026116718938247126,
+          "photon_invariant_error": 1.571088968697853e-10,
+          "reused_signed_input_error": 0.0019057681936763557,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 189.8969410263061,
+          "two_fixed_reference": 2.788479936540235,
+          "active_gain": 1.8209813096344107,
+          "terminal": 1.769557510953752,
+          "total_fj_mac": 196.2759597834345,
+          "R_pj": 0.07247569077047424,
+          "S_pj": 0.10055510508728159,
+          "program_distortion": 0.006901911644210514,
+          "R_relative_change": 0.016167342284504917,
+          "S_relative_change": 0.03424833834287501,
+          "photon_invariant_error": 3.2527068011350865e-10,
+          "reused_signed_input_error": 0.00271235325424816,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.03309067915685851,
+      "undepleted_noise": 0.033592322359622076,
+      "summed_proxy": 0.047153336770316856,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 76.55426763059032,
+      "stages": [
+        {
+          "fresh_program": 65.10577346618567,
+          "two_fixed_reference": 8.026317468905285,
+          "active_gain": 1.6740160917187827,
+          "terminal": 1.6754161888461205,
+          "total_fj_mac": 76.48152321565586,
+          "R_pj": 0.21138175230284623,
+          "S_pj": 0.293277843789875,
+          "program_distortion": 0.019187551908700855,
+          "R_relative_change": 0.004766223876633617,
+          "S_relative_change": 0.008725606702020472,
+          "photon_invariant_error": 2.965794628335537e-10,
+          "reused_signed_input_error": 0.0008155341446855784,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 65.10752263759066,
+          "two_fixed_reference": 8.027931754458761,
+          "active_gain": 1.7818702539027982,
+          "terminal": 1.7096873995725388,
+          "total_fj_mac": 76.62701204552476,
+          "R_pj": 0.2113874314138832,
+          "S_pj": 0.29328572317123797,
+          "program_distortion": 0.019666007754078223,
+          "R_relative_change": 0.005522747729784362,
+          "S_relative_change": 0.011380809553625127,
+          "photon_invariant_error": 6.560098911549634e-10,
+          "reused_signed_input_error": 0.0009898624257715885,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.22745471536054046,
+      "undepleted_noise": 0.033592322359622076,
+      "summed_proxy": 0.22992192514255191,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 78.66568065438742,
+      "stages": [
+        {
+          "fresh_program": 7.595673571054996,
+          "two_fixed_reference": 68.40024663579504,
+          "active_gain": 1.5602228655033565,
+          "terminal": 1.3247376171915726,
+          "total_fj_mac": 78.88088068954498,
+          "R_pj": 1.8118435911672535,
+          "S_pj": 2.5138100896275004,
+          "program_distortion": 0.14686934815461863,
+          "R_relative_change": 0.0004254554502736853,
+          "S_relative_change": 0.0007513209943983809,
+          "photon_invariant_error": 3.1389796965447076e-10,
+          "reused_signed_input_error": 0.0010688990563692442,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 7.595877641052242,
+          "two_fixed_reference": 68.39686932385288,
+          "active_gain": 1.3327214296000376,
+          "terminal": 1.1250122247247025,
+          "total_fj_mac": 78.45048061922986,
+          "R_pj": 1.811892269261856,
+          "S_pj": 2.51387762718204,
+          "program_distortion": 0.1207290535199162,
+          "R_relative_change": 0.0005312766177812503,
+          "S_relative_change": 0.0008793090569626688,
+          "photon_invariant_error": 3.629205536836377e-10,
+          "reused_signed_input_error": 0.0010477819921067674,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.015568762028746711,
+      "undepleted_noise": 0.033592322359622076,
+      "summed_proxy": 0.0370247278534294,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 149.70906283872313,
+      "stages": [
+        {
+          "fresh_program": 130.21154693237133,
+          "two_fixed_reference": 16.002849658370646,
+          "active_gain": 1.6835489943484439,
+          "terminal": 1.7045829942571786,
+          "total_fj_mac": 149.60252857934762,
+          "R_pj": 0.42276350460569245,
+          "S_pj": 0.58655568757975,
+          "program_distortion": 0.009697094413230526,
+          "R_relative_change": 0.0024445301040746394,
+          "S_relative_change": 0.004483186599048698,
+          "photon_invariant_error": 7.722300283875589e-11,
+          "reused_signed_input_error": 0.0009827520940613624,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 130.21504527518127,
+          "two_fixed_reference": 16.00564603857755,
+          "active_gain": 1.8236670585180024,
+          "terminal": 1.7712387258218407,
+          "total_fj_mac": 149.81559709809864,
+          "R_pj": 0.4227748628277664,
+          "S_pj": 0.586571446342476,
+          "program_distortion": 0.010109689823387991,
+          "R_relative_change": 0.0028032858373377807,
+          "S_relative_change": 0.005897835306259492,
+          "photon_invariant_error": 1.8705608521167483e-10,
+          "reused_signed_input_error": 0.0009647788906892069,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.02604952862440174,
+      "undepleted_noise": 0.04614612657768937,
+      "summed_proxy": 0.052990970359842016,
+      "source_live_teeth": 64,
+      "conditional_fj_mac": 49.93386323729773,
+      "stages": [
+        {
+          "fresh_program": 41.9797882887322,
+          "two_fixed_reference": 5.1739588875282205,
+          "active_gain": 0.894954016521542,
+          "terminal": 1.8262930563244122,
+          "total_fj_mac": 49.87499424910638,
+          "R_pj": 0.3278285346667264,
+          "S_pj": 0.4548398560066114,
+          "program_distortion": 0.015971917802211435,
+          "R_relative_change": 0.0016561244889712742,
+          "S_relative_change": 0.003034365648235659,
+          "photon_invariant_error": 1.1835450129413926e-10,
+          "reused_signed_input_error": 0.0010678349137985537,
+          "main_guide_visits": 32
+        },
+        {
+          "fresh_program": 41.98091614331947,
+          "two_fixed_reference": 5.175195374182313,
+          "active_gain": 0.9594646164651118,
+          "terminal": 1.8771560915221785,
+          "total_fj_mac": 49.99273222548908,
+          "R_pj": 0.3278373423080161,
+          "S_pj": 0.45485207601149924,
+          "program_distortion": 0.01646141682974979,
+          "R_relative_change": 0.0019147638803686474,
+          "S_relative_change": 0.003973311422743032,
+          "photon_invariant_error": 2.600044018628571e-10,
+          "reused_signed_input_error": 0.0010183334899416302,
+          "main_guide_visits": 32
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.5481400898652095,
+      "undepleted_noise": 0.01988774646017081,
+      "summed_proxy": 0.5485007571341209,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 31.706521975179957,
+      "stages": [
+        {
+          "fresh_program": 12.005872540483109,
+          "two_fixed_reference": 12.067242539889499,
+          "active_gain": 11.315672280525188,
+          "terminal": 0.0,
+          "total_fj_mac": 35.388787360897794,
+          "R_pj": 0.3822952122959816,
+          "S_pj": 0.5304086768697316,
+          "program_distortion": 0.3222373333878199,
+          "R_relative_change": 0.008291815475834529,
+          "S_relative_change": 0.009818591256604399,
+          "photon_invariant_error": 5.142893802147359e-09,
+          "reused_signed_input_error": 0.0007044388143892427,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 12.004390337919675,
+          "two_fixed_reference": 12.03598690599638,
+          "active_gain": 3.9838793455460655,
+          "terminal": 0.0,
+          "total_fj_mac": 28.02425658946212,
+          "R_pj": 0.38224801548111087,
+          "S_pj": 0.530343194490348,
+          "program_distortion": 0.11754271605955516,
+          "R_relative_change": 0.003272039155772541,
+          "S_relative_change": 0.006627342006455296,
+          "photon_invariant_error": 7.399416135443947e-10,
+          "reused_signed_input_error": 0.0006342679726795574,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.23915267570576926,
+      "undepleted_noise": 0.04058374221717466,
+      "summed_proxy": 0.2425717263606353,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 27.34704152896058,
+      "stages": [
+        {
+          "fresh_program": 12.005872540483109,
+          "two_fixed_reference": 12.03902181965265,
+          "active_gain": 3.2400999754366775,
+          "terminal": 0.685372196882933,
+          "total_fj_mac": 27.97036653245537,
+          "R_pj": 0.3822952122959816,
+          "S_pj": 0.5304086768697316,
+          "program_distortion": 0.11562005546033893,
+          "R_relative_change": 0.002858027043617492,
+          "S_relative_change": 0.004886763874434517,
+          "photon_invariant_error": 6.387241356356278e-10,
+          "reused_signed_input_error": 0.0007197021368573872,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 12.004390337919675,
+          "two_fixed_reference": 12.02492383941298,
+          "active_gain": 2.2379311210650017,
+          "terminal": 0.4564712270681316,
+          "total_fj_mac": 26.72371652546579,
+          "R_pj": 0.38224801548111087,
+          "S_pj": 0.530343194490348,
+          "program_distortion": 0.07743403065272599,
+          "R_relative_change": 0.001991005681128504,
+          "S_relative_change": 0.004743976478371595,
+          "photon_invariant_error": 3.4836621969457583e-10,
+          "reused_signed_input_error": 0.0007238260091989675,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.09003170026047136,
+      "undepleted_noise": 0.0720625205828977,
+      "summed_proxy": 0.11532004996769604,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 25.925892048584053,
+      "stages": [
+        {
+          "fresh_program": 12.005872540483109,
+          "two_fixed_reference": 12.019239627721584,
+          "active_gain": 1.087866333055228,
+          "terminal": 1.029180439324691,
+          "total_fj_mac": 26.14215894058461,
+          "R_pj": 0.3822952122959816,
+          "S_pj": 0.5304086768697316,
+          "program_distortion": 0.040599131876462316,
+          "R_relative_change": 0.0010244695448441035,
+          "S_relative_change": 0.0019697980591711203,
+          "photon_invariant_error": 9.484090187622749e-11,
+          "reused_signed_input_error": 0.0009389595131184688,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 12.004390337919675,
+          "two_fixed_reference": 12.013723897365377,
+          "active_gain": 0.9030959120470153,
+          "terminal": 0.788415009251424,
+          "total_fj_mac": 25.709625156583492,
+          "R_pj": 0.38224801548111087,
+          "S_pj": 0.530343194490348,
+          "program_distortion": 0.0332584705816401,
+          "R_relative_change": 0.0008048937719436496,
+          "S_relative_change": 0.002201896167930329,
+          "photon_invariant_error": 8.3983894257006e-11,
+          "reused_signed_input_error": 0.0008528327574062366,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.027227694419927968,
+      "undepleted_noise": 0.1290939665878412,
+      "summed_proxy": 0.13193407275153615,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 25.39930783368134,
+      "stages": [
+        {
+          "fresh_program": 12.005872540483109,
+          "two_fixed_reference": 12.010401309397364,
+          "active_gain": 0.3459820272582808,
+          "terminal": 1.167066830901392,
+          "total_fj_mac": 25.529322708040144,
+          "R_pj": 0.3822952122959816,
+          "S_pj": 0.5304086768697316,
+          "program_distortion": 0.013087624447862354,
+          "R_relative_change": 0.0003319252303300687,
+          "S_relative_change": 0.0006674519858416082,
+          "photon_invariant_error": 1.0388742289294297e-11,
+          "reused_signed_input_error": 0.0010568065312740519,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 12.004390337919675,
+          "two_fixed_reference": 12.007732989957056,
+          "active_gain": 0.3062504682581996,
+          "terminal": 0.950919163187607,
+          "total_fj_mac": 25.269292959322534,
+          "R_pj": 0.38224801548111087,
+          "S_pj": 0.530343194490348,
+          "program_distortion": 0.011553308917802886,
+          "R_relative_change": 0.0002683024957593817,
+          "S_relative_change": 0.0007933016898376878,
+          "photon_invariant_error": 1.135814529327596e-11,
+          "reused_signed_input_error": 0.000930941354482495,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.023284539910821845,
+      "undepleted_noise": 0.05253094598619322,
+      "summed_proxy": 0.05746016085134991,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 104.39442229983965,
+      "stages": [
+        {
+          "fresh_program": 100.04893783735923,
+          "two_fixed_reference": 1.4677941616201056,
+          "active_gain": 2.0764925219091315,
+          "terminal": 1.0199761136363097,
+          "total_fj_mac": 104.61320063452477,
+          "R_pj": 0.045875425475517796,
+          "S_pj": 0.0636490412243678,
+          "program_distortion": 0.00936997030950491,
+          "R_relative_change": 0.016600811570601833,
+          "S_relative_change": 0.03351115478020213,
+          "photon_invariant_error": 9.582175561810249e-11,
+          "reused_signed_input_error": 0.002029966485810836,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 100.03658614933062,
+          "two_fixed_reference": 1.4606252179057246,
+          "active_gain": 1.8433356376945151,
+          "terminal": 0.8350969602236549,
+          "total_fj_mac": 104.1756439651545,
+          "R_pj": 0.0458697618577333,
+          "S_pj": 0.06364118333884178,
+          "program_distortion": 0.008343248460914004,
+          "R_relative_change": 0.013378807511990144,
+          "S_relative_change": 0.03994740216571607,
+          "photon_invariant_error": 1.2289522657333517e-10,
+          "reused_signed_input_error": 0.0013589307447036602,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.06079394178391293,
+      "undepleted_noise": 0.05253094598619322,
+      "summed_proxy": 0.08034552659501426,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 41.31017659450138,
+      "stages": [
+        {
+          "fresh_program": 34.302492972808885,
+          "two_fixed_reference": 4.22803869620709,
+          "active_gain": 2.05627936118127,
+          "terminal": 0.9817474362837089,
+          "total_fj_mac": 41.56855846648095,
+          "R_pj": 0.13380332430359357,
+          "S_pj": 0.18564303690440606,
+          "program_distortion": 0.026986180024762475,
+          "R_relative_change": 0.00558144277678709,
+          "S_relative_change": 0.010964818578053577,
+          "photon_invariant_error": 2.0529097056108232e-10,
+          "reused_signed_input_error": 0.0007061817355858657,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 34.29825810834192,
+          "two_fixed_reference": 4.220155531223843,
+          "active_gain": 1.7593954295519871,
+          "terminal": 0.7739856534040543,
+          "total_fj_mac": 41.051794722521805,
+          "R_pj": 0.1337868054183888,
+          "S_pj": 0.18562011807162185,
+          "program_distortion": 0.02292574202310193,
+          "R_relative_change": 0.004446395852569255,
+          "S_relative_change": 0.012604933364161892,
+          "photon_invariant_error": 2.052817320720323e-10,
+          "reused_signed_input_error": 0.0006460381484902208,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.35834489053158064,
+      "undepleted_noise": 0.05253094598619322,
+      "summed_proxy": 0.36217476562606465,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 41.981831652328935,
+      "stages": [
+        {
+          "fresh_program": 4.001957513494371,
+          "two_fixed_reference": 36.033302684145646,
+          "active_gain": 1.8563233639090455,
+          "terminal": 0.6206811294539506,
+          "total_fj_mac": 42.51226469100301,
+          "R_pj": 1.1468856368879448,
+          "S_pj": 1.5912260306091943,
+          "program_distortion": 0.18778752410172142,
+          "R_relative_change": 0.0005184771831287939,
+          "S_relative_change": 0.0007707055384959923,
+          "photon_invariant_error": 1.9533263389816866e-10,
+          "reused_signed_input_error": 0.0007877883401435009,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 4.001463445973224,
+          "two_fixed_reference": 36.022109700562446,
+          "active_gain": 1.0529507165803507,
+          "terminal": 0.37487475053883784,
+          "total_fj_mac": 41.45139861365485,
+          "R_pj": 1.1467440464433327,
+          "S_pj": 1.5910295834710446,
+          "program_distortion": 0.10339494075373602,
+          "R_relative_change": 0.00029959735467090004,
+          "S_relative_change": 0.0006703172943456543,
+          "photon_invariant_error": 7.57664378570051e-11,
+          "reused_signed_input_error": 0.0007951251506154009,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.029377287961099324,
+      "undepleted_noise": 0.05253094598619322,
+      "summed_proxy": 0.06018741840412912,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 79.90111200404792,
+      "stages": [
+        {
+          "fresh_program": 68.60498594561776,
+          "two_fixed_reference": 8.431177058478077,
+          "active_gain": 2.074406533637371,
+          "terminal": 1.0149215770214626,
+          "total_fj_mac": 80.12549111475468,
+          "R_pj": 0.26760664860718714,
+          "S_pj": 0.3712860738088122,
+          "program_distortion": 0.01371241133644025,
+          "R_relative_change": 0.002840891737651008,
+          "S_relative_change": 0.005704873829344378,
+          "photon_invariant_error": 5.653402420914216e-11,
+          "reused_signed_input_error": 0.0007976003154102563,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 68.59651621668384,
+          "two_fixed_reference": 8.423015476085055,
+          "active_gain": 1.8319476683061158,
+          "terminal": 0.8252535322661545,
+          "total_fj_mac": 79.67673289334117,
+          "R_pj": 0.2675736108367776,
+          "S_pj": 0.3712402361432436,
+          "program_distortion": 0.012081288816364416,
+          "R_relative_change": 0.0022931618991741554,
+          "S_relative_change": 0.00676475108111132,
+          "photon_invariant_error": 6.504563111562624e-11,
+          "reused_signed_input_error": 0.0007505913504389103,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 95,
+        "total_source_addresses": 96,
+        "pump_centers_offset_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "union_source_span_thz": 4.75,
+        "each_program_span_thz": 2.35,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.052749599104943555,
+      "undepleted_noise": 0.0720625205828977,
+      "summed_proxy": 0.0893058065217084,
+      "source_live_teeth": 96,
+      "conditional_fj_mac": 25.29317269697647,
+      "stages": [
+        {
+          "fresh_program": 20.752611360516912,
+          "two_fixed_reference": 2.5583000930202484,
+          "active_gain": 1.0993455686869018,
+          "terminal": 1.0721668864023954,
+          "total_fj_mac": 25.48242390862646,
+          "R_pj": 0.2211667491829407,
+          "S_pj": 0.3068538632675322,
+          "program_distortion": 0.023921759140585693,
+          "R_relative_change": 0.0018099699678175278,
+          "S_relative_change": 0.003575153811686503,
+          "photon_invariant_error": 8.368498569365253e-11,
+          "reused_signed_input_error": 0.0008789493239260079,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 20.75004931651278,
+          "two_fixed_reference": 2.55349925406544,
+          "active_gain": 0.9485591158719004,
+          "terminal": 0.8518137988763571,
+          "total_fj_mac": 25.103921485326477,
+          "R_pj": 0.22113944471827301,
+          "S_pj": 0.3068159801748038,
+          "program_distortion": 0.02050021426260397,
+          "R_relative_change": 0.0014482040278757497,
+          "S_relative_change": 0.004143196988381716,
+          "photon_invariant_error": 8.483752537100639e-11,
+          "reused_signed_input_error": 0.0008112667653136218,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.6938951500415576,
+      "undepleted_noise": 0.019293708075337625,
+      "summed_proxy": 0.6941633283475093,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 21.01627087600866,
+      "stages": [
+        {
+          "fresh_program": 7.796748882467211,
+          "two_fixed_reference": 7.838587237166613,
+          "active_gain": 8.645368169929519,
+          "terminal": 0.0,
+          "total_fj_mac": 24.280704289563342,
+          "R_pj": 0.4413632314524072,
+          "S_pj": 0.6123615470035565,
+          "program_distortion": 0.34234345576314046,
+          "R_relative_change": 0.01285610475103185,
+          "S_relative_change": 0.010278171938133393,
+          "photon_invariant_error": 8.395071269402377e-09,
+          "reused_signed_input_error": 0.0007727015921093085,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 7.796568596200023,
+          "two_fixed_reference": 7.813829357497597,
+          "active_gain": 2.1414395087563594,
+          "terminal": 0.0,
+          "total_fj_mac": 17.75183746245398,
+          "R_pj": 0.44135302569476786,
+          "S_pj": 0.6123473872070647,
+          "program_distortion": 0.1010065449295739,
+          "R_relative_change": 0.0023101975151542387,
+          "S_relative_change": 0.0038397650499660146,
+          "photon_invariant_error": 6.330725390173053e-10,
+          "reused_signed_input_error": 0.0006982215653050248,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.35068358959621126,
+      "undepleted_noise": 0.03936054001652031,
+      "summed_proxy": 0.35288557936316417,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 18.08586425777792,
+      "stages": [
+        {
+          "fresh_program": 7.796748882467211,
+          "two_fixed_reference": 7.822609334571169,
+          "active_gain": 2.5984354705512,
+          "terminal": 0.4647967117817472,
+          "total_fj_mac": 18.68259039937133,
+          "R_pj": 0.4413632314524072,
+          "S_pj": 0.6123615470035565,
+          "program_distortion": 0.13404940726872527,
+          "R_relative_change": 0.004044518738242356,
+          "S_relative_change": 0.006155630402695825,
+          "photon_invariant_error": 2.9806881214166286e-09,
+          "reused_signed_input_error": 0.0007811304996666932,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 7.796568596200023,
+          "two_fixed_reference": 7.8117998881951545,
+          "active_gain": 1.6016906882974005,
+          "terminal": 0.27907894349193224,
+          "total_fj_mac": 17.48913811618451,
+          "R_pj": 0.44135302569476786,
+          "S_pj": 0.6123473872070647,
+          "program_distortion": 0.08089592368723297,
+          "R_relative_change": 0.0018303036044361213,
+          "S_relative_change": 0.0021764153317027153,
+          "photon_invariant_error": 3.1575734253444773e-10,
+          "reused_signed_input_error": 0.0007875422617634053,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.1464620269550196,
+      "undepleted_noise": 0.06988633226769059,
+      "summed_proxy": 0.1622813137043293,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 17.090720543387697,
+      "stages": [
+        {
+          "fresh_program": 7.796748882467211,
+          "two_fixed_reference": 7.80806220441528,
+          "active_gain": 0.8984710234517175,
+          "terminal": 0.7780667943826413,
+          "total_fj_mac": 17.28134890471685,
+          "R_pj": 0.4413632314524072,
+          "S_pj": 0.6123615470035565,
+          "program_distortion": 0.04879874438390637,
+          "R_relative_change": 0.0012078890320386586,
+          "S_relative_change": 0.002684906060629576,
+          "photon_invariant_error": 5.863482047799759e-10,
+          "reused_signed_input_error": 0.0009943448684429953,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 7.796568596200023,
+          "two_fixed_reference": 7.804734153547039,
+          "active_gain": 0.7327808830006753,
+          "terminal": 0.5660085493108051,
+          "total_fj_mac": 16.900092182058543,
+          "R_pj": 0.44135302569476786,
+          "S_pj": 0.6123473872070647,
+          "program_distortion": 0.03852873735338038,
+          "R_relative_change": 0.0008223736162236182,
+          "S_relative_change": 0.0010832321212439827,
+          "photon_invariant_error": 8.897913235109737e-11,
+          "reused_signed_input_error": 0.0009253457480193433,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.048716966267651186,
+      "undepleted_noise": 0.12519309637332673,
+      "summed_proxy": 0.13433783600261148,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 16.699280121681152,
+      "stages": [
+        {
+          "fresh_program": 7.796748882467211,
+          "two_fixed_reference": 7.80071684821347,
+          "active_gain": 0.2893221807501046,
+          "terminal": 0.9175969082434606,
+          "total_fj_mac": 16.804384819674247,
+          "R_pj": 0.4413632314524072,
+          "S_pj": 0.6123615470035565,
+          "program_distortion": 0.015942367400926454,
+          "R_relative_change": 0.0003548349764551761,
+          "S_relative_change": 0.0009403877286962993,
+          "photon_invariant_error": 7.223295812975779e-11,
+          "reused_signed_input_error": 0.0011301407416565016,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 7.796568596200023,
+          "two_fixed_reference": 7.799724682811686,
+          "active_gain": 0.26137561140363885,
+          "terminal": 0.736506533272711,
+          "total_fj_mac": 16.594175423688057,
+          "R_pj": 0.44135302569476786,
+          "S_pj": 0.6123473872070647,
+          "program_distortion": 0.013941927271519388,
+          "R_relative_change": 0.0002929942375368093,
+          "S_relative_change": 0.0004149552647948073,
+          "photon_invariant_error": 1.2979172616574579e-11,
+          "reused_signed_input_error": 0.0010224730914539905,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.039471387109708024,
+      "undepleted_noise": 0.05094584107580962,
+      "summed_proxy": 0.06444741362759313,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 68.31866393336983,
+      "stages": [
+        {
+          "fresh_program": 64.97290735389342,
+          "two_fixed_reference": 0.9594295474828248,
+          "active_gain": 1.7380897475554202,
+          "terminal": 0.8054618502716006,
+          "total_fj_mac": 68.47588849920326,
+          "R_pj": 0.05296358777428886,
+          "S_pj": 0.0734833856404268,
+          "program_distortion": 0.011495387593805058,
+          "R_relative_change": 0.017427402628369587,
+          "S_relative_change": 0.04738337022589905,
+          "photon_invariant_error": 4.955089493109333e-10,
+          "reused_signed_input_error": 0.0025973288105268534,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 64.97140496833356,
+          "two_fixed_reference": 0.9547375523640309,
+          "active_gain": 1.5820679020154402,
+          "terminal": 0.6532289448233873,
+          "total_fj_mac": 68.16143936753642,
+          "R_pj": 0.05296236308337214,
+          "S_pj": 0.07348168646484776,
+          "program_distortion": 0.010087613243321388,
+          "R_relative_change": 0.014714049809993694,
+          "S_relative_change": 0.021111818092212856,
+          "photon_invariant_error": 1.4426020566488156e-10,
+          "reused_signed_input_error": 0.001857586935297271,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.1013107916794824,
+      "undepleted_noise": 0.05094584107580962,
+      "summed_proxy": 0.11339909714651669,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 27.276299644802926,
+      "stages": [
+        {
+          "fresh_program": 22.27642537847774,
+          "two_fixed_reference": 2.7512177151869226,
+          "active_gain": 1.7081899684051653,
+          "terminal": 0.7566070978165671,
+          "total_fj_mac": 27.492440159886392,
+          "R_pj": 0.1544771310083425,
+          "S_pj": 0.2143265414512448,
+          "program_distortion": 0.032700333748182146,
+          "R_relative_change": 0.006283406092234622,
+          "S_relative_change": 0.015184186007237924,
+          "photon_invariant_error": 1.1474036052095528e-09,
+          "reused_signed_input_error": 0.0008945079798926155,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 22.275910274857218,
+          "two_fixed_reference": 2.745682020576444,
+          "active_gain": 1.4625775727753239,
+          "terminal": 0.5759892615104719,
+          "total_fj_mac": 27.06015912971946,
+          "R_pj": 0.15447355899316875,
+          "S_pj": 0.2143215855224726,
+          "program_distortion": 0.02706722782149784,
+          "R_relative_change": 0.0046878743175877285,
+          "S_relative_change": 0.006390605338918695,
+          "photon_invariant_error": 2.289644721985603e-10,
+          "reused_signed_input_error": 0.0007954516472348608,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.49320900878229135,
+      "undepleted_noise": 0.05094584107580962,
+      "summed_proxy": 0.49583324320474115,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 27.355374213095526,
+      "stages": [
+        {
+          "fresh_program": 2.598916294155736,
+          "two_fixed_reference": 23.40176389971095,
+          "active_gain": 1.4560673752918112,
+          "terminal": 0.37902042096305294,
+          "total_fj_mac": 27.83576799012155,
+          "R_pj": 1.3240896943572216,
+          "S_pj": 1.8370846410106696,
+          "program_distortion": 0.21046048264643621,
+          "R_relative_change": 0.0007916883002292833,
+          "S_relative_change": 0.0009144997663943516,
+          "photon_invariant_error": 7.765496208411317e-10,
+          "reused_signed_input_error": 0.000773979970714913,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 2.598856198733342,
+          "two_fixed_reference": 23.39556128341169,
+          "active_gain": 0.6748965980837343,
+          "terminal": 0.20566635584073759,
+          "total_fj_mac": 26.874980436069503,
+          "R_pj": 1.3240590770843035,
+          "S_pj": 1.8370421616211938,
+          "program_distortion": 0.09804001599572582,
+          "R_relative_change": 0.000258868905058545,
+          "S_relative_change": 0.00032643213756194554,
+          "photon_invariant_error": 7.04765664389687e-11,
+          "reused_signed_input_error": 0.0008252391616002196,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.05183706602700811,
+      "undepleted_noise": 0.05094584107580962,
+      "summed_proxy": 0.0726812227278136,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 52.39640554352182,
+      "stages": [
+        {
+          "fresh_program": 44.55285075695548,
+          "two_fixed_reference": 5.48141486736282,
+          "active_gain": 1.7339759191603794,
+          "terminal": 0.797161221780081,
+          "total_fj_mac": 52.56540276525876,
+          "R_pj": 0.308954262016685,
+          "S_pj": 0.4286530829024896,
+          "program_distortion": 0.01671170973480342,
+          "R_relative_change": 0.0030432833036809063,
+          "S_relative_change": 0.008030238043164993,
+          "photon_invariant_error": 3.4225981089326764e-10,
+          "reused_signed_input_error": 0.0008925592997094768,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 44.551820549714435,
+          "two_fixed_reference": 5.476386315656543,
+          "active_gain": 1.5613147757266752,
+          "terminal": 0.6378866806872338,
+          "total_fj_mac": 52.22740832178488,
+          "R_pj": 0.3089471179863375,
+          "S_pj": 0.42864317104494526,
+          "program_distortion": 0.014557106987943108,
+          "R_relative_change": 0.002499285048128785,
+          "S_relative_change": 0.003534140143497329,
+          "photon_invariant_error": 7.270557504403563e-11,
+          "reused_signed_input_error": 0.0008496864810449242,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.08934402004831693,
+      "undepleted_noise": 0.06988633226769059,
+      "summed_proxy": 0.11343038991480241,
+      "source_live_teeth": 128,
+      "conditional_fj_mac": 16.728706571787722,
+      "stages": [
+        {
+          "fresh_program": 13.47697961041952,
+          "two_fixed_reference": 1.6648443489428515,
+          "active_gain": 0.9146719863749648,
+          "terminal": 0.8300567601621059,
+          "total_fj_mac": 16.88655270589944,
+          "R_pj": 0.25533898403527766,
+          "S_pj": 0.3542655213023098,
+          "program_distortion": 0.028997544785446392,
+          "R_relative_change": 0.002016315900161246,
+          "S_relative_change": 0.0049702233678886746,
+          "photon_invariant_error": 5.181030339218818e-10,
+          "reused_signed_input_error": 0.0009512761639847468,
+          "main_guide_visits": 64
+        },
+        {
+          "fresh_program": 13.476667978688976,
+          "two_fixed_reference": 1.6615213120615504,
+          "active_gain": 0.7932236487200378,
+          "terminal": 0.6394474982054384,
+          "total_fj_mac": 16.570860437676004,
+          "R_pj": 0.25533307976505026,
+          "S_pj": 0.3542573295278422,
+          "program_distortion": 0.024331265905038833,
+          "R_relative_change": 0.001538972787803679,
+          "S_relative_change": 0.0021142753316117594,
+          "photon_invariant_error": 9.443476306233247e-11,
+          "reused_signed_input_error": 0.000896445114411996,
+          "main_guide_visits": 64
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.7048583005830326,
+      "undepleted_noise": 0.023938407085162254,
+      "summed_proxy": 0.7052646816866528,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 19.538889286742673,
+      "stages": [
+        {
+          "fresh_program": 6.517474304703672,
+          "two_fixed_reference": 6.535073864980206,
+          "active_gain": 10.780511372661605,
+          "terminal": 0.0,
+          "total_fj_mac": 23.83305954234548,
+          "R_pj": 0.4296555662074544,
+          "S_pj": 0.5961179555797609,
+          "program_distortion": 0.25467481905075506,
+          "R_relative_change": 0.006201190384491646,
+          "S_relative_change": 0.005998654640082611,
+          "photon_invariant_error": 1.549175139006124e-09,
+          "reused_signed_input_error": 0.0004616249314230036,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 6.517798002467579,
+          "two_fixed_reference": 6.52858697045046,
+          "active_gain": 2.1983340582218265,
+          "terminal": 0.0,
+          "total_fj_mac": 15.244719031139866,
+          "R_pj": 0.42967690553915344,
+          "S_pj": 0.5961475624550963,
+          "program_distortion": 0.07924082992139778,
+          "R_relative_change": 0.002046848134834557,
+          "S_relative_change": 0.002863297660566932,
+          "photon_invariant_error": 4.8761270107977124e-11,
+          "reused_signed_input_error": 0.0007828988728144275,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.3733940240820329,
+      "undepleted_noise": 0.04838878046264897,
+      "summed_proxy": 0.37651636258579285,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 15.878987694004099,
+      "stages": [
+        {
+          "fresh_program": 6.517474304703672,
+          "two_fixed_reference": 6.530901050645696,
+          "active_gain": 3.2266721968238397,
+          "terminal": 0.2905618028714788,
+          "total_fj_mac": 16.565609355044685,
+          "R_pj": 0.4296555662074544,
+          "S_pj": 0.5961179555797609,
+          "program_distortion": 0.10314824894541007,
+          "R_relative_change": 0.002286269084473118,
+          "S_relative_change": 0.0032756177248440092,
+          "photon_invariant_error": 1.3051698771278433e-10,
+          "reused_signed_input_error": 0.0006651345714847439,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 6.517798002467579,
+          "two_fixed_reference": 6.527121702658084,
+          "active_gain": 1.9398353907830383,
+          "terminal": 0.20761093705481315,
+          "total_fj_mac": 15.192366032963514,
+          "R_pj": 0.42967690553915344,
+          "S_pj": 0.5961475624550963,
+          "program_distortion": 0.07826870584016626,
+          "R_relative_change": 0.001701783974344962,
+          "S_relative_change": 0.002731008555538187,
+          "photon_invariant_error": 3.6192423726464635e-11,
+          "reused_signed_input_error": 0.0007803194955261894,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.16185191994125683,
+      "undepleted_noise": 0.08574390069956579,
+      "summed_proxy": 0.18316129639159034,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 14.55647601861181,
+      "stages": [
+        {
+          "fresh_program": 6.517474304703672,
+          "two_fixed_reference": 6.523949826362723,
+          "active_gain": 1.1250279957372555,
+          "terminal": 0.519652676970921,
+          "total_fj_mac": 14.686104803774573,
+          "R_pj": 0.4296555662074544,
+          "S_pj": 0.5961179555797609,
+          "program_distortion": 0.03969838779594444,
+          "R_relative_change": 0.000796806763695798,
+          "S_relative_change": 0.001451713378641762,
+          "photon_invariant_error": 2.7958873462617668e-11,
+          "reused_signed_input_error": 0.0009202172404792569,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 6.517798002467579,
+          "two_fixed_reference": 6.52308325126571,
+          "active_gain": 0.9435100415778459,
+          "terminal": 0.44245593813791384,
+          "total_fj_mac": 14.426847233449049,
+          "R_pj": 0.42967690553915344,
+          "S_pj": 0.5961475624550963,
+          "program_distortion": 0.040286312666103476,
+          "R_relative_change": 0.0007789953703715742,
+          "S_relative_change": 0.00148953565714304,
+          "photon_invariant_error": 1.0377286912999757e-11,
+          "reused_signed_input_error": 0.0009216778536607234,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.05496254834621824,
+      "undepleted_noise": 0.15350112366139976,
+      "summed_proxy": 0.1630444009649602,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 14.001062195065188,
+      "stages": [
+        {
+          "fresh_program": 6.517474304703672,
+          "two_fixed_reference": 6.51983392197201,
+          "active_gain": 0.36391454759822744,
+          "terminal": 0.6268912087779471,
+          "total_fj_mac": 14.028113983051856,
+          "R_pj": 0.4296555662074544,
+          "S_pj": 0.5961179555797609,
+          "program_distortion": 0.013252195980035925,
+          "R_relative_change": 0.00025627418303356776,
+          "S_relative_change": 0.0005261334438869918,
+          "photon_invariant_error": 3.541553369931304e-12,
+          "reused_signed_input_error": 0.0010631765847414327,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 6.517798002467579,
+          "two_fixed_reference": 6.519924367603528,
+          "active_gain": 0.3447328035000901,
+          "terminal": 0.5915552335073238,
+          "total_fj_mac": 13.97401040707852,
+          "R_pj": 0.42967690553915344,
+          "S_pj": 0.5961475624550963,
+          "program_distortion": 0.015133003744351793,
+          "R_relative_change": 0.0002850336880408938,
+          "S_relative_change": 0.0005789376340657908,
+          "photon_invariant_error": 1.5734317850903362e-12,
+          "reused_signed_input_error": 0.0010342597340952595,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.04376628082489419,
+      "undepleted_noise": 0.062557245427299,
+      "summed_proxy": 0.07634720880749225,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 57.79298891135038,
+      "stages": [
+        {
+          "fresh_program": 54.3122858725306,
+          "two_fixed_reference": 0.7963793447710857,
+          "active_gain": 2.1895927872792322,
+          "terminal": 0.5528218817741903,
+          "total_fj_mac": 57.85107988635511,
+          "R_pj": 0.051558667944894526,
+          "S_pj": 0.0715341546695713,
+          "program_distortion": 0.009565400084007001,
+          "R_relative_change": 0.012805526491792613,
+          "S_relative_change": 0.02668403745480456,
+          "photon_invariant_error": 2.6335350608950903e-11,
+          "reused_signed_input_error": 0.0014999439400654058,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 54.314983353896466,
+          "two_fixed_reference": 0.7951416294172468,
+          "active_gain": 2.097448365416224,
+          "terminal": 0.5273245876157098,
+          "total_fj_mac": 57.73489793634565,
+          "R_pj": 0.05156122866469841,
+          "S_pj": 0.07153770749461155,
+          "program_distortion": 0.011005521771579865,
+          "R_relative_change": 0.014436023363305878,
+          "S_relative_change": 0.029591196354974834,
+          "photon_invariant_error": 1.5663916968038287e-11,
+          "reused_signed_input_error": 0.0015335037997377125,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.1128071338022472,
+      "undepleted_noise": 0.062557245427299,
+      "summed_proxy": 0.12899169892721557,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 23.42391352204902,
+      "stages": [
+        {
+          "fresh_program": 18.621355156296225,
+          "two_fixed_reference": 2.294165585191425,
+          "active_gain": 2.1440270874275167,
+          "terminal": 0.5112953863197162,
+          "total_fj_mac": 23.570843215234884,
+          "R_pj": 0.150379448172609,
+          "S_pj": 0.20864128445291621,
+          "program_distortion": 0.026877729546941852,
+          "R_relative_change": 0.004323828718310046,
+          "S_relative_change": 0.008354807902730478,
+          "photon_invariant_error": 5.5979203536748564e-11,
+          "reused_signed_input_error": 0.0006320469086004908,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 18.62228000705022,
+          "two_fixed_reference": 2.292361742440113,
+          "active_gain": 1.9062610998378857,
+          "terminal": 0.4560809795349355,
+          "total_fj_mac": 23.276983828863155,
+          "R_pj": 0.1503869169387037,
+          "S_pj": 0.2086516468592837,
+          "program_distortion": 0.02881413186020022,
+          "R_relative_change": 0.004470626462238622,
+          "S_relative_change": 0.008848916242163999,
+          "photon_invariant_error": 2.659787451255303e-11,
+          "reused_signed_input_error": 0.0006533179506708328,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.5134696809437608,
+      "undepleted_noise": 0.062557245427299,
+      "summed_proxy": 0.5172663938474438,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 23.201445197743958,
+      "stages": [
+        {
+          "fresh_program": 2.1724914349012243,
+          "two_fixed_reference": 19.557922158619238,
+          "active_gain": 1.8026739801571086,
+          "terminal": 0.2210716887631741,
+          "total_fj_mac": 23.754159262440748,
+          "R_pj": 1.2889666986223631,
+          "S_pj": 1.7883538667392829,
+          "program_distortion": 0.16055625237742144,
+          "R_relative_change": 0.00040857880208649915,
+          "S_relative_change": 0.0005019271508085956,
+          "photon_invariant_error": 6.411548541435207e-11,
+          "reused_signed_input_error": 0.0006523006450930211,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 2.1725993341558585,
+          "two_fixed_reference": 19.55693922208116,
+          "active_gain": 0.7708543545860512,
+          "terminal": 0.1483382222240959,
+          "total_fj_mac": 22.648731133047168,
+          "R_pj": 1.2890307166174604,
+          "S_pj": 1.788442687365289,
+          "program_distortion": 0.0895514330699602,
+          "R_relative_change": 0.00023149156732284298,
+          "S_relative_change": 0.00034207519706587524,
+          "photon_invariant_error": 6.790081160531039e-12,
+          "reused_signed_input_error": 0.0008655435383456047,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.05833335164765683,
+      "undepleted_noise": 0.062557245427299,
+      "summed_proxy": 0.08553472318246262,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 44.467458606104415,
+      "stages": [
+        {
+          "fresh_program": 37.24271031259244,
+          "two_fixed_reference": 4.576314093682429,
+          "active_gain": 2.181072219225832,
+          "terminal": 0.5444663869211888,
+          "total_fj_mac": 44.54456301242189,
+          "R_pj": 0.300758896345218,
+          "S_pj": 0.41728256890583265,
+          "program_distortion": 0.013881327382146091,
+          "R_relative_change": 0.0021936594473537505,
+          "S_relative_change": 0.004490646269683218,
+          "photon_invariant_error": 1.7081349163264887e-11,
+          "reused_signed_input_error": 0.0008093564250052635,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 37.244560014100436,
+          "two_fixed_reference": 4.575106321178316,
+          "active_gain": 2.0586291671059267,
+          "terminal": 0.5120586974022583,
+          "total_fj_mac": 44.39035419978694,
+          "R_pj": 0.3007738338774074,
+          "S_pj": 0.4173032937185675,
+          "program_distortion": 0.01578602194083969,
+          "R_relative_change": 0.0024300067972017024,
+          "S_relative_change": 0.004930354176773884,
+          "photon_invariant_error": 8.540027154183165e-12,
+          "reused_signed_input_error": 0.000799017713392151,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.10348499536656243,
+      "undepleted_noise": 0.08574390069956579,
+      "summed_proxy": 0.13439181810361242,
+      "source_live_teeth": 192,
+      "conditional_fj_mac": 13.790046887339683,
+      "stages": [
+        {
+          "fresh_program": 10.83426305359235,
+          "two_fixed_reference": 1.3353071518840054,
+          "active_gain": 1.1470822730513017,
+          "terminal": 0.5597378773569247,
+          "total_fj_mac": 13.876390355884583,
+          "R_pj": 0.258464198144192,
+          "S_pj": 0.35860154390245824,
+          "program_distortion": 0.024797969595315685,
+          "R_relative_change": 0.0013460837001299207,
+          "S_relative_change": 0.002626024582567505,
+          "photon_invariant_error": 2.587654700763025e-11,
+          "reused_signed_input_error": 0.0008897575096993807,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 10.834801149572478,
+          "two_fixed_reference": 1.3342417869206102,
+          "active_gain": 1.0308383781832562,
+          "terminal": 0.5038221041184372,
+          "total_fj_mac": 13.703703418794783,
+          "R_pj": 0.25847703506215686,
+          "S_pj": 0.35861935425543623,
+          "program_distortion": 0.02687853980820534,
+          "R_relative_change": 0.0014080320622510737,
+          "S_relative_change": 0.002798281665162971,
+          "photon_invariant_error": 1.1146569273295783e-11,
+          "reused_signed_input_error": 0.0008824328129204258,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.7455016385454699,
+      "undepleted_noise": 0.023413823948455523,
+      "summed_proxy": 0.7458692246137185,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 15.83055107332436,
+      "stages": [
+        {
+          "fresh_program": 5.4189673984825735,
+          "two_fixed_reference": 5.433375929779909,
+          "active_gain": 8.370504874284645,
+          "terminal": 0.0,
+          "total_fj_mac": 19.222848202547127,
+          "R_pj": 0.6350897832853056,
+          "S_pj": 0.8811439976523721,
+          "program_distortion": 0.26353986540163166,
+          "R_relative_change": 0.005684879996390277,
+          "S_relative_change": 0.006319374028258818,
+          "photon_invariant_error": 2.338918754027537e-09,
+          "reused_signed_input_error": 0.0005037707660405451,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 5.4187636028723585,
+          "two_fixed_reference": 5.426652440171661,
+          "active_gain": 1.5928379010575737,
+          "terminal": 0.0,
+          "total_fj_mac": 12.438253944101593,
+          "R_pj": 0.6350658989360547,
+          "S_pj": 0.8811108597378061,
+          "program_distortion": 0.09029477162376988,
+          "R_relative_change": 0.0014506436451071413,
+          "S_relative_change": 0.0021322067791410357,
+          "photon_invariant_error": 1.6237496350244567e-10,
+          "reused_signed_input_error": 0.0008315562715392651,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.4137085281548378,
+      "undepleted_noise": 0.047309537360908295,
+      "summed_proxy": 0.41640477734212583,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 12.988487651436783,
+      "stages": [
+        {
+          "fresh_program": 5.4189673984825735,
+          "two_fixed_reference": 5.4298103489507294,
+          "active_gain": 2.50684448347255,
+          "terminal": 0.20126643594297425,
+          "total_fj_mac": 13.556888666848828,
+          "R_pj": 0.6350897832853056,
+          "S_pj": 0.8811439976523721,
+          "program_distortion": 0.11008775416812666,
+          "R_relative_change": 0.0021115339110792082,
+          "S_relative_change": 0.003117134539708809,
+          "photon_invariant_error": 2.262869546172341e-10,
+          "reused_signed_input_error": 0.0007266595874678123,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 5.4187636028723585,
+          "two_fixed_reference": 5.426198227881415,
+          "active_gain": 1.4217627698563735,
+          "terminal": 0.15336203541459073,
+          "total_fj_mac": 12.420086636024738,
+          "R_pj": 0.6350658989360547,
+          "S_pj": 0.8811108597378061,
+          "program_distortion": 0.07615124101017971,
+          "R_relative_change": 0.0014290709807745889,
+          "S_relative_change": 0.002005113679368162,
+          "photon_invariant_error": 1.3677622349306945e-10,
+          "reused_signed_input_error": 0.0008613009899570718,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.18668046376802724,
+      "undepleted_noise": 0.08382412331766982,
+      "summed_proxy": 0.20463645619151455,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 12.010125068785115,
+      "stages": [
+        {
+          "fresh_program": 5.4189673984825735,
+          "two_fixed_reference": 5.424330641983675,
+          "active_gain": 0.8828871861439915,
+          "terminal": 0.378759547000143,
+          "total_fj_mac": 12.104944773610383,
+          "R_pj": 0.6350897832853056,
+          "S_pj": 0.8811439976523721,
+          "program_distortion": 0.04305148982553862,
+          "R_relative_change": 0.0007724521374703608,
+          "S_relative_change": 0.001363444056333186,
+          "photon_invariant_error": 3.653982175832934e-11,
+          "reused_signed_input_error": 0.0009709569596641526,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 5.4187636028723585,
+          "two_fixed_reference": 5.423239224002927,
+          "active_gain": 0.7301187980813484,
+          "terminal": 0.34318373900321364,
+          "total_fj_mac": 11.915305363959847,
+          "R_pj": 0.6350658989360547,
+          "S_pj": 0.8811108597378061,
+          "program_distortion": 0.04111924304847911,
+          "R_relative_change": 0.0008091754893918981,
+          "S_relative_change": 0.0011479699446568267,
+          "photon_invariant_error": 3.9776826945558495e-11,
+          "reused_signed_input_error": 0.0010010445472677088,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.06493845284689936,
+      "undepleted_noise": 0.15006003600649334,
+      "summed_proxy": 0.16350846175173642,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 11.59083092572903,
+      "stages": [
+        {
+          "fresh_program": 5.4189673984825735,
+          "two_fixed_reference": 5.420953164982955,
+          "active_gain": 0.28727616291239505,
+          "terminal": 0.4672742365211431,
+          "total_fj_mac": 11.594470962899068,
+          "R_pj": 0.6350897832853056,
+          "S_pj": 0.8811439976523721,
+          "program_distortion": 0.014547724641901074,
+          "R_relative_change": 0.0002512276356368704,
+          "S_relative_change": 0.0004836148498621148,
+          "photon_invariant_error": 4.155376183349478e-12,
+          "reused_signed_input_error": 0.001112628183014337,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 5.4187636028723585,
+          "two_fixed_reference": 5.420629710494902,
+          "active_gain": 0.27421891507324003,
+          "terminal": 0.47357866011848904,
+          "total_fj_mac": 11.58719088855899,
+          "R_pj": 0.6350658989360547,
+          "S_pj": 0.8811108597378061,
+          "program_distortion": 0.015935274705025843,
+          "R_relative_change": 0.00030718586714508655,
+          "S_relative_change": 0.00047691192312720814,
+          "photon_invariant_error": 6.058257680835124e-12,
+          "reused_signed_input_error": 0.0011188479674795451,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.05082832185046483,
+      "undepleted_noise": 0.06115882085470389,
+      "summed_proxy": 0.07952307633933815,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 47.940922716221486,
+      "stages": [
+        {
+          "fresh_program": 45.15806165402148,
+          "two_fixed_reference": 0.6623380323953761,
+          "active_gain": 1.7301313293883676,
+          "terminal": 0.4134326611883447,
+          "total_fj_mac": 47.96396367699357,
+          "R_pj": 0.07621077399423667,
+          "S_pj": 0.10573727971828464,
+          "program_distortion": 0.010459667349567362,
+          "R_relative_change": 0.012559691654176117,
+          "S_relative_change": 0.02444154541326532,
+          "photon_invariant_error": 2.545223446538394e-11,
+          "reused_signed_input_error": 0.0014653248186764722,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 45.15636335726963,
+          "two_fixed_reference": 0.6617447981390201,
+          "active_gain": 1.6754125516569676,
+          "terminal": 0.42436104838378164,
+          "total_fj_mac": 47.9178817554494,
+          "R_pj": 0.07620790787232656,
+          "S_pj": 0.10573330316853673,
+          "program_distortion": 0.011634654513744206,
+          "R_relative_change": 0.015576765957184045,
+          "S_relative_change": 0.024632440943689726,
+          "photon_invariant_error": 2.481388293815941e-11,
+          "reused_signed_input_error": 0.0015983200378461963,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.13127438230793925,
+      "undepleted_noise": 0.06115882085470389,
+      "summed_proxy": 0.14482183819669173,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 19.347958511341464,
+      "stages": [
+        {
+          "fresh_program": 15.482763995664495,
+          "two_fixed_reference": 1.9075305201639172,
+          "active_gain": 1.6872209984684352,
+          "terminal": 0.37676124211676365,
+          "total_fj_mac": 19.454276756413613,
+          "R_pj": 0.22228142414985697,
+          "S_pj": 0.30840039917833023,
+          "program_distortion": 0.029277529704721392,
+          "R_relative_change": 0.004215357726756454,
+          "S_relative_change": 0.0077547654189487275,
+          "photon_invariant_error": 7.16993955088755e-11,
+          "reused_signed_input_error": 0.0007567160670379193,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 15.482181722492452,
+          "two_fixed_reference": 1.9061516677752812,
+          "active_gain": 1.4944359357147774,
+          "terminal": 0.358870940286805,
+          "total_fj_mac": 19.241640266269314,
+          "R_pj": 0.22227306462761912,
+          "S_pj": 0.30838880090823206,
+          "program_distortion": 0.02983831157069457,
+          "R_relative_change": 0.004765660012726321,
+          "S_relative_change": 0.0069310611537705055,
+          "photon_invariant_error": 7.510076866366152e-11,
+          "reused_signed_input_error": 0.0007788970754695315,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.5572247000662651,
+      "undepleted_noise": 0.06115882085470389,
+      "summed_proxy": 0.5605709301527122,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 19.16687713257968,
+      "stages": [
+        {
+          "fresh_program": 1.8063224661608583,
+          "two_fixed_reference": 16.26131760584524,
+          "active_gain": 1.3957854656332986,
+          "terminal": 0.14874478061276947,
+          "total_fj_mac": 19.612170318252165,
+          "R_pj": 1.9052693498559168,
+          "S_pj": 2.6434319929571157,
+          "program_distortion": 0.1686168918190669,
+          "R_relative_change": 0.0003497826594573901,
+          "S_relative_change": 0.000481199447163152,
+          "photon_invariant_error": 8.283699427203865e-11,
+          "reused_signed_input_error": 0.0006724740491524064,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 1.8062545342907859,
+          "two_fixed_reference": 16.259012757764985,
+          "active_gain": 0.5491706072386913,
+          "terminal": 0.10714604761273117,
+          "total_fj_mac": 18.72158394690719,
+          "R_pj": 1.905197696808164,
+          "S_pj": 2.6433325792134186,
+          "program_distortion": 0.08827444674882368,
+          "R_relative_change": 0.00015662018218215863,
+          "S_relative_change": 0.00024553459233287096,
+          "photon_invariant_error": 2.6406521736004915e-11,
+          "reused_signed_input_error": 0.0009203693685530285,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.06872129404400827,
+      "undepleted_noise": 0.06115882085470389,
+      "summed_proxy": 0.09199466084192501,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 36.85620375927205,
+      "stages": [
+        {
+          "fresh_program": 30.96552799132898,
+          "two_fixed_reference": 3.8051252092392964,
+          "active_gain": 1.7215084480569738,
+          "terminal": 0.40563256750053595,
+          "total_fj_mac": 36.89779421612578,
+          "R_pj": 0.44456284829971393,
+          "S_pj": 0.6168007983566605,
+          "program_distortion": 0.015221357939866377,
+          "R_relative_change": 0.0021497114850931023,
+          "S_relative_change": 0.0041287602563306915,
+          "photon_invariant_error": 1.9809535597396705e-11,
+          "reused_signed_input_error": 0.0009026258855937226,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 30.964363444984897,
+          "two_fixed_reference": 3.8042254917694955,
+          "active_gain": 1.636429088070504,
+          "terminal": 0.4095952775934097,
+          "total_fj_mac": 36.81461330241831,
+          "R_pj": 0.44454612925523823,
+          "S_pj": 0.6167776018164642,
+          "program_distortion": 0.016608051984222088,
+          "R_relative_change": 0.00261749161162477,
+          "S_relative_change": 0.004049419151578199,
+          "photon_invariant_error": 2.5198181880256803e-11,
+          "reused_signed_input_error": 0.0009070590741189816,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.1208437771925412,
+      "undepleted_noise": 0.08382412331766982,
+      "summed_proxy": 0.14707039857203236,
+      "source_live_teeth": 256,
+      "conditional_fj_mac": 11.379642848102051,
+      "stages": [
+        {
+          "fresh_program": 9.008170271055715,
+          "two_fixed_reference": 1.110276625668743,
+          "active_gain": 0.9030907959201471,
+          "terminal": 0.41316432521978946,
+          "total_fj_mac": 11.434702017864392,
+          "R_pj": 0.3820454906131676,
+          "S_pj": 0.5300622049728655,
+          "program_distortion": 0.027068199842267333,
+          "R_relative_change": 0.0013136317257897885,
+          "S_relative_change": 0.0024338919495302,
+          "photon_invariant_error": 3.19916505134131e-11,
+          "reused_signed_input_error": 0.0009591036746013896,
+          "main_guide_visits": 128
+        },
+        {
+          "fresh_program": 9.007831493310391,
+          "two_fixed_reference": 1.1094826962532867,
+          "active_gain": 0.8098649736924142,
+          "terminal": 0.3974045150836179,
+          "total_fj_mac": 11.32458367833971,
+          "R_pj": 0.38203112271091544,
+          "S_pj": 0.5300422704830317,
+          "program_distortion": 0.027905690693907425,
+          "R_relative_change": 0.0015049507385503313,
+          "S_relative_change": 0.0022091343489683366,
+          "photon_invariant_error": 3.887896660813132e-11,
+          "reused_signed_input_error": 0.0009746247028881079,
+          "main_guide_visits": 128
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.7680322902752521,
+      "undepleted_noise": 0.035997804818497216,
+      "summed_proxy": 0.76887543910389,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 14.735064962039544,
+      "stages": [
+        {
+          "fresh_program": 4.568107687967721,
+          "two_fixed_reference": 4.573830388365534,
+          "active_gain": 9.887655999697095,
+          "terminal": 0.0,
+          "total_fj_mac": 19.02959407603035,
+          "R_pj": 0.6130691487408169,
+          "S_pj": 0.8505918608300796,
+          "program_distortion": 0.19530605243484397,
+          "R_relative_change": 0.0036325554151704896,
+          "S_relative_change": 0.00344810759809828,
+          "photon_invariant_error": 4.65555113657678e-10,
+          "reused_signed_input_error": 0.0003757530031713821,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 4.568392844669228,
+          "two_fixed_reference": 4.5714468746457095,
+          "active_gain": 1.3006961287337988,
+          "terminal": 0.0,
+          "total_fj_mac": 10.440535848048738,
+          "R_pj": 0.6131074185864929,
+          "S_pj": 0.850644957645201,
+          "program_distortion": 0.047224739359000116,
+          "R_relative_change": 0.0006724880364363078,
+          "S_relative_change": 0.0011996622671286237,
+          "photon_invariant_error": 5.156962498923985e-12,
+          "reused_signed_input_error": 0.000820395572545061,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.43856446475024197,
+      "undepleted_noise": 0.07238660524550512,
+      "summed_proxy": 0.4444981556324332,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 11.403176581178842,
+      "stages": [
+        {
+          "fresh_program": 4.568107687967721,
+          "two_fixed_reference": 4.572965433671719,
+          "active_gain": 2.917421665839026,
+          "terminal": 0.10772586408089423,
+          "total_fj_mac": 12.16622065155936,
+          "R_pj": 0.6130691487408169,
+          "S_pj": 0.8505918608300796,
+          "program_distortion": 0.0944198445272084,
+          "R_relative_change": 0.0017109226448429405,
+          "S_relative_change": 0.0020044138846868702,
+          "photon_invariant_error": 3.277478435948285e-11,
+          "reused_signed_input_error": 0.0006508670255904311,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 4.568392844669228,
+          "two_fixed_reference": 4.5717345890119665,
+          "active_gain": 1.4268946661492434,
+          "terminal": 0.07311041096788777,
+          "total_fj_mac": 10.640132510798324,
+          "R_pj": 0.6131074185864929,
+          "S_pj": 0.850644957645201,
+          "program_distortion": 0.05070753933742344,
+          "R_relative_change": 0.000694061594420798,
+          "S_relative_change": 0.001166733407423008,
+          "photon_invariant_error": 5.657546374668642e-12,
+          "reused_signed_input_error": 0.0008142857493253751,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.20317049180737892,
+      "undepleted_noise": 0.1281187997241343,
+      "summed_proxy": 0.24019299653404771,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 10.236308745738324,
+      "stages": [
+        {
+          "fresh_program": 4.568107687967721,
+          "two_fixed_reference": 4.570678578909698,
+          "active_gain": 1.027577315365701,
+          "terminal": 0.21609619847334446,
+          "total_fj_mac": 10.382459780716465,
+          "R_pj": 0.6130691487408169,
+          "S_pj": 0.8505918608300796,
+          "program_distortion": 0.03881319565281323,
+          "R_relative_change": 0.0007088529502273451,
+          "S_relative_change": 0.0009707867915059147,
+          "photon_invariant_error": 4.0184222464672835e-12,
+          "reused_signed_input_error": 0.0008799823489711851,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 4.568392844669228,
+          "two_fixed_reference": 4.570504159171861,
+          "active_gain": 0.7764316844129006,
+          "terminal": 0.17482902250619434,
+          "total_fj_mac": 10.090157710760185,
+          "R_pj": 0.6131074185864929,
+          "S_pj": 0.850644957645201,
+          "program_distortion": 0.029785721832920515,
+          "R_relative_change": 0.00038696451779138686,
+          "S_relative_change": 0.0008227699759820854,
+          "photon_invariant_error": 2.3509662873157087e-12,
+          "reused_signed_input_error": 0.00092271789943118,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.07232705771126521,
+      "undepleted_noise": 0.22927617544259635,
+      "summed_proxy": 0.2404137431653043,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 9.714158135365059,
+      "stages": [
+        {
+          "fresh_program": 4.568107687967721,
+          "two_fixed_reference": 4.569087860192337,
+          "active_gain": 0.33476191754250273,
+          "terminal": 0.2723410538027404,
+          "total_fj_mac": 9.744298519505302,
+          "R_pj": 0.6130691487408169,
+          "S_pj": 0.8505918608300796,
+          "program_distortion": 0.013254525046822986,
+          "R_relative_change": 0.00023889286562180505,
+          "S_relative_change": 0.0003615439395576754,
+          "photon_invariant_error": 4.126681685610987e-13,
+          "reused_signed_input_error": 0.0010063467150066962,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 4.568392844669228,
+          "two_fixed_reference": 4.569296606959781,
+          "active_gain": 0.2973828296463339,
+          "terminal": 0.24894546994947386,
+          "total_fj_mac": 9.684017751224816,
+          "R_pj": 0.6131074185864929,
+          "S_pj": 0.850644957645201,
+          "program_distortion": 0.011935988734815783,
+          "R_relative_change": 0.00015471194338095902,
+          "S_relative_change": 0.00036208170489251143,
+          "photon_invariant_error": 4.81407413624031e-13,
+          "reused_signed_input_error": 0.0010194996454294936,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.054714583153237406,
+      "undepleted_noise": 0.0935178027664971,
+      "summed_proxy": 0.1083478889683873,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 40.77919461052282,
+      "stages": [
+        {
+          "fresh_program": 38.06756406639768,
+          "two_fixed_reference": 0.5541729398878945,
+          "active_gain": 2.0181669898128383,
+          "terminal": 0.24217624680192798,
+          "total_fj_mac": 40.88208024290034,
+          "R_pj": 0.07356829784889803,
+          "S_pj": 0.10207102329960954,
+          "program_distortion": 0.009622217813108179,
+          "R_relative_change": 0.01202996224130972,
+          "S_relative_change": 0.018457238073255285,
+          "photon_invariant_error": 4.019627516186339e-12,
+          "reused_signed_input_error": 0.0007780553951895977,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 38.06994037224356,
+          "two_fixed_reference": 0.5538309133675772,
+          "active_gain": 1.8274430894576803,
+          "terminal": 0.22509460307650242,
+          "total_fj_mac": 40.676308978145315,
+          "R_pj": 0.07357289023037915,
+          "S_pj": 0.1020773949174241,
+          "program_distortion": 0.008834777679018396,
+          "R_relative_change": 0.007971804090012035,
+          "S_relative_change": 0.018897556727276874,
+          "photon_invariant_error": 3.94389047717064e-12,
+          "reused_signed_input_error": 0.0007522460396545022,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.14357682128736413,
+      "undepleted_noise": 0.0935178027664971,
+      "summed_proxy": 0.17134725864529363,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 16.643102906404913,
+      "stages": [
+        {
+          "fresh_program": 13.051736251336358,
+          "two_fixed_reference": 1.6041384329856139,
+          "active_gain": 1.965149267269529,
+          "terminal": 0.21738534109447222,
+          "total_fj_mac": 16.838409292685974,
+          "R_pj": 0.2145742020592859,
+          "S_pj": 0.2977071512905279,
+          "program_distortion": 0.02659203904249175,
+          "R_relative_change": 0.003945548510098196,
+          "S_relative_change": 0.005662840394605888,
+          "photon_invariant_error": 6.614946750857104e-12,
+          "reused_signed_input_error": 0.0007315743676530826,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 13.052550984769223,
+          "two_fixed_reference": 1.6035201148865765,
+          "active_gain": 1.6059994089015157,
+          "terminal": 0.1857260115665414,
+          "total_fj_mac": 16.447796520123855,
+          "R_pj": 0.21458759650527248,
+          "S_pj": 0.2977257351758202,
+          "program_distortion": 0.022005592716213936,
+          "R_relative_change": 0.002322735489358597,
+          "S_relative_change": 0.00518055453796984,
+          "photon_invariant_error": 6.0398327838377694e-12,
+          "reused_signed_input_error": 0.0007573630519712164,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.582745940593273,
+      "undepleted_noise": 0.0935178027664971,
+      "summed_proxy": 0.5902020083939159,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 16.363111697692087,
+      "stages": [
+        {
+          "fresh_program": 1.522702562655909,
+          "two_fixed_reference": 13.706203053537994,
+          "active_gain": 1.629540344881122,
+          "terminal": 0.07424915017962834,
+          "total_fj_mac": 16.932695111254652,
+          "R_pj": 1.8392074462224506,
+          "S_pj": 2.5517755824902384,
+          "program_distortion": 0.13228573011998088,
+          "R_relative_change": 0.0002656196672819501,
+          "S_relative_change": 0.00029925119748545334,
+          "photon_invariant_error": 1.5699559824920667e-11,
+          "reused_signed_input_error": 0.0005642903972580739,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 1.5227976148897442,
+          "two_fixed_reference": 13.706350829600657,
+          "active_gain": 0.5161752924898314,
+          "terminal": 0.04820454714928964,
+          "total_fj_mac": 15.793528284129524,
+          "R_pj": 1.8393222557594786,
+          "S_pj": 2.5519348729356026,
+          "program_distortion": 0.053648001006938166,
+          "R_relative_change": 8.30320326158248e-05,
+          "S_relative_change": 0.00013262042891027255,
+          "photon_invariant_error": 9.13290253096249e-13,
+          "reused_signed_input_error": 0.0008487091056926484,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.07613821543280593,
+      "undepleted_noise": 0.0935178027664971,
+      "summed_proxy": 0.1205927331291808,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 31.423956341842295,
+      "stages": [
+        {
+          "fresh_program": 26.103472502672723,
+          "two_fixed_reference": 3.203522617011276,
+          "active_gain": 2.0062327575278536,
+          "terminal": 0.23637991375160608,
+          "total_fj_mac": 31.54960779096346,
+          "R_pj": 0.4291484041185718,
+          "S_pj": 0.5954143025810557,
+          "program_distortion": 0.01388191685634169,
+          "R_relative_change": 0.0020437835311414875,
+          "S_relative_change": 0.0030848921983534995,
+          "photon_invariant_error": 2.076168122672743e-12,
+          "reused_signed_input_error": 0.0008708362180782209,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 26.105101969538453,
+          "two_fixed_reference": 3.2032473452607073,
+          "active_gain": 1.7746807631413015,
+          "terminal": 0.2152748147806715,
+          "total_fj_mac": 31.29830489272113,
+          "R_pj": 0.42917519301054496,
+          "S_pj": 0.5954514703516404,
+          "program_distortion": 0.01244528543085653,
+          "R_relative_change": 0.0013173532404157826,
+          "S_relative_change": 0.0030744750145864823,
+          "photon_invariant_error": 2.3142393147866625e-12,
+          "reused_signed_input_error": 0.0008820909308805049,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 192,
+      "grid": {
+        "pitch_GHz": 8.0,
+        "programmable_teeth": 383,
+        "total_source_addresses": 384,
+        "pump_centers_offset_thz": [
+          -2.3,
+          2.3
+        ],
+        "union_source_span_thz": 6.128,
+        "each_program_span_thz": 3.056,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.13529424971323278,
+      "undepleted_noise": 0.1281187997241343,
+      "summed_proxy": 0.18633024673471407,
+      "source_live_teeth": 384,
+      "conditional_fj_mac": 9.523608243786267,
+      "stages": [
+        {
+          "fresh_program": 7.429487715785639,
+          "two_fixed_reference": 0.913402193110247,
+          "active_gain": 1.0509289750589783,
+          "terminal": 0.23788227471571355,
+          "total_fj_mac": 9.631701158670579,
+          "R_pj": 0.37695275889188357,
+          "S_pj": 0.5229963851376763,
+          "program_distortion": 0.025064586420014398,
+          "R_relative_change": 0.001203740208093209,
+          "S_relative_change": 0.0017383171115870966,
+          "photon_invariant_error": 3.038604960877294e-12,
+          "reused_signed_input_error": 0.0008943052599407025,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 7.429951489487053,
+          "two_fixed_reference": 0.9130339945378918,
+          "active_gain": 0.8676984363894433,
+          "terminal": 0.2048314084875698,
+          "total_fj_mac": 9.415515328901957,
+          "R_pj": 0.37697628955549556,
+          "S_pj": 0.5230290323374078,
+          "program_distortion": 0.020954466798258353,
+          "R_relative_change": 0.0007168321748788494,
+          "S_relative_change": 0.0016072137091898376,
+          "photon_invariant_error": 2.8282238221900816e-12,
+          "reused_signed_input_error": 0.0009195426393673881,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 1.0,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.8215414955216729,
+      "undepleted_noise": 0.03485918924697651,
+      "summed_proxy": 0.8222807257493899,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 11.988509825825133,
+      "stages": [
+        {
+          "fresh_program": 3.7978460572537034,
+          "two_fixed_reference": 3.803244252619534,
+          "active_gain": 7.851139191747186,
+          "terminal": 0.0,
+          "total_fj_mac": 15.452229501620423,
+          "R_pj": 0.9061246784729747,
+          "S_pj": 1.2571865310616481,
+          "program_distortion": 0.19919327287199964,
+          "R_relative_change": 0.0030271693413523332,
+          "S_relative_change": 0.002636979557527166,
+          "photon_invariant_error": 8.839444541232634e-10,
+          "reused_signed_input_error": 0.00041526231701202596,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 3.797963257819541,
+          "two_fixed_reference": 3.8003482941771947,
+          "active_gain": 0.9264785980331093,
+          "terminal": 0.0,
+          "total_fj_mac": 8.524790150029844,
+          "R_pj": 0.9061526412506746,
+          "S_pj": 1.2572253275190568,
+          "program_distortion": 0.04650212952532199,
+          "R_relative_change": 0.0006102093480200156,
+          "S_relative_change": 0.000992061663562067,
+          "photon_invariant_error": 7.186717687403933e-12,
+          "reused_signed_input_error": 0.0008934475960065144,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.5030675872123692,
+      "undepleted_noise": 0.0700857987373366,
+      "summed_proxy": 0.5079261919691926,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 9.362337901196662,
+      "stages": [
+        {
+          "fresh_program": 3.7978460572537034,
+          "two_fixed_reference": 3.802558772818024,
+          "active_gain": 2.3685879535542878,
+          "terminal": 0.07553529598903724,
+          "total_fj_mac": 10.044528079615054,
+          "R_pj": 0.9061246784729747,
+          "S_pj": 1.2571865310616481,
+          "program_distortion": 0.09493882953358852,
+          "R_relative_change": 0.0014016210419569046,
+          "S_relative_change": 0.0014436446716012334,
+          "photon_invariant_error": 3.865112020018407e-11,
+          "reused_signed_input_error": 0.0007359551210460839,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 3.797963257819541,
+          "two_fixed_reference": 3.8006070678651076,
+          "active_gain": 1.0311645137936023,
+          "terminal": 0.050412883300018814,
+          "total_fj_mac": 8.68014772277827,
+          "R_pj": 0.9061526412506746,
+          "S_pj": 1.2572253275190568,
+          "program_distortion": 0.05149136308816561,
+          "R_relative_change": 0.0006468701472211514,
+          "S_relative_change": 0.0011849385940146593,
+          "photon_invariant_error": 9.227157370453742e-12,
+          "reused_signed_input_error": 0.000888311988223372,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.24742146197393705,
+      "undepleted_noise": 0.12404210909519096,
+      "summed_proxy": 0.27677395953034245,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 8.484161563671558,
+      "stages": [
+        {
+          "fresh_program": 3.7978460572537034,
+          "two_fixed_reference": 3.800439751766985,
+          "active_gain": 0.8567153194893196,
+          "terminal": 0.16674300553318772,
+          "total_fj_mac": 8.621744134043196,
+          "R_pj": 0.9061246784729747,
+          "S_pj": 1.2571865310616481,
+          "program_distortion": 0.04049828408200767,
+          "R_relative_change": 0.0006180575516665408,
+          "S_relative_change": 0.000719750441369522,
+          "photon_invariant_error": 7.301904518605815e-12,
+          "reused_signed_input_error": 0.0009963993740674743,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 3.797963257819541,
+          "two_fixed_reference": 3.7997754859045383,
+          "active_gain": 0.6180888900580933,
+          "terminal": 0.13075135951774663,
+          "total_fj_mac": 8.34657899329992,
+          "R_pj": 0.9061526412506746,
+          "S_pj": 1.2572253275190568,
+          "program_distortion": 0.03230977195128843,
+          "R_relative_change": 0.0003770922127437291,
+          "S_relative_change": 0.0008473556748622056,
+          "photon_invariant_error": 3.7212886071914196e-12,
+          "reused_signed_input_error": 0.0009893314724145374,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.025,
+      "reference_strength": 1.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.09144846719243462,
+      "undepleted_noise": 0.22197813518672874,
+      "summed_proxy": 0.24007730974172342,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 8.071163233277112,
+      "stages": [
+        {
+          "fresh_program": 3.7978460572537034,
+          "two_fixed_reference": 3.7988602605169377,
+          "active_gain": 0.2831916122599263,
+          "terminal": 0.21922970512655546,
+          "total_fj_mac": 8.099127635157123,
+          "R_pj": 0.9061246784729747,
+          "S_pj": 1.2571865310616481,
+          "program_distortion": 0.014112460154804555,
+          "R_relative_change": 0.00022886019364726272,
+          "S_relative_change": 0.0002871782489027734,
+          "photon_invariant_error": 9.245612584356846e-13,
+          "reused_signed_input_error": 0.0011464575342762307,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 3.797963257819541,
+          "two_fixed_reference": 3.798785056497672,
+          "active_gain": 0.24868495184945982,
+          "terminal": 0.19776556523042924,
+          "total_fj_mac": 8.043198831397103,
+          "R_pj": 0.9061526412506746,
+          "S_pj": 1.2572253275190568,
+          "program_distortion": 0.01350936922155063,
+          "R_relative_change": 0.00015397999639858682,
+          "S_relative_change": 0.000388709240937607,
+          "photon_invariant_error": 8.415476081831171e-13,
+          "reused_signed_input_error": 0.0010943508924103004,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.12,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.06884724627186004,
+      "undepleted_noise": 0.09054343435268176,
+      "summed_proxy": 0.11374557935848117,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 33.92359660900176,
+      "stages": [
+        {
+          "fresh_program": 31.64871714378085,
+          "two_fixed_reference": 0.46197511452756285,
+          "active_gain": 1.7105359236198137,
+          "terminal": 0.19601025884669726,
+          "total_fj_mac": 34.017238440774925,
+          "R_pj": 0.10873496141675697,
+          "S_pj": 0.15086238372739777,
+          "program_distortion": 0.010294991713605088,
+          "R_relative_change": 0.011644078806465806,
+          "S_relative_change": 0.01479204442012431,
+          "photon_invariant_error": 6.855707347116768e-12,
+          "reused_signed_input_error": 0.0009596856827532604,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 31.649693815162845,
+          "two_fixed_reference": 0.46092021434136415,
+          "active_gain": 1.5387721237425729,
+          "terminal": 0.18056862398182155,
+          "total_fj_mac": 33.82995477722861,
+          "R_pj": 0.10873831695008095,
+          "S_pj": 0.1508670393022868,
+          "program_distortion": 0.01008053566386056,
+          "R_relative_change": 0.007948392672745759,
+          "S_relative_change": 0.020416156898281655,
+          "photon_invariant_error": 6.57736943283334e-12,
+          "reused_signed_input_error": 0.0008968358222612005,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.1777417178190023,
+      "undepleted_noise": 0.09054343435268176,
+      "summed_proxy": 0.19947489004290297,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 13.820850264492547,
+      "stages": [
+        {
+          "fresh_program": 10.850988735010576,
+          "two_fixed_reference": 1.334656261008729,
+          "active_gain": 1.6494488737936477,
+          "terminal": 0.1711942074415428,
+          "total_fj_mac": 14.006288077254494,
+          "R_pj": 0.31714363746554114,
+          "S_pj": 0.4400152858715768,
+          "program_distortion": 0.028036809314675597,
+          "R_relative_change": 0.0035976932552016,
+          "S_relative_change": 0.00433591338939889,
+          "photon_invariant_error": 1.5324162711887064e-11,
+          "reused_signed_input_error": 0.0008841246862759931,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 10.851323593770116,
+          "two_fixed_reference": 1.333321238067461,
+          "active_gain": 1.3081330483873397,
+          "terminal": 0.1426345715056824,
+          "total_fj_mac": 13.6354124517306,
+          "R_pj": 0.3171534244377361,
+          "S_pj": 0.4400288646316699,
+          "program_distortion": 0.024336387996685235,
+          "R_relative_change": 0.002299739909122731,
+          "S_relative_change": 0.005422534675666693,
+          "photon_invariant_error": 1.0146537118118089e-11,
+          "reused_signed_input_error": 0.0008617990944944291,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 3.0,
+      "stiffness": 1.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.6492432754320484,
+      "undepleted_noise": 0.09054343435268176,
+      "summed_proxy": 0.6555264633850514,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 13.532281414440542,
+      "stages": [
+        {
+          "fresh_program": 1.2659486857512336,
+          "two_fixed_reference": 11.395332205881765,
+          "active_gain": 1.3056925824604468,
+          "terminal": 0.049356728124090345,
+          "total_fj_mac": 14.016330202217535,
+          "R_pj": 2.718374035418924,
+          "S_pj": 3.7715595931849446,
+          "program_distortion": 0.1324205464735149,
+          "R_relative_change": 0.00022960392243644116,
+          "S_relative_change": 0.0002020057058843899,
+          "photon_invariant_error": 1.803995266298017e-11,
+          "reused_signed_input_error": 0.000615670337694885,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 1.265987752606513,
+          "two_fixed_reference": 11.39478454959782,
+          "active_gain": 0.35498219612626203,
+          "terminal": 0.03247812833295477,
+          "total_fj_mac": 13.048232626663548,
+          "R_pj": 2.718457923752024,
+          "S_pj": 3.771675982557171,
+          "program_distortion": 0.05262589610935494,
+          "R_relative_change": 7.346714005090041e-05,
+          "S_relative_change": 0.00012351008079513094,
+          "photon_invariant_error": 1.2007991112022588e-12,
+          "reused_signed_input_error": 0.0009179747402762813,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_strength": 0.35,
+      "stiffness": 2.0,
+      "return_loss_db": 0.8,
+      "finite_two_stage_field_error": 0.09608453278502856,
+      "undepleted_noise": 0.09054343435268176,
+      "summed_proxy": 0.13202405441772957,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 26.135986212227436,
+      "stages": [
+        {
+          "fresh_program": 21.701977470021152,
+          "two_fixed_reference": 2.664538528867585,
+          "active_gain": 1.6964725936669314,
+          "terminal": 0.19007742845049108,
+          "total_fj_mac": 26.25306602100616,
+          "R_pj": 0.6342872749310823,
+          "S_pj": 0.8800305717431536,
+          "program_distortion": 0.014778000532978805,
+          "R_relative_change": 0.0019526656200909267,
+          "S_relative_change": 0.002445714250844933,
+          "photon_invariant_error": 4.6077454457508974e-12,
+          "reused_signed_input_error": 0.0010194796785947368,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 21.702647187540233,
+          "two_fixed_reference": 2.663451303401255,
+          "active_gain": 1.4820923715731102,
+          "terminal": 0.1707155409341098,
+          "total_fj_mac": 26.01890640344871,
+          "R_pj": 0.6343068488754722,
+          "S_pj": 0.8800577292633396,
+          "program_distortion": 0.014071691921234298,
+          "R_relative_change": 0.0013106646669887318,
+          "S_relative_change": 0.0032952664031562825,
+          "photon_invariant_error": 4.178159043972899e-12,
+          "reused_signed_input_error": 0.0009727794533352631,
+          "main_guide_visits": 256
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "grid": {
+        "pitch_GHz": 6.25,
+        "programmable_teeth": 511,
+        "total_source_addresses": 512,
+        "pump_centers_offset_thz": [
+          -2.396875,
+          2.396875
+        ],
+        "union_source_span_thz": 6.3875,
+        "each_program_span_thz": 3.1875,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_strength": 0.35,
+      "stiffness": 1.0,
+      "return_loss_db": 0.2,
+      "finite_two_stage_field_error": 0.16799772518084227,
+      "undepleted_noise": 0.12404210909519096,
+      "summed_proxy": 0.20882930947240394,
+      "source_live_teeth": 512,
+      "conditional_fj_mac": 7.905209943978846,
+      "stages": [
+        {
+          "fresh_program": 6.176748132083581,
+          "two_fixed_reference": 0.7600144004244774,
+          "active_gain": 0.8829112387864002,
+          "terminal": 0.187823605643772,
+          "total_fj_mac": 8.00749737693823,
+          "R_pj": 0.5571413896000994,
+          "S_pj": 0.7729958884715505,
+          "program_distortion": 0.026447509264201585,
+          "R_relative_change": 0.0011044741789687303,
+          "S_relative_change": 0.0013367766052293998,
+          "photon_invariant_error": 6.88761951320033e-12,
+          "reused_signed_input_error": 0.0010270683642212284,
+          "main_guide_visits": 256
+        },
+        {
+          "fresh_program": 6.17693874496393,
+          "two_fixed_reference": 0.7592055219868552,
+          "active_gain": 0.7088977941466503,
+          "terminal": 0.1578804499220259,
+          "total_fj_mac": 7.802922511019462,
+          "R_pj": 0.5571585828420395,
+          "S_pj": 0.7730197429285649,
+          "program_distortion": 0.023227179774421163,
+          "R_relative_change": 0.0007100447781658908,
+          "S_relative_change": 0.0016869186274719582,
+          "photon_invariant_error": 4.725026485072062e-12,
+          "reused_signed_input_error": 0.0009960496975413386,
+          "main_guide_visits": 256
+        }
+      ]
+    }
+  ]
+}

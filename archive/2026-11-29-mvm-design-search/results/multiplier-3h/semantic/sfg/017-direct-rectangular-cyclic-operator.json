@@ -1,0 +1,170 @@
+{
+  "id": "sfg-017",
+  "date_utc": "2026-11-26T07:10:04.645146+00:00",
+  "name": "direct-rectangular-cyclic-operator",
+  "parent": "sfg-008, sfg-009, sfg-015",
+  "construction": "For W with M output by N input modes, form d=(r-i) mod M; store W[(d+i) mod M,i] at input coordinate i. Fourier transform over the N input coordinates. Each of N chronological masks carries exactly M tones, plus known offset phases for packed lanes. Accumulate all N+M-1 raw cross terms and register using the actual absolute idler frequency before folding modulo M. Repeat on a distinct N-by-M matrix at the native next stage. No padding or tile submatrices required.",
+  "falsifier": "Do the relative delay, absolute carrier ramp and modulo fold still recover every entry when M and N are unequal and not divisible by lane or bank counts?",
+  "widths": {
+    "48x24": {
+      "weak_full_basis_errors": [
+        5.1096211486628746e-14,
+        3.801422920895549e-14
+      ],
+      "strong_full_basis_errors": [
+        0.002526042968951579,
+        0.0011916011510220152
+      ],
+      "useful_real_macs": 1152,
+      "active_weight_teeth": 96,
+      "macs_per_compute_transit": 96.0,
+      "total_compute_visits": 12,
+      "terminal_additional_visits": 12,
+      "expected_single": 0.05863989486297943,
+      "pair_noisy": 0.08336158362007533,
+      "fresh_W_shared_terminal_fj": 85.11506394565251,
+      "same17_fj": 31.830342201901484
+    },
+    "24x48": {
+      "weak_full_basis_errors": [
+        3.966847576277097e-14,
+        4.946058649884777e-14
+      ],
+      "strong_full_basis_errors": [
+        0.0016496857308056178,
+        0.0005926650707330513
+      ],
+      "useful_real_macs": 1152,
+      "active_weight_teeth": 48,
+      "macs_per_compute_transit": 48.0,
+      "total_compute_visits": 24,
+      "terminal_additional_visits": 18,
+      "expected_single": 0.061246277296697474,
+      "pair_noisy": 0.08536425919999094,
+      "fresh_W_shared_terminal_fj": 73.61170749801663,
+      "same17_fj": 30.599675800791072
+    },
+    "64x32": {
+      "weak_full_basis_errors": [
+        4.996433890943627e-14,
+        3.569435209394915e-14
+      ],
+      "strong_full_basis_errors": [
+        0.023748255830663176,
+        0.0405002054751887
+      ],
+      "useful_real_macs": 2048,
+      "active_weight_teeth": 128,
+      "macs_per_compute_transit": 128.0,
+      "total_compute_visits": 16,
+      "terminal_additional_visits": 12,
+      "expected_single": 0.06327682882781807,
+      "pair_noisy": 0.10614602353979113,
+      "fresh_W_shared_terminal_fj": 62.727214990547765,
+      "same17_fj": 21.889110227960543
+    },
+    "32x64": {
+      "weak_full_basis_errors": [
+        3.6077964863086465e-14,
+        4.99322962653616e-14
+      ],
+      "strong_full_basis_errors": [
+        0.04045946437059888,
+        0.009003691996276698
+      ],
+      "useful_real_macs": 2048,
+      "active_weight_teeth": 64,
+      "macs_per_compute_transit": 64.0,
+      "total_compute_visits": 32,
+      "terminal_additional_visits": 18,
+      "expected_single": 0.07934120863532758,
+      "pair_noisy": 0.10452118657493963,
+      "fresh_W_shared_terminal_fj": 65.34486090695093,
+      "same17_fj": 22.919942755962484
+    },
+    "56x40": {
+      "weak_full_basis_errors": [
+        5.1348725399360523e-14,
+        5.966877489333543e-14
+      ],
+      "strong_full_basis_errors": [
+        0.005107914637755291,
+        0.051038302520482436
+      ],
+      "useful_real_macs": 2240,
+      "active_weight_teeth": 112,
+      "macs_per_compute_transit": 112.0,
+      "total_compute_visits": 20,
+      "terminal_additional_visits": 12,
+      "expected_single": 0.0610387584977289,
+      "pair_noisy": 0.1039421446413772,
+      "fresh_W_shared_terminal_fj": 47.8100822666602,
+      "same17_fj": 17.572229871310547
+    },
+    "40x56": {
+      "weak_full_basis_errors": [
+        5.92494148083467e-14,
+        5.0289205312195494e-14
+      ],
+      "strong_full_basis_errors": [
+        0.05898690723172494,
+        0.005668182534458788
+      ],
+      "useful_real_macs": 2240,
+      "active_weight_teeth": 80,
+      "macs_per_compute_transit": 80.0,
+      "total_compute_visits": 28,
+      "terminal_additional_visits": 18,
+      "expected_single": 0.08761707676982197,
+      "pair_noisy": 0.1102081155596179,
+      "fresh_W_shared_terminal_fj": 77.36439539195446,
+      "same17_fj": 25.213983348079125
+    },
+    "47x31": {
+      "weak_full_basis_errors": [
+        5.364967676277599e-14,
+        5.10951902317661e-14
+      ],
+      "strong_full_basis_errors": [
+        0.0007441254727727891,
+        0.010220670222115959
+      ],
+      "useful_real_macs": 1457,
+      "active_weight_teeth": 94,
+      "macs_per_compute_transit": 91.0625,
+      "total_compute_visits": 16,
+      "terminal_additional_visits": 12,
+      "expected_single": 0.056795848214832974,
+      "pair_noisy": 0.08745526303336695,
+      "fresh_W_shared_terminal_fj": 59.16233881497412,
+      "same17_fj": 23.280276263783342
+    },
+    "31x47": {
+      "weak_full_basis_errors": [
+        5.030201163241653e-14,
+        5.268812447650162e-14
+      ],
+      "strong_full_basis_errors": [
+        0.005121695610907465,
+        0.002283248418443898
+      ],
+      "useful_real_macs": 1457,
+      "active_weight_teeth": 62,
+      "macs_per_compute_transit": 60.708333333333336,
+      "total_compute_visits": 24,
+      "terminal_additional_visits": 18,
+      "expected_single": 0.06217947445822471,
+      "pair_noisy": 0.0897379465403289,
+      "fresh_W_shared_terminal_fj": 80.25103060866108,
+      "same17_fj": 29.550586913985757
+    }
+  },
+  "parts": "K full-width SFG guides; L*M simultaneous active pump tones, ceil((M+N-1)/M) raw N-tooth-style output groups per lane (each group has M native positions, partial last group). N total mask programs, packed visits depend on integral group lengths. The native converter must fold all raw groups.",
+  "native_port": "Native carrier, 25 GHz spacing, same T=40 ps packet and phase convention. M/N tooth counts follow output/input dimensions. Nominal external gain is calibrated; hardware loaded gain and application-independent accuracy are unverified.",
+  "energy": "The electrical estimate covers delivered compute and terminal DFG pumps at 25%, and signal-amplifier incremental light at 12.1%. Fresh W with terminal shared is 17 distinct W over one fixed native converter program. Same17 is 17 eligible reads of the same W; W and fixed pumps are separate. Compiler, controller, bias, locking and active routing power are additional.",
+  "outcome": "All tested rectangular operators, including 31\u00d747 and its reverse, reproduce their complete complex weak-field basis to about 1e-13 or better. Loaded SFG, return, terminal energy and paired precision depend on orientation, group count and port signal brightness.",
+  "source": [
+    "rectangular_sfg.py",
+    "rectangular-panel.jsonl"
+  ]
+}

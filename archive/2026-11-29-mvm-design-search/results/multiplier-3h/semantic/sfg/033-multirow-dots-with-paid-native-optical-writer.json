@@ -1,0 +1,48 @@
+{
+  "id": "sfg-033",
+  "date_utc": "2026-11-26T07:57:59.183552+00:00",
+  "name": "multirow-dots-with-paid-native-optical-writer",
+  "parent": "sfg-008, sfg-012, sfg-015, sfg-026",
+  "construction": "Read B full scalar row dot products from B separated weight bands sharing one data beam in one SFG traversal. Route the selected idlers through either a serial monochromatic native DFG writer or a simultaneous sparse-to-dense writer constrained by the flat-guide Fourier bound. Price the final output comb and hand it into a second independent arbitrary W.",
+  "falsifier": "Can the higher dot MACs per SFG visit compensate for its selected-idler capture fraction and native-output writing?",
+  "parts": "N48 B3 uses 144 active pump lines across 240 slots (5.975 THz), 16 compute and 144 terminal reads. Each compute visit completes 144 independent scalar MACs. N64 B2 uses 128 active lines/192 slots, 32 compute and 192 terminal reads.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "Within the primary span and using the tested native writers, N48 B3 gives 8.33% pair RMS, 97.14 same17 /143.64 fresh-W fJ/MAC. N64 B2 gives 8.04% and 86.21/167.10. Only 1.5\u20131.9% of generated idler power lands in the selected dot frequencies. These prices apply to these native coherent writer choices.",
+  "source": [
+    "native_row_dots.py",
+    "native-dot-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "width": 48,
+      "k": 2,
+      "rows_per_guide_visit": 3,
+      "writer": "serial",
+      "db": 25,
+      "pair_noisy": 0.08329030317964804,
+      "same17_fj": 97.14330414092875,
+      "fresh_W_shared_terminal_fj": 143.6410444767065,
+      "mean_selected_idler_power_fraction": 0.019234532285232406,
+      "active_weight_teeth": 144,
+      "weight_span_slots": 240,
+      "upstream_compute_visits": 16,
+      "native_terminal_visits": 144
+    },
+    {
+      "width": 64,
+      "k": 4,
+      "rows_per_guide_visit": 2,
+      "writer": "serial",
+      "db": 25,
+      "pair_noisy": 0.08035710774445845,
+      "same17_fj": 86.21426557677192,
+      "fresh_W_shared_terminal_fj": 167.0964271321515,
+      "mean_selected_idler_power_fraction": 0.015446134607810878,
+      "active_weight_teeth": 128,
+      "weight_span_slots": 192,
+      "upstream_compute_visits": 32,
+      "native_terminal_visits": 192
+    }
+  ]
+}

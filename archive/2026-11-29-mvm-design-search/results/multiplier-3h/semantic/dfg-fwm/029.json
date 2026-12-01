@@ -1,0 +1,2082 @@
+{
+  "number": 29,
+  "recorded_utc": "2026-11-26T07:40:43.212068+00:00",
+  "parent": 27,
+  "name": "Binary native idler compactor and partial-group pump steering with global span and optical cleanup tests",
+  "hypothesis": "Per-output translating optics can be shared. The guide bank uses coarse idlers while a bit-addressed fixed shifter chain returns all distinct lanes to the native comb. Steer part of the local output-group address through the supplied pump spectrum and the rest through one optional post-cluster translator.",
+  "construction": "Partition G=ceil(M/B) groups into clusters of J. Within a cluster g, pump at gB+rD\u2212j (local g) and target gB+rD. Choose D=max(internal input width, cluster native width). At bit l route lanes with that bit set through a common \u2212(D\u22121)2^l shift; all remaining rows bypass. This yields gB+r. A fixed/per-cluster shift then adds the cluster base. The main mixer reference stays monochromatic across every unrelated W, and two separately fixed conditional shifters can compress B\u22644 lanes. The gain and zero-error addressing proof count partial final groups and tall/wide N/M.",
+  "falsifier": "Enumerate every active/guarded pump and full first-mix idler over all slots/branches, including union across group offsets. Verify select/bypass branches and correct distinct final native coordinates at every intermediate bit. When branches are concurrent, ordinary cross products from one guide can lie exactly on another guide\u2019s necessary address; compare ideal and finite per-guide suppression before WDM fan-in through every native basis vector and 17 independent complex columns.",
+  "constraints": "25 GHz pitch, 6.5 THz usable window. Pure address benchmark in the weak-field limit; nonlinear loaded W efficiency and phase remain in 026\u2013028. Fixed post-compactor estimate assumes all groups of a vector are available together to a fully loaded translator; if instead each of G slots is processed separately, the per-vector control budget must multiply by actual visits, or supply an aligned optical register. One periodic B-passband filter per group is an optimistic component count. Its loss and rejection need measurement. A post-cluster frequency translator needs one address program per cluster bank over the schedule.",
+  "tested": [
+    {
+      "native_input": 32,
+      "native_outputs": 32,
+      "internal_input": 32,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 11,
+        "local_steered_groups": 1,
+        "cluster_offsets": 11,
+        "d": 32,
+        "bits": 2,
+        "active_pump_union": 96,
+        "occupied_pump_union_with_guards": 112,
+        "global_pump_span_thz": 2.7750000000000004,
+        "per_slot_full_raw_span_thz": 3.5500000000000003,
+        "global_full_raw_span_thz": 3.5500000000000003,
+        "peak_active_program_teeth": 96,
+        "peak_physical_source_width": 112,
+        "max_individual_compact_shift_ghz": 1550,
+        "max_cluster_shift_ghz": 750,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 11,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 1,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 2.7130705609874437,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 11.71875,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 32,
+      "internal_input": 32,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 11,
+        "local_steered_groups": 2,
+        "cluster_offsets": 6,
+        "d": 32,
+        "bits": 2,
+        "active_pump_union": 99,
+        "occupied_pump_union_with_guards": 115,
+        "global_pump_span_thz": 2.85,
+        "per_slot_full_raw_span_thz": 3.5500000000000003,
+        "global_full_raw_span_thz": 3.625,
+        "peak_active_program_teeth": 96,
+        "peak_physical_source_width": 112,
+        "max_individual_compact_shift_ghz": 1550,
+        "max_cluster_shift_ghz": 750,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.9601750930730698,
+          "independent": 0.961990856460297
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.09601750930730697,
+          "independent": 0.09619908564602969
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.030363402466750625,
+          "independent": 0.03042082194670644
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0096017509307307,
+          "independent": 0.009619908564602982
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0009601750930730748,
+          "independent": 0.0009619908564603094
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 11,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 2,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 2.7130705609874437,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 11.71875,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 32,
+      "internal_input": 32,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 11,
+        "local_steered_groups": 4,
+        "cluster_offsets": 3,
+        "d": 32,
+        "bits": 2,
+        "active_pump_union": 105,
+        "occupied_pump_union_with_guards": 121,
+        "global_pump_span_thz": 3.0,
+        "per_slot_full_raw_span_thz": 3.5500000000000003,
+        "global_full_raw_span_thz": 3.7750000000000004,
+        "peak_active_program_teeth": 96,
+        "peak_physical_source_width": 112,
+        "max_individual_compact_shift_ghz": 1550,
+        "max_cluster_shift_ghz": 600,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 1.6051218856418745,
+          "independent": 1.5500586361870747
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.16051218856418745,
+          "independent": 0.15500586361870744
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.050758410808126424,
+          "independent": 0.04901715797165451
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.01605121885641875,
+          "independent": 0.015500586361870763
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.001605121885641875,
+          "independent": 0.001550058636187089
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 11,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 4,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 2.7130705609874437,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 11.71875,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 32,
+      "internal_input": 32,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 11,
+        "local_steered_groups": 8,
+        "cluster_offsets": 2,
+        "d": 32,
+        "bits": 2,
+        "active_pump_union": 117,
+        "occupied_pump_union_with_guards": 133,
+        "global_pump_span_thz": 3.3000000000000003,
+        "per_slot_full_raw_span_thz": 3.5500000000000003,
+        "global_full_raw_span_thz": 4.075,
+        "peak_active_program_teeth": 96,
+        "peak_physical_source_width": 112,
+        "max_individual_compact_shift_ghz": 1550,
+        "max_cluster_shift_ghz": 600,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.2768877128284397,
+          "independent": 2.3200331400757714
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.22768877128284404,
+          "independent": 0.2320033140075771
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.07200151148989252,
+          "independent": 0.07336588969711909
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0227688771282844,
+          "independent": 0.023200331400757727
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0022768877128284334,
+          "independent": 0.002320033140075771
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 11,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 8,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 2.7130705609874437,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 11.71875,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 32,
+      "internal_input": 32,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 11,
+        "local_steered_groups": 11,
+        "cluster_offsets": 1,
+        "d": 32,
+        "bits": 2,
+        "active_pump_union": 123,
+        "occupied_pump_union_with_guards": 142,
+        "global_pump_span_thz": 3.5250000000000004,
+        "per_slot_full_raw_span_thz": 3.5500000000000003,
+        "global_full_raw_span_thz": 4.3,
+        "peak_active_program_teeth": 96,
+        "peak_physical_source_width": 112,
+        "max_individual_compact_shift_ghz": 1550,
+        "max_cluster_shift_ghz": 0,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.8821063656960177,
+          "independent": 2.9735310446009877
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.28821063656960183,
+          "independent": 0.29735310446009877
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.09114020574469596,
+          "independent": 0.09403130794158848
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.028821063656960185,
+          "independent": 0.029735310446009876
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0028821063656960244,
+          "independent": 0.002973531044600986
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 11,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 11,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 0,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 1.8087137073249624,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 7.8125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 64,
+      "internal_input": 40,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 22,
+        "local_steered_groups": 1,
+        "cluster_offsets": 22,
+        "d": 40,
+        "bits": 2,
+        "active_pump_union": 120,
+        "occupied_pump_union_with_guards": 136,
+        "global_pump_span_thz": 3.375,
+        "per_slot_full_raw_span_thz": 4.3500000000000005,
+        "global_full_raw_span_thz": 4.3500000000000005,
+        "peak_active_program_teeth": 120,
+        "peak_physical_source_width": 136,
+        "max_individual_compact_shift_ghz": 1950,
+        "max_cluster_shift_ghz": 1575,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 22,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 1,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 1.3565352804937219,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 5.859375,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 64,
+      "internal_input": 40,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 22,
+        "local_steered_groups": 2,
+        "cluster_offsets": 11,
+        "d": 40,
+        "bits": 2,
+        "active_pump_union": 123,
+        "occupied_pump_union_with_guards": 139,
+        "global_pump_span_thz": 3.45,
+        "per_slot_full_raw_span_thz": 4.3500000000000005,
+        "global_full_raw_span_thz": 4.425,
+        "peak_active_program_teeth": 120,
+        "peak_physical_source_width": 136,
+        "max_individual_compact_shift_ghz": 1950,
+        "max_cluster_shift_ghz": 1500,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.970841920303198,
+          "independent": 0.9802372557226775
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.09708419203031984,
+          "independent": 0.09802372557226777
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.030700717161297734,
+          "independent": 0.030997823754365817
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.009708419203031988,
+          "independent": 0.00980237255722677
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0009708419203032012,
+          "independent": 0.0009802372557226621
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 22,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 2,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 1.3565352804937219,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 5.859375,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 64,
+      "internal_input": 40,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 22,
+        "local_steered_groups": 4,
+        "cluster_offsets": 6,
+        "d": 40,
+        "bits": 2,
+        "active_pump_union": 129,
+        "occupied_pump_union_with_guards": 145,
+        "global_pump_span_thz": 3.6,
+        "per_slot_full_raw_span_thz": 4.3500000000000005,
+        "global_full_raw_span_thz": 4.575,
+        "peak_active_program_teeth": 120,
+        "peak_physical_source_width": 136,
+        "max_individual_compact_shift_ghz": 1950,
+        "max_cluster_shift_ghz": 1500,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 1.653146063875155,
+          "independent": 1.6714390402681147
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.16531460638751552,
+          "independent": 0.16714390402681148
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0522770686678769,
+          "independent": 0.052855543373731335
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.016531460638751543,
+          "independent": 0.016714390402681117
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.001653146063875153,
+          "independent": 0.0016714390402681031
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 22,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 4,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 1.3565352804937219,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 5.859375,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 64,
+      "internal_input": 40,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 22,
+        "local_steered_groups": 8,
+        "cluster_offsets": 3,
+        "d": 40,
+        "bits": 2,
+        "active_pump_union": 141,
+        "occupied_pump_union_with_guards": 157,
+        "global_pump_span_thz": 3.9000000000000004,
+        "per_slot_full_raw_span_thz": 4.3500000000000005,
+        "global_full_raw_span_thz": 4.875,
+        "peak_active_program_teeth": 120,
+        "peak_physical_source_width": 136,
+        "max_individual_compact_shift_ghz": 1950,
+        "max_cluster_shift_ghz": 1200,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.492558155818523,
+          "independent": 2.558874459409346
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.24925581558185242,
+          "independent": 0.25588744594093465
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.07882160972815411,
+          "independent": 0.08091871538165611
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.024925581558185233,
+          "independent": 0.02558874459409346
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0024925581558185206,
+          "independent": 0.002558874459409335
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 22,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 8,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 1.3565352804937219,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 5.859375,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 32,
+      "native_outputs": 64,
+      "internal_input": 40,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 22,
+        "local_steered_groups": 22,
+        "cluster_offsets": 1,
+        "d": 64,
+        "bits": 2,
+        "active_pump_union": 228,
+        "occupied_pump_union_with_guards": 247,
+        "global_pump_span_thz": 6.15,
+        "per_slot_full_raw_span_thz": 5.550000000000001,
+        "global_full_raw_span_thz": 7.125,
+        "peak_active_program_teeth": 120,
+        "peak_physical_source_width": 184,
+        "max_individual_compact_shift_ghz": 3150,
+        "max_cluster_shift_ghz": 0,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 3.3603018743229787,
+          "independent": 3.443129955146888
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.33603018743229796,
+          "independent": 0.34431299551468886
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.10626207548593489,
+          "independent": 0.1088813293821756
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.033603018743229796,
+          "independent": 0.034431299551468876
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0033603018743229764,
+          "independent": 0.0034431299551468757
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 22,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 22,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 0,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.9043568536624812,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 3.90625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 32,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 16,
+        "local_steered_groups": 1,
+        "cluster_offsets": 16,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 160,
+        "occupied_pump_union_with_guards": 176,
+        "global_pump_span_thz": 4.375,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.3500000000000005,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 750,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 16,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 1,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.9043568536624812,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 3.90625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 32,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 16,
+        "local_steered_groups": 2,
+        "cluster_offsets": 8,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 162,
+        "occupied_pump_union_with_guards": 178,
+        "global_pump_span_thz": 4.425,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.4,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 700,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.9973934674732519,
+          "independent": 1.0142002019324716
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.09973934674732521,
+          "independent": 0.10142002019324718
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.03154035080588541,
+          "independent": 0.03207182641509315
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.009973934674732518,
+          "independent": 0.010142002019324721
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0009973934674732436,
+          "independent": 0.0010142002019324615
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 16,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 2,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.9043568536624812,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 3.90625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 32,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 16,
+        "local_steered_groups": 4,
+        "cluster_offsets": 4,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 166,
+        "occupied_pump_union_with_guards": 182,
+        "global_pump_span_thz": 4.525,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.5,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 600,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 1.6873881011440564,
+          "independent": 1.7575306038694334
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.16873881011440564,
+          "independent": 0.17575306038694333
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0533598969628179,
+          "independent": 0.055577997656785505
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.016873881011440557,
+          "independent": 0.01757530603869433
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0016873881011440594,
+          "independent": 0.0017575306038694202
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 16,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 4,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.9043568536624812,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 3.90625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 32,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 16,
+        "local_steered_groups": 8,
+        "cluster_offsets": 2,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 174,
+        "occupied_pump_union_with_guards": 190,
+        "global_pump_span_thz": 4.7250000000000005,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.7,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 400,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.5485527937931725,
+          "independent": 2.624408004251776
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.25485527937931723,
+          "independent": 0.26244080042517764
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.08059231565571859,
+          "independent": 0.08299106803012474
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.025485527937931723,
+          "independent": 0.026244080042517767
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0025485527937931726,
+          "independent": 0.0026244080042517656
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 16,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 8,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.9043568536624812,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 3.90625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 32,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 16,
+        "local_steered_groups": 16,
+        "cluster_offsets": 1,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 190,
+        "occupied_pump_union_with_guards": 206,
+        "global_pump_span_thz": 5.125,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 7.1000000000000005,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 0,
+        "unique_global_result_addresses": 32,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 3.8294248004216698,
+          "independent": 4.033719092136734
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.3829424800421671,
+          "independent": 0.40337190921367344
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.12109704497668201,
+          "independent": 0.1275573977245867
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.038294248004216706,
+          "independent": 0.04033719092136736
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0038294248004216644,
+          "independent": 0.004033719092136757
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 16,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 16,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 0,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 64,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 1,
+        "cluster_offsets": 32,
+        "d": 64,
+        "bits": 1,
+        "active_pump_union": 128,
+        "occupied_pump_union_with_guards": 144,
+        "global_pump_span_thz": 3.575,
+        "per_slot_full_raw_span_thz": 5.15,
+        "global_full_raw_span_thz": 5.15,
+        "peak_active_program_teeth": 128,
+        "peak_physical_source_width": 144,
+        "max_individual_compact_shift_ghz": 1575,
+        "max_cluster_shift_ghz": 1550,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 1,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 64,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 2,
+        "cluster_offsets": 16,
+        "d": 64,
+        "bits": 1,
+        "active_pump_union": 130,
+        "occupied_pump_union_with_guards": 146,
+        "global_pump_span_thz": 3.625,
+        "per_slot_full_raw_span_thz": 5.15,
+        "global_full_raw_span_thz": 5.2,
+        "peak_active_program_teeth": 128,
+        "peak_physical_source_width": 144,
+        "max_individual_compact_shift_ghz": 1575,
+        "max_cluster_shift_ghz": 1500,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.9914946606738029,
+          "independent": 0.9460389807122895
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.09914946606738027,
+          "independent": 0.09460389807122896
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.03135381415624993,
+          "independent": 0.02991637934354937
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.009914946606738027,
+          "independent": 0.00946038980712291
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.000991494660673806,
+          "independent": 0.0009460389807123015
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 2,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 64,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 4,
+        "cluster_offsets": 8,
+        "d": 64,
+        "bits": 1,
+        "active_pump_union": 134,
+        "occupied_pump_union_with_guards": 150,
+        "global_pump_span_thz": 3.725,
+        "per_slot_full_raw_span_thz": 5.15,
+        "global_full_raw_span_thz": 5.300000000000001,
+        "peak_active_program_teeth": 128,
+        "peak_physical_source_width": 144,
+        "max_individual_compact_shift_ghz": 1575,
+        "max_cluster_shift_ghz": 1400,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 1.6906047934879334,
+          "independent": 1.6650387676753262
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.1690604793487933,
+          "independent": 0.16650387676753262
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.05346161770620467,
+          "independent": 0.05265314898333971
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.01690604793487934,
+          "independent": 0.016650387676753264
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0016906047934879403,
+          "independent": 0.0016650387676753337
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 4,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 64,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 8,
+        "cluster_offsets": 4,
+        "d": 64,
+        "bits": 1,
+        "active_pump_union": 142,
+        "occupied_pump_union_with_guards": 158,
+        "global_pump_span_thz": 3.9250000000000003,
+        "per_slot_full_raw_span_thz": 5.15,
+        "global_full_raw_span_thz": 5.5,
+        "peak_active_program_teeth": 128,
+        "peak_physical_source_width": 144,
+        "max_individual_compact_shift_ghz": 1575,
+        "max_cluster_shift_ghz": 1200,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.542243340554248,
+          "independent": 2.494131266115454
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.2542243340554249,
+          "independent": 0.24941312661154538
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.08039279322546529,
+          "independent": 0.07887135584364376
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.02542243340554249,
+          "independent": 0.024941312661154534
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0025422433405542576,
+          "independent": 0.0024941312661154536
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 8,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 64,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 32,
+        "cluster_offsets": 1,
+        "d": 64,
+        "bits": 1,
+        "active_pump_union": 190,
+        "occupied_pump_union_with_guards": 206,
+        "global_pump_span_thz": 5.125,
+        "per_slot_full_raw_span_thz": 5.15,
+        "global_full_raw_span_thz": 6.7,
+        "peak_active_program_teeth": 128,
+        "peak_physical_source_width": 144,
+        "max_individual_compact_shift_ghz": 1575,
+        "max_cluster_shift_ghz": 0,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 5.160509941146132,
+          "independent": 5.02068740121302
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.5160509941146133,
+          "independent": 0.5020687401213021
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.1631896530196325,
+          "independent": 0.15876807607544768
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.051605099411461325,
+          "independent": 0.05020687401213018
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.005160509941146141,
+          "independent": 0.0050206874012130006
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 32,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 0,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.2260892134156203,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 0.9765625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 1,
+        "cluster_offsets": 32,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 160,
+        "occupied_pump_union_with_guards": 176,
+        "global_pump_span_thz": 4.375,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.3500000000000005,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 1550,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 1,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 2,
+        "cluster_offsets": 16,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 162,
+        "occupied_pump_union_with_guards": 178,
+        "global_pump_span_thz": 4.425,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.4,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 1500,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.9923025562754948,
+          "independent": 0.9859826794079866
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0992302556275495,
+          "independent": 0.09859826794079865
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.03137936205837974,
+          "independent": 0.031179510004048356
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.009923025562754949,
+          "independent": 0.009859826794079849
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0009923025562754869,
+          "independent": 0.0009859826794079622
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 2,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 4,
+        "cluster_offsets": 8,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 166,
+        "occupied_pump_union_with_guards": 182,
+        "global_pump_span_thz": 4.525,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.5,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 1400,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 1.695811211298546,
+          "independent": 1.712923112418722
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.1695811211298546,
+          "independent": 0.17129231124187222
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.05362625909352469,
+          "independent": 0.05416738491987813
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.016958112112985455,
+          "independent": 0.01712923112418724
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0016958112112985424,
+          "independent": 0.0017129231124187226
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": true,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 4,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 8,
+        "cluster_offsets": 4,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 174,
+        "occupied_pump_union_with_guards": 190,
+        "global_pump_span_thz": 4.7250000000000005,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 6.7,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 1200,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.5996182701034676,
+          "independent": 2.6090695768652625
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.25996182701034676,
+          "independent": 0.2609069576865263
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.08220714780513759,
+          "independent": 0.0825060243674599
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.025996182701034674,
+          "independent": 0.026090695768652635
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.002599618270103468,
+          "independent": 0.0026090695768652837
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 8,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 64,
+      "internal_input": 80,
+      "b": 2,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 32,
+        "cluster_offsets": 1,
+        "d": 80,
+        "bits": 1,
+        "active_pump_union": 222,
+        "occupied_pump_union_with_guards": 238,
+        "global_pump_span_thz": 5.925000000000001,
+        "per_slot_full_raw_span_thz": 6.3500000000000005,
+        "global_full_raw_span_thz": 7.9,
+        "peak_active_program_teeth": 160,
+        "peak_physical_source_width": 176,
+        "max_individual_compact_shift_ghz": 1975,
+        "max_cluster_shift_ghz": 0,
+        "unique_global_result_addresses": 64,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 5.2301133331229055,
+          "independent": 5.305067170889549
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.5230113333122907,
+          "independent": 0.5305067170889549
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.16539070553483343,
+          "independent": 0.16776095400196692
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.05230113333122903,
+          "independent": 0.05305067170889551
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.005230113333122911,
+          "independent": 0.005305067170889587
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": true,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 2,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 32,
+      "shared_compactor_translators": 1,
+      "additional_cluster_translator": 0,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.2260892134156203,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 0.9765625,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 96,
+      "internal_input": 80,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 1,
+        "cluster_offsets": 32,
+        "d": 80,
+        "bits": 2,
+        "active_pump_union": 240,
+        "occupied_pump_union_with_guards": 256,
+        "global_pump_span_thz": 6.375,
+        "per_slot_full_raw_span_thz": 8.35,
+        "global_full_raw_span_thz": 8.35,
+        "peak_active_program_teeth": 240,
+        "peak_physical_source_width": 256,
+        "max_individual_compact_shift_ghz": 3950,
+        "max_cluster_shift_ghz": 2325,
+        "unique_global_result_addresses": 96,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0,
+          "independent": 0.0
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": false,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 1,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 96,
+      "internal_input": 80,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 2,
+        "cluster_offsets": 16,
+        "d": 80,
+        "bits": 2,
+        "active_pump_union": 243,
+        "occupied_pump_union_with_guards": 259,
+        "global_pump_span_thz": 6.45,
+        "per_slot_full_raw_span_thz": 8.35,
+        "global_full_raw_span_thz": 8.425,
+        "peak_active_program_teeth": 240,
+        "peak_physical_source_width": 256,
+        "max_individual_compact_shift_ghz": 3950,
+        "max_cluster_shift_ghz": 2250,
+        "unique_global_result_addresses": 96,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 0.9886373937894003,
+          "independent": 0.9891998506484897
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.09886373937894001,
+          "independent": 0.09891998506484896
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.03126345944387308,
+          "independent": 0.03128124589147615
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.009886373937894006,
+          "independent": 0.009891998506484902
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0009886373937893996,
+          "independent": 0.000989199850648491
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": false,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 2,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 96,
+      "internal_input": 80,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 4,
+        "cluster_offsets": 8,
+        "d": 80,
+        "bits": 2,
+        "active_pump_union": 249,
+        "occupied_pump_union_with_guards": 265,
+        "global_pump_span_thz": 6.6000000000000005,
+        "per_slot_full_raw_span_thz": 8.35,
+        "global_full_raw_span_thz": 8.575000000000001,
+        "peak_active_program_teeth": 240,
+        "peak_physical_source_width": 256,
+        "max_individual_compact_shift_ghz": 3950,
+        "max_cluster_shift_ghz": 2100,
+        "unique_global_result_addresses": 96,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 1.703020411601664,
+          "independent": 1.7013089943806554
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.1703020411601664,
+          "independent": 0.17013089943806559
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.05385423402418699,
+          "independent": 0.05380011425973478
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.01703020411601664,
+          "independent": 0.017013089943806566
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0017030204116016646,
+          "independent": 0.0017013089943806658
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": false,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 4,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 96,
+      "internal_input": 80,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 8,
+        "cluster_offsets": 4,
+        "d": 80,
+        "bits": 2,
+        "active_pump_union": 261,
+        "occupied_pump_union_with_guards": 277,
+        "global_pump_span_thz": 6.9,
+        "per_slot_full_raw_span_thz": 8.35,
+        "global_full_raw_span_thz": 8.875,
+        "peak_active_program_teeth": 240,
+        "peak_physical_source_width": 256,
+        "max_individual_compact_shift_ghz": 3950,
+        "max_cluster_shift_ghz": 1800,
+        "unique_global_result_addresses": 96,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 2.5477633732672835,
+          "independent": 2.6241448866657904
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.2547763373267283,
+          "independent": 0.26241448866657907
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.08056735198678364,
+          "independent": 0.08298274752148314
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.025477633732672818,
+          "independent": 0.026241448866657916
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.0025477633732672775,
+          "independent": 0.0026241448866657913
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": false,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 8,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 1,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.4521784268312406,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.953125,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    },
+    {
+      "native_input": 64,
+      "native_outputs": 96,
+      "internal_input": 80,
+      "b": 3,
+      "guard": 16,
+      "geometry": {
+        "groups": 32,
+        "local_steered_groups": 32,
+        "cluster_offsets": 1,
+        "d": 96,
+        "bits": 2,
+        "active_pump_union": 365,
+        "occupied_pump_union_with_guards": 381,
+        "global_pump_span_thz": 9.5,
+        "per_slot_full_raw_span_thz": 9.15,
+        "global_full_raw_span_thz": 11.475000000000001,
+        "peak_active_program_teeth": 240,
+        "peak_physical_source_width": 288,
+        "max_individual_compact_shift_ghz": 4750,
+        "max_cluster_shift_ghz": 0,
+        "unique_global_result_addresses": 96,
+        "passes_static_collision_checks": true
+      },
+      "field": [
+        {
+          "rejection_db": 0.0,
+          "basis": 4.669744797636827,
+          "independent": 4.791736659450441
+        },
+        {
+          "rejection_db": 20.0,
+          "basis": 0.46697447976368284,
+          "independent": 0.47917366594504424
+        },
+        {
+          "rejection_db": 30.0,
+          "basis": 0.1476702965225445,
+          "independent": 0.15152801791589993
+        },
+        {
+          "rejection_db": 40.0,
+          "basis": 0.046697447976368295,
+          "independent": 0.047917366594504435
+        },
+        {
+          "rejection_db": 60.0,
+          "basis": 0.004669744797636832,
+          "independent": 0.004791736659450452
+        },
+        {
+          "rejection_db": "ideal",
+          "basis": 0.0,
+          "independent": 0.0
+        }
+      ],
+      "fits_global_6p5": false,
+      "fits_per_slot_6p5": false,
+      "parallel_group_cleanup_filter_banks": 32,
+      "desired_passbands_per_bank": 3,
+      "serial_group_cleanup_banks": 1,
+      "serial_group_filter_offsets": 32,
+      "shared_compactor_translators": 2,
+      "additional_cluster_translator": 0,
+      "common_reference_unmodified_across_W": true,
+      "nominal_postshift_warm_fj_mac_per_1pj_pi2_per_full_vector": 0.3014522845541604,
+      "nominal_no_reuse_postshift_fj_mac_per_1pj_pi2_per_full_vector": 1.3020833333333333,
+      "conditional_broadcast_or_alignment": "If groups are serial rather than simultaneous, store/delay each earlier group to emit one complete native vector."
+    }
+  ]
+}

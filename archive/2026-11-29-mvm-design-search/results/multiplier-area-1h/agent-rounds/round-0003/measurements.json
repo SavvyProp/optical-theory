@@ -1,0 +1,320 @@
+{
+  "settings": {
+    "seed": 271103,
+    "N": 64,
+    "Q": 4,
+    "M": 2048,
+    "nuclear_bound": [
+      {
+        "target_nuclear_norm": 55.04725185499794,
+        "exact_target_max_loaded_gain_db": -7.8250128046294645,
+        "min_unit_scale_relative_basis_rms": 0.5024802874095889
+      },
+      {
+        "target_nuclear_norm": 55.536700107987755,
+        "exact_target_max_loaded_gain_db": -7.901901380132433,
+        "min_unit_scale_relative_basis_rms": 0.509825451665308
+      }
+    ],
+    "address_tests": [
+      {
+        "spacing": 32,
+        "requested_weights": 256,
+        "distinct_addresses": 160,
+        "raw_first_order_SFG_teeth": 223,
+        "first_order_wanted_idlers": 4
+      },
+      {
+        "spacing": 64,
+        "requested_weights": 256,
+        "distinct_addresses": 256,
+        "raw_first_order_SFG_teeth": 319,
+        "first_order_wanted_idlers": 4
+      }
+    ],
+    "weight": "iid normal variance 1/N, two independent stages",
+    "input": "independent complex Gaussian; real projection also tested",
+    "pitch_GHz": 25,
+    "packet_ps": 40,
+    "slot_ps": 400,
+    "area_ledger_400ps": {
+      "nonlinear_guides": 2.5,
+      "gain_die": 0.75,
+      "triplexers": 1.4,
+      "binary_tree_switches_and_guard_switch": 9.0,
+      "binary_tree_and_guard_splitters": 0.31500000000000006,
+      "interleaver_couplers_and_trims": 0.78,
+      "native_band_filter": 0.75,
+      "monitor_dump_and_access_taps": 1.5,
+      "tree_delays": 32.96724283734035,
+      "interleaver_delays": 1.2811168352088997,
+      "guard_delay": 0.30100436255118024,
+      "routing_clearance": 15.463309210530127
+    },
+    "area_200ps_mm2": 46.59998301377601,
+    "pump_slope_angle_squared_per_pj": 10,
+    "source_efficiency": 0.25,
+    "energy": "double-duration SFG masks, single-window DFG reads; optical joules derived from assumed slope",
+    "idealizations": "periodic interior, no walkoff, ideal 40 ps DFG read gate, ideal native passband, noiseless amplifier"
+  },
+  "rows": [
+    {
+      "spacing": 32,
+      "s": 0.015,
+      "t": 0.015,
+      "B": 1,
+      "macs": 4096,
+      "visits_each_guide": 16,
+      "selected_rows_per_visit": 4,
+      "area_mm2": null,
+      "area_kind": "unknown",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 3.1013741459950297,
+      "pair_rms_after_30db_each": 0.9999998674497237,
+      "pair_rms_after_scalar_fit": 3.1106889566164813,
+      "signed_real_pair_rms": 2.9361493643408862,
+      "raw_gain_db": [
+        -100.01306460948652,
+        -100.11018932794933
+      ],
+      "min_projected_gain_db_after_30db": -71.06841892896094,
+      "pump_only_wall_fj_mac": [
+        0.004319531134240884,
+        0.004330967420718196
+      ],
+      "incoming_optical_pj_per_vector": [
+        0.004423199881462665,
+        0.004434910638815433
+      ]
+    },
+    {
+      "spacing": 32,
+      "s": 0.015,
+      "t": 0.015,
+      "B": 8,
+      "macs": 32768,
+      "visits_each_guide": 128,
+      "selected_rows_per_visit": 4,
+      "area_mm2": null,
+      "area_kind": "unknown",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 3.04971284744994,
+      "pair_rms_after_30db_each": 0.9999998922589366,
+      "pair_rms_after_scalar_fit": 3.058644637262366,
+      "signed_real_pair_rms": 3.0925077817321314,
+      "raw_gain_db": [
+        -100.01306460948652,
+        -100.11018932794933
+      ],
+      "min_projected_gain_db_after_30db": -72.83968369486587,
+      "pump_only_wall_fj_mac": [
+        0.004319531134240884,
+        0.004330967420718196
+      ],
+      "incoming_optical_pj_per_vector": [
+        0.004423199881462665,
+        0.004434910638815433
+      ]
+    },
+    {
+      "spacing": 64,
+      "s": 0.015,
+      "t": 0.015,
+      "B": 1,
+      "macs": 4096,
+      "visits_each_guide": 16,
+      "selected_rows_per_visit": 4,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 0.0014499834451123011,
+      "pair_rms_after_30db_each": 0.9999999012632421,
+      "pair_rms_after_scalar_fit": 0.0003050755123079567,
+      "signed_real_pair_rms": 0.000306855783670912,
+      "raw_gain_db": [
+        -100.05534761064874,
+        -100.05530926967971
+      ],
+      "min_projected_gain_db_after_30db": -70.05528040236678,
+      "pump_only_wall_fj_mac": [
+        0.004311832963700509,
+        0.004313873263217364
+      ],
+      "incoming_optical_pj_per_vector": [
+        0.004415316954829321,
+        0.00441740622153458
+      ]
+    },
+    {
+      "spacing": 64,
+      "s": 0.015,
+      "t": 0.015,
+      "B": 8,
+      "macs": 32768,
+      "visits_each_guide": 128,
+      "selected_rows_per_visit": 4,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 0.0014774601796515038,
+      "pair_rms_after_30db_each": 0.9999999012665644,
+      "pair_rms_after_scalar_fit": 0.00027635224748093874,
+      "signed_real_pair_rms": 0.00026697645339488044,
+      "raw_gain_db": [
+        -100.05534761064874,
+        -100.05530926967971
+      ],
+      "min_projected_gain_db_after_30db": -70.05587303725532,
+      "pump_only_wall_fj_mac": [
+        0.004311832963700509,
+        0.004313873263217364
+      ],
+      "incoming_optical_pj_per_vector": [
+        0.004415316954829321,
+        0.00441740622153458
+      ]
+    },
+    {
+      "spacing": 64,
+      "s": 0.16,
+      "t": 0.3,
+      "B": 1,
+      "macs": 4096,
+      "visits_each_guide": 16,
+      "selected_rows_per_visit": 4,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 0.33656113487921563,
+      "pair_rms_after_30db_each": 0.9970058997153337,
+      "pair_rms_after_scalar_fit": 0.05404214080265475,
+      "signed_real_pair_rms": 0.04728655204592555,
+      "raw_gain_db": [
+        -55.24751287173113,
+        -55.23921677504056
+      ],
+      "min_projected_gain_db_after_30db": -25.260946233777346,
+      "pump_only_wall_fj_mac": [
+        0.8930907727588135,
+        0.8933229135038422
+      ],
+      "incoming_optical_pj_per_vector": [
+        0.9145249513050251,
+        0.9147626634279344
+      ]
+    },
+    {
+      "spacing": 64,
+      "s": 0.16,
+      "t": 0.3,
+      "B": 8,
+      "macs": 32768,
+      "visits_each_guide": 128,
+      "selected_rows_per_visit": 4,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 0.33837677966203783,
+      "pair_rms_after_30db_each": 0.9970168993210112,
+      "pair_rms_after_scalar_fit": 0.04448573622148771,
+      "signed_real_pair_rms": 0.04360156336767479,
+      "raw_gain_db": [
+        -55.24751287173113,
+        -55.23921677504056
+      ],
+      "min_projected_gain_db_after_30db": -25.342529071252137,
+      "pump_only_wall_fj_mac": [
+        0.8930907727588135,
+        0.8933229135038422
+      ],
+      "incoming_optical_pj_per_vector": [
+        0.9145249513050251,
+        0.9147626634279344
+      ]
+    },
+    {
+      "spacing": 64,
+      "s": 0.32,
+      "t": 0.45,
+      "B": 1,
+      "macs": 4096,
+      "visits_each_guide": 16,
+      "selected_rows_per_visit": 4,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 0.6576341791424493,
+      "pair_rms_after_30db_each": 0.9860245462884305,
+      "pair_rms_after_scalar_fit": 0.1763589064757915,
+      "signed_real_pair_rms": 0.16113927459340047,
+      "raw_gain_db": [
+        -48.5855549306924,
+        -48.56250299510039
+      ],
+      "min_projected_gain_db_after_30db": -18.58444296833055,
+      "pump_only_wall_fj_mac": [
+        2.587988091035254,
+        2.588916654015369
+      ],
+      "incoming_optical_pj_per_vector": [
+        2.6500998052201004,
+        2.651050653711738
+      ]
+    },
+    {
+      "spacing": 64,
+      "s": 0.32,
+      "t": 0.45,
+      "B": 8,
+      "macs": 32768,
+      "visits_each_guide": 128,
+      "selected_rows_per_visit": 4,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps; spacing 32 changes to five interferometers",
+      "physical_scope": "prepared ports through bare native gain die; native filter and monitor internals unspecified",
+      "pair_rms_nominal": 0.6615655499671048,
+      "pair_rms_after_30db_each": 0.9862165015938746,
+      "pair_rms_after_scalar_fit": 0.1482786334230958,
+      "signed_real_pair_rms": 0.14536540467024509,
+      "raw_gain_db": [
+        -48.5855549306924,
+        -48.56250299510039
+      ],
+      "min_projected_gain_db_after_30db": -18.87915447887324,
+      "pump_only_wall_fj_mac": [
+        2.587988091035254,
+        2.588916654015369
+      ],
+      "incoming_optical_pj_per_vector": [
+        2.6500998052201004,
+        2.651050653711738
+      ]
+    },
+    {
+      "layout": "four-row periodic selector",
+      "program": "independent new W pair for every column",
+      "B": 8,
+      "macs": 32768,
+      "visits_each_guide": 128,
+      "area_mm2": 67.00767324563056,
+      "area_kind": "lower_bound",
+      "area_ledger": "settings.area_ledger_400ps",
+      "physical_scope": "prepared ports through bare native gain die",
+      "pair_rms_after_scalar_fit": 0.04366606628807808,
+      "pair_rms_after_30db_each": 0.9970074638941866,
+      "min_projected_gain_db_after_30db": -25.311781376833615,
+      "optical_pj_range_per_stage_vector": [
+        0.8873558332921905,
+        0.9181051372500271
+      ]
+    }
+  ]
+}

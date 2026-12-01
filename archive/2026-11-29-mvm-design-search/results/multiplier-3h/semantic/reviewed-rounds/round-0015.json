@@ -1,0 +1,13 @@
+{
+  "name": "Two-row SFG multiplier with idler-only ring feedback",
+  "family": "Multi-output sum-frequency generation (SFG) with coherent idler accumulation and IQ readout.",
+  "parent": "Two-row SFG with reversed-row pump encoding. The matched control uses direct pump weights in the same ring. The revision inverts the modeled ring response and applies seven pump-weight corrections.",
+  "construction": "Each 16\u00d716 layer uses eight guides, two output rows per guide. A 40 ps packet carries 16 signal tones at 25 GHz pitch. The signal and 32 pump tones pass through while the idler circulates for 16 laps, with a 12% power tap and 0.15 dB internal loss per lap. A matched IQ receiver reads the 800 ps decay tail, and a quantized IQ writer drives the next layer. At B=3, each layer uses 768 fresh pump words for 256 distinct weights and produces 48 outputs in 24 guide visits. Each visit computes 32 useful MACs from 512 pump\u2013signal tone pairs spanning 47 first-order frequency centers.",
+  "falsifier": "Every column must have relative RMS error \u226410% and projected gain within \u00b11 dB after both the first layer and the two-layer cascade. The corrected first layer passed all three columns. Its cascade failed RMS on all three (24.72%, 24.57%, 24.46%) and gain on the first (\u22121.088 dB). The direct control also failed.",
+  "finding": "One conditional, dispersionless field simulation used the same two dense signed real matrices, three complex input columns and noise draws in both modes (seed 151126, zero detuning, effectively uncapped pump). Pump correction reduced aggregate first-layer RMS from 47.32% to 7.90% and cascade RMS from 56.34% to 24.63%. Modeled fresh energy rose from 10.47 million to 60.18 million fJ/useful MAC, almost entirely from the pump. Corrected peak pump power reached 188 kW in layer one and 886 kW in layer two. The second layer's three-step integration had a 13.14% invariant residual, so its exact cascade error is numerically uncertain. The file contains no hardware measurement, B=1 trial or multi-seed result.",
+  "next_test": "Repeat the same matched seed with finer integration until the invariant residual and per-column cascade errors converge. Then apply a device-supported pump peak limit and test B=1 and B=3 across independent seeds and nonzero round-trip detuning.",
+  "status": "independent_summary_of_measured_unfinished_round",
+  "source": "agent-rounds/round-0015",
+  "measurement_rows": 2,
+  "reviewed_utc": "2026-11-26T08:35:20+00:00"
+}

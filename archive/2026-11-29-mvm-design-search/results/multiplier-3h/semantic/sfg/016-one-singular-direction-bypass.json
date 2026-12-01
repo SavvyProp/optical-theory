@@ -1,0 +1,132 @@
+{
+  "id": "sfg-016",
+  "date_utc": "2026-11-26T07:10:04.644066+00:00",
+  "name": "one-singular-direction-bypass",
+  "parent": "sfg-003, sfg-010, sfg-011, sfg-013; compare DFG/FWM branch all-singular component circuit",
+  "construction": "Keep the full packed cross-term SFG implementation for W minus its dominant singular outer product. Route only that outlier to a second path with one shaped-mode SFG read and one DFG write. A calibrated splitter and combiner allocate the two optical amplitudes consistently; the core and bypass add coherently before the common signal amplifier. Only select the bypass when the leading singular value exceeds three. Test fresh distinct next matrices with different correlation profiles.",
+  "falsifier": "Does spending two mode-selective converters specifically on difficult singular outliers improve arbitrary dense accuracy enough to be worth the part and pump cost?",
+  "representative": {
+    "['correlated', 'correlated']": {
+      "0": {
+        "pair_min_median_max": [
+          0.6395780917972164,
+          0.75228786968211,
+          0.8242417062459667
+        ],
+        "resident_layer1_min_median_max_fj": [
+          8.780013388225381,
+          8.964102100132044,
+          8.991726028223638
+        ]
+      },
+      "1": {
+        "pair_min_median_max": [
+          0.037051946968845804,
+          0.09692805873465032,
+          0.1353229422361895
+        ],
+        "resident_layer1_min_median_max_fj": [
+          33.964643399833335,
+          34.07069045023661,
+          34.114482539806
+        ]
+      },
+      "0.65": {
+        "pair_min_median_max": [
+          0.1177071551305629,
+          0.152400393803164,
+          0.18466735276246
+        ],
+        "resident_layer1_min_median_max_fj": [
+          34.16240352740908,
+          34.24679084786773,
+          34.42750063925568
+        ]
+      }
+    },
+    "['correlated', 'dense']": {
+      "0": {
+        "pair_min_median_max": [
+          0.4253250149485215,
+          0.4333639040490973,
+          0.4441369024415075
+        ],
+        "resident_layer1_min_median_max_fj": [
+          8.780013388225381,
+          8.964102100132044,
+          8.991726028223638
+        ]
+      },
+      "1": {
+        "pair_min_median_max": [
+          0.10316941710527745,
+          0.1584403636051848,
+          0.19125294439824514
+        ],
+        "resident_layer1_min_median_max_fj": [
+          33.964643399833335,
+          34.07069045023661,
+          34.114482539806
+        ]
+      },
+      "0.65": {
+        "pair_min_median_max": [
+          0.12591508847212216,
+          0.14797992245973307,
+          0.1708105869712496
+        ],
+        "resident_layer1_min_median_max_fj": [
+          34.16240352740908,
+          34.24679084786773,
+          34.42750063925568
+        ]
+      }
+    },
+    "['dense', 'correlated']": {
+      "0": {
+        "pair_min_median_max": [
+          0.42679354559541555,
+          0.43375082229074924,
+          0.438489170085709
+        ],
+        "resident_layer1_min_median_max_fj": [
+          11.628914968063862,
+          11.663948855184888,
+          11.779104313959474
+        ]
+      },
+      "1": {
+        "pair_min_median_max": [
+          0.06127975543323602,
+          0.07233946077282247,
+          0.0963356146749807
+        ],
+        "resident_layer1_min_median_max_fj": [
+          11.628914968063862,
+          11.663948855184888,
+          11.779104313959474
+        ]
+      },
+      "0.65": {
+        "pair_min_median_max": [
+          0.07456159302885042,
+          0.07874082940281374,
+          0.11998159928137674
+        ],
+        "resident_layer1_min_median_max_fj": [
+          38.02859734866337,
+          38.178629608880584,
+          38.53157121676478
+        ]
+      }
+    }
+  },
+  "parts": "Two full-output SFG guides, one ideal-selective repeated DFG core terminal, two rank-bypass guides and splitter/combiner. One extra singular mode uses N teeth each on read/write; packed core retains its 3N pump teeth. If the bypass is inactive the two guides can be omitted from that call.",
+  "native_port": "Native carrier, 25 GHz spacing, same T=40 ps packet and phase convention. M/N tooth counts follow output/input dimensions. Nominal external gain is calibrated; hardware loaded gain and application-independent accuracy are unverified.",
+  "energy": "The electrical estimate covers delivered compute and terminal DFG pumps at 25%, and signal-amplifier incremental light at 12.1%. Fresh W with terminal shared is 17 distinct W over one fixed native converter program. Same17 is 17 eligible reads of the same W; W and fixed pumps are separate. Compiler, controller, bias, locking and active routing power are additional.All quoted energies are for the first matrix in the named pair. The second matrix can activate a different path with a different charge.",
+  "outcome": "At N48/+24 dB/100k photons, four independent correlated\u2192correlated pairs improved from 75.2% median paired error to 9.7%, at median layer-1 cost 34.1 vs 9.0 fJ/MAC. Correlated\u2192ordinary remained 15.8% median. The hard-case mode selectors are idealized and full universal precision remains open.",
+  "source": [
+    "singular_bypass.py",
+    "singular-bypass-panel.jsonl"
+  ]
+}

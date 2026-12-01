@@ -1,0 +1,179 @@
+{
+  "id": "sfg-053",
+  "date_utc": "2026-11-26T09:00:08.936448+00:00",
+  "name": "injection-locked-active-weight-memory",
+  "parent": "sfg-029, sfg-047, sfg-052",
+  "construction": "Actively restore the surviving optical W field inside its memory loop, then weakly couple in an externally prepared correction. Calculate that correction from the mean returned pump waveform, including its known delay and the saturating W-band gain. All data-dependent modes and ASE remain in the circulating field. Sweep optical memory transmission to trade correction rail energy against mode drift.",
+  "falsifier": "Can a weak W-specific injection seed lock the shape of an otherwise self-amplified optical weight train more efficiently than matched passive replenishment?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Add an 860 nm-band pump amplifier and coherent reference coupler per independent W train. Each active pump memory retains all 190 temporally programmed carrier amplitudes of each read.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Initial W and correction source use 25% wall efficiency. The W-band memory amplifier is priced separately at 20% or 35%, with a 10 pJ saturation scale and finite ASE. Amplified-loop cases use a known 3 fs residual delay.",
+  "outcome": "On N48 seed101 at 20% memory amplifier efficiency, increasing seed strength from 0.95 to 0.72 memory coupling reduces mean W field error from 3.4% to 1.4% and the pair RMS from 11.8% to 10.4%. Stage-one energy rises from 10.49 to 12.75 fJ/MAC. At coupling 0.85, a 35% W amplifier gives about 9.65 fJ/MAC and 10.8% pair RMS. Maintaining energy and maintaining the W waveform are priced independently.",
+  "source": [
+    "locked_pump_panel.py",
+    "locked-pump-panel.jsonl",
+    "autonomous_pump_loop.py"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "lock_memory_amplitude": 0.0,
+      "pump_amplifier_eff": 0.2,
+      "known_loop_delay_ps": 0.0,
+      "actual_each_stage_fj": [
+        9.779846243479733,
+        9.675221676728112
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.797701286026196,
+        23.379166753777817
+      ],
+      "native_two_stage_weighted_rms": 0.12401681230231391,
+      "detailed_W_wall_fj": [
+        {
+          "cold": 1.1195258925269223,
+          "active_gain": 3.894559237884294,
+          "lock_seed": 0.0,
+          "rms_pump_field_error": 0.039474680639920705
+        },
+        {
+          "cold": 1.0930154423510796,
+          "active_gain": 3.7843020005675783,
+          "lock_seed": 0.0,
+          "rms_pump_field_error": 0.04614893996976829
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "lock_memory_amplitude": 0.95,
+      "pump_amplifier_eff": 0.2,
+      "known_loop_delay_ps": 0.003,
+      "actual_each_stage_fj": [
+        10.487112255775536,
+        10.36858469855971
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.824850668510933,
+        23.412091362598225
+      ],
+      "native_two_stage_weighted_rms": 0.11788151005366194,
+      "detailed_W_wall_fj": [
+        {
+          "cold": 1.1195258925269223,
+          "active_gain": 3.8930169290806393,
+          "lock_seed": 0.6816589386147219,
+          "rms_pump_field_error": 0.03366554995636713
+        },
+        {
+          "cold": 1.0930154423510796,
+          "active_gain": 3.7853051291665687,
+          "lock_seed": 0.6594352844121986,
+          "rms_pump_field_error": 0.038513677011150084
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "lock_memory_amplitude": 0.85,
+      "pump_amplifier_eff": 0.2,
+      "known_loop_delay_ps": 0.003,
+      "actual_each_stage_fj": [
+        11.321832063259041,
+        11.202116827306783
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.82156420307024,
+        23.417693396501186
+      ],
+      "native_two_stage_weighted_rms": 0.10775089108207292,
+      "detailed_W_wall_fj": [
+        {
+          "cold": 1.1195258925269223,
+          "active_gain": 3.890378468491599,
+          "lock_seed": 1.5223036721279566,
+          "rms_pump_field_error": 0.021512849423521118
+        },
+        {
+          "cold": 1.0930154423510796,
+          "active_gain": 3.7883165656690876,
+          "lock_seed": 1.4843539427537935,
+          "rms_pump_field_error": 0.024477447708378227
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "lock_memory_amplitude": 0.72,
+      "pump_amplifier_eff": 0.2,
+      "known_loop_delay_ps": 0.003,
+      "actual_each_stage_fj": [
+        12.745294383533754,
+        12.60456911744948
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.81847134436316,
+        23.422676250205463
+      ],
+      "native_two_stage_weighted_rms": 0.10369560512664928,
+      "detailed_W_wall_fj": [
+        {
+          "cold": 1.1195258925269223,
+          "active_gain": 3.8890977449307607,
+          "lock_seed": 2.950139574670592,
+          "rms_pump_field_error": 0.01401396584479672
+        },
+        {
+          "cold": 1.0930154423510796,
+          "active_gain": 3.7907812964858096,
+          "lock_seed": 2.8793586483754967,
+          "rms_pump_field_error": 0.015822475749309933
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "lock_memory_amplitude": 0.85,
+      "pump_amplifier_eff": 0.35,
+      "known_loop_delay_ps": 0.003,
+      "actual_each_stage_fj": [
+        9.654527005334067,
+        9.578552584877174
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        23.82156420307024,
+        23.417693396501186
+      ],
+      "native_two_stage_weighted_rms": 0.10775089108207292,
+      "detailed_W_wall_fj": [
+        {
+          "cold": 1.1195258925269223,
+          "active_gain": 2.223073410566625,
+          "lock_seed": 1.5223036721279566,
+          "rms_pump_field_error": 0.021512849423521118
+        },
+        {
+          "cold": 1.0930154423510796,
+          "active_gain": 2.164752323239479,
+          "lock_seed": 1.4843539427537935,
+          "rms_pump_field_error": 0.024477447708378227
+        }
+      ]
+    }
+  ]
+}

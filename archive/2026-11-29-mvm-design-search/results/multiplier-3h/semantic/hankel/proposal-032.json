@@ -1,0 +1,2040 @@
+{
+  "sequence": 32,
+  "timestamp_utc": "2026-11-26T07:08:37.014081+00:00",
+  "parent": "002/010/021/027",
+  "name": "Exact arbitrary-matrix Householder compilation with a transpose-matched many-to-one/one-to-many reciprocal companion",
+  "construction": "Use the constructive 2N\u00d7N isometry [W/s; sqrt(I\u2212W\u2020W/s\u00b2)] and exact thin QR from 002. Each of N programmed pumps rotates a length-2N bright state into one selected idler and back, implementing a native rank-one Householder reflector after pi integrated angle. Add a second physical mode pair with ONE scalar data mode and 2N idler modes, driven by exactly the TRANSPOSE coupling of the first pair and the SAME pump. Its initialized conjugate takes the reciprocal trajectory and cancels the full pump-vector derivative even for rectangular H. x,y are independently supplied signed-real columns; packed hybrids and fixed single-tone SFG boundary as in 027 create and recover the companion. Carry both pairs across k coherent subvisits of each projector. The complement starts in vacuum, is dropped only at matrix termination, and selected scalar stray idlers are cleared at each factor boundary.",
+  "hypothesis": "The rectangular adjoint partner should restore the cheap weakly driven reflector schedule that failed in the direct finite-pump experiment 010, while retaining analytic fresh-matrix programmability at every width rather than learning factors.",
+  "falsifier": "Integrate all finite pump, both large data/idler vectors and the selected scalar modes in each reciprocal channel. Include two unwanted neighboring scalar modes with 3% field coupling and shifted real pump addresses, 8/9-bit masks, 0.3\u20131% random reciprocity mismatch, two fresh dense matrices, six independently supplied columns and both photon invariants. Use explicit source span ceiling and reduce spacing to 12.5GHz for N=256, halving the assumed per-pJ area-square coefficient with doubled pulse duration.",
+  "assumptions": "Pump arithmetic and native two-port matrix response tested here. Energy is main core and terminal restoration only. The required packed-transform boundary frequency converter, reverser, gain and hybrid are independently priced/loaded in 027/029, not silently added from a different width. 60k photons/unit, 0.5dB inline each mode, 12.1% wall including visible idler, .032/pJ at 25GHz and 25% wall. Varying W pays each new shape first fill; pump reused only within k identical subvisits at .8dB loss. Engineering one bright output row simultaneously with the transpose bright input column in distinct orthogonal modes sharing this pump at full bandwidth remains a demanding condition. Fixed input sign ramp from the isometry compiler, mode selectors, pumps and real gain/noise/saturation remain unpriced.",
+  "rows": [
+    {
+      "width": 8,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 32,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 1.2829339426062224e-07,
+      "noise": 0.021855357576717055,
+      "rss_pair": 0.021855357577093604,
+      "mean_partial_core_fj_mac": 7304.082487109783,
+      "stages": [
+        {
+          "core_visits": 32,
+          "core_pump": 7251.405994400698,
+          "inline": 47.01482824778116,
+          "terminal": 5.163401467108617,
+          "core_complex_noise_var": 0.0002635977997584593,
+          "peak_pump_vector_distortion": 2.1332150704483952e-16,
+          "relative_photon_invariant_error": 5.621117545734742e-09,
+          "discarded_scalar_modes_fraction": 7.830847772552085e-14
+        },
+        {
+          "core_visits": 32,
+          "core_pump": 7251.405994400699,
+          "inline": 48.07967015009014,
+          "terminal": 5.095085553187987,
+          "core_complex_noise_var": 0.00021114324772141733,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 7.656917221263514e-09,
+          "discarded_scalar_modes_fraction": 6.763253881020442e-14
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 64,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 2.0,
+      "systematic": 0.012854293562380326,
+      "noise": 0.02974262184241707,
+      "rss_pair": 0.03240148788325742,
+      "mean_partial_core_fj_mac": 2722.151553863305,
+      "stages": [
+        {
+          "core_visits": 64,
+          "core_pump": 2623.33918205983,
+          "inline": 93.78226063751482,
+          "terminal": 5.129040449002776,
+          "core_complex_noise_var": 0.0004867189706784972,
+          "peak_pump_vector_distortion": 6.780085521060719e-05,
+          "relative_photon_invariant_error": 2.8150671174173795e-09,
+          "discarded_scalar_modes_fraction": 0.0008022342406505319
+        },
+        {
+          "core_visits": 64,
+          "core_pump": 2621.7542276507556,
+          "inline": 95.2568470598879,
+          "terminal": 5.041549869618463,
+          "core_complex_noise_var": 0.00039250485768149463,
+          "peak_pump_vector_distortion": 0.00021013726752468033,
+          "relative_photon_invariant_error": 3.806716465306856e-09,
+          "discarded_scalar_modes_fraction": 0.000809557364832171
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 128,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 1.0,
+      "systematic": 0.013027092007636543,
+      "noise": 0.04121355787323812,
+      "rss_pair": 0.04322340198024879,
+      "mean_partial_core_fj_mac": 1254.9734909140893,
+      "stages": [
+        {
+          "core_visits": 128,
+          "core_pump": 1061.171081993478,
+          "inline": 187.564602052854,
+          "terminal": 5.1290191900092905,
+          "core_complex_noise_var": 0.0009329613125185729,
+          "peak_pump_vector_distortion": 0.0002711978717920935,
+          "relative_photon_invariant_error": 5.666936817215658e-10,
+          "discarded_scalar_modes_fraction": 0.0008021727450474976
+        },
+        {
+          "core_visits": 128,
+          "core_pump": 1060.5297918876602,
+          "inline": 190.512918947116,
+          "terminal": 5.039567757060833,
+          "core_complex_noise_var": 0.0007552280776016493,
+          "peak_pump_vector_distortion": 0.0008399460073631171,
+          "relative_photon_invariant_error": 7.67030538236811e-10,
+          "discarded_scalar_modes_fraction": 0.0008095616572159313
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 192,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 0.6666666666666666,
+      "systematic": 0.013386570243434006,
+      "noise": 0.05012475587053238,
+      "rss_pair": 0.051881513219670675,
+      "mean_partial_core_fj_mac": 940.2237317094314,
+      "stages": [
+        {
+          "core_visits": 192,
+          "core_pump": 651.7810453795211,
+          "inline": 281.34694172387594,
+          "terminal": 5.128981008488377,
+          "core_complex_noise_var": 0.0013792036543586487,
+          "peak_pump_vector_distortion": 0.0006101741776503881,
+          "relative_photon_invariant_error": 5.0011606593733726e-11,
+          "discarded_scalar_modes_fraction": 0.0008020762944417225
+        },
+        {
+          "core_visits": 192,
+          "core_pump": 651.3871095932752,
+          "inline": 285.7671189867771,
+          "terminal": 5.036266726924992,
+          "core_complex_noise_var": 0.001117951297521804,
+          "peak_pump_vector_distortion": 0.0018888046037218494,
+          "relative_photon_invariant_error": 6.788565483986495e-11,
+          "discarded_scalar_modes_fraction": 0.0008096801557203752
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 1,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 8,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 16.0,
+      "systematic": 1.2829339420475152e-07,
+      "noise": 0.013131316779554808,
+      "rss_pair": 0.013131316780181524,
+      "mean_partial_core_fj_mac": 77123.30043927763,
+      "stages": [
+        {
+          "core_visits": 8,
+          "core_pump": 77106.28438351062,
+          "inline": 11.753707016424976,
+          "terminal": 5.163401467108617,
+          "core_complex_noise_var": 9.625692156843094e-05,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 2.248446818813907e-08,
+          "discarded_scalar_modes_fraction": 7.83084777194043e-14
+        },
+        {
+          "core_visits": 8,
+          "core_pump": 77106.28438351062,
+          "inline": 12.019917497317651,
+          "terminal": 5.095085553187987,
+          "core_complex_noise_var": 7.512204025135935e-05,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 3.0627666347627524e-08,
+          "discarded_scalar_modes_fraction": 6.763253881311836e-14
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 16,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 128,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 1.0,
+      "systematic": 5.15702327186642e-08,
+      "noise": 0.04121355787323812,
+      "rss_pair": 0.041213557873270384,
+      "mean_partial_core_fj_mac": 1256.5969322925448,
+      "stages": [
+        {
+          "core_visits": 128,
+          "core_pump": 1061.278679757864,
+          "inline": 188.05931760914024,
+          "terminal": 5.163401875243306,
+          "core_complex_noise_var": 0.0009329613125185729,
+          "peak_pump_vector_distortion": 2.1332150704483952e-16,
+          "relative_photon_invariant_error": 5.648836123070951e-10,
+          "discarded_scalar_modes_fraction": 1.8236614816444898e-14
+        },
+        {
+          "core_visits": 128,
+          "core_pump": 1061.2786797578642,
+          "inline": 192.31869942328078,
+          "terminal": 5.095086161696874,
+          "core_complex_noise_var": 0.0007552280776016493,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 7.694672962463131e-10,
+          "discarded_scalar_modes_fraction": 1.5750383630948398e-14
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 128,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 1.0,
+      "systematic": 0.007114746793115222,
+      "noise": 0.04121355787323812,
+      "rss_pair": 0.04182316313361402,
+      "mean_partial_core_fj_mac": 1255.388574594345,
+      "stages": [
+        {
+          "core_visits": 128,
+          "core_pump": 1061.278679757864,
+          "inline": 187.56734306141104,
+          "terminal": 5.1288793678531075,
+          "core_complex_noise_var": 0.0009329613125185729,
+          "peak_pump_vector_distortion": 2.1332150704483952e-16,
+          "relative_photon_invariant_error": 5.643657368659028e-10,
+          "discarded_scalar_modes_fraction": 0.0008017412507571143
+        },
+        {
+          "core_visits": 128,
+          "core_pump": 1061.2786797578642,
+          "inline": 190.4833218122247,
+          "terminal": 5.040245431473116,
+          "core_complex_noise_var": 0.0007552280776016493,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 7.756066482908875e-10,
+          "discarded_scalar_modes_fraction": 0.0008089163807386267
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.01,
+      "pump_bits": 8,
+      "source_pump_teeth": 16,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.375,
+      "main_visits": 128,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 1.0,
+      "systematic": 0.030030349132794874,
+      "noise": 0.04121355787323812,
+      "rss_pair": 0.050993913574154136,
+      "mean_partial_core_fj_mac": 1255.2046734346218,
+      "stages": [
+        {
+          "core_visits": 128,
+          "core_pump": 1061.7567750085773,
+          "inline": 187.550974102145,
+          "terminal": 5.140427228143239,
+          "core_complex_noise_var": 0.0009329613125185729,
+          "peak_pump_vector_distortion": 0.0009015584495922975,
+          "relative_photon_invariant_error": 5.591474177004824e-10,
+          "discarded_scalar_modes_fraction": 0.0008143894978979847
+        },
+        {
+          "core_visits": 128,
+          "core_pump": 1059.9541670926599,
+          "inline": 190.97758098737,
+          "terminal": 5.029422450348101,
+          "core_complex_noise_var": 0.0007552280776016493,
+          "peak_pump_vector_distortion": 0.00272217683240334,
+          "relative_photon_invariant_error": 7.848540026998863e-10,
+          "discarded_scalar_modes_fraction": 0.0008195063456707332
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 64,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 1.269970246253481e-07,
+      "noise": 0.0254399143094146,
+      "rss_pair": 0.025439914309731585,
+      "mean_partial_core_fj_mac": 3680.820005557998,
+      "stages": [
+        {
+          "core_visits": 64,
+          "core_pump": 3625.702997200351,
+          "inline": 54.66330600110979,
+          "terminal": 2.51264957771204,
+          "core_complex_noise_var": 0.00042953991389329887,
+          "peak_pump_vector_distortion": 2.2532515169120965e-16,
+          "relative_photon_invariant_error": 5.564089635084962e-09,
+          "discarded_scalar_modes_fraction": 3.863258607703584e-14
+        },
+        {
+          "core_visits": 64,
+          "core_pump": 3625.70299720035,
+          "inline": 49.40031717434679,
+          "terminal": 3.657743962125448,
+          "core_complex_noise_var": 0.00044169417476103704,
+          "peak_pump_vector_distortion": 2.1630786957656863e-16,
+          "relative_photon_invariant_error": 4.7186195584866095e-09,
+          "discarded_scalar_modes_fraction": 4.340452757765431e-14
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 128,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 0.018749787517645233,
+      "noise": 0.03525423993444801,
+      "rss_pair": 0.039930138558643566,
+      "mean_partial_core_fj_mac": 1418.2698083641233,
+      "stages": [
+        {
+          "core_visits": 128,
+          "core_pump": 1312.6528243514554,
+          "inline": 108.95946357959218,
+          "terminal": 2.484994727009399,
+          "core_complex_noise_var": 0.0008250940471094606,
+          "peak_pump_vector_distortion": 0.00021636588205104412,
+          "relative_photon_invariant_error": 2.8003515012123546e-09,
+          "discarded_scalar_modes_fraction": 0.0004730104549470486
+        },
+        {
+          "core_visits": 128,
+          "core_pump": 1311.471982881928,
+          "inline": 97.38796966816751,
+          "terminal": 3.582381520094046,
+          "core_complex_noise_var": 0.0008480228423114704,
+          "peak_pump_vector_distortion": 0.00046338196048996535,
+          "relative_photon_invariant_error": 2.345301927482418e-09,
+          "discarded_scalar_modes_fraction": 0.0005087330201674186
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 256,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 2.0,
+      "systematic": 0.019192059186715113,
+      "noise": 0.04933767140761886,
+      "rss_pair": 0.05293903055168793,
+      "mean_partial_core_fj_mac": 740.1036598946216,
+      "stages": [
+        {
+          "core_visits": 256,
+          "core_pump": 530.983181508329,
+          "inline": 217.91896046015256,
+          "terminal": 2.4844765977016237,
+          "core_complex_noise_var": 0.0016162023135417843,
+          "peak_pump_vector_distortion": 0.0008649509200238305,
+          "relative_photon_invariant_error": 5.63799829238575e-10,
+          "discarded_scalar_modes_fraction": 0.00047294791558181206
+        },
+        {
+          "core_visits": 256,
+          "core_pump": 530.5055090048426,
+          "inline": 194.73535749440464,
+          "terminal": 3.5798347238127017,
+          "core_complex_noise_var": 0.001660680177412337,
+          "peak_pump_vector_distortion": 0.001857180618031673,
+          "relative_photon_invariant_error": 4.756916941171149e-10,
+          "discarded_scalar_modes_fraction": 0.0005089233025381647
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 384,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 1.3333333333333333,
+      "systematic": 0.02023601937950927,
+      "noise": 0.06021254193684829,
+      "rss_pair": 0.0635220173390659,
+      "mean_partial_core_fj_mac": 638.4569532694289,
+      "stages": [
+        {
+          "core_visits": 384,
+          "core_pump": 326.1347301240298,
+          "inline": 326.8783413692026,
+          "terminal": 2.4836119035336814,
+          "core_complex_noise_var": 0.0024073105799741075,
+          "peak_pump_vector_distortion": 0.0019443512029993638,
+          "relative_photon_invariant_error": 4.977143305237667e-11,
+          "discarded_scalar_modes_fraction": 0.0004729161528219897
+        },
+        {
+          "core_visits": 384,
+          "core_pump": 325.841331996159,
+          "inline": 292.00033123075406,
+          "terminal": 3.575559915178871,
+          "core_complex_noise_var": 0.0024733375125132037,
+          "peak_pump_vector_distortion": 0.004192362706278527,
+          "relative_photon_invariant_error": 4.2712950617946973e-11,
+          "discarded_scalar_modes_fraction": 0.0005098024414477468
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 1,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 16,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 32.0,
+      "systematic": 1.2699702451663678e-07,
+      "noise": 0.014157510201529232,
+      "rss_pair": 0.014157510202098832,
+      "mean_partial_core_fj_mac": 38569.23534139585,
+      "stages": [
+        {
+          "core_visits": 16,
+          "core_pump": 38553.14219175531,
+          "inline": 13.665826474167178,
+          "terminal": 2.5126495777120397,
+          "core_complex_noise_var": 0.00013287431398117757,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 2.2256357305215163e-08,
+          "discarded_scalar_modes_fraction": 3.863258607455196e-14
+        },
+        {
+          "core_visits": 16,
+          "core_pump": 38553.14219175531,
+          "inline": 12.350079267075678,
+          "terminal": 3.6577439621254495,
+          "core_complex_noise_var": 0.000136947674098212,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 1.8874477595895584e-08,
+          "discarded_scalar_modes_fraction": 4.340452757384263e-14
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 16,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 256,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 2.0,
+      "systematic": 5.1049129555633504e-08,
+      "noise": 0.04933767140761886,
+      "rss_pair": 0.04933767140764527,
+      "mean_partial_core_fj_mac": 741.8517950015923,
+      "stages": [
+        {
+          "core_visits": 256,
+          "core_pump": 530.6393398789304,
+          "inline": 218.6532291977273,
+          "terminal": 2.512649749017083,
+          "core_complex_noise_var": 0.0016162023135417843,
+          "peak_pump_vector_distortion": 2.2532515169120965e-16,
+          "relative_photon_invariant_error": 5.591527194777151e-10,
+          "discarded_scalar_modes_fraction": 8.996824006139309e-15
+        },
+        {
+          "core_visits": 256,
+          "core_pump": 530.6393398789303,
+          "inline": 197.6012868404162,
+          "terminal": 3.657744458163398,
+          "core_complex_noise_var": 0.001660680177412337,
+          "peak_pump_vector_distortion": 2.1630786957656863e-16,
+          "relative_photon_invariant_error": 4.741887552664707e-10,
+          "discarded_scalar_modes_fraction": 1.010812205329003e-14
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 256,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 2.0,
+      "systematic": 0.009969692812771554,
+      "noise": 0.04933767140761886,
+      "rss_pair": 0.05033488447098295,
+      "mean_partial_core_fj_mac": 740.3679718688561,
+      "stages": [
+        {
+          "core_visits": 256,
+          "core_pump": 530.6393398789304,
+          "inline": 217.9229908847064,
+          "terminal": 2.4933828894034997,
+          "core_complex_noise_var": 0.0016162023135417843,
+          "peak_pump_vector_distortion": 2.2532515169120965e-16,
+          "relative_photon_invariant_error": 5.611264680270528e-10,
+          "discarded_scalar_modes_fraction": 0.0004719326053519262
+        },
+        {
+          "core_visits": 256,
+          "core_pump": 530.6393398789303,
+          "inline": 195.44648219775362,
+          "terminal": 3.5944080079880467,
+          "core_complex_noise_var": 0.001660680177412337,
+          "peak_pump_vector_distortion": 2.1630786957656863e-16,
+          "relative_photon_invariant_error": 4.745741999676115e-10,
+          "discarded_scalar_modes_fraction": 0.0005083269919282548
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.01,
+      "pump_bits": 8,
+      "source_pump_teeth": 32,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 0.775,
+      "main_visits": 256,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 2.0,
+      "systematic": 0.04229144228027506,
+      "noise": 0.04933767140761886,
+      "rss_pair": 0.06498285858649193,
+      "mean_partial_core_fj_mac": 741.0431416718867,
+      "stages": [
+        {
+          "core_visits": 256,
+          "core_pump": 530.7851254977484,
+          "inline": 217.9023463545306,
+          "terminal": 2.4963893812617086,
+          "core_complex_noise_var": 0.0016162023135417843,
+          "peak_pump_vector_distortion": 0.0028661785514827085,
+          "relative_photon_invariant_error": 5.649203928646954e-10,
+          "discarded_scalar_modes_fraction": 0.0004784769652406261
+        },
+        {
+          "core_visits": 256,
+          "core_pump": 531.6360451312819,
+          "inline": 195.64778731583323,
+          "terminal": 3.6185896631174974,
+          "core_complex_noise_var": 0.001660680177412337,
+          "peak_pump_vector_distortion": 0.006276405240553761,
+          "relative_photon_invariant_error": 4.987313033650513e-10,
+          "discarded_scalar_modes_fraction": 0.0005203406168896434
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 128,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 16.0,
+      "systematic": 1.4195963050674738e-07,
+      "noise": 0.042876304440997465,
+      "rss_pair": 0.04287630444123247,
+      "mean_partial_core_fj_mac": 1864.3106880840555,
+      "stages": [
+        {
+          "core_visits": 128,
+          "core_pump": 1812.8514986001708,
+          "inline": 50.222518593845834,
+          "terminal": 1.3111206086228961,
+          "core_complex_noise_var": 0.0008802850001425689,
+          "peak_pump_vector_distortion": 3.7464493344096434e-16,
+          "relative_photon_invariant_error": 1.900211930043996e-09,
+          "discarded_scalar_modes_fraction": 1.794652851050015e-14
+        },
+        {
+          "core_visits": 128,
+          "core_pump": 1812.8514986001705,
+          "inline": 50.04484561535177,
+          "terminal": 1.3398941499491956,
+          "core_complex_noise_var": 0.0008922149039728107,
+          "peak_pump_vector_distortion": 2.20748278902715e-16,
+          "relative_photon_invariant_error": 3.4656803402901032e-09,
+          "discarded_scalar_modes_fraction": 2.0354602549506384e-14
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 256,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 0.02623914821124191,
+      "noise": 0.059988528515078986,
+      "rss_pair": 0.06547607541885787,
+      "mean_partial_core_fj_mac": 756.8938555221595,
+      "stages": [
+        {
+          "core_visits": 256,
+          "core_pump": 656.2787795863027,
+          "inline": 100.09848263641896,
+          "terminal": 1.3009670806310147,
+          "core_complex_noise_var": 0.001723263137028816,
+          "peak_pump_vector_distortion": 0.00026242245457452863,
+          "relative_photon_invariant_error": 9.700708001120137e-10,
+          "discarded_scalar_modes_fraction": 0.0002435419294435417
+        },
+        {
+          "core_visits": 256,
+          "core_pump": 655.8660008350263,
+          "inline": 98.92437931837514,
+          "terminal": 1.3191015875649086,
+          "core_complex_noise_var": 0.0017464050698637248,
+          "peak_pump_vector_distortion": 0.0005997043790851343,
+          "relative_photon_invariant_error": 1.7191004403766921e-09,
+          "discarded_scalar_modes_fraction": 0.00027023411727268825
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 512,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 0.026938930447858778,
+      "noise": 0.08437485226759889,
+      "rss_pair": 0.08857099789916398,
+      "mean_partial_core_fj_mac": 465.6717660667159,
+      "stages": [
+        {
+          "core_visits": 512,
+          "core_pump": 265.47224773747536,
+          "inline": 200.19694548224575,
+          "terminal": 1.300325902541549,
+          "core_complex_noise_var": 0.0034092194108013103,
+          "peak_pump_vector_distortion": 0.0010483605504634668,
+          "relative_photon_invariant_error": 2.0304340014564355e-10,
+          "discarded_scalar_modes_fraction": 0.00024355705213073597
+        },
+        {
+          "core_visits": 512,
+          "core_pump": 265.30525749874107,
+          "inline": 197.7510838351747,
+          "terminal": 1.3176716772534494,
+          "core_complex_noise_var": 0.003454785401645552,
+          "peak_pump_vector_distortion": 0.0023917260094327287,
+          "relative_photon_invariant_error": 3.5304128418962815e-10,
+          "discarded_scalar_modes_fraction": 0.0002704556904714161
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 768,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 2.6666666666666665,
+      "systematic": 0.029070936374610973,
+      "noise": 0.10314847471947333,
+      "rss_pair": 0.10716681939224709,
+      "mean_partial_core_fj_mac": 462.6480853967472,
+      "stages": [
+        {
+          "core_visits": 768,
+          "core_pump": 163.05546300623365,
+          "inline": 300.29514453839204,
+          "terminal": 1.2992523596370955,
+          "core_complex_noise_var": 0.005095175684573805,
+          "peak_pump_vector_distortion": 0.0023571581026269298,
+          "relative_photon_invariant_error": 2.133727770985221e-11,
+          "discarded_scalar_modes_fraction": 0.00024365584064508423
+        },
+        {
+          "core_visits": 768,
+          "core_pump": 162.95288542047817,
+          "inline": 296.378161070129,
+          "terminal": 1.3152643986244184,
+          "core_complex_noise_var": 0.00516316573342738,
+          "peak_pump_vector_distortion": 0.0053551274605386,
+          "relative_photon_invariant_error": 3.273818350854813e-11,
+          "discarded_scalar_modes_fraction": 0.00027159981071001407
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 1,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 32,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 64.0,
+      "systematic": 1.4195963048645114e-07,
+      "noise": 0.022763851373429518,
+      "rss_pair": 0.02276385137387216,
+      "mean_partial_core_fj_mac": 19290.430023771223,
+      "stages": [
+        {
+          "core_visits": 32,
+          "core_pump": 19276.571095877654,
+          "inline": 12.555629637317471,
+          "terminal": 1.3111206086228961,
+          "core_complex_noise_var": 0.0002480513974778835,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 7.600847216674041e-09,
+          "discarded_scalar_modes_fraction": 1.7946528504399473e-14
+        },
+        {
+          "core_visits": 32,
+          "core_pump": 19276.571095877654,
+          "inline": 12.51121139124336,
+          "terminal": 1.3398941499491956,
+          "core_complex_noise_var": 0.0002515722795546252,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 1.3862720668231513e-08,
+          "discarded_scalar_modes_fraction": 2.0354602544812406e-14
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 16,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 512,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 5.706366427036476e-08,
+      "noise": 0.08437485226759889,
+      "rss_pair": 0.08437485226761818,
+      "mean_partial_core_fj_mac": 467.17991693645365,
+      "stages": [
+        {
+          "core_visits": 512,
+          "core_pump": 265.31966993946736,
+          "inline": 200.89007874755382,
+          "terminal": 1.311120690529537,
+          "core_complex_noise_var": 0.0034092194108013103,
+          "peak_pump_vector_distortion": 3.7464493344096434e-16,
+          "relative_photon_invariant_error": 1.9095833926772596e-10,
+          "discarded_scalar_modes_fraction": 4.179418851062036e-15
+        },
+        {
+          "core_visits": 512,
+          "core_pump": 265.31966993946725,
+          "inline": 200.17940021466083,
+          "terminal": 1.3398943412286295,
+          "core_complex_noise_var": 0.003454785401645552,
+          "peak_pump_vector_distortion": 2.20748278902715e-16,
+          "relative_photon_invariant_error": 3.4827702217361147e-10,
+          "discarded_scalar_modes_fraction": 4.740215332317189e-15
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 512,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 0.011584663751858418,
+      "noise": 0.08437485226759889,
+      "rss_pair": 0.08516642606933063,
+      "mean_partial_core_fj_mac": 465.49802259143416,
+      "stages": [
+        {
+          "core_visits": 512,
+          "core_pump": 265.31966993946736,
+          "inline": 200.20106518898575,
+          "terminal": 1.2991910703756635,
+          "core_complex_noise_var": 0.0034092194108013103,
+          "peak_pump_vector_distortion": 3.7464493344096434e-16,
+          "relative_photon_invariant_error": 1.9045622978932464e-10,
+          "discarded_scalar_modes_fraction": 0.00024282834641073462
+        },
+        {
+          "core_visits": 512,
+          "core_pump": 265.31966993946725,
+          "inline": 197.54213959898104,
+          "terminal": 1.314309445591254,
+          "core_complex_noise_var": 0.003454785401645552,
+          "peak_pump_vector_distortion": 2.20748278902715e-16,
+          "relative_photon_invariant_error": 3.478802992632646e-10,
+          "discarded_scalar_modes_fraction": 0.00026950146420648787
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.01,
+      "pump_bits": 8,
+      "source_pump_teeth": 64,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 1.575,
+      "main_visits": 512,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 0.05846523267771769,
+      "noise": 0.08437485226759889,
+      "rss_pair": 0.10265134742047377,
+      "mean_partial_core_fj_mac": 464.81807953973737,
+      "stages": [
+        {
+          "core_visits": 512,
+          "core_pump": 265.36889685415196,
+          "inline": 200.1811744973588,
+          "terminal": 1.289953706256818,
+          "core_complex_noise_var": 0.0034092194108013103,
+          "peak_pump_vector_distortion": 0.0035297178682180234,
+          "relative_photon_invariant_error": 2.4592060075852266e-10,
+          "discarded_scalar_modes_fraction": 0.00024721258150614404
+        },
+        {
+          "core_visits": 512,
+          "core_pump": 265.2557990751099,
+          "inline": 196.23513096962486,
+          "terminal": 1.3052039769724202,
+          "core_complex_noise_var": 0.003454785401645552,
+          "peak_pump_vector_distortion": 0.007805440537377063,
+          "relative_photon_invariant_error": 3.806541197196365e-10,
+          "discarded_scalar_modes_fraction": 0.0002785396197477516
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 192,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 24.0,
+      "systematic": 1.3892291045409222e-07,
+      "noise": 0.06143765999991024,
+      "rss_pair": 0.061437660000067305,
+      "mean_partial_core_fj_mac": 1255.1203177846078,
+      "stages": [
+        {
+          "core_visits": 192,
+          "core_pump": 1208.5676657334484,
+          "inline": 50.16623302363152,
+          "terminal": 0.7599028132786454,
+          "core_complex_noise_var": 0.001467748951490114,
+          "peak_pump_vector_distortion": 2.211444958544652e-16,
+          "relative_photon_invariant_error": 1.605734565167621e-09,
+          "discarded_scalar_modes_fraction": 1.2442080892984047e-14
+        },
+        {
+          "core_visits": 192,
+          "core_pump": 1208.5676657334488,
+          "inline": 41.43781674022635,
+          "terminal": 0.7413515251819184,
+          "core_complex_noise_var": 0.0014438437255649618,
+          "peak_pump_vector_distortion": 2.2030553165050995e-16,
+          "relative_photon_invariant_error": 3.0708915223688547e-09,
+          "discarded_scalar_modes_fraction": 1.1849983453049914e-14
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 384,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 12.0,
+      "systematic": 0.03519844150817057,
+      "noise": 0.08623279348473611,
+      "rss_pair": 0.09313981402593229,
+      "mean_partial_core_fj_mac": 528.7760401912597,
+      "stages": [
+        {
+          "core_visits": 384,
+          "core_pump": 437.2928902906216,
+          "inline": 99.9549246136091,
+          "terminal": 0.75189520062173,
+          "core_complex_noise_var": 0.002891396460286711,
+          "peak_pump_vector_distortion": 0.00039180476531047986,
+          "relative_photon_invariant_error": 8.102831029275241e-10,
+          "discarded_scalar_modes_fraction": 0.000166973615889606
+        },
+        {
+          "core_visits": 384,
+          "core_pump": 437.1338266284491,
+          "inline": 81.68897949351553,
+          "terminal": 0.7295641557023225,
+          "core_complex_noise_var": 0.002844564626126446,
+          "peak_pump_vector_distortion": 0.0008585280912958373,
+          "relative_photon_invariant_error": 1.5454042084960895e-09,
+          "discarded_scalar_modes_fraction": 0.00017791789892177598
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 768,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 6.0,
+      "systematic": 0.03599367860835363,
+      "noise": 0.12148708525606457,
+      "rss_pair": 0.12670697211983148,
+      "mean_partial_core_fj_mac": 359.21682371979705,
+      "stages": [
+        {
+          "core_visits": 768,
+          "core_pump": 176.88995832425135,
+          "inline": 199.90923924107304,
+          "terminal": 0.7516648286580391,
+          "core_complex_noise_var": 0.0057386914778799055,
+          "peak_pump_vector_distortion": 0.001567197222554031,
+          "relative_photon_invariant_error": 1.6757426414386408e-10,
+          "discarded_scalar_modes_fraction": 0.00016707658392358865
+        },
+        {
+          "core_visits": 768,
+          "core_pump": 176.8256408990759,
+          "inline": 163.32670835517033,
+          "terminal": 0.7304357913654924,
+          "core_complex_noise_var": 0.005646006427249416,
+          "peak_pump_vector_distortion": 0.0034215247020742755,
+          "relative_photon_invariant_error": 3.1823856037637444e-10,
+          "discarded_scalar_modes_fraction": 0.00017830579581850012
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 1152,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 4.0,
+      "systematic": 0.039522660130218004,
+      "noise": 0.1486005689620583,
+      "rss_pair": 0.15376660807735915,
+      "mean_partial_core_fj_mac": 381.72458735713747,
+      "stages": [
+        {
+          "core_visits": 1152,
+          "core_pump": 108.64741398241271,
+          "inline": 299.8614175612645,
+          "terminal": 0.7512597692239719,
+          "core_complex_noise_var": 0.008585986495473099,
+          "peak_pump_vector_distortion": 0.0035264083972623384,
+          "relative_photon_invariant_error": 1.5954136912802453e-11,
+          "discarded_scalar_modes_fraction": 0.00016743154411620164
+        },
+        {
+          "core_visits": 1152,
+          "core_pump": 108.60791450376948,
+          "inline": 244.84926467385574,
+          "terminal": 0.7319042237486015,
+          "core_complex_noise_var": 0.008447448228372385,
+          "peak_pump_vector_distortion": 0.007649962948093482,
+          "relative_photon_invariant_error": 3.0015770661388593e-11,
+          "discarded_scalar_modes_fraction": 0.00018019240638967863
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 1,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 48,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 96.0,
+      "systematic": 1.3892291035329887e-07,
+      "noise": 0.032069527776802983,
+      "rss_pair": 0.03206952777710389,
+      "mean_partial_core_fj_mac": 12863.248530634588,
+      "stages": [
+        {
+          "core_visits": 48,
+          "core_pump": 12851.04739725177,
+          "inline": 12.541558248190569,
+          "terminal": 0.7599028132786456,
+          "core_complex_noise_var": 0.00040001331989266624,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 6.422937102096454e-09,
+          "discarded_scalar_modes_fraction": 1.244208089178258e-14
+        },
+        {
+          "core_visits": 48,
+          "core_pump": 12851.04739725177,
+          "inline": 10.359454178985374,
+          "terminal": 0.7413515251819184,
+          "core_complex_noise_var": 0.00039330305014384834,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 1.2283565281609813e-08,
+          "discarded_scalar_modes_fraction": 1.1849983450991075e-14
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 16,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 768,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 6.0,
+      "systematic": 5.58429903019314e-08,
+      "noise": 0.12148708525606457,
+      "rss_pair": 0.1214870852560774,
+      "mean_partial_core_fj_mac": 360.83851694119494,
+      "stages": [
+        {
+          "core_visits": 768,
+          "core_pump": 176.87977995964553,
+          "inline": 200.66493671981442,
+          "terminal": 0.7599028690964024,
+          "core_complex_noise_var": 0.0057386914778799055,
+          "peak_pump_vector_distortion": 2.211444958544652e-16,
+          "relative_photon_invariant_error": 1.613654240481477e-10,
+          "discarded_scalar_modes_fraction": 2.8975334906215854e-15
+        },
+        {
+          "core_visits": 768,
+          "core_pump": 176.8797799596455,
+          "inline": 165.75128274914698,
+          "terminal": 0.7413516250410871,
+          "core_complex_noise_var": 0.005646006427249416,
+          "peak_pump_vector_distortion": 2.2030553165050995e-16,
+          "relative_photon_invariant_error": 3.086034779027754e-10,
+          "discarded_scalar_modes_fraction": 2.7596448095013432e-15
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 768,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 6.0,
+      "systematic": 0.012746065864615935,
+      "noise": 0.12148708525606457,
+      "rss_pair": 0.1221538950629059,
+      "mean_partial_core_fj_mac": 359.36191363987245,
+      "stages": [
+        {
+          "core_visits": 768,
+          "core_pump": 176.87977995964553,
+          "inline": 199.91307409755,
+          "terminal": 0.7528069250599291,
+          "core_complex_noise_var": 0.0057386914778799055,
+          "peak_pump_vector_distortion": 2.211444958544652e-16,
+          "relative_photon_invariant_error": 1.620064764656791e-10,
+          "discarded_scalar_modes_fraction": 0.00016636106356911166
+        },
+        {
+          "core_visits": 768,
+          "core_pump": 176.8797799596455,
+          "inline": 163.57099417817068,
+          "terminal": 0.7273921596732242,
+          "core_complex_noise_var": 0.005646006427249416,
+          "peak_pump_vector_distortion": 2.2030553165050995e-16,
+          "relative_photon_invariant_error": 3.074784289632983e-10,
+          "discarded_scalar_modes_fraction": 0.00017738426568039912
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.01,
+      "pump_bits": 8,
+      "source_pump_teeth": 96,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 2.375,
+      "main_visits": 768,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 6.0,
+      "systematic": 0.07851440370672243,
+      "noise": 0.12148708525606457,
+      "rss_pair": 0.14465000336479944,
+      "mean_partial_core_fj_mac": 358.7951947531476,
+      "stages": [
+        {
+          "core_visits": 768,
+          "core_pump": 176.91163350528825,
+          "inline": 199.88406871073028,
+          "terminal": 0.7468100864420569,
+          "core_complex_noise_var": 0.0057386914778799055,
+          "peak_pump_vector_distortion": 0.005270145469062604,
+          "relative_photon_invariant_error": 1.7357875418535174e-10,
+          "discarded_scalar_modes_fraction": 0.0001710324380611586
+        },
+        {
+          "core_visits": 768,
+          "core_pump": 177.0487626665003,
+          "inline": 162.2720884066364,
+          "terminal": 0.7270261306979495,
+          "core_complex_noise_var": 0.005646006427249416,
+          "peak_pump_vector_distortion": 0.011047012094652165,
+          "relative_photon_invariant_error": 3.2650650435646934e-10,
+          "discarded_scalar_modes_fraction": 0.00018390911209516922
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 256,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 32.0,
+      "systematic": 1.4171328192676128e-07,
+      "noise": 0.06876310551526668,
+      "rss_pair": 0.0687631055154127,
+      "mean_partial_core_fj_mac": 959.6182445280364,
+      "stages": [
+        {
+          "core_visits": 256,
+          "core_pump": 906.4257493000875,
+          "inline": 53.58350786848161,
+          "terminal": 0.7253446342424362,
+          "core_complex_noise_var": 0.0020871750513123785,
+          "peak_pump_vector_distortion": 3.879516307872652e-16,
+          "relative_photon_invariant_error": 1.1556157832115238e-09,
+          "discarded_scalar_modes_fraction": 9.567955190361501e-15
+        },
+        {
+          "core_visits": 256,
+          "core_pump": 906.4257493000872,
+          "inline": 51.4001311421321,
+          "terminal": 0.6760068110417791,
+          "core_complex_noise_var": 0.002159583962091271,
+          "peak_pump_vector_distortion": 3.7554996879897403e-16,
+          "relative_photon_invariant_error": 1.4315371466011973e-09,
+          "discarded_scalar_modes_fraction": 8.856525129164018e-15
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 512,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 16.0,
+      "systematic": 0.042452515264731684,
+      "noise": 0.09667479121606636,
+      "rss_pair": 0.10558518508281499,
+      "mean_partial_core_fj_mac": 432.5560249611968,
+      "stages": [
+        {
+          "core_visits": 512,
+          "core_pump": 327.86178227550954,
+          "inline": 106.77243088797859,
+          "terminal": 0.7160097533605355,
+          "core_complex_noise_var": 0.004125754501999147,
+          "peak_pump_vector_distortion": 0.0004131128419798072,
+          "relative_photon_invariant_error": 5.707867964782814e-10,
+          "discarded_scalar_modes_fraction": 0.0001226450871600646
+        },
+        {
+          "core_visits": 512,
+          "core_pump": 328.0435096769754,
+          "inline": 101.06046892335901,
+          "terminal": 0.6578484052104688,
+          "core_complex_noise_var": 0.004268326161381702,
+          "peak_pump_vector_distortion": 0.0008812866350138168,
+          "relative_photon_invariant_error": 7.319076221910514e-10,
+          "discarded_scalar_modes_fraction": 0.00013279882765719525
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 1024,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 0.045416217496034236,
+      "noise": 0.13631330239489714,
+      "rss_pair": 0.14368002373833935,
+      "mean_partial_core_fj_mac": 341.1853230619487,
+      "stages": [
+        {
+          "core_visits": 1024,
+          "core_pump": 132.62380804755912,
+          "inline": 213.54388359416723,
+          "terminal": 0.7160611552862769,
+          "core_complex_noise_var": 0.008202913403372683,
+          "peak_pump_vector_distortion": 0.0016500751160071394,
+          "relative_photon_invariant_error": 1.2360690718102794e-10,
+          "discarded_scalar_modes_fraction": 0.00012278953724240447
+        },
+        {
+          "core_visits": 1024,
+          "core_pump": 132.69733397105975,
+          "inline": 202.13222160979512,
+          "terminal": 0.6573377460299009,
+          "core_complex_noise_var": 0.008485810559962564,
+          "peak_pump_vector_distortion": 0.0035445832225493665,
+          "relative_photon_invariant_error": 1.6857660225805853e-10,
+          "discarded_scalar_modes_fraction": 0.00013340875132394607
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 1536,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 5.333333333333333,
+      "systematic": 0.05357502166003533,
+      "noise": 0.166783145320309,
+      "rss_pair": 0.17517676931833331,
+      "mean_partial_core_fj_mac": 393.9239441129821,
+      "stages": [
+        {
+          "core_visits": 1536,
+          "core_pump": 81.45873739220231,
+          "inline": 320.31202938634357,
+          "terminal": 0.7161208995427432,
+          "core_complex_noise_var": 0.012280072304746219,
+          "peak_pump_vector_distortion": 0.003704503931831587,
+          "relative_photon_invariant_error": 1.512256376852372e-11,
+          "discarded_scalar_modes_fraction": 0.00012319022459293875
+        },
+        {
+          "core_visits": 1536,
+          "core_pump": 81.50389974564294,
+          "inline": 303.20051479226044,
+          "terminal": 0.6565860099721528,
+          "core_complex_noise_var": 0.012703294958543426,
+          "peak_pump_vector_distortion": 0.008046937336928999,
+          "relative_photon_invariant_error": 2.4054667674325778e-11,
+          "discarded_scalar_modes_fraction": 0.0001362511977788111
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 1,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 64,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 128.0,
+      "systematic": 1.4171328195200842e-07,
+      "noise": 0.03556862026673171,
+      "rss_pair": 0.03556862026701402,
+      "mean_partial_core_fj_mac": 9652.109178531806,
+      "stages": [
+        {
+          "core_visits": 64,
+          "core_pump": 9638.285547938822,
+          "inline": 13.395876960781523,
+          "terminal": 0.7253446342424362,
+          "core_complex_noise_var": 0.0005582404632973021,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 4.622462893317984e-09,
+          "discarded_scalar_modes_fraction": 9.567955188393328e-15
+        },
+        {
+          "core_visits": 64,
+          "core_pump": 9638.285547938818,
+          "inline": 12.850032779904572,
+          "terminal": 0.676006811041779,
+          "core_complex_noise_var": 0.0005780273126234475,
+          "peak_pump_vector_distortion": 0.0,
+          "relative_photon_invariant_error": 5.726148097674908e-09,
+          "discarded_scalar_modes_fraction": 8.85652512742237e-15
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 16,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 1024,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 5.6964638852380264e-08,
+      "noise": 0.13631330239489714,
+      "rss_pair": 0.13631330239490905,
+      "mean_partial_core_fj_mac": 343.32780100770407,
+      "stages": [
+        {
+          "core_visits": 1024,
+          "core_pump": 132.6598349697333,
+          "inline": 214.3340364711195,
+          "terminal": 0.7253446861704516,
+          "core_complex_noise_var": 0.008202913403372683,
+          "peak_pump_vector_distortion": 3.879516307872652e-16,
+          "relative_photon_invariant_error": 1.1613161574288603e-10,
+          "discarded_scalar_modes_fraction": 2.2282020931089267e-15
+        },
+        {
+          "core_visits": 1024,
+          "core_pump": 132.65983496973334,
+          "inline": 205.60054401997874,
+          "terminal": 0.6760068986727971,
+          "core_complex_noise_var": 0.008485810559962564,
+          "peak_pump_vector_distortion": 3.7554996879897403e-16,
+          "relative_photon_invariant_error": 1.4385978055697647e-10,
+          "discarded_scalar_modes_fraction": 2.0625230062767304e-15
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 1024,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 0.01347533142301328,
+      "noise": 0.13631330239489714,
+      "rss_pair": 0.1369777389460153,
+      "mean_partial_core_fj_mac": 341.6380759089782,
+      "stages": [
+        {
+          "core_visits": 1024,
+          "core_pump": 132.6598349697333,
+          "inline": 213.54832606863744,
+          "terminal": 0.7190944348565076,
+          "core_complex_noise_var": 0.008202913403372683,
+          "peak_pump_vector_distortion": 3.879516307872652e-16,
+          "relative_photon_invariant_error": 1.1619252781396366e-10,
+          "discarded_scalar_modes_fraction": 0.00012234392161612157
+        },
+        {
+          "core_visits": 1024,
+          "core_pump": 132.65983496973334,
+          "inline": 203.0266123963328,
+          "terminal": 0.6624489786628732,
+          "core_complex_noise_var": 0.008485810559962564,
+          "peak_pump_vector_distortion": 3.7554996879897403e-16,
+          "relative_photon_invariant_error": 1.4398727655494484e-10,
+          "discarded_scalar_modes_fraction": 0.00013239921778020474
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.01,
+      "pump_bits": 8,
+      "source_pump_teeth": 128,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 3.175,
+      "main_visits": 1024,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 0.0896251847100432,
+      "noise": 0.13631330239489714,
+      "rss_pair": 0.1631379482036967,
+      "mean_partial_core_fj_mac": 342.40211108515064,
+      "stages": [
+        {
+          "core_visits": 1024,
+          "core_pump": 132.7231336573036,
+          "inline": 213.51532471860673,
+          "terminal": 0.7250538644498968,
+          "core_complex_noise_var": 0.008202913403372683,
+          "peak_pump_vector_distortion": 0.005472636704965795,
+          "relative_photon_invariant_error": 1.808112860353766e-10,
+          "discarded_scalar_modes_fraction": 0.00012649607566950818
+        },
+        {
+          "core_visits": 1024,
+          "core_pump": 132.64561332851204,
+          "inline": 204.53821685051244,
+          "terminal": 0.6568797509164956,
+          "core_complex_noise_var": 0.008485810559962564,
+          "peak_pump_vector_distortion": 0.011903985324081224,
+          "relative_photon_invariant_error": 2.8480458421062696e-10,
+          "discarded_scalar_modes_fraction": 0.00014168328430495903
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 192,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 4.775,
+      "main_visits": 384,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 48.0,
+      "systematic": 1.4118961568983757e-07,
+      "noise": 0.07856734450869501,
+      "rss_pair": 0.07856734450882187,
+      "mean_partial_core_fj_mac": 656.9311462953943,
+      "stages": [
+        {
+          "core_visits": 384,
+          "core_pump": 604.2838328667268,
+          "inline": 51.36957593436995,
+          "terminal": 0.492182527230098,
+          "core_complex_noise_var": 0.0029986815659264875,
+          "peak_pump_vector_distortion": 3.7796791933474727e-16,
+          "relative_photon_invariant_error": 7.885038885715272e-10,
+          "discarded_scalar_modes_fraction": 6.180602514764845e-15
+        },
+        {
+          "core_visits": 384,
+          "core_pump": 604.2838328667268,
+          "inline": 52.96565209823437,
+          "terminal": 0.4672162975007206,
+          "core_complex_noise_var": 0.002933687903288016,
+          "peak_pump_vector_distortion": 2.2145012960376804e-16,
+          "relative_photon_invariant_error": 1.1171356157474364e-09,
+          "discarded_scalar_modes_fraction": 5.917453530295814e-15
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 192,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 4.775,
+      "main_visits": 768,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 24.0,
+      "systematic": 0.04322046916567754,
+      "noise": 0.1106825411097125,
+      "rss_pair": 0.11882185767527993,
+      "mean_partial_core_fj_mac": 322.61138889633025,
+      "stages": [
+        {
+          "core_visits": 768,
+          "core_pump": 218.71950718416065,
+          "inline": 102.31660930575714,
+          "terminal": 0.48776598356499806,
+          "core_complex_noise_var": 0.005951019814500064,
+          "peak_pump_vector_distortion": 0.0005156814625011357,
+          "relative_photon_invariant_error": 3.9778565893965923e-10,
+          "discarded_scalar_modes_fraction": 9.091015575466926e-05
+        },
+        {
+          "core_visits": 768,
+          "core_pump": 218.69674091272128,
+          "inline": 104.54388874291816,
+          "terminal": 0.4582656635382699,
+          "core_complex_noise_var": 0.005822390624114459,
+          "peak_pump_vector_distortion": 0.0012141586820023098,
+          "relative_photon_invariant_error": 6.037738541748325e-10,
+          "discarded_scalar_modes_fraction": 8.76948712925072e-05
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 192,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 4.775,
+      "main_visits": 1536,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 12.0,
+      "systematic": 0.047235762848839825,
+      "noise": 0.15622490029829963,
+      "rss_pair": 0.16320979371693814,
+      "mean_partial_core_fj_mac": 295.8720533378549,
+      "stages": [
+        {
+          "core_visits": 1536,
+          "core_pump": 88.47454343669341,
+          "inline": 204.63170145015985,
+          "terminal": 0.48811186268761303,
+          "core_complex_noise_var": 0.011855696311647216,
+          "peak_pump_vector_distortion": 0.0020663514019325143,
+          "relative_photon_invariant_error": 8.764986908250113e-11,
+          "discarded_scalar_modes_fraction": 9.108766375909001e-05
+        },
+        {
+          "core_visits": 1536,
+          "core_pump": 88.46532749861319,
+          "inline": 209.22576295744858,
+          "terminal": 0.45865947010711816,
+          "core_complex_noise_var": 0.011599796065767347,
+          "peak_pump_vector_distortion": 0.004841252803465918,
+          "relative_photon_invariant_error": 1.3361699362325765e-10,
+          "discarded_scalar_modes_fraction": 8.893448846849539e-05
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 192,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 4.775,
+      "main_visits": 2304,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 8.0,
+      "systematic": 0.061221583450610524,
+      "noise": 0.19121143804679708,
+      "rss_pair": 0.2007732460267657,
+      "mean_partial_core_fj_mac": 365.33892430245345,
+      "stages": [
+        {
+          "core_visits": 2304,
+          "core_pump": 54.341866965217974,
+          "inline": 306.93930836799365,
+          "terminal": 0.4886484808818154,
+          "core_complex_noise_var": 0.017760372808794368,
+          "peak_pump_vector_distortion": 0.004663055497410314,
+          "relative_photon_invariant_error": 1.1268388001765192e-11,
+          "discarded_scalar_modes_fraction": 9.174514155671815e-05
+        },
+        {
+          "core_visits": 2304,
+          "core_pump": 54.33620103128477,
+          "inline": 314.1124555362694,
+          "terminal": 0.4593682232592973,
+          "core_complex_noise_var": 0.017377201507420236,
+          "peak_pump_vector_distortion": 0.010828247539588996,
+          "relative_photon_invariant_error": 1.497850962707878e-11,
+          "discarded_scalar_modes_fraction": 9.429071108164625e-05
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 256,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 6.375,
+      "main_visits": 512,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 64.0,
+      "systematic": 1.3920728559138793e-07,
+      "noise": 0.08676384549518666,
+      "rss_pair": 0.08676384549529834,
+      "mean_partial_core_fj_mac": 506.4526925232876,
+      "stages": [
+        {
+          "core_visits": 512,
+          "core_pump": 453.2128746500458,
+          "inline": 52.52750825437082,
+          "terminal": 0.3686634799689108,
+          "core_complex_noise_var": 0.003920393252401873,
+          "peak_pump_vector_distortion": 3.7391519540523646e-16,
+          "relative_photon_invariant_error": 6.782319786360999e-10,
+          "discarded_scalar_modes_fraction": 4.7257199441317345e-15
+        },
+        {
+          "core_visits": 512,
+          "core_pump": 453.2128746500459,
+          "inline": 53.20097428356422,
+          "terminal": 0.38248972857961155,
+          "core_complex_noise_var": 0.003942688164285147,
+          "peak_pump_vector_distortion": 2.2051704343833365e-16,
+          "relative_photon_invariant_error": 9.063890957954978e-10,
+          "discarded_scalar_modes_fraction": 4.61345598938442e-15
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 256,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 6.375,
+      "main_visits": 1024,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 32.0,
+      "systematic": 0.049710099742407844,
+      "noise": 0.12234680003854773,
+      "rss_pair": 0.13205996174493054,
+      "mean_partial_core_fj_mac": 269.18066299856304,
+      "stages": [
+        {
+          "core_visits": 1024,
+          "core_pump": 164.01687764548478,
+          "inline": 104.65105850424769,
+          "terminal": 0.3652109247934146,
+          "core_complex_noise_var": 0.007795426292425007,
+          "peak_pump_vector_distortion": 0.0006686644783925963,
+          "relative_photon_invariant_error": 3.450451860467064e-10,
+          "discarded_scalar_modes_fraction": 6.51456289317455e-05
+        },
+        {
+          "core_visits": 1024,
+          "core_pump": 163.95244508256587,
+          "inline": 105.00114675327666,
+          "terminal": 0.3745870867577067,
+          "core_complex_noise_var": 0.007839664868348967,
+          "peak_pump_vector_distortion": 0.0021538671218500334,
+          "relative_photon_invariant_error": 4.666979439532752e-10,
+          "discarded_scalar_modes_fraction": 6.366210452315227e-05
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 256,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 6.375,
+      "main_visits": 2048,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 16.0,
+      "systematic": 0.055551979895032605,
+      "noise": 0.17277236083584638,
+      "rss_pair": 0.18148363876407705,
+      "mean_partial_core_fj_mac": 276.47918109353077,
+      "stages": [
+        {
+          "core_visits": 2048,
+          "core_pump": 66.34670246253401,
+          "inline": 209.29939587921314,
+          "terminal": 0.36567165896103826,
+          "core_complex_noise_var": 0.015545492372471277,
+          "peak_pump_vector_distortion": 0.002678664655594702,
+          "relative_photon_invariant_error": 7.087563798878889e-11,
+          "discarded_scalar_modes_fraction": 6.536684014910245e-05
+        },
+        {
+          "core_visits": 2048,
+          "core_pump": 66.32062537320117,
+          "inline": 210.25086645621658,
+          "terminal": 0.3751003569356744,
+          "core_complex_noise_var": 0.015633618276476607,
+          "peak_pump_vector_distortion": 0.008776561054424457,
+          "relative_photon_invariant_error": 1.1663199963063158e-10,
+          "discarded_scalar_modes_fraction": 6.547059080859472e-05
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 256,
+      "spacing_ghz": 25.0,
+      "source_span_thz": 6.375,
+      "main_visits": 3072,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 10.666666666666666,
+      "systematic": 0.07701714076772742,
+      "noise": 0.21149902566657702,
+      "rss_pair": 0.2250854900475536,
+      "mean_partial_core_fj_mac": 356.0246053127112,
+      "stages": [
+        {
+          "core_visits": 3072,
+          "core_pump": 40.75074566353894,
+          "inline": 313.93494193631625,
+          "terminal": 0.3663952342202493,
+          "core_complex_noise_var": 0.023295558452517545,
+          "peak_pump_vector_distortion": 0.00604369562135105,
+          "relative_photon_invariant_error": 9.24482529555163e-12,
+          "discarded_scalar_modes_fraction": 6.619768730811666e-05
+        },
+        {
+          "core_visits": 3072,
+          "core_pump": 40.734719955192496,
+          "inline": 315.8863466352878,
+          "terminal": 0.3760612008666209,
+          "core_complex_noise_var": 0.023427571684604246,
+          "peak_pump_vector_distortion": 0.020340698396483597,
+          "relative_photon_invariant_error": 1.924253455920222e-11,
+          "discarded_scalar_modes_fraction": 7.34130690245582e-05
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "k": 4,
+      "leak": 0.0,
+      "coupling_mismatch": 0.0,
+      "pump_bits": 0,
+      "source_pump_teeth": 512,
+      "spacing_ghz": 12.5,
+      "source_span_thz": 6.3875,
+      "main_visits": 1024,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 128.0,
+      "systematic": 1.3434288409712456e-07,
+      "noise": 0.13148548515773786,
+      "rss_pair": 0.1314854851578065,
+      "mean_partial_core_fj_mac": 506.4919675544903,
+      "stages": [
+        {
+          "core_visits": 1024,
+          "core_pump": 453.2128746500375,
+          "inline": 53.17063540223484,
+          "terminal": 0.18627268629188187,
+          "core_complex_noise_var": 0.008104147592519387,
+          "peak_pump_vector_distortion": 3.748229540845676e-16,
+          "relative_photon_invariant_error": 3.435384884167865e-10,
+          "discarded_scalar_modes_fraction": 2.2547525196374854e-15
+        },
+        {
+          "core_visits": 1024,
+          "core_pump": 453.2128746500375,
+          "inline": 53.020559170894586,
+          "terminal": 0.1807185494843499,
+          "core_complex_noise_var": 0.008494404120175747,
+          "peak_pump_vector_distortion": 3.794118784495652e-16,
+          "relative_photon_invariant_error": 5.342854262284869e-10,
+          "discarded_scalar_modes_fraction": 2.1524117635708687e-15
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "k": 8,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 512,
+      "spacing_ghz": 12.5,
+      "source_span_thz": 6.3875,
+      "main_visits": 2048,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 64.0,
+      "systematic": 0.07081017173170098,
+      "noise": 0.18567186398141994,
+      "rss_pair": 0.19871618327405519,
+      "mean_partial_core_fj_mac": 269.59071083409776,
+      "stages": [
+        {
+          "core_visits": 2048,
+          "core_pump": 164.02121594485993,
+          "inline": 105.939816317227,
+          "terminal": 0.1848841509970958,
+          "core_complex_noise_var": 0.016160483770550696,
+          "peak_pump_vector_distortion": 0.0004681627260201391,
+          "relative_photon_invariant_error": 1.9586335713407897e-10,
+          "discarded_scalar_modes_fraction": 3.177590715875074e-05
+        },
+        {
+          "core_visits": 2048,
+          "core_pump": 164.00920149727511,
+          "inline": 104.84840709149864,
+          "terminal": 0.17789666633775275,
+          "core_complex_noise_var": 0.016937898245935553,
+          "peak_pump_vector_distortion": 0.0011018417587686173,
+          "relative_photon_invariant_error": 2.955970154951542e-10,
+          "discarded_scalar_modes_fraction": 3.16790541643099e-05
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "k": 16,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 512,
+      "spacing_ghz": 12.5,
+      "source_span_thz": 6.3875,
+      "main_visits": 4096,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 32.0,
+      "systematic": 0.07571017209602149,
+      "noise": 0.26238379829683334,
+      "rss_pair": 0.27308842481416623,
+      "mean_partial_core_fj_mac": 277.30308219220916,
+      "stages": [
+        {
+          "core_visits": 4096,
+          "core_pump": 66.34846632042377,
+          "inline": 211.87718570380406,
+          "terminal": 0.18487887160655717,
+          "core_complex_noise_var": 0.03227315612661331,
+          "peak_pump_vector_distortion": 0.0018748116616632957,
+          "relative_photon_invariant_error": 5.965245940986375e-11,
+          "discarded_scalar_modes_fraction": 3.1882226095660624e-05
+        },
+        {
+          "core_visits": 4096,
+          "core_pump": 66.34360251769213,
+          "inline": 209.67398819199985,
+          "terminal": 0.17804277889194509,
+          "core_complex_noise_var": 0.033824886497455166,
+          "peak_pump_vector_distortion": 0.004403615940886441,
+          "relative_photon_invariant_error": 8.293938783320819e-11,
+          "discarded_scalar_modes_fraction": 3.248506664251406e-05
+        }
+      ]
+    },
+    {
+      "width": 256,
+      "k": 24,
+      "leak": 0.03,
+      "coupling_mismatch": 0.003,
+      "pump_bits": 9,
+      "source_pump_teeth": 512,
+      "spacing_ghz": 12.5,
+      "source_span_thz": 6.3875,
+      "main_visits": 6144,
+      "actual_independent_columns": 6,
+      "useful_real_macs_per_core_transit": 21.333333333333332,
+      "systematic": 0.09332622290622475,
+      "noise": 0.3212732079445962,
+      "rss_pair": 0.334553819325014,
+      "mean_partial_core_fj_mac": 357.0098245405651,
+      "stages": [
+        {
+          "core_visits": 6144,
+          "core_pump": 40.75183332631772,
+          "inline": 317.8021731061066,
+          "terminal": 0.18485443705722332,
+          "core_complex_noise_var": 0.048385828482675926,
+          "peak_pump_vector_distortion": 0.004228384355201282,
+          "relative_photon_invariant_error": 1.0950673938065223e-11,
+          "discarded_scalar_modes_fraction": 3.2300445949735316e-05
+        },
+        {
+          "core_visits": 6144,
+          "core_pump": 40.748842376037,
+          "inline": 314.35355495165464,
+          "terminal": 0.17839088395711558,
+          "core_complex_noise_var": 0.05071187474897478,
+          "peak_pump_vector_distortion": 0.01006539587933619,
+          "relative_photon_invariant_error": 1.3321692715900273e-11,
+          "discarded_scalar_modes_fraction": 3.601096092155031e-05
+        }
+      ]
+    }
+  ]
+}

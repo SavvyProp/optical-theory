@@ -1,0 +1,82 @@
+{
+  "id": "sfg-006",
+  "date_utc": "2026-11-26T06:36:54.569750+00:00",
+  "name": "continuously-detuned-ring-pair",
+  "parent": "sfg-004, sfg-005",
+  "construction": "Feed the data packet around an exactly one-symbol guide ring T while an idler ring takes T+T/N. The leading slice of each idler return therefore contains the tail from two chronological pump slots back. Track that complete causal field, both pump directions of the nonlinear interaction and two independently programmed matrices; use conjugate Fourier ramps for the positive delay and a matrix-dependent inverse.",
+  "falsifier": "Does an actual passive staggered ring furnish enough physically accessible wrap to save all fast gates?",
+  "representative": {
+    "width": 48,
+    "branches": 4,
+    "db": 24,
+    "seed": 261126,
+    "profile": "dense",
+    "columns": 12,
+    "basis": [
+      0.37250257164810013,
+      0.3831994423296751
+    ],
+    "single_deterministic": 0.36109990700169237,
+    "pair_deterministic": 0.49508955037936736,
+    "pair_noisy": 0.5042249120929236,
+    "single_expected": 0.3673477870744852,
+    "fresh_fj": 19.4054740771966,
+    "same17_fj": 5.3946928921764306,
+    "amplifier_wall_pj": 3.0579523990592854,
+    "delivered_pump_pj": 10.413064968700422,
+    "data_trip_ps": 40,
+    "idler_trip_ps": 40.833333333333336,
+    "two_short_rings_per_bank": 8,
+    "total_visits": 48,
+    "pump_teeth": 48,
+    "useful_macs_per_transit": 48,
+    "outer": 8,
+    "inner": 4,
+    "up": 8
+  },
+  "weak_condition": {
+    "width": 16,
+    "branches": 4,
+    "layout": "detuned",
+    "guard_slices": 0,
+    "rank": 256,
+    "unknowns": 256,
+    "e_min": 0.031713883199402756,
+    "e_median": 1.0000000000000002,
+    "e_max": 1.1003900071452701,
+    "separate_full_rank": true,
+    "weak_identity_rms": 0.34233666475161634,
+    "svd_cutoff": [
+      1e-09,
+      0.0001,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "relative_weak_ls_residual": [
+      4.0494428225491875e-15,
+      4.0494428225491875e-15,
+      4.0494428225491875e-15,
+      0.07648406014381218,
+      0.21307933271454116
+    ],
+    "program_l2_ratio_to_nominal": [
+      3.5935146298621254,
+      3.5935146298621254,
+      3.5935146298621254,
+      2.664037903733212,
+      1.0923184791081177
+    ]
+  },
+  "direct_compiler_records": 48,
+  "parts": "Two closed 40 ps class rings per bank, one data and one idler, one SFG guide per bank, N pump teeth, N visits, N useful independent MACs per traversal, branch spectral phase registration and output fold/translation/amp.",
+  "port_and_reuse": "Native N signed/IQ teeth spaced 25 GHz at both ports and the same 40 ps symbol. Physical gain and compression under load, component path loss and paid auxiliary sources remain open; the amplifier gain used in each trial is nominal. Energy estimates include the weight pump wall at 25% and signal restoration at 12.1% added-light efficiency only. The 17-call estimator requires the same matrix on the pump clock, 0.8 dB complete return and only 1% usable modal loss. Distinct matrix load costs fresh. In all two-stage precision tests the matrices are independent.",
+  "conclusion": "The short-loop model is generically full rank on the tested small widths, but its weak inverse is ill conditioned. Practical-energy ridge and strong inverse trials miss the error target by a wide margin. A full 40 ps guide circulation including the nonlinear interaction is an added layout constraint.",
+  "source": [
+    "detuned_loops.py",
+    "detuned-panel.jsonl",
+    "finite_condition.py",
+    "detuned_direct.py",
+    "detuned-direct.jsonl"
+  ]
+}

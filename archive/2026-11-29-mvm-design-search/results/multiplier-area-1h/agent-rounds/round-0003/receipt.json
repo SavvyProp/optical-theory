@@ -1,0 +1,17 @@
+{
+  "round": 3,
+  "directory": "agent-rounds/round-0003",
+  "started_utc": "2026-11-27T14:42:34+00:00",
+  "finished_utc": "2026-11-27T14:47:21+00:00",
+  "client_exit": 0,
+  "deadline_or_round_timeout": false,
+  "name": "Four-row SFG with periodic idler selection and multitone native readout",
+  "family": "Shared-guide multi-output SFG followed by coherent DFG",
+  "parent": "Serial double-DFG row reader and the archived frequency-addressed SFG controls",
+  "construction": "Program four reversed 64-tooth rows in one fresh 256-tooth mask. Six delay interferometers select every 64th idler. Four read tones translate the four projections onto adjacent native teeth. Two binary time trees distribute and recombine 16 packets.",
+  "falsifier": "Test two independent dense stages on signed real and complex inputs. Require at most 10% two-stage field RMS and nonnegative projected gain with at most 30 dB amplification per stage.",
+  "finding": "Four independent 64-term rows fit in one 256-tooth SFG mask. At weak drive, separating the row addresses reduced calibrated two-stage RMS from 306% to 0.028%. At moderate drive with fresh matrices for each of eight independent columns, RMS was 4.37% after scalar calibration and 99.70% at the 30 dB gain cap. A pump-independent bound on the original matrix pair leaves at least a 7.83 dB deficit for exact transfer. The 400 ps layout has a 67.01 mm\u00b2 area lower bound.",
+  "next_test": "Replace the passive time-tree recombiner with a timed frequency-selective add/drop accumulator and measure native insertion loss, finite-window leakage and pump conversion on four independently weighted rows.",
+  "status": "proposal_with_numerical_evidence",
+  "measurement_rows": 9
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sfg-026",
+  "date_utc": "2026-11-26T07:31:53.117518+00:00",
+  "name": "ordinary-diagonals-remove-native-fold",
+  "parent": "sfg-008, sfg-015, sfg-017",
+  "construction": "Program all 2N\u22121 true physical diagonals d=r\u2212i rather than wrapping d modulo N. Zero-pad each diagonal before its N-slot Fourier program, register output phases, and collect only the N central raw frequency modes. A single spectral lane then has one monochromatic DFG terminal read rather than a native two-band fold. Multiple disjoint spectral lanes still share one physical SFG data beam and use a small serial native assembler.",
+  "falsifier": "Can deliberately retaining fewer raw output bins cost less than maximal frequency capture once final native assembly, additional pump teeth and real pump duty are included?",
+  "representatives": {
+    "48": {
+      "width": 48,
+      "k": 2,
+      "lanes": 2,
+      "db": 25,
+      "terminal_target": 0.65,
+      "terminal_actual": 0.6499999999327244,
+      "weight_pump_frequency_count": 190,
+      "pump_span_slots": 239,
+      "raw_idler_span_slots": 286,
+      "physical_compute_visits": 24,
+      "physical_terminal_visits": 6,
+      "weak_absolute_basis": [
+        7.90198118081543e-14,
+        7.867507665105125e-14
+      ],
+      "selected_idler_power_fractions": [
+        0.9237881685121067,
+        0.9233914112782854
+      ],
+      "expected_single": 0.06466534506292107,
+      "pair_noisy": 0.09493956057069174,
+      "fresh_everything_fj": 24.802401968398808,
+      "fresh_W_shared_terminal_fj": 18.688080362121916,
+      "same17_all_fj": 8.131770157641593
+    },
+    "64": {
+      "width": 64,
+      "k": 2,
+      "lanes": 2,
+      "db": 24,
+      "terminal_target": 0.65,
+      "terminal_actual": 0.6499999999327244,
+      "weight_pump_frequency_count": 254,
+      "pump_span_slots": 319,
+      "raw_idler_span_slots": 382,
+      "physical_compute_visits": 32,
+      "physical_terminal_visits": 6,
+      "weak_absolute_basis": [
+        5.863538203184764e-14,
+        5.918142219782694e-14
+      ],
+      "selected_idler_power_fractions": [
+        0.9351559085873202,
+        0.9376003989672239
+      ],
+      "expected_single": 0.06189823396740188,
+      "pair_noisy": 0.09287821456338635,
+      "fresh_everything_fj": 23.9889097045566,
+      "fresh_W_shared_terminal_fj": 20.54960380102585,
+      "same17_all_fj": 7.153140501392966
+    }
+  },
+  "independent_weight_pair_rms_min_median_max": {
+    "48-dense": [
+      0.08827058488428208,
+      0.09141881744252947,
+      0.09573243083809888
+    ],
+    "48-correlated": [
+      0.44996431369269113,
+      0.5907951252763264,
+      0.6152218002320179
+    ],
+    "48-complex": [
+      0.08962644567686771,
+      0.09425264544960017,
+      0.09699734051750415
+    ],
+    "48-orthogonal": [
+      0.0912076487946733,
+      0.09164908399665886,
+      0.0944451046193385
+    ],
+    "64-dense": [
+      0.09278414376457611,
+      0.09528102261385313,
+      0.0963626833183788
+    ],
+    "64-correlated": [
+      0.6908055993276622,
+      0.8325604270669162,
+      0.9285923740032141
+    ],
+    "64-complex": [
+      0.09175972824716704,
+      0.09442597334657152,
+      0.09514833730091514
+    ],
+    "64-orthogonal": [
+      0.09302395837118307,
+      0.09308683352115141,
+      0.09445623416375408
+    ]
+  },
+  "parts": "N48/K2/L2: 190 active optical pump teeth across 239 grid slots, 24 physical compute visits at 96 independent MACs/visit, then 6 serial DFG visits. N64: 254 active over 319 slots, 32 compute plus 6 serial-DFG visits, 128 MACs per core transit. Two SFG guides and one DFG guide in both cases; use 25 GHz pitch for actual bandwidth.",
+  "native_port": "N physical complex teeth on the same 25 GHz spectrum, native optical carrier, 40 ps frame, sign convention and calibrated reference field. All pair probes propagate the actual output into another independently programmed W. A physical array with loaded gain margin is unverified.",
+  "energy": "All wall-energy figures are incomplete system estimates. They include 25% effective pump launch/refill and 12.1% incremental signal amplifier efficiency. Matrix W and the fixed terminal readout pump are stored separately. Shared means 17 adjacent eligible columns, with 0.8 dB complete nominal W return, 0.99 matched post-read power unless modeled through actual waveforms; fresh W launches every new matrix. Active source preparation, calibration, routing bias, phase locks and gain saturation are separate.",
+  "outcome": "The noncyclic construction directs about 92% of idler power into retained groups on the representative N48 pair, although it drops spectral fringes. It buys cheaper native routing with more pump teeth. N48 nominal 8.13 shared / 18.69 fresh-W; N64 7.15 / 20.55. Multi-seed cases support dense random accuracy but strongly correlated W still fail. Actual returned waveform qualifies the scalar-retention price.",
+  "source": [
+    "ordinary_diagonals.py",
+    "ordinary-diagonal-panel.jsonl",
+    "ordinary-validation.jsonl",
+    "ordinary-return.jsonl"
+  ]
+}

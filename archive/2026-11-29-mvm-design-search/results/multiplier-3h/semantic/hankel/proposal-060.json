@@ -1,0 +1,5293 @@
+{
+  "sequence": 60,
+  "timestamp_utc": "2026-11-26T08:20:13.734607+00:00",
+  "complete": true,
+  "parent": "056/057/059",
+  "name": "Compile the folded QND weight comb against the observed finite-pump operator and test generalization on previously unused input amplitudes",
+  "construction": "For each newly supplied W generate dense orthogonal signed Hadamard optical design probes, run the actual nonlinear pump/data simulator and project its result onto the best linear operator F. Update W_program\u2190W_program+0.85(W\u2212F) twice using different input probe signs. The fixed programmed masks then serve unseen external vectors. An optional one-percent optical total-power tap sets only a scalar inlet gain and reciprocal outlet gain, keeping internal pulse RMS near one before the fixed dimmer to make depletion correction transferable across input brightness; neither x coordinates nor outputs are electrically reconstructed.",
+  "hypothesis": "Part of the finite-pump error in 056/059 reflects predictable W- and input-norm-dependent gain compression. A compiler fitted to mean field on orthogonal dense probes may correct it without adding signal-guide visits, while one scalar norm tap could support low-amplitude data. Data-dependent residual and field noise still define the real limit.",
+  "falsifier": "Two distinct supplied dense W; train on \u00b11 orthogonal groups, test independent held-out uniform vectors and low-amplitude cases using a higher-order full-frequency loaded propagator. Report per-vector error, learned mask and basis consistency, fresh wall energy, packet-normalization gain draw and independently propagated undepleted two-stage gain-noise proxy. Fixed reference and return counted explicitly, with no inter-column reuse.",
+  "assumptions": "Same folded, selective near-degenerate physical 059 assumptions. Mixture has four low-amplitude and eight unit-range inputs; scalar normalization feedback cost charges conditional optical gain yet omits measurement driver energy, response latency/peak and its additional ASE, so low-brightness precision is not certified. Learning two operator projections per fresh matrix is paid offline only: compute/control cost is unpriced and can dominate truly time-varying W. Raw FFT solves the same correlated convolution physics. Held-out Gaussian gain covariance neglects quantum noise of finite pumps; physical coupler mismatch 0.3%.",
+  "rows": [
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 195.56821826329147,
+        "references": 23.984928018454735,
+        "all_rails_gain": 0.6915099983218574,
+        "terminal": 2.3825010884700704,
+        "total": 222.62715736853812
+      },
+      "stage2_cost": {
+        "program": 195.55849828969806,
+        "references": 23.982251633339217,
+        "all_rails_gain": 0.599405767575007,
+        "terminal": 2.404874384912059,
+        "total": 222.54503007552435
+      },
+      "cost_fj_mac": 222.58609372203125,
+      "two_stage_loaded": 0.007278188949856852,
+      "unit_brightness_heldout": 0.0071834200187597865,
+      "unit_unloaded_noise_proxy": 0.03907109509565329,
+      "unit_combined_proxy": 0.03972596122360668,
+      "field_error_by_brightness": [
+        0.006752052244205559,
+        0.009035614869323435,
+        0.009436604775128856,
+        0.0077372097002334815,
+        0.004694419296984802,
+        0.009954540629375638,
+        0.011318108786186738,
+        0.005825922974354293,
+        0.010478965985379429,
+        0.006488056119631477,
+        0.00646634511285293,
+        0.007729374650743384
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 195.56821826329147,
+        "references": 23.98983228892832,
+        "all_rails_gain": 0.8527147363797857,
+        "terminal": 2.9576524516554334,
+        "total": 224.53538574670725,
+        "scalar_gain": 1.166968006452245
+      },
+      "stage2_cost": {
+        "program": 195.55849828969806,
+        "references": 23.99544854494021,
+        "all_rails_gain": 0.8667312265838224,
+        "terminal": 3.3471118082051796,
+        "total": 225.36968478315814,
+        "scalar_gain": 1.6018949137308505
+      },
+      "cost_fj_mac": 224.9525352649327,
+      "two_stage_loaded": 0.006877297914939633,
+      "unit_brightness_heldout": 0.0068764250730430215,
+      "unit_unloaded_noise_proxy": 0.03907109509565329,
+      "unit_combined_proxy": 0.039671598074173385,
+      "field_error_by_brightness": [
+        0.005711351522602943,
+        0.007242339746022824,
+        0.007431450257534192,
+        0.00664561756975423,
+        0.004644216102137393,
+        0.008295779854342187,
+        0.011403717979130387,
+        0.00584620636516223,
+        0.01029948420626893,
+        0.006478729759310134,
+        0.006325003609059793,
+        0.007067972530399374
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.004422486377000433,
+            "actual_probe": 0.004422486377000427
+          },
+          {
+            "projected_operator": 0.0054973426042738555,
+            "actual_probe": 0.00549734260427387
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.005358086801108566,
+            "actual_probe": 0.005358086801108561
+          },
+          {
+            "projected_operator": 0.007995355759009747,
+            "actual_probe": 0.007995355759009747
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 195.6294675982688,
+        "references": 23.992453534694338,
+        "all_rails_gain": 0.6920824574244252,
+        "terminal": 2.384596967256534,
+        "total": 222.69860055764408
+      },
+      "stage2_cost": {
+        "program": 195.6588291638996,
+        "references": 23.99451635465623,
+        "all_rails_gain": 0.6000561119118206,
+        "terminal": 2.4098772620452364,
+        "total": 222.6632788925129
+      },
+      "cost_fj_mac": 222.68093972507847,
+      "two_stage_loaded": 0.008908198234166505,
+      "unit_brightness_heldout": 0.008263246056993865,
+      "unit_unloaded_noise_proxy": 0.03907973045291161,
+      "unit_combined_proxy": 0.03994379260499248,
+      "field_error_by_brightness": [
+        0.009468217706952976,
+        0.011736581022800948,
+        0.010976680308628379,
+        0.015701203849006362,
+        0.009376036652622235,
+        0.01310998335539518,
+        0.014416132774759722,
+        0.007893597960816222,
+        0.010292837492825701,
+        0.005900005006230007,
+        0.009337154196360884,
+        0.005812125099173298
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.004422486377000433,
+            "actual_probe": 0.004422486377000427
+          },
+          {
+            "projected_operator": 0.0054973426042738555,
+            "actual_probe": 0.00549734260427387
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.005358086801108566,
+            "actual_probe": 0.005358086801108561
+          },
+          {
+            "projected_operator": 0.007995355759009747,
+            "actual_probe": 0.007995355759009747
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 195.6294675982688,
+        "references": 23.997493990257208,
+        "all_rails_gain": 0.8593188470887168,
+        "terminal": 2.9784435920501293,
+        "total": 224.6764283448157,
+        "scalar_gain": 1.2117043171508228
+      },
+      "stage2_cost": {
+        "program": 195.6588291638996,
+        "references": 24.008103440625515,
+        "all_rails_gain": 0.8756112051496563,
+        "terminal": 3.379771610198876,
+        "total": 225.53683187605785,
+        "scalar_gain": 1.6145164561841798
+      },
+      "cost_fj_mac": 225.10663011043675,
+      "two_stage_loaded": 0.008884088521226413,
+      "unit_brightness_heldout": 0.008320095899676982,
+      "unit_unloaded_noise_proxy": 0.03907973045291161,
+      "unit_combined_proxy": 0.03995559194971399,
+      "field_error_by_brightness": [
+        0.008037496537296268,
+        0.011590171395247284,
+        0.008633348075216934,
+        0.015549089413082593,
+        0.009373310968609914,
+        0.013779634964568048,
+        0.014078956095287866,
+        0.007803697174711213,
+        0.010110840465116492,
+        0.005885154870832464,
+        0.009269235266684831,
+        0.006125622334636495
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 195.56821826329147,
+        "references": 24.008921782458494,
+        "all_rails_gain": 1.2942817769395685,
+        "terminal": 2.188763174283599,
+        "total": 223.0601849969731
+      },
+      "stage2_cost": {
+        "program": 195.55849828969806,
+        "references": 24.004645580836616,
+        "all_rails_gain": 1.1154250504792336,
+        "terminal": 2.19593136321362,
+        "total": 222.87450028422754
+      },
+      "cost_fj_mac": 222.96734264060032,
+      "two_stage_loaded": 0.010447945944549087,
+      "unit_brightness_heldout": 0.01068131148432032,
+      "unit_unloaded_noise_proxy": 0.0283822265379164,
+      "unit_combined_proxy": 0.030325586528123064,
+      "field_error_by_brightness": [
+        0.006736304037360498,
+        0.008953820348881121,
+        0.00868732879129695,
+        0.006477126212879623,
+        0.008799986077229928,
+        0.008141712494707607,
+        0.012801227739718462,
+        0.007792885043983407,
+        0.010813476262795631,
+        0.012449005275610126,
+        0.008194586584479028,
+        0.012717383627385278
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 195.56821826329147,
+        "references": 24.01801985401381,
+        "all_rails_gain": 1.599050588687117,
+        "terminal": 2.7183968473881754,
+        "total": 225.08858701138732,
+        "scalar_gain": 1.1849014580067687
+      },
+      "stage2_cost": {
+        "program": 195.55849828969806,
+        "references": 24.029054522834404,
+        "all_rails_gain": 1.617015944619286,
+        "terminal": 3.0625781031639763,
+        "total": 225.85451873553012,
+        "scalar_gain": 1.5873718752143904
+      },
+      "cost_fj_mac": 225.47155287345873,
+      "two_stage_loaded": 0.009968034160820597,
+      "unit_brightness_heldout": 0.010139791695216565,
+      "unit_unloaded_noise_proxy": 0.0283822265379164,
+      "unit_combined_proxy": 0.030139113438719275,
+      "field_error_by_brightness": [
+        0.005218756144861576,
+        0.007279577219657327,
+        0.009637147149066274,
+        0.006888295392731282,
+        0.008160286141482778,
+        0.008419236653273285,
+        0.013672295536259125,
+        0.00879793095640645,
+        0.01182442120036509,
+        0.012308088180522899,
+        0.007861028894573782,
+        0.010119315088348716
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.005960114280846945,
+            "actual_probe": 0.005960114280846939
+          },
+          {
+            "projected_operator": 0.005847416118891845,
+            "actual_probe": 0.005847416118891839
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.0063371136078516415,
+            "actual_probe": 0.006337113607851627
+          },
+          {
+            "projected_operator": 0.007974350924385141,
+            "actual_probe": 0.007974350924385133
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 196.1639539460269,
+        "references": 24.082585625899082,
+        "all_rails_gain": 1.2993048065783441,
+        "terminal": 2.20134030808531,
+        "total": 223.74718468658963
+      },
+      "stage2_cost": {
+        "program": 196.07618736739528,
+        "references": 24.06878726758053,
+        "all_rails_gain": 1.125345649489497,
+        "terminal": 2.2212626699146814,
+        "total": 223.49158295438
+      },
+      "cost_fj_mac": 223.6193838204848,
+      "two_stage_loaded": 0.009211627578760756,
+      "unit_brightness_heldout": 0.008820903260809558,
+      "unit_unloaded_noise_proxy": 0.02842753120098995,
+      "unit_combined_proxy": 0.029764624380627044,
+      "field_error_by_brightness": [
+        0.015150416015139553,
+        0.012319424250517129,
+        0.013370400385017574,
+        0.012648943357140485,
+        0.00728262039326797,
+        0.012318205188299467,
+        0.015837843688978667,
+        0.00677289329584974,
+        0.011099666094041916,
+        0.008829589894163867,
+        0.00988089765516539,
+        0.007436479296586719
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.005960114280846945,
+            "actual_probe": 0.005960114280846939
+          },
+          {
+            "projected_operator": 0.005847416118891845,
+            "actual_probe": 0.005847416118891839
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.0063371136078516415,
+            "actual_probe": 0.006337113607851627
+          },
+          {
+            "projected_operator": 0.007974350924385141,
+            "actual_probe": 0.007974350924385133
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 196.1639539460269,
+        "references": 24.09182582248573,
+        "all_rails_gain": 1.6083079120811767,
+        "terminal": 2.7380449571563465,
+        "total": 225.813160770158,
+        "scalar_gain": 1.2110281324078207
+      },
+      "stage2_cost": {
+        "program": 196.07618736739528,
+        "references": 24.09324989493242,
+        "all_rails_gain": 1.6245497131224202,
+        "terminal": 3.079866243308766,
+        "total": 226.45590371104618,
+        "scalar_gain": 1.5820504922872725
+      },
+      "cost_fj_mac": 226.13453224060208,
+      "two_stage_loaded": 0.009307522810085001,
+      "unit_brightness_heldout": 0.008923782471993007,
+      "unit_unloaded_noise_proxy": 0.02842753120098995,
+      "unit_combined_proxy": 0.02979527519239765,
+      "field_error_by_brightness": [
+        0.011850460478487318,
+        0.009758752799172082,
+        0.01074145402463447,
+        0.013867367104419943,
+        0.0070446168052435525,
+        0.013250122807185636,
+        0.014806471064046691,
+        0.006800951395759141,
+        0.011111985624445998,
+        0.008772421405486643,
+        0.009826651440565498,
+        0.00802859137699138
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 570.4073032679335,
+        "references": 8.299905846934832,
+        "all_rails_gain": 2.1562320519835403,
+        "terminal": 1.932252386050828,
+        "total": 582.7956935529027
+      },
+      "stage2_cost": {
+        "program": 570.3789533449527,
+        "references": 8.2944252113482,
+        "all_rails_gain": 1.8591777203758273,
+        "terminal": 1.9359548015639438,
+        "total": 582.4685110782407
+      },
+      "cost_fj_mac": 582.6321023155717,
+      "two_stage_loaded": 0.011533917944078247,
+      "unit_brightness_heldout": 0.011807673243555944,
+      "unit_unloaded_noise_proxy": 0.021816299538354723,
+      "unit_combined_proxy": 0.024806694116181693,
+      "field_error_by_brightness": [
+        0.0067316260453354464,
+        0.00896068581300568,
+        0.008917589171873625,
+        0.007139606976764411,
+        0.00862476391422517,
+        0.008354844147749105,
+        0.01097605025800453,
+        0.008879097020187235,
+        0.010235226770725027,
+        0.015239701544506542,
+        0.00673629068330505,
+        0.014260291175289534
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 570.4073032679335,
+        "references": 8.315247775555624,
+        "all_rails_gain": 2.672265047658169,
+        "terminal": 2.4083765966132846,
+        "total": 585.0026718657704,
+        "scalar_gain": 1.1994791780098928
+      },
+      "stage2_cost": {
+        "program": 570.3789533449527,
+        "references": 8.335826040071085,
+        "all_rails_gain": 2.711873597085322,
+        "terminal": 2.7202394877814005,
+        "total": 585.7442872331649,
+        "scalar_gain": 1.5973947632743206
+      },
+      "cost_fj_mac": 585.3734795494677,
+      "two_stage_loaded": 0.011201462937577535,
+      "unit_brightness_heldout": 0.011452057993659113,
+      "unit_unloaded_noise_proxy": 0.021816299538354723,
+      "unit_combined_proxy": 0.02463941066335289,
+      "field_error_by_brightness": [
+        0.005155887488464479,
+        0.007478463303795468,
+        0.009751331621815408,
+        0.0068851802697466385,
+        0.008131622943698588,
+        0.007188564530386945,
+        0.011190800764547057,
+        0.010804411146813315,
+        0.010717520824901825,
+        0.015484229298453975,
+        0.007338822987079864,
+        0.011550528988393741
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.005969215760346896,
+            "actual_probe": 0.005969215760346898
+          },
+          {
+            "projected_operator": 0.006369178430385227,
+            "actual_probe": 0.006369178430385218
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.0067529455350776955,
+            "actual_probe": 0.0067529455350776755
+          },
+          {
+            "projected_operator": 0.008630481095170232,
+            "actual_probe": 0.00863048109517021
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 572.2289579933117,
+        "references": 8.327431850490225,
+        "all_rails_gain": 2.1648338496732933,
+        "terminal": 1.9469577539274245,
+        "total": 584.6681814474027
+      },
+      "stage2_cost": {
+        "program": 571.9997879944966,
+        "references": 8.319154553872806,
+        "all_rails_gain": 1.8784804862899622,
+        "terminal": 1.9605109738192625,
+        "total": 584.1579340084787
+      },
+      "cost_fj_mac": 584.4130577279407,
+      "two_stage_loaded": 0.010207146527828623,
+      "unit_brightness_heldout": 0.009950337012348822,
+      "unit_unloaded_noise_proxy": 0.02185651070309193,
+      "unit_combined_proxy": 0.024014917588317704,
+      "field_error_by_brightness": [
+        0.012707507264343124,
+        0.01442211808084954,
+        0.015269174486503887,
+        0.011501696929091183,
+        0.007285000036140651,
+        0.015519132569696071,
+        0.017658717875961082,
+        0.009098274533830367,
+        0.012481526413071006,
+        0.010398854228294264,
+        0.011003314820736366,
+        0.006523630828159016
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.005969215760346896,
+            "actual_probe": 0.005969215760346898
+          },
+          {
+            "projected_operator": 0.006369178430385227,
+            "actual_probe": 0.006369178430385218
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.0067529455350776955,
+            "actual_probe": 0.0067529455350776755
+          },
+          {
+            "projected_operator": 0.008630481095170232,
+            "actual_probe": 0.00863048109517021
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 572.2289579933117,
+        "references": 8.342625361444197,
+        "all_rails_gain": 2.6704232428269887,
+        "terminal": 2.4139420007124888,
+        "total": 586.8489934548113,
+        "scalar_gain": 1.1930448565157827
+      },
+      "stage2_cost": {
+        "program": 571.9997879944966,
+        "references": 8.361702766404928,
+        "all_rails_gain": 2.7393367364822123,
+        "terminal": 2.7434110016116042,
+        "total": 587.4719782438964,
+        "scalar_gain": 1.6277397449010986
+      },
+      "cost_fj_mac": 587.1604858493538,
+      "two_stage_loaded": 0.01017227976239238,
+      "unit_brightness_heldout": 0.009942129427960552,
+      "unit_unloaded_noise_proxy": 0.02185651070309193,
+      "unit_combined_proxy": 0.02401151802108087,
+      "field_error_by_brightness": [
+        0.009846298462185184,
+        0.01012326723410224,
+        0.011314991426883659,
+        0.013121783847220386,
+        0.007164276358280627,
+        0.015782735161248545,
+        0.017693772164789765,
+        0.00954941823640496,
+        0.012523352675370816,
+        0.010412851631387755,
+        0.01030051826823701,
+        0.006402196793012463
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 570.4073032679335,
+        "references": 8.350050491963481,
+        "all_rails_gain": 3.44133925247089,
+        "terminal": 1.5351541526725028,
+        "total": 583.7338471650403
+      },
+      "stage2_cost": {
+        "program": 570.3789533449527,
+        "references": 8.340633723512031,
+        "all_rails_gain": 2.94652491702573,
+        "terminal": 1.5252961680601667,
+        "total": 583.1914081535507
+      },
+      "cost_fj_mac": 583.4626276592955,
+      "two_stage_loaded": 0.018343106327194825,
+      "unit_brightness_heldout": 0.018987271309497743,
+      "unit_unloaded_noise_proxy": 0.017045556769716336,
+      "unit_combined_proxy": 0.025516023933405036,
+      "field_error_by_brightness": [
+        0.006708683547462319,
+        0.00886165512359004,
+        0.00825828417867617,
+        0.0076178701983065965,
+        0.016115898784856038,
+        0.0074048034292202415,
+        0.012415052710251983,
+        0.016298598203738596,
+        0.011738703219465695,
+        0.024719889696730175,
+        0.011354960000073699,
+        0.022567298001337697
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 570.4073032679335,
+        "references": 8.373785165095844,
+        "all_rails_gain": 4.24870225591145,
+        "terminal": 1.9054562827588508,
+        "total": 586.1246745060829,
+        "scalar_gain": 1.1894275343832754
+      },
+      "stage2_cost": {
+        "program": 570.3789533449527,
+        "references": 8.407687084485046,
+        "all_rails_gain": 4.338342463057279,
+        "terminal": 2.162483944112359,
+        "total": 586.8863995449102,
+        "scalar_gain": 1.5989327083027072
+      },
+      "cost_fj_mac": 586.5055370254966,
+      "two_stage_loaded": 0.018255110493596058,
+      "unit_brightness_heldout": 0.018720687184574335,
+      "unit_unloaded_noise_proxy": 0.017045556769716336,
+      "unit_combined_proxy": 0.02531827668409341,
+      "field_error_by_brightness": [
+        0.0055747270203341135,
+        0.009914955227546552,
+        0.01564502981468285,
+        0.00982993210816091,
+        0.015193917032180215,
+        0.011174932724220925,
+        0.013466142042824989,
+        0.019741450700949337,
+        0.014017287382294689,
+        0.025166567478669404,
+        0.012646863300946406,
+        0.017813177121054114
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.009333818194837966,
+            "actual_probe": 0.009333818194837978
+          },
+          {
+            "projected_operator": 0.007149178925278667,
+            "actual_probe": 0.007149178925278679
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.009684503119104612,
+            "actual_probe": 0.009684503119104617
+          },
+          {
+            "projected_operator": 0.008984772737244186,
+            "actual_probe": 0.008984772737244183
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 574.1788622648999,
+        "references": 8.40794920023955,
+        "all_rails_gain": 3.4656057209307867,
+        "terminal": 1.5554608308214073,
+        "total": 587.6078780168915
+      },
+      "stage2_cost": {
+        "program": 574.4210739580794,
+        "references": 8.4038693177335,
+        "all_rails_gain": 3.0058128559047654,
+        "terminal": 1.5666413070897767,
+        "total": 587.3973974388075
+      },
+      "cost_fj_mac": 587.5026377278496,
+      "two_stage_loaded": 0.011943713282700687,
+      "unit_brightness_heldout": 0.011625969110925663,
+      "unit_unloaded_noise_proxy": 0.01712308700380058,
+      "unit_combined_proxy": 0.020696938573323397,
+      "field_error_by_brightness": [
+        0.020888028683011043,
+        0.02140170649632328,
+        0.01581474545141428,
+        0.014199685625165367,
+        0.011383831589037443,
+        0.018277913756843647,
+        0.019971996542890447,
+        0.009345036814022907,
+        0.015470808036675105,
+        0.011006570955179106,
+        0.010779815566571945,
+        0.009507839236771225
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.009333818194837966,
+            "actual_probe": 0.009333818194837978
+          },
+          {
+            "projected_operator": 0.007149178925278667,
+            "actual_probe": 0.007149178925278679
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.009684503119104612,
+            "actual_probe": 0.009684503119104617
+          },
+          {
+            "projected_operator": 0.008984772737244186,
+            "actual_probe": 0.008984772737244183
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 574.1788622648999,
+        "references": 8.43331647178954,
+        "all_rails_gain": 4.308836943548602,
+        "terminal": 1.9405923143247001,
+        "total": 590.039589697281,
+        "scalar_gain": 1.177981702718248
+      },
+      "stage2_cost": {
+        "program": 574.4210739580794,
+        "references": 8.47010793422201,
+        "all_rails_gain": 4.344263766564357,
+        "terminal": 2.181636849022244,
+        "total": 590.997616982773,
+        "scalar_gain": 1.5805344748849617
+      },
+      "cost_fj_mac": 590.5186033400271,
+      "two_stage_loaded": 0.01139710068389983,
+      "unit_brightness_heldout": 0.011333177851902484,
+      "unit_unloaded_noise_proxy": 0.01712308700380058,
+      "unit_combined_proxy": 0.020533899502105716,
+      "field_error_by_brightness": [
+        0.014605480106770053,
+        0.011630416811192522,
+        0.01035068234229176,
+        0.012736517256815327,
+        0.01130413612779971,
+        0.017435003535139562,
+        0.019320292774033306,
+        0.011087587119052635,
+        0.014302155467233542,
+        0.011397772182248632,
+        0.010001492492835636,
+        0.007326653631394423
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 65.10577346618567,
+        "references": 7.992866380753461,
+        "all_rails_gain": 0.6700009543738762,
+        "terminal": 1.322554271815995,
+        "total": 75.09119507312899
+      },
+      "stage2_cost": {
+        "program": 65.10752263759066,
+        "references": 7.993721281865282,
+        "all_rails_gain": 0.6598910436959812,
+        "terminal": 1.2405477598528798,
+        "total": 75.00168272300479
+      },
+      "cost_fj_mac": 75.0464388980669,
+      "two_stage_loaded": 0.015518265658215551,
+      "unit_brightness_heldout": 0.015959649776485712,
+      "unit_unloaded_noise_proxy": 0.04902568190312506,
+      "unit_combined_proxy": 0.051558005266442226,
+      "field_error_by_brightness": [
+        0.01021901191955594,
+        0.007219297378796225,
+        0.006027629436462608,
+        0.01198215878601983,
+        0.012869206035820983,
+        0.014158336386245042,
+        0.01660447603878722,
+        0.01638133027495944,
+        0.017453922807905167,
+        0.01460844514529298,
+        0.016076946568891023,
+        0.016486674073864133
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 65.10577346618567,
+        "references": 7.998327083550156,
+        "all_rails_gain": 0.8821268186441236,
+        "terminal": 1.7717967080796342,
+        "total": 76.3154264553068,
+        "scalar_gain": 0.5574023788472229
+      },
+      "stage2_cost": {
+        "program": 65.10752263759066,
+        "references": 7.999378885157098,
+        "all_rails_gain": 0.8823079241487245,
+        "terminal": 1.5971762575004558,
+        "total": 76.22692086185012,
+        "scalar_gain": 0.6405351574531806
+      },
+      "cost_fj_mac": 76.27117365857846,
+      "two_stage_loaded": 0.016102614341770558,
+      "unit_brightness_heldout": 0.016145675040885175,
+      "unit_unloaded_noise_proxy": 0.04902568190312506,
+      "unit_combined_proxy": 0.05161589201585367,
+      "field_error_by_brightness": [
+        0.010435286764897134,
+        0.01640677704631493,
+        0.014893096839301316,
+        0.016137739986515465,
+        0.014358053186857938,
+        0.018887511708025356,
+        0.01719859865582973,
+        0.016043420974554683,
+        0.02006236503622211,
+        0.015303827633985885,
+        0.014803366803528542,
+        0.014160980725479578
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.008705763203929425,
+            "actual_probe": 0.00870576320392942
+          },
+          {
+            "projected_operator": 0.006308453311006169,
+            "actual_probe": 0.0063084533110061665
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.008900596616260208,
+            "actual_probe": 0.008900596616260208
+          },
+          {
+            "projected_operator": 0.005718139362073826,
+            "actual_probe": 0.005718139362073815
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 65.51212185719999,
+        "references": 8.043035742568053,
+        "all_rails_gain": 0.6747577933352042,
+        "terminal": 1.3388277142261789,
+        "total": 75.56874310732942
+      },
+      "stage2_cost": {
+        "program": 65.53640040034378,
+        "references": 8.046932879641474,
+        "all_rails_gain": 0.6734687908331993,
+        "terminal": 1.2719299599484184,
+        "total": 75.52873203076688
+      },
+      "cost_fj_mac": 75.54873756904814,
+      "two_stage_loaded": 0.01005242091549413,
+      "unit_brightness_heldout": 0.009330014952651355,
+      "unit_unloaded_noise_proxy": 0.049219869609590954,
+      "unit_combined_proxy": 0.05009635459194444,
+      "field_error_by_brightness": [
+        0.02127289814080927,
+        0.022433820422889075,
+        0.014505627111475817,
+        0.01557317787544618,
+        0.007861042313035176,
+        0.016134853774285713,
+        0.010113863581039148,
+        0.00886033532701146,
+        0.006309445775678289,
+        0.011911987626663536,
+        0.00918848368846855,
+        0.008918809497511442
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.008705763203929425,
+            "actual_probe": 0.00870576320392942
+          },
+          {
+            "projected_operator": 0.006308453311006169,
+            "actual_probe": 0.0063084533110061665
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.008900596616260208,
+            "actual_probe": 0.008900596616260208
+          },
+          {
+            "projected_operator": 0.005718139362073826,
+            "actual_probe": 0.005718139362073815
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 65.51212185719999,
+        "references": 8.048653940784394,
+        "all_rails_gain": 0.8878272594670606,
+        "terminal": 1.7939138565839514,
+        "total": 76.79616881557324,
+        "scalar_gain": 0.553651901537854
+      },
+      "stage2_cost": {
+        "program": 65.53640040034378,
+        "references": 8.05237801084648,
+        "all_rails_gain": 0.8851377814570727,
+        "terminal": 1.6104869338105763,
+        "total": 76.71086058433906,
+        "scalar_gain": 0.626457457881151
+      },
+      "cost_fj_mac": 76.75351469995616,
+      "two_stage_loaded": 0.00939398701834593,
+      "unit_brightness_heldout": 0.009116288255219733,
+      "unit_unloaded_noise_proxy": 0.049219869609590954,
+      "unit_combined_proxy": 0.05005699028045326,
+      "field_error_by_brightness": [
+        0.012129347524866302,
+        0.010488089656797522,
+        0.006325602696987054,
+        0.014801442050013188,
+        0.007875280055887683,
+        0.01526783252581857,
+        0.010204746559546585,
+        0.008800670437824261,
+        0.006523650787555638,
+        0.011961892064165003,
+        0.00874433968321792,
+        0.008273640303122722
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 65.10577346618567,
+        "references": 8.007496268494858,
+        "all_rails_gain": 1.2502849084776404,
+        "terminal": 1.2033236351193768,
+        "total": 75.56687827827754
+      },
+      "stage2_cost": {
+        "program": 65.10752263759066,
+        "references": 8.008366972024872,
+        "all_rails_gain": 1.2125994573184404,
+        "terminal": 1.1106128121487147,
+        "total": 75.4391018790827
+      },
+      "cost_fj_mac": 75.50299007868011,
+      "two_stage_loaded": 0.030931144319610547,
+      "unit_brightness_heldout": 0.03192967606591524,
+      "unit_unloaded_noise_proxy": 0.03568851022885853,
+      "unit_combined_proxy": 0.04788709613277486,
+      "field_error_by_brightness": [
+        0.010133429248917926,
+        0.006886396064712062,
+        0.007386290772740217,
+        0.02260892388833307,
+        0.026311576983623398,
+        0.02413629816318798,
+        0.03221923047273505,
+        0.03342595205513913,
+        0.032876207504921366,
+        0.03057514605786254,
+        0.032896837029807856,
+        0.03388307701158357
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 65.10577346618567,
+        "references": 8.017234774059197,
+        "all_rails_gain": 1.634219144487169,
+        "terminal": 1.6000902942975979,
+        "total": 76.901635803495,
+        "scalar_gain": 0.5443181244653442
+      },
+      "stage2_cost": {
+        "program": 65.10752263759066,
+        "references": 8.019390461757753,
+        "all_rails_gain": 1.6529839326358058,
+        "terminal": 1.4559952041579367,
+        "total": 76.89650993309141,
+        "scalar_gain": 0.6606176969492401
+      },
+      "cost_fj_mac": 76.8990728682932,
+      "two_stage_loaded": 0.03231584406718374,
+      "unit_brightness_heldout": 0.03243732337140297,
+      "unit_unloaded_noise_proxy": 0.03568851022885853,
+      "unit_combined_proxy": 0.04822706408082816,
+      "field_error_by_brightness": [
+        0.01844315826048591,
+        0.032752833366063175,
+        0.030278457750483514,
+        0.03147360861155333,
+        0.029352338544074034,
+        0.03480736390959118,
+        0.033681312932229354,
+        0.03286015165977741,
+        0.03799056895350483,
+        0.03214283197798904,
+        0.030722015664064694,
+        0.02977314655441986
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.01672747106363828,
+            "actual_probe": 0.016727471063638276
+          },
+          {
+            "projected_operator": 0.006865505366868443,
+            "actual_probe": 0.006865505366868436
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.017228219370213696,
+            "actual_probe": 0.01722821937021369
+          },
+          {
+            "projected_operator": 0.006525422923045991,
+            "actual_probe": 0.006525422923045982
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 66.0748239341877,
+        "references": 8.128126637554807,
+        "all_rails_gain": 1.2724553871754072,
+        "terminal": 1.2393996836201413,
+        "total": 76.71480564253807
+      },
+      "stage2_cost": {
+        "program": 66.06791745733369,
+        "references": 8.12888576648669,
+        "all_rails_gain": 1.2703535737966338,
+        "terminal": 1.1742602344318365,
+        "total": 76.64141703204886
+      },
+      "cost_fj_mac": 76.67811133729347,
+      "two_stage_loaded": 0.011321480593018496,
+      "unit_brightness_heldout": 0.009981157806817216,
+      "unit_unloaded_noise_proxy": 0.03601488102498182,
+      "unit_combined_proxy": 0.03737238507786443,
+      "field_error_by_brightness": [
+        0.034709915482855846,
+        0.035430851810300194,
+        0.022296808601148462,
+        0.016497536630863768,
+        0.010172541069965351,
+        0.01784928950489865,
+        0.008929912900930077,
+        0.009449199346549033,
+        0.007780105384752483,
+        0.010693388599622137,
+        0.008894182605395614,
+        0.010562446963255194
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.01672747106363828,
+            "actual_probe": 0.016727471063638276
+          },
+          {
+            "projected_operator": 0.006865505366868443,
+            "actual_probe": 0.006865505366868436
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.017228219370213696,
+            "actual_probe": 0.01722821937021369
+          },
+          {
+            "projected_operator": 0.006525422923045991,
+            "actual_probe": 0.006525422923045982
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 66.0748239341877,
+        "references": 8.138494493263932,
+        "all_rails_gain": 1.6664995880916216,
+        "terminal": 1.6504850229713837,
+        "total": 78.07609946346591,
+        "scalar_gain": 0.5457964249512692
+      },
+      "stage2_cost": {
+        "program": 66.06791745733369,
+        "references": 8.139622937687582,
+        "all_rails_gain": 1.6865432861353185,
+        "terminal": 1.4996557474509886,
+        "total": 78.04281837930034,
+        "scalar_gain": 0.649078950692763
+      },
+      "cost_fj_mac": 78.05945892138313,
+      "two_stage_loaded": 0.009565776743623394,
+      "unit_brightness_heldout": 0.009223006139034255,
+      "unit_unloaded_noise_proxy": 0.03601488102498182,
+      "unit_combined_proxy": 0.037177082960935214,
+      "field_error_by_brightness": [
+        0.014140445997614217,
+        0.010930617972915967,
+        0.00970526193828476,
+        0.01446591840074769,
+        0.010472008209553366,
+        0.014436234640259438,
+        0.008957383733792167,
+        0.009068494995167238,
+        0.008734090574939643,
+        0.010586273819707179,
+        0.007557408067232319,
+        0.008303804540559557
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 189.89183927637484,
+        "references": 2.7879655539222803,
+        "all_rails_gain": 2.087112880508226,
+        "terminal": 1.0694527841266612,
+        "total": 195.836370494932
+      },
+      "stage2_cost": {
+        "program": 189.8969410263061,
+        "references": 2.789466290463732,
+        "all_rails_gain": 2.038757362417043,
+        "terminal": 0.9935586033148919,
+        "total": 195.71872328250177
+      },
+      "cost_fj_mac": 195.77754688871687,
+      "two_stage_loaded": 0.023802680439549688,
+      "unit_brightness_heldout": 0.024607729666542785,
+      "unit_unloaded_noise_proxy": 0.02751668486212884,
+      "unit_combined_proxy": 0.036914879183648434,
+      "field_error_by_brightness": [
+        0.010181969404331711,
+        0.006986434095952384,
+        0.006090969580621271,
+        0.01617464699082303,
+        0.01993545594606958,
+        0.01662702570132215,
+        0.02352628158249823,
+        0.02570058021574206,
+        0.02471797075556198,
+        0.019644769129494703,
+        0.026067290509585096,
+        0.028235539303486566
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 189.89183927637484,
+        "references": 2.8043849101562603,
+        "all_rails_gain": 2.7367417728549586,
+        "terminal": 1.4264871696500023,
+        "total": 197.41062898206496,
+        "scalar_gain": 0.5511758530289042
+      },
+      "stage2_cost": {
+        "program": 189.8969410263061,
+        "references": 2.8071510698031865,
+        "all_rails_gain": 2.7450609640320773,
+        "terminal": 1.2882279449774183,
+        "total": 197.37984993472577,
+        "scalar_gain": 0.6424689296069998
+      },
+      "cost_fj_mac": 197.39523945839537,
+      "two_stage_loaded": 0.02473450844094411,
+      "unit_brightness_heldout": 0.024889906674115416,
+      "unit_unloaded_noise_proxy": 0.02751668486212884,
+      "unit_combined_proxy": 0.03710357664764794,
+      "field_error_by_brightness": [
+        0.013054146660046763,
+        0.023921163111924694,
+        0.023708371623278896,
+        0.022562178690533403,
+        0.022498627037007342,
+        0.02259272770541939,
+        0.02448671305645266,
+        0.025269002814236212,
+        0.0300259383266941,
+        0.0205811276065277,
+        0.02437381866521754,
+        0.024573100613029124
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.012115231485208825,
+            "actual_probe": 0.01211523148520883
+          },
+          {
+            "projected_operator": 0.007076656145321146,
+            "actual_probe": 0.007076656145321147
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.012510281910147721,
+            "actual_probe": 0.012510281910147733
+          },
+          {
+            "projected_operator": 0.0067985230186570315,
+            "actual_probe": 0.006798523018657015
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 191.86901290841305,
+        "references": 2.8185801251653273,
+        "all_rails_gain": 2.1103612763105066,
+        "terminal": 1.0900804288935593,
+        "total": 197.88803473878247
+      },
+      "stage2_cost": {
+        "program": 191.9829669937144,
+        "references": 2.822995388506425,
+        "all_rails_gain": 2.103802515558853,
+        "terminal": 1.0338744407080085,
+        "total": 197.94363933848769
+      },
+      "cost_fj_mac": 197.91583703863506,
+      "two_stage_loaded": 0.011703429895490735,
+      "unit_brightness_heldout": 0.010903849384181912,
+      "unit_unloaded_noise_proxy": 0.02770988339636526,
+      "unit_combined_proxy": 0.029778038371139955,
+      "field_error_by_brightness": [
+        0.02842404504711479,
+        0.02672044835074146,
+        0.018866930199396916,
+        0.01594110301076874,
+        0.00928653806454224,
+        0.014781222546689067,
+        0.010586470313842047,
+        0.009596177453573645,
+        0.007251313527871355,
+        0.012757113515993358,
+        0.010335618500095267,
+        0.013686943342312323
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.012115231485208825,
+            "actual_probe": 0.01211523148520883
+          },
+          {
+            "projected_operator": 0.007076656145321146,
+            "actual_probe": 0.007076656145321147
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.012510281910147721,
+            "actual_probe": 0.012510281910147733
+          },
+          {
+            "projected_operator": 0.0067985230186570315,
+            "actual_probe": 0.006798523018657015
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 191.86901290841305,
+        "references": 2.835916779169401,
+        "all_rails_gain": 2.773497871575578,
+        "terminal": 1.4567107883671853,
+        "total": 199.48630324640837,
+        "scalar_gain": 0.5511648988831553
+      },
+      "stage2_cost": {
+        "program": 191.9829669937144,
+        "references": 2.8401032342633608,
+        "all_rails_gain": 2.7704728157954186,
+        "terminal": 1.3113126484012283,
+        "total": 199.53019126986308,
+        "scalar_gain": 0.6253355776886657
+      },
+      "cost_fj_mac": 199.50824725813573,
+      "two_stage_loaded": 0.010378969711128977,
+      "unit_brightness_heldout": 0.010114855782985452,
+      "unit_unloaded_noise_proxy": 0.02770988339636526,
+      "unit_combined_proxy": 0.029498270209467426,
+      "field_error_by_brightness": [
+        0.014898087209291222,
+        0.008492478105212649,
+        0.009865628018638937,
+        0.014905253845547325,
+        0.008965340106010893,
+        0.012896624539605673,
+        0.010841621102501638,
+        0.009294004403293893,
+        0.008274804039087258,
+        0.012921427011813143,
+        0.009193253212685638,
+        0.011079155078702939
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 189.89183927637484,
+        "references": 2.8181919251614342,
+        "all_rails_gain": 3.3224898521805577,
+        "terminal": 0.8427345790704628,
+        "total": 196.8752556327873
+      },
+      "stage2_cost": {
+        "program": 189.8969410263061,
+        "references": 2.8191492753045724,
+        "all_rails_gain": 3.1968733070038793,
+        "terminal": 0.7703881934119786,
+        "total": 196.68335180202652
+      },
+      "cost_fj_mac": 196.7793037174069,
+      "two_stage_loaded": 0.03925997736088045,
+      "unit_brightness_heldout": 0.04058881603297263,
+      "unit_unloaded_noise_proxy": 0.02160175164171401,
+      "unit_combined_proxy": 0.045979209007428454,
+      "field_error_by_brightness": [
+        0.010101689259608653,
+        0.006675452431914686,
+        0.008916830957516818,
+        0.027163052698377335,
+        0.033462262776123186,
+        0.02514003698288616,
+        0.038575278777994174,
+        0.04240815226017048,
+        0.039397847664481775,
+        0.033599344724566306,
+        0.04370432144447887,
+        0.046688524166452944
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 189.89183927637484,
+        "references": 2.8441632807153208,
+        "all_rails_gain": 4.366657178474239,
+        "terminal": 1.1260834235628672,
+        "total": 198.77727914027406,
+        "scalar_gain": 0.5485359811467783
+      },
+      "stage2_cost": {
+        "program": 189.8969410263061,
+        "references": 2.8482416831071538,
+        "all_rails_gain": 4.385733921933123,
+        "terminal": 1.016557580318372,
+        "total": 198.80500978211174,
+        "scalar_gain": 0.6575355704469971
+      },
+      "cost_fj_mac": 198.7911444611929,
+      "two_stage_loaded": 0.04119301450231138,
+      "unit_brightness_heldout": 0.0414367521228092,
+      "unit_unloaded_noise_proxy": 0.02160175164171401,
+      "unit_combined_proxy": 0.04672943505412222,
+      "field_error_by_brightness": [
+        0.021058456896033504,
+        0.040299468791267515,
+        0.04029311997185287,
+        0.03722284774305217,
+        0.037912942744974566,
+        0.036224996854880086,
+        0.040206316262517666,
+        0.04239924846726875,
+        0.04742187616295459,
+        0.03587910187354656,
+        0.04109933350021039,
+        0.04212510726955989
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.01993673147408174,
+            "actual_probe": 0.019936731474081742
+          },
+          {
+            "projected_operator": 0.008703438262705126,
+            "actual_probe": 0.00870343826270513
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.020628115222873746,
+            "actual_probe": 0.020628115222873746
+          },
+          {
+            "projected_operator": 0.008543251159284358,
+            "actual_probe": 0.008543251159284341
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 193.39458173784965,
+        "references": 2.8749917526410815,
+        "all_rails_gain": 3.3904778108759404,
+        "terminal": 0.8735259123549178,
+        "total": 200.5335772137216
+      },
+      "stage2_cost": {
+        "program": 193.54009973236342,
+        "references": 2.881441290932395,
+        "all_rails_gain": 3.383798525355507,
+        "terminal": 0.8271104155512549,
+        "total": 200.63244996420258
+      },
+      "cost_fj_mac": 200.5830135889621,
+      "two_stage_loaded": 0.014473944313526332,
+      "unit_brightness_heldout": 0.013199858845319027,
+      "unit_unloaded_noise_proxy": 0.02187006909652271,
+      "unit_combined_proxy": 0.025544788036369073,
+      "field_error_by_brightness": [
+        0.04883950476848377,
+        0.04371908366285256,
+        0.029022987945847865,
+        0.014618663964134066,
+        0.009517712282286523,
+        0.019627078415397212,
+        0.011458246113976464,
+        0.010091830596731955,
+        0.008409333847635595,
+        0.013756450178554732,
+        0.013954510044068582,
+        0.018041824941758437
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.01993673147408174,
+            "actual_probe": 0.019936731474081742
+          },
+          {
+            "projected_operator": 0.008703438262705126,
+            "actual_probe": 0.00870343826270513
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.020628115222873746,
+            "actual_probe": 0.020628115222873746
+          },
+          {
+            "projected_operator": 0.008543251159284358,
+            "actual_probe": 0.008543251159284341
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 193.39458173784965,
+        "references": 2.902234309531777,
+        "all_rails_gain": 4.434251764981331,
+        "terminal": 1.1612604041533232,
+        "total": 202.43552840523407,
+        "scalar_gain": 0.5432001887179962
+      },
+      "stage2_cost": {
+        "program": 193.54009973236342,
+        "references": 2.9093509444417767,
+        "all_rails_gain": 4.4688338369317595,
+        "terminal": 1.0511281792258718,
+        "total": 202.6094187202153,
+        "scalar_gain": 0.6400060272524575
+      },
+      "cost_fj_mac": 202.52247356272468,
+      "two_stage_loaded": 0.01163730696498537,
+      "unit_brightness_heldout": 0.011586738990906967,
+      "unit_unloaded_noise_proxy": 0.02187006909652271,
+      "unit_combined_proxy": 0.024749796821995962,
+      "field_error_by_brightness": [
+        0.023783724771728288,
+        0.013034818407460812,
+        0.010660476784960255,
+        0.012825605651042805,
+        0.009267417547652368,
+        0.014646384491951136,
+        0.011447303453630103,
+        0.009607199538094136,
+        0.010759639382086168,
+        0.013597489629280653,
+        0.01183065971208411,
+        0.013399311436624425
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 22.27642537847774,
+        "references": 2.7381372179646637,
+        "all_rails_gain": 0.6929741015038443,
+        "terminal": 0.6704858848274196,
+        "total": 26.378022582773667
+      },
+      "stage2_cost": {
+        "program": 22.275910274857218,
+        "references": 2.737403901078293,
+        "all_rails_gain": 0.6535597545847267,
+        "terminal": 0.5963378450636468,
+        "total": 26.263211775583883
+      },
+      "cost_fj_mac": 26.320617179178775,
+      "two_stage_loaded": 0.0539736718320808,
+      "unit_brightness_heldout": 0.055957886598190607,
+      "unit_unloaded_noise_proxy": 0.0638653912958995,
+      "unit_combined_proxy": 0.08491215035502467,
+      "field_error_by_brightness": [
+        0.007993832142069938,
+        0.006986535923365861,
+        0.011109152842528088,
+        0.02231181754508573,
+        0.04793848760426289,
+        0.062224986887662946,
+        0.055028888669431175,
+        0.04773203063446869,
+        0.04791093055030962,
+        0.04109233105951087,
+        0.06336241633617815,
+        0.06238806829985942
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 22.27642537847774,
+        "references": 2.740705038377587,
+        "all_rails_gain": 0.8899309636015368,
+        "terminal": 0.8486680217241629,
+        "total": 27.081013419316964,
+        "scalar_gain": 0.3252840171359389
+      },
+      "stage2_cost": {
+        "program": 22.275910274857218,
+        "references": 2.739879161911678,
+        "all_rails_gain": 0.8684105772939807,
+        "terminal": 0.7869468577739945,
+        "total": 27.044764724244082,
+        "scalar_gain": 0.3736178524072111
+      },
+      "cost_fj_mac": 27.062889071780525,
+      "two_stage_loaded": 0.052058077802625696,
+      "unit_brightness_heldout": 0.05218786185508694,
+      "unit_unloaded_noise_proxy": 0.0638653912958995,
+      "unit_combined_proxy": 0.08247642772564774,
+      "field_error_by_brightness": [
+        0.03867505202821926,
+        0.05345048496731055,
+        0.05131088937195186,
+        0.04976713578462541,
+        0.05247928149424015,
+        0.051884280646401784,
+        0.050979762641805156,
+        0.05558553585476768,
+        0.051286001755460414,
+        0.05025081522527083,
+        0.050385525649901515,
+        0.05630487355462117
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.0277078622414614,
+            "actual_probe": 0.027707862241461392
+          },
+          {
+            "projected_operator": 0.008894840103889828,
+            "actual_probe": 0.00889484010388983
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.027911329041543902,
+            "actual_probe": 0.027911329041543892
+          },
+          {
+            "projected_operator": 0.00901852121231765,
+            "actual_probe": 0.009018521212317658
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 22.843660569267065,
+        "references": 2.808563719268276,
+        "all_rails_gain": 0.7142115986346678,
+        "terminal": 0.7028368888794981,
+        "total": 27.069272776049505
+      },
+      "stage2_cost": {
+        "program": 22.847538441083106,
+        "references": 2.8087685177270876,
+        "all_rails_gain": 0.7053057877316561,
+        "terminal": 0.6550133743775529,
+        "total": 27.016626120919405
+      },
+      "cost_fj_mac": 27.042949448484457,
+      "two_stage_loaded": 0.01885741129676032,
+      "unit_brightness_heldout": 0.01628999599194731,
+      "unit_unloaded_noise_proxy": 0.06485594377335294,
+      "unit_combined_proxy": 0.06687045245958768,
+      "field_error_by_brightness": [
+        0.05923830793060823,
+        0.05920571817901858,
+        0.04541348809088406,
+        0.02521005039210505,
+        0.01072485323701347,
+        0.016716529301558487,
+        0.015385660882646892,
+        0.012519389413393325,
+        0.011725206670634017,
+        0.016273798466877702,
+        0.020930140708106827,
+        0.01842428139757249
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.0277078622414614,
+            "actual_probe": 0.027707862241461392
+          },
+          {
+            "projected_operator": 0.008894840103889828,
+            "actual_probe": 0.00889484010388983
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.027911329041543902,
+            "actual_probe": 0.027911329041543892
+          },
+          {
+            "projected_operator": 0.00901852121231765,
+            "actual_probe": 0.009018521212317658
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 22.843660569267065,
+        "references": 2.811414463320473,
+        "all_rails_gain": 0.9170296756080267,
+        "terminal": 0.8903148460491509,
+        "total": 27.789055786259755,
+        "scalar_gain": 0.32663623201503783
+      },
+      "stage2_cost": {
+        "program": 22.847538441083106,
+        "references": 2.811084474536777,
+        "all_rails_gain": 0.8930231266452269,
+        "terminal": 0.8251311434870765,
+        "total": 27.750999434436473,
+        "scalar_gain": 0.3742222486842867
+      },
+      "cost_fj_mac": 27.770027610348116,
+      "two_stage_loaded": 0.010810881746863843,
+      "unit_brightness_heldout": 0.010693731307221031,
+      "unit_unloaded_noise_proxy": 0.06485594377335294,
+      "unit_combined_proxy": 0.06573164635092717,
+      "field_error_by_brightness": [
+        0.01627848142662918,
+        0.01110259356984743,
+        0.010675847511448901,
+        0.013074245421870778,
+        0.010134569445433554,
+        0.007777017854263664,
+        0.012889167891648937,
+        0.011527922448585668,
+        0.011363263028948906,
+        0.013155804521885944,
+        0.00846810789114841,
+        0.013531841484353319
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 22.27642537847774,
+        "references": 2.74530642475565,
+        "all_rails_gain": 1.281427875227026,
+        "terminal": 0.5906437447096236,
+        "total": 26.89380342317004
+      },
+      "stage2_cost": {
+        "program": 22.275910274857218,
+        "references": 2.743418672956288,
+        "all_rails_gain": 1.1540089037189045,
+        "terminal": 0.5025766862466803,
+        "total": 26.67591453777909
+      },
+      "cost_fj_mac": 26.784858980474567,
+      "two_stage_loaded": 0.09930894317246321,
+      "unit_brightness_heldout": 0.10291757532659894,
+      "unit_unloaded_noise_proxy": 0.04655668668864327,
+      "unit_combined_proxy": 0.11295818866523427,
+      "field_error_by_brightness": [
+        0.007759768252165996,
+        0.006905008787629407,
+        0.02267477912336696,
+        0.04278119897761169,
+        0.08921092942660447,
+        0.11440978554508453,
+        0.10080110578409932,
+        0.08927856213322709,
+        0.08861820121428127,
+        0.07806347877573155,
+        0.11574634714094055,
+        0.11296190226870789
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 22.27642537847774,
+        "references": 2.7498852449275843,
+        "all_rails_gain": 1.64813991582595,
+        "terminal": 0.7483655561151413,
+        "total": 27.746135232566512,
+        "scalar_gain": 0.3233191372200961
+      },
+      "stage2_cost": {
+        "program": 22.275910274857218,
+        "references": 2.7483425846977285,
+        "all_rails_gain": 1.5953076826462282,
+        "terminal": 0.6877876889616824,
+        "total": 27.67127747239696,
+        "scalar_gain": 0.36392924123410175
+      },
+      "cost_fj_mac": 27.708706352481734,
+      "two_stage_loaded": 0.09857926026145439,
+      "unit_brightness_heldout": 0.09883733437689098,
+      "unit_unloaded_noise_proxy": 0.04655668668864327,
+      "unit_combined_proxy": 0.10925357542045866,
+      "field_error_by_brightness": [
+        0.07216381977339952,
+        0.10018424758947506,
+        0.09690122317319451,
+        0.0943158604619871,
+        0.09935974038349578,
+        0.09961605542749648,
+        0.095935833152689,
+        0.10408607884976852,
+        0.09657010277919117,
+        0.09579212930156146,
+        0.0958321763953148,
+        0.10544231835839568
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.05263697900741834,
+            "actual_probe": 0.05263697900741833
+          },
+          {
+            "projected_operator": 0.014890466528612234,
+            "actual_probe": 0.014890466528612227
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.05304371612655391,
+            "actual_probe": 0.053043716126553925
+          },
+          {
+            "projected_operator": 0.015069968952918377,
+            "actual_probe": 0.015069968952918384
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 23.41799770990764,
+        "references": 2.888645214569152,
+        "all_rails_gain": 1.3599732480289057,
+        "terminal": 0.647078217395252,
+        "total": 28.31369438990095
+      },
+      "stage2_cost": {
+        "program": 23.432755911948792,
+        "references": 2.8898242207194067,
+        "all_rails_gain": 1.3368661076002872,
+        "terminal": 0.599879726167027,
+        "total": 28.259325966435515
+      },
+      "cost_fj_mac": 28.286510178168232,
+      "two_stage_loaded": 0.031181982644676573,
+      "unit_brightness_heldout": 0.02517843221732748,
+      "unit_unloaded_noise_proxy": 0.04804776406806507,
+      "unit_combined_proxy": 0.05424519408079391,
+      "field_error_by_brightness": [
+        0.1127666855689467,
+        0.10949812947481753,
+        0.08138656761634179,
+        0.051773752652770094,
+        0.013130988012471433,
+        0.03109441426323759,
+        0.021088683788633027,
+        0.012444264737957381,
+        0.012871118078742921,
+        0.020205292657113533,
+        0.035692821473517274,
+        0.02432705882811206
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.05263697900741834,
+            "actual_probe": 0.05263697900741833
+          },
+          {
+            "projected_operator": 0.014890466528612234,
+            "actual_probe": 0.014890466528612227
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.05304371612655391,
+            "actual_probe": 0.053043716126553925
+          },
+          {
+            "projected_operator": 0.015069968952918377,
+            "actual_probe": 0.015069968952918384
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 23.41799770990764,
+        "references": 2.8942903992005755,
+        "all_rails_gain": 1.7525511597978123,
+        "terminal": 0.822129946435988,
+        "total": 29.21663140391368,
+        "scalar_gain": 0.32966218857166407
+      },
+      "stage2_cost": {
+        "program": 23.432755911948792,
+        "references": 2.8945751408204843,
+        "all_rails_gain": 1.7053644976903708,
+        "terminal": 0.7620077015451912,
+        "total": 29.17045994454526,
+        "scalar_gain": 0.37575669254041916
+      },
+      "cost_fj_mac": 29.19354567422947,
+      "two_stage_loaded": 0.012984260589030605,
+      "unit_brightness_heldout": 0.012966688687548427,
+      "unit_unloaded_noise_proxy": 0.04804776406806507,
+      "unit_combined_proxy": 0.049766682102188015,
+      "field_error_by_brightness": [
+        0.02373073149303422,
+        0.012151888521585767,
+        0.011627045293614593,
+        0.013968579501987002,
+        0.015648302399995127,
+        0.010475109623512486,
+        0.01443357663343329,
+        0.014756121787486772,
+        0.013734751522572591,
+        0.01225167031814063,
+        0.009399614609654319,
+        0.015454348393108951
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 64.97290735389342,
+        "references": 0.9638476593507097,
+        "all_rails_gain": 2.1544075087058485,
+        "terminal": 0.5390500594578131,
+        "total": 68.63021258140778
+      },
+      "stage2_cost": {
+        "program": 64.97140496833356,
+        "references": 0.9614568255361333,
+        "all_rails_gain": 2.004817060428747,
+        "terminal": 0.4730859929910391,
+        "total": 68.41076484728949
+      },
+      "cost_fj_mac": 68.52048871434863,
+      "two_stage_loaded": 0.06694239801195817,
+      "unit_brightness_heldout": 0.06941172054643563,
+      "unit_unloaded_noise_proxy": 0.035969498014923496,
+      "unit_combined_proxy": 0.0781779491715027,
+      "field_error_by_brightness": [
+        0.007923148630715979,
+        0.006815494802426768,
+        0.014056293419805587,
+        0.027177320400376154,
+        0.05947101918634931,
+        0.07875693308414614,
+        0.06657387638302818,
+        0.057323957114838994,
+        0.05577154094027037,
+        0.04955104622947532,
+        0.0819641622759238,
+        0.07293722950137389
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 64.97290735389342,
+        "references": 0.97179306250046,
+        "all_rails_gain": 2.776753019542519,
+        "terminal": 0.6850264420911625,
+        "total": 69.72911641575327,
+        "scalar_gain": 0.3226365377256989
+      },
+      "stage2_cost": {
+        "program": 64.97140496833356,
+        "references": 0.9694192752812915,
+        "all_rails_gain": 2.704078708715203,
+        "terminal": 0.6336799775174176,
+        "total": 69.64973051298249,
+        "scalar_gain": 0.3711475831350188
+      },
+      "cost_fj_mac": 69.68942346436788,
+      "two_stage_loaded": 0.06495494192403375,
+      "unit_brightness_heldout": 0.06517315593161453,
+      "unit_unloaded_noise_proxy": 0.035969498014923496,
+      "unit_combined_proxy": 0.07444021118677813,
+      "field_error_by_brightness": [
+        0.046950404650904894,
+        0.06481313524218617,
+        0.0648506418362921,
+        0.06038915657768218,
+        0.06572150907637077,
+        0.06725358096273257,
+        0.062484136793604816,
+        0.06622979171232658,
+        0.060027551814935215,
+        0.06083860630833975,
+        0.06677890125939254,
+        0.06675190733830463
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.03330934875849731,
+            "actual_probe": 0.03330934875849731
+          },
+          {
+            "projected_operator": 0.010912687899641624,
+            "actual_probe": 0.010912687899641636
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.033561743740006034,
+            "actual_probe": 0.03356174374000602
+          },
+          {
+            "projected_operator": 0.010860040115260627,
+            "actual_probe": 0.010860040115260625
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 67.06291150096918,
+        "references": 0.9977154305265514,
+        "all_rails_gain": 2.235467605139497,
+        "terminal": 0.5717320992764007,
+        "total": 70.86782663591163
+      },
+      "stage2_cost": {
+        "program": 67.06921935662446,
+        "references": 0.9968216248637343,
+        "all_rails_gain": 2.201672048722232,
+        "terminal": 0.5309817343330945,
+        "total": 70.79869476454351
+      },
+      "cost_fj_mac": 70.83326070022757,
+      "two_stage_loaded": 0.024112846457406356,
+      "unit_brightness_heldout": 0.021101263242788267,
+      "unit_unloaded_noise_proxy": 0.036694203108241445,
+      "unit_combined_proxy": 0.04232880641112295,
+      "field_error_by_brightness": [
+        0.07298895595089995,
+        0.07161418604557646,
+        0.05532872990231446,
+        0.033190151077004695,
+        0.01186115558484026,
+        0.024955951312824035,
+        0.016904328973651007,
+        0.011533172175396116,
+        0.01178311049310087,
+        0.01750298493390496,
+        0.03132759037000796,
+        0.0164453777206288
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.03330934875849731,
+            "actual_probe": 0.03330934875849731
+          },
+          {
+            "projected_operator": 0.010912687899641624,
+            "actual_probe": 0.010912687899641636
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.033561743740006034,
+            "actual_probe": 0.03356174374000602
+          },
+          {
+            "projected_operator": 0.010860040115260627,
+            "actual_probe": 0.010860040115260625
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 67.06291150096918,
+        "references": 1.0065395464385198,
+        "all_rails_gain": 2.868347839650259,
+        "terminal": 0.7237002164470834,
+        "total": 71.98716687863327,
+        "scalar_gain": 0.3256677751282442
+      },
+      "stage2_cost": {
+        "program": 67.06921935662446,
+        "references": 1.0044370496378425,
+        "all_rails_gain": 2.811571766296856,
+        "terminal": 0.6757092181696583,
+        "total": 71.94244928883141,
+        "scalar_gain": 0.38151189810260466
+      },
+      "cost_fj_mac": 71.96480808373235,
+      "two_stage_loaded": 0.013064072371319072,
+      "unit_brightness_heldout": 0.012985272881494567,
+      "unit_unloaded_noise_proxy": 0.036694203108241445,
+      "unit_combined_proxy": 0.03892405237839136,
+      "field_error_by_brightness": [
+        0.01941126980869203,
+        0.012104025270793635,
+        0.013073963200926646,
+        0.014634179559604037,
+        0.013585433052270968,
+        0.01273665544981563,
+        0.013399711785542164,
+        0.009844513814540991,
+        0.011558987966813435,
+        0.013545135443936051,
+        0.013744416064463905,
+        0.014025437006139289
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 64.97290735389342,
+        "references": 0.9784656130154075,
+        "all_rails_gain": 3.405128856292502,
+        "terminal": 0.414405763698612,
+        "total": 69.77090758689994
+      },
+      "stage2_cost": {
+        "program": 64.97140496833356,
+        "references": 0.9735501362188809,
+        "all_rails_gain": 3.050006187688512,
+        "terminal": 0.3507829168190913,
+        "total": 69.34574420906003
+      },
+      "cost_fj_mac": 69.55832589797998,
+      "two_stage_loaded": 0.10378155098838744,
+      "unit_brightness_heldout": 0.10756033652567208,
+      "unit_unloaded_noise_proxy": 0.02832555604851296,
+      "unit_combined_proxy": 0.11122752860229017,
+      "field_error_by_brightness": [
+        0.007726775784474985,
+        0.006873850937121884,
+        0.024215808349114146,
+        0.044091686201811406,
+        0.09321192830615121,
+        0.12155115806130438,
+        0.1033200941660756,
+        0.0904796112440412,
+        0.08762352400248694,
+        0.07922883651737238,
+        0.12565659516270036,
+        0.11240577597979332
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 64.97290735389342,
+        "references": 0.9902399381974288,
+        "all_rails_gain": 4.35705788840822,
+        "terminal": 0.5232557348702465,
+        "total": 71.163750768699,
+        "scalar_gain": 0.32028985332968196
+      },
+      "stage2_cost": {
+        "program": 64.97140496833356,
+        "references": 0.986884140723757,
+        "all_rails_gain": 4.262926815629167,
+        "terminal": 0.4854495168391839,
+        "total": 71.0721852888389,
+        "scalar_gain": 0.3655198473132223
+      },
+      "cost_fj_mac": 71.11796802876896,
+      "two_stage_loaded": 0.10299443462486148,
+      "unit_brightness_heldout": 0.10332108295617096,
+      "unit_unloaded_noise_proxy": 0.02832555604851296,
+      "unit_combined_proxy": 0.10713348360196923,
+      "field_error_by_brightness": [
+        0.07409295018577354,
+        0.10001354666229588,
+        0.10399353531686398,
+        0.0956826192272819,
+        0.1038715923907229,
+        0.10721451949161252,
+        0.09941639916304251,
+        0.10511304318596795,
+        0.09532443228384772,
+        0.09717902255158718,
+        0.10572039921802273,
+        0.10417234801098009
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.05336893209977371,
+            "actual_probe": 0.05336893209977371
+          },
+          {
+            "projected_operator": 0.016918708723004185,
+            "actual_probe": 0.01691870872300419
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.053768653742735345,
+            "actual_probe": 0.05376865374273534
+          },
+          {
+            "projected_operator": 0.01673057168436595,
+            "actual_probe": 0.01673057168436594
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 68.44653098499401,
+        "references": 1.0382297817929895,
+        "all_rails_gain": 3.6154525677807636,
+        "terminal": 0.45551995915367,
+        "total": 73.55573329372145
+      },
+      "stage2_cost": {
+        "program": 68.47235160431342,
+        "references": 1.0367099652697687,
+        "all_rails_gain": 3.544233704662355,
+        "terminal": 0.4206972052169734,
+        "total": 73.47399247946251
+      },
+      "cost_fj_mac": 73.51486288659197,
+      "two_stage_loaded": 0.03624860431619522,
+      "unit_brightness_heldout": 0.031051455937069292,
+      "unit_unloaded_noise_proxy": 0.029287284371902665,
+      "unit_combined_proxy": 0.04268416499935837,
+      "field_error_by_brightness": [
+        0.11685412893515165,
+        0.11666958710921187,
+        0.08702204386002367,
+        0.051458454658757105,
+        0.015180718890557951,
+        0.03809887815044876,
+        0.022500741321653722,
+        0.012754577756024073,
+        0.01565517403092224,
+        0.020808231255562193,
+        0.04777262061750669,
+        0.02572152471447978
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.05336893209977371,
+            "actual_probe": 0.05336893209977371
+          },
+          {
+            "projected_operator": 0.016918708723004185,
+            "actual_probe": 0.01691870872300419
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.053768653742735345,
+            "actual_probe": 0.05376865374273534
+          },
+          {
+            "projected_operator": 0.01673057168436595,
+            "actual_probe": 0.01673057168436594
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 68.44653098499401,
+        "references": 1.0529615704100184,
+        "all_rails_gain": 4.650620185749385,
+        "terminal": 0.5779063882632167,
+        "total": 75.05761275771228,
+        "scalar_gain": 0.3295936282956446
+      },
+      "stage2_cost": {
+        "program": 68.47235160431342,
+        "references": 1.0496730582816527,
+        "all_rails_gain": 4.5474805097779685,
+        "terminal": 0.5386746567468483,
+        "total": 74.98708932369878,
+        "scalar_gain": 0.3789094945788937
+      },
+      "cost_fj_mac": 75.02235104070553,
+      "two_stage_loaded": 0.018087514784881423,
+      "unit_brightness_heldout": 0.0180660474270945,
+      "unit_unloaded_noise_proxy": 0.029287284371902665,
+      "unit_combined_proxy": 0.03441114783785513,
+      "field_error_by_brightness": [
+        0.025424320884347016,
+        0.016320215173120347,
+        0.01736319082217033,
+        0.019039788089207896,
+        0.019108219463061748,
+        0.018802073811639772,
+        0.015555523827307878,
+        0.014447709643978143,
+        0.01546517846586915,
+        0.01787265674186844,
+        0.0206591672885027,
+        0.017823915828223996
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 18.621355156296225,
+        "references": 2.286632519212514,
+        "all_rails_gain": 0.8590164812628264,
+        "terminal": 0.42900358458161914,
+        "total": 22.196007741353185
+      },
+      "stage2_cost": {
+        "program": 18.62228000705022,
+        "references": 2.28641792188691,
+        "all_rails_gain": 0.8049769687975431,
+        "terminal": 0.40831805257991266,
+        "total": 22.121992950314585
+      },
+      "cost_fj_mac": 22.159000345833885,
+      "two_stage_loaded": 0.059080216832625515,
+      "unit_brightness_heldout": 0.061484492870118264,
+      "unit_unloaded_noise_proxy": 0.08575108010434422,
+      "unit_combined_proxy": 0.10551583105182503,
+      "field_error_by_brightness": [
+        0.008180239547437572,
+        0.007853851273696403,
+        0.013420194783968853,
+        0.03320012794617982,
+        0.06126683549611061,
+        0.0524171213304352,
+        0.06174545922409441,
+        0.0610431260715778,
+        0.06604858085815972,
+        0.05887928495390508,
+        0.05840440721977673,
+        0.06716060934840662
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 18.621355156296225,
+        "references": 2.2881572393274245,
+        "all_rails_gain": 1.1116746667432003,
+        "terminal": 0.5502822355859655,
+        "total": 22.748987260266297,
+        "scalar_gain": 0.17751796231348066
+      },
+      "stage2_cost": {
+        "program": 18.62228000705022,
+        "references": 2.2884020849651514,
+        "all_rails_gain": 1.1202732092069485,
+        "terminal": 0.5661684961267466,
+        "total": 22.81109368784092,
+        "scalar_gain": 0.21396989049185075
+      },
+      "cost_fj_mac": 22.780040474053607,
+      "two_stage_loaded": 0.0623810372039049,
+      "unit_brightness_heldout": 0.062475912613024195,
+      "unit_unloaded_noise_proxy": 0.08575108010434422,
+      "unit_combined_proxy": 0.10609659464795228,
+      "field_error_by_brightness": [
+        0.04062493900203714,
+        0.061512105968182004,
+        0.0626405012873406,
+        0.061171372789207736,
+        0.06374892310206606,
+        0.06272160512740259,
+        0.06302335347461753,
+        0.06247448043883126,
+        0.06222570586677001,
+        0.06320261522447117,
+        0.061661759255229084,
+        0.061231209306170264
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.03207951656537444,
+            "actual_probe": 0.03209067130422151
+          },
+          {
+            "projected_operator": 0.009989090762320248,
+            "actual_probe": 0.009998438829411057
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.03222159362806408,
+            "actual_probe": 0.03222581645761506
+          },
+          {
+            "projected_operator": 0.009803788135346608,
+            "actual_probe": 0.009826569157620611
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 19.194845640899224,
+        "references": 2.3575930488023737,
+        "all_rails_gain": 0.8866153719776584,
+        "terminal": 0.4557759370248256,
+        "total": 22.894829998704083
+      },
+      "stage2_cost": {
+        "program": 19.202792185504485,
+        "references": 2.3585188193070814,
+        "all_rails_gain": 0.8811087023959443,
+        "terminal": 0.45861122223034234,
+        "total": 22.901030929437855
+      },
+      "cost_fj_mac": 22.897930464070967,
+      "two_stage_loaded": 0.017786316221322502,
+      "unit_brightness_heldout": 0.012503673820351061,
+      "unit_unloaded_noise_proxy": 0.08738190202167358,
+      "unit_combined_proxy": 0.0882719585141912,
+      "field_error_by_brightness": [
+        0.06838525098308174,
+        0.0700764912211203,
+        0.05248930001218788,
+        0.031008684873470863,
+        0.008947546225615235,
+        0.011880019883800955,
+        0.01120730228792515,
+        0.013446697231930144,
+        0.013835289681177282,
+        0.01324111125529759,
+        0.011075409581243272,
+        0.015044033014876744
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.03207951656537444,
+            "actual_probe": 0.03209067130422151
+          },
+          {
+            "projected_operator": 0.009989090762320248,
+            "actual_probe": 0.009998438829411057
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.03222159362806408,
+            "actual_probe": 0.03222581645761506
+          },
+          {
+            "projected_operator": 0.009803788135346608,
+            "actual_probe": 0.009826569157620611
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 19.194845640899224,
+        "references": 2.3593160016564023,
+        "all_rails_gain": 1.1488573645759745,
+        "terminal": 0.5851755600419134,
+        "total": 23.46828714917515,
+        "scalar_gain": 0.18009258200163408
+      },
+      "stage2_cost": {
+        "program": 19.202792185504485,
+        "references": 2.3604448313490556,
+        "all_rails_gain": 1.1593280914107853,
+        "terminal": 0.6029605185129239,
+        "total": 23.52931480058029,
+        "scalar_gain": 0.2037891738030434
+      },
+      "cost_fj_mac": 23.49880097487772,
+      "two_stage_loaded": 0.01104315690928675,
+      "unit_brightness_heldout": 0.010927575641812199,
+      "unit_unloaded_noise_proxy": 0.08738190202167358,
+      "unit_combined_proxy": 0.08806252727654873,
+      "field_error_by_brightness": [
+        0.019059883398740346,
+        0.011205030748709563,
+        0.011580036475748273,
+        0.012269261407107719,
+        0.0090954578026775,
+        0.00949381759947031,
+        0.011104331945285944,
+        0.01326237648555333,
+        0.010787401094578439,
+        0.013345119579492774,
+        0.011424088325595919,
+        0.009915210898669882
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 18.621355156296225,
+        "references": 2.2907998580012823,
+        "all_rails_gain": 1.5871650699032724,
+        "terminal": 0.3750008064622571,
+        "total": 22.874320890663036
+      },
+      "stage2_cost": {
+        "program": 18.62228000705022,
+        "references": 2.2899293600203436,
+        "all_rails_gain": 1.4104440729393535,
+        "terminal": 0.34076791889372443,
+        "total": 22.663421358903644
+      },
+      "cost_fj_mac": 22.768871124783338,
+      "two_stage_loaded": 0.10772473306228933,
+      "unit_brightness_heldout": 0.11197371569508266,
+      "unit_unloaded_noise_proxy": 0.06256248339505042,
+      "unit_combined_proxy": 0.12826604123897783,
+      "field_error_by_brightness": [
+        0.007820879787107913,
+        0.008158624865141675,
+        0.02746779484990297,
+        0.0638823976008435,
+        0.11135821751929444,
+        0.09615460900640473,
+        0.11266892540807741,
+        0.11095729556646124,
+        0.12047023414530238,
+        0.10753312236959914,
+        0.10683700481581745,
+        0.12138879603338898
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 18.621355156296225,
+        "references": 2.293476496568622,
+        "all_rails_gain": 2.05828204974941,
+        "terminal": 0.4811344488919664,
+        "total": 23.633696238899624,
+        "scalar_gain": 0.17944808739340068
+      },
+      "stage2_cost": {
+        "program": 18.62228000705022,
+        "references": 2.293762549232369,
+        "all_rails_gain": 2.0680901512125196,
+        "terminal": 0.4935021545874289,
+        "total": 23.703266493117543,
+        "scalar_gain": 0.2256316310350052
+      },
+      "cost_fj_mac": 23.668481366008585,
+      "two_stage_loaded": 0.11686751141962066,
+      "unit_brightness_heldout": 0.11697156908715862,
+      "unit_unloaded_noise_proxy": 0.06256248339505042,
+      "unit_combined_proxy": 0.13265146928424082,
+      "field_error_by_brightness": [
+        0.07687057055642399,
+        0.11697034915457859,
+        0.11814630545109617,
+        0.11516075003496098,
+        0.11922404127531525,
+        0.11691286052979967,
+        0.11836008864381097,
+        0.1161286843784485,
+        0.11729270046746698,
+        0.11820868469489605,
+        0.11508141033716004,
+        0.11498483159957429
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.060501145014839795,
+            "actual_probe": 0.06052071507927181
+          },
+          {
+            "projected_operator": 0.017246771173190973,
+            "actual_probe": 0.01726633601427641
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.0608801706775986,
+            "actual_probe": 0.060887569275601884
+          },
+          {
+            "projected_operator": 0.01736178814761892,
+            "actual_probe": 0.017408235525851495
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 19.76778990714042,
+        "references": 2.433763036191675,
+        "all_rails_gain": 1.685718030194674,
+        "terminal": 0.4198034159974362,
+        "total": 24.307074389524203
+      },
+      "stage2_cost": {
+        "program": 19.781598001294995,
+        "references": 2.435330683521428,
+        "all_rails_gain": 1.6706249703610394,
+        "terminal": 0.4217643626120127,
+        "total": 24.309318017789476
+      },
+      "cost_fj_mac": 24.30819620365684,
+      "two_stage_loaded": 0.029280512172022752,
+      "unit_brightness_heldout": 0.01757585545168109,
+      "unit_unloaded_noise_proxy": 0.06498119801756479,
+      "unit_combined_proxy": 0.06731617035049123,
+      "field_error_by_brightness": [
+        0.13351683605538525,
+        0.12819005368247768,
+        0.09963083890399259,
+        0.05152637809235369,
+        0.012207887568628143,
+        0.012716728667019854,
+        0.012834438855957836,
+        0.016415401632834527,
+        0.023096724231374554,
+        0.014412725281846835,
+        0.010703883524073572,
+        0.02640147266633509
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.060501145014839795,
+            "actual_probe": 0.06052071507927181
+          },
+          {
+            "projected_operator": 0.017246771173190973,
+            "actual_probe": 0.01726633601427641
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.0608801706775986,
+            "actual_probe": 0.060887569275601884
+          },
+          {
+            "projected_operator": 0.01736178814761892,
+            "actual_probe": 0.017408235525851495
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 19.76778990714042,
+        "references": 2.4370925570620754,
+        "all_rails_gain": 2.179889686129258,
+        "terminal": 0.5373542832170002,
+        "total": 25.10212616470959,
+        "scalar_gain": 0.17999973116083748
+      },
+      "stage2_cost": {
+        "program": 19.781598001294995,
+        "references": 2.439111407691311,
+        "all_rails_gain": 2.2093478261753607,
+        "terminal": 0.5557939956374996,
+        "total": 25.1924174338611,
+        "scalar_gain": 0.20656620306193385
+      },
+      "cost_fj_mac": 25.147271799285342,
+      "two_stage_loaded": 0.013691766809229292,
+      "unit_brightness_heldout": 0.013570566221509048,
+      "unit_unloaded_noise_proxy": 0.06498119801756479,
+      "unit_combined_proxy": 0.06638310299594564,
+      "field_error_by_brightness": [
+        0.0315589707240419,
+        0.015518209802469448,
+        0.015811069100873973,
+        0.013548950751921291,
+        0.013288839529111737,
+        0.014232794483553704,
+        0.012265880116464916,
+        0.01605955660452261,
+        0.012048086910977357,
+        0.016532273209728974,
+        0.012264950696579131,
+        0.01325962666368388
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 54.3122858725306,
+        "references": 0.7989767450129464,
+        "all_rails_gain": 2.674670602232867,
+        "terminal": 0.34583948541885945,
+        "total": 58.13177270519527
+      },
+      "stage2_cost": {
+        "program": 54.314983353896466,
+        "references": 0.7978702904297186,
+        "all_rails_gain": 2.4796006851323105,
+        "terminal": 0.32596096682043874,
+        "total": 57.91841529627894
+      },
+      "cost_fj_mac": 58.0250940007371,
+      "two_stage_loaded": 0.06883533916349957,
+      "unit_brightness_heldout": 0.07162682641468035,
+      "unit_unloaded_noise_proxy": 0.04839283209359696,
+      "unit_combined_proxy": 0.08644228398346389,
+      "field_error_by_brightness": [
+        0.008094746094854964,
+        0.0077675177506271375,
+        0.0162948999794648,
+        0.03886088185175858,
+        0.07173208688965053,
+        0.06155577637653563,
+        0.07228743620574501,
+        0.0699374306391778,
+        0.07651132312338998,
+        0.06707207768033951,
+        0.0686454835587605,
+        0.07868898190537522
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 54.3122858725306,
+        "references": 0.803674886560716,
+        "all_rails_gain": 3.4690134817317677,
+        "terminal": 0.4444181150304772,
+        "total": 59.20883745401554,
+        "scalar_gain": 0.1794450981619688
+      },
+      "stage2_cost": {
+        "program": 54.314983353896466,
+        "references": 0.8040408398318454,
+        "all_rails_gain": 3.484721058481696,
+        "terminal": 0.4557743567738509,
+        "total": 59.27645589190378,
+        "scalar_gain": 0.21693628291992098
+      },
+      "cost_fj_mac": 59.24264667295966,
+      "two_stage_loaded": 0.07309237499721426,
+      "unit_brightness_heldout": 0.073206353531935,
+      "unit_unloaded_noise_proxy": 0.04839283209359696,
+      "unit_combined_proxy": 0.08775554908654905,
+      "field_error_by_brightness": [
+        0.04843876253024581,
+        0.07102247353865074,
+        0.07439933087079184,
+        0.07115893317032478,
+        0.07541046130825714,
+        0.07369319428169992,
+        0.07420911446213402,
+        0.07183409061597447,
+        0.07256306174982832,
+        0.072380264066997,
+        0.0729569660869982,
+        0.07215230769021039
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.037215366615826306,
+            "actual_probe": 0.037236311804552745
+          },
+          {
+            "projected_operator": 0.011260979489410211,
+            "actual_probe": 0.011307862642052836
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.03733958810164703,
+            "actual_probe": 0.03735335468465104
+          },
+          {
+            "projected_operator": 0.011178229749181038,
+            "actual_probe": 0.011241648464883389
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 56.31004995178933,
+        "references": 0.8303630301519414,
+        "all_rails_gain": 2.7749361991135824,
+        "terminal": 0.37116487157346484,
+        "total": 60.28651405262832
+      },
+      "stage2_cost": {
+        "program": 56.340110456720495,
+        "references": 0.8306333167185109,
+        "all_rails_gain": 2.754930212193172,
+        "terminal": 0.3731941169126558,
+        "total": 60.29886810254484
+      },
+      "cost_fj_mac": 60.29269107758658,
+      "two_stage_loaded": 0.020207314209780253,
+      "unit_brightness_heldout": 0.014145168186968272,
+      "unit_unloaded_noise_proxy": 0.04950615447642026,
+      "unit_combined_proxy": 0.05148732964604792,
+      "field_error_by_brightness": [
+        0.08123952820279615,
+        0.07890183275035821,
+        0.061102645092579864,
+        0.03422638932314307,
+        0.011207706301069842,
+        0.012477471806772751,
+        0.012804072464125304,
+        0.012592534473504618,
+        0.015777235741595487,
+        0.014649261962536023,
+        0.011886985949918912,
+        0.018585608554608102
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.037215366615826306,
+            "actual_probe": 0.037236311804552745
+          },
+          {
+            "projected_operator": 0.011260979489410211,
+            "actual_probe": 0.011307862642052836
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.03733958810164703,
+            "actual_probe": 0.03735335468465104
+          },
+          {
+            "projected_operator": 0.011178229749181038,
+            "actual_probe": 0.011241648464883389
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 56.31004995178933,
+        "references": 0.8357311311779824,
+        "all_rails_gain": 3.593137880542293,
+        "terminal": 0.4761582399716158,
+        "total": 61.39553445723932,
+        "scalar_gain": 0.18045725375809704
+      },
+      "stage2_cost": {
+        "program": 56.340110456720495,
+        "references": 0.836689422895017,
+        "all_rails_gain": 3.635691673467073,
+        "terminal": 0.4917391193068608,
+        "total": 61.508621057319424,
+        "scalar_gain": 0.2043903849299706
+      },
+      "cost_fj_mac": 61.45207775727937,
+      "two_stage_loaded": 0.012338934178106508,
+      "unit_brightness_heldout": 0.012379593183793926,
+      "unit_unloaded_noise_proxy": 0.04950615447642026,
+      "unit_combined_proxy": 0.0510305169329042,
+      "field_error_by_brightness": [
+        0.021456177851215556,
+        0.01375501217375061,
+        0.01316523406480839,
+        0.010689921922782737,
+        0.011887365137957432,
+        0.011241011566973859,
+        0.012441035283335178,
+        0.01248066793415274,
+        0.012242720621723166,
+        0.014995318810397408,
+        0.012250198340587408,
+        0.012256791046687178
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 54.3122858725306,
+        "references": 0.8076113382732246,
+        "all_rails_gain": 4.22837721016606,
+        "terminal": 0.26480494916411207,
+        "total": 59.613079370133995
+      },
+      "stage2_cost": {
+        "program": 54.314983353896466,
+        "references": 0.805104386727049,
+        "all_rails_gain": 3.759451336275673,
+        "terminal": 0.24069037589156544,
+        "total": 59.12022945279076
+      },
+      "cost_fj_mac": 59.36665441146238,
+      "two_stage_loaded": 0.10678212923995578,
+      "unit_brightness_heldout": 0.11100173905730515,
+      "unit_unloaded_noise_proxy": 0.03817728054253362,
+      "unit_combined_proxy": 0.1173835202375929,
+      "field_error_by_brightness": [
+        0.0078017070311318625,
+        0.00810892566137306,
+        0.02780377395742059,
+        0.06296545660264437,
+        0.11097534111825984,
+        0.09596030120943679,
+        0.11210296196758955,
+        0.10846304653798511,
+        0.11859336410377208,
+        0.10460676322945851,
+        0.10669714021106329,
+        0.12112563874701279
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 54.3122858725306,
+        "references": 0.8146733540496236,
+        "all_rails_gain": 5.487847755067095,
+        "terminal": 0.34002453738745114,
+        "total": 61.1351955891944,
+        "scalar_gain": 0.1803640701596309
+      },
+      "stage2_cost": {
+        "program": 54.314983353896466,
+        "references": 0.8150885336799444,
+        "all_rails_gain": 5.49533731525529,
+        "terminal": 0.34775737116145156,
+        "total": 61.19681087234108,
+        "scalar_gain": 0.2236442983479254
+      },
+      "cost_fj_mac": 61.16600323076774,
+      "two_stage_loaded": 0.11577125888326138,
+      "unit_brightness_heldout": 0.1158947407558782,
+      "unit_unloaded_noise_proxy": 0.03817728054253362,
+      "unit_combined_proxy": 0.12202088216569955,
+      "field_error_by_brightness": [
+        0.07724995309945826,
+        0.11201762740632158,
+        0.11826790065110554,
+        0.11344303925734876,
+        0.11853797047087619,
+        0.11653768945413007,
+        0.11778616815641924,
+        0.1136883838720586,
+        0.11543469192048608,
+        0.11402096301671082,
+        0.11542954978959581,
+        0.11463358580171948
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.059414864279931055,
+            "actual_probe": 0.05944572768748854
+          },
+          {
+            "projected_operator": 0.017504698814010344,
+            "actual_probe": 0.01758277633584248
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.059685216834358255,
+            "actual_probe": 0.05970517895437848
+          },
+          {
+            "projected_operator": 0.017611466253508994,
+            "actual_probe": 0.017715318317231925
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 57.63614294393603,
+        "references": 0.8621043591699469,
+        "all_rails_gain": 4.484252307522123,
+        "terminal": 0.29592917832029686,
+        "total": 63.278428788948396
+      },
+      "stage2_cost": {
+        "program": 57.67260627870826,
+        "references": 0.8623150687705698,
+        "all_rails_gain": 4.438479011201626,
+        "terminal": 0.2969530166699309,
+        "total": 63.27035337535039
+      },
+      "cost_fj_mac": 63.27439108214939,
+      "two_stage_loaded": 0.029807798124878118,
+      "unit_brightness_heldout": 0.019287532850542796,
+      "unit_unloaded_noise_proxy": 0.03965278381130066,
+      "unit_combined_proxy": 0.04409480907597305,
+      "field_error_by_brightness": [
+        0.13155591763193272,
+        0.1236306933581891,
+        0.09620540143944799,
+        0.05192861545741189,
+        0.014987781780858033,
+        0.012903411983909683,
+        0.01696187877281151,
+        0.014135296535238533,
+        0.02465580613109252,
+        0.014477828770776713,
+        0.013713278458841889,
+        0.028948921266935962
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.059414864279931055,
+            "actual_probe": 0.05944572768748854
+          },
+          {
+            "projected_operator": 0.017504698814010344,
+            "actual_probe": 0.01758277633584248
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.059685216834358255,
+            "actual_probe": 0.05970517895437848
+          },
+          {
+            "projected_operator": 0.017611466253508994,
+            "actual_probe": 0.017715318317231925
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 57.63614294393603,
+        "references": 0.8709401674273788,
+        "all_rails_gain": 5.810131594448151,
+        "terminal": 0.37949195895558097,
+        "total": 64.87723898096137,
+        "scalar_gain": 0.18053231619422627
+      },
+      "stage2_cost": {
+        "program": 57.67260627870826,
+        "references": 0.8722364814698503,
+        "all_rails_gain": 5.873387801133737,
+        "terminal": 0.39142829820423763,
+        "total": 65.01607467046927,
+        "scalar_gain": 0.20641581095319084
+      },
+      "cost_fj_mac": 64.94665682571531,
+      "two_stage_loaded": 0.015776720395854413,
+      "unit_brightness_heldout": 0.01581867957495001,
+      "unit_unloaded_noise_proxy": 0.03965278381130066,
+      "unit_combined_proxy": 0.04269161378398208,
+      "field_error_by_brightness": [
+        0.029261375229501636,
+        0.016289655720473858,
+        0.01726987765649768,
+        0.013646549021442854,
+        0.01702648244907743,
+        0.014322909557063702,
+        0.017203179228304222,
+        0.013591947441282337,
+        0.015461273936375032,
+        0.016624608004316605,
+        0.01546319066622053,
+        0.016097052412708625
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 15.482763995664495,
+        "references": 1.90132921184923,
+        "all_rails_gain": 0.6963854815938195,
+        "terminal": 0.33332722736371595,
+        "total": 18.413805916471258
+      },
+      "stage2_cost": {
+        "program": 15.482181722492452,
+        "references": 1.9007240215697543,
+        "all_rails_gain": 0.6387254256761947,
+        "terminal": 0.30480193829682606,
+        "total": 18.32643310803523
+      },
+      "cost_fj_mac": 18.370119512253243,
+      "two_stage_loaded": 0.07302778908414286,
+      "unit_brightness_heldout": 0.0762404222163927,
+      "unit_unloaded_noise_proxy": 0.08680203787972275,
+      "unit_combined_proxy": 0.11553006431144514,
+      "field_error_by_brightness": [
+        0.0096634782374231,
+        0.007739712145732906,
+        0.01683968135548391,
+        0.039188160177075104,
+        0.0811218445337338,
+        0.07182406404746976,
+        0.06264246904842416,
+        0.06671338980511445,
+        0.08461014136024912,
+        0.08939207741740503,
+        0.0660778092221587,
+        0.07585951828988247
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 15.482763995664495,
+        "references": 1.9026294045877785,
+        "all_rails_gain": 0.8775399642991422,
+        "terminal": 0.4220972729008641,
+        "total": 18.82924765740398,
+        "scalar_gain": 0.14421701995170152
+      },
+      "stage2_cost": {
+        "program": 15.482181722492452,
+        "references": 1.9022862541395715,
+        "all_rails_gain": 0.8552738217413668,
+        "terminal": 0.41054665152602476,
+        "total": 18.811407760672303,
+        "scalar_gain": 0.16111931077288627
+      },
+      "cost_fj_mac": 18.82032770903814,
+      "two_stage_loaded": 0.07366427771762864,
+      "unit_brightness_heldout": 0.07395042205777579,
+      "unit_unloaded_noise_proxy": 0.08680203787972275,
+      "unit_combined_proxy": 0.11403183197070893,
+      "field_error_by_brightness": [
+        0.044583845478757024,
+        0.07421248115454805,
+        0.07020053475969992,
+        0.07152336552240668,
+        0.07410223665007504,
+        0.07412240381271966,
+        0.06996612279972332,
+        0.075796531588167,
+        0.07337251930179793,
+        0.07643361680831862,
+        0.07222179219193472,
+        0.07483613011020052
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.03986048157430989,
+            "actual_probe": 0.039860481574309894
+          },
+          {
+            "projected_operator": 0.011167543478959792,
+            "actual_probe": 0.011167543478959794
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.03991067407593977,
+            "actual_probe": 0.03991067407593976
+          },
+          {
+            "projected_operator": 0.011443103418816937,
+            "actual_probe": 0.011443103418816936
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 16.064719445283366,
+        "references": 1.9733476073575953,
+        "all_rails_gain": 0.7276970185160049,
+        "terminal": 0.3574955542175147,
+        "total": 19.12325962537448
+      },
+      "stage2_cost": {
+        "program": 16.066467722341258,
+        "references": 1.9732424244442806,
+        "all_rails_gain": 0.7127120943715721,
+        "terminal": 0.34775111390349994,
+        "total": 19.10017335506061
+      },
+      "cost_fj_mac": 19.111716490217546,
+      "two_stage_loaded": 0.021678450184729622,
+      "unit_brightness_heldout": 0.016978853761887132,
+      "unit_unloaded_noise_proxy": 0.08879005053443438,
+      "unit_combined_proxy": 0.09039886364869285,
+      "field_error_by_brightness": [
+        0.08123779624794465,
+        0.0805847243347056,
+        0.05720263581208256,
+        0.032003984202461096,
+        0.018934547995125638,
+        0.012032713138244711,
+        0.011849464088563202,
+        0.010449899476380246,
+        0.021939363227771295,
+        0.02453827908055522,
+        0.010176529570890623,
+        0.014676313616900671
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.08,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.03986048157430989,
+            "actual_probe": 0.039860481574309894
+          },
+          {
+            "projected_operator": 0.011167543478959792,
+            "actual_probe": 0.011167543478959794
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.03991067407593977,
+            "actual_probe": 0.03991067407593976
+          },
+          {
+            "projected_operator": 0.011443103418816937,
+            "actual_probe": 0.011443103418816936
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 16.064719445283366,
+        "references": 1.974841741701252,
+        "all_rails_gain": 0.9167488875400182,
+        "terminal": 0.45234159367135834,
+        "total": 19.554687935492343,
+        "scalar_gain": 0.14603626729634908
+      },
+      "stage2_cost": {
+        "program": 16.066467722341258,
+        "references": 1.9747389525615724,
+        "all_rails_gain": 0.8946130703163636,
+        "terminal": 0.4407032047591172,
+        "total": 19.536973099678647,
+        "scalar_gain": 0.16045014970033403
+      },
+      "cost_fj_mac": 19.545830517585493,
+      "two_stage_loaded": 0.011441100996689388,
+      "unit_brightness_heldout": 0.011395256953560267,
+      "unit_unloaded_noise_proxy": 0.08879005053443438,
+      "unit_combined_proxy": 0.08951829396802127,
+      "field_error_by_brightness": [
+        0.024638456474373346,
+        0.012476121372355271,
+        0.0106858764244698,
+        0.011928498901732802,
+        0.012309613909331727,
+        0.011937702060864228,
+        0.0121347782652406,
+        0.011159822967404861,
+        0.010119737732885182,
+        0.01103495203592838,
+        0.010484123299025112,
+        0.01215892513690123
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 15.482763995664495,
+        "references": 1.904790087284236,
+        "all_rails_gain": 1.2815422531406648,
+        "terminal": 0.2878918031182198,
+        "total": 18.956988139207617
+      },
+      "stage2_cost": {
+        "program": 15.482181722492452,
+        "references": 1.9034334948028382,
+        "all_rails_gain": 1.1038958254239124,
+        "terminal": 0.24983203396712197,
+        "total": 18.73934307668632
+      },
+      "cost_fj_mac": 18.848165607946967,
+      "two_stage_loaded": 0.13067212775981407,
+      "unit_brightness_heldout": 0.13624807108603768,
+      "unit_unloaded_noise_proxy": 0.06333153362535827,
+      "unit_combined_proxy": 0.15024786196816867,
+      "field_error_by_brightness": [
+        0.00925117311756435,
+        0.00902986179277144,
+        0.03347487505882003,
+        0.07412995793902064,
+        0.1442889133645936,
+        0.1289294270834756,
+        0.11376106218352595,
+        0.12133491454421935,
+        0.15015548023488326,
+        0.157234834585554,
+        0.12010507670094651,
+        0.1358769527311701
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 15.482763995664495,
+        "references": 1.9071134324253463,
+        "all_rails_gain": 1.6247614296568922,
+        "terminal": 0.3668192329499083,
+        "total": 19.526782397199383,
+        "scalar_gain": 0.145324306502739
+      },
+      "stage2_cost": {
+        "program": 15.482181722492452,
+        "references": 1.906520038002553,
+        "all_rails_gain": 1.5746925615722704,
+        "terminal": 0.35515054810455116,
+        "total": 19.487091111532248,
+        "scalar_gain": 0.16854624136041957
+      },
+      "cost_fj_mac": 19.506936754365817,
+      "two_stage_loaded": 0.1367070968924434,
+      "unit_brightness_heldout": 0.13714093548875173,
+      "unit_unloaded_noise_proxy": 0.06333153362535827,
+      "unit_combined_proxy": 0.15105799991417154,
+      "field_error_by_brightness": [
+        0.08429683095901615,
+        0.1393194097188117,
+        0.13186450864787846,
+        0.1332412766120668,
+        0.1377885519068838,
+        0.13722024756645468,
+        0.1300839019600042,
+        0.14017076707306297,
+        0.13672222580419766,
+        0.14085638882591522,
+        0.1343755937077597,
+        0.13853828243299807
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.0747211843545421,
+            "actual_probe": 0.07472118435454211
+          },
+          {
+            "projected_operator": 0.022712913592422317,
+            "actual_probe": 0.022712913592422314
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.07468000316851629,
+            "actual_probe": 0.07468000316851629
+          },
+          {
+            "projected_operator": 0.022717549764445354,
+            "actual_probe": 0.022717549764445354
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 16.650393325768786,
+        "references": 2.0504501449163492,
+        "all_rails_gain": 1.3948807559852927,
+        "terminal": 0.3281030729901205,
+        "total": 20.423827299660548
+      },
+      "stage2_cost": {
+        "program": 16.64949487192496,
+        "references": 2.0496398567306726,
+        "all_rails_gain": 1.3556636459780451,
+        "terminal": 0.31779683200276426,
+        "total": 20.37259520663644
+      },
+      "cost_fj_mac": 20.398211253148496,
+      "two_stage_loaded": 0.038745580410679596,
+      "unit_brightness_heldout": 0.029482068359239035,
+      "unit_unloaded_noise_proxy": 0.06629906342605214,
+      "unit_combined_proxy": 0.07255865328071166,
+      "field_error_by_brightness": [
+        0.1580013539481256,
+        0.15255666507671792,
+        0.10681158342750426,
+        0.056893835680441526,
+        0.03432233725927791,
+        0.016421541719734107,
+        0.013834067514145267,
+        0.010695334864259226,
+        0.04257899163367319,
+        0.04610904056358789,
+        0.011950283891634399,
+        0.021413181876421935
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 0.35,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.0747211843545421,
+            "actual_probe": 0.07472118435454211
+          },
+          {
+            "projected_operator": 0.022712913592422317,
+            "actual_probe": 0.022712913592422314
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.07468000316851629,
+            "actual_probe": 0.07468000316851629
+          },
+          {
+            "projected_operator": 0.022717549764445354,
+            "actual_probe": 0.022717549764445354
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 16.650393325768786,
+        "references": 2.053398739587625,
+        "all_rails_gain": 1.7545969744945153,
+        "terminal": 0.4147039007434984,
+        "total": 21.018441753451064,
+        "scalar_gain": 0.14534881285664356
+      },
+      "stage2_cost": {
+        "program": 16.64949487192496,
+        "references": 2.0526821919491898,
+        "all_rails_gain": 1.7184007561110486,
+        "terminal": 0.4060111437930067,
+        "total": 20.98750654871903,
+        "scalar_gain": 0.16091758494082323
+      },
+      "cost_fj_mac": 21.00297415108505,
+      "two_stage_loaded": 0.016423109455175593,
+      "unit_brightness_heldout": 0.016408638938710716,
+      "unit_unloaded_noise_proxy": 0.06629906342605214,
+      "unit_combined_proxy": 0.0682994088041226,
+      "field_error_by_brightness": [
+        0.039876028127072756,
+        0.017313939937387463,
+        0.01580902850032707,
+        0.016088079192213788,
+        0.017627992292709685,
+        0.01623015898291551,
+        0.01790084668283749,
+        0.017236333612532396,
+        0.015610721325781556,
+        0.015819292995507425,
+        0.015628694752555274,
+        0.015389022823407157
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 45.15806165402148,
+        "references": 0.6646228279196327,
+        "all_rails_gain": 2.167215747888684,
+        "terminal": 0.26836069108900157,
+        "total": 48.258260920918794
+      },
+      "stage2_cost": {
+        "program": 45.15636335726963,
+        "references": 0.6628579294865625,
+        "all_rails_gain": 1.9649812211307085,
+        "terminal": 0.2430998249351445,
+        "total": 48.027302332822046
+      },
+      "cost_fj_mac": 48.142781626870416,
+      "two_stage_loaded": 0.08304760239357123,
+      "unit_brightness_heldout": 0.08667142143455865,
+      "unit_unloaded_noise_proxy": 0.04899024399588408,
+      "unit_combined_proxy": 0.09955892376006849,
+      "field_error_by_brightness": [
+        0.00958108382434368,
+        0.007758091398735642,
+        0.019934587039868078,
+        0.04523611223056498,
+        0.09195852082692745,
+        0.08155803433413396,
+        0.07253529245424006,
+        0.07641621111119057,
+        0.09645013956712255,
+        0.10077079552156383,
+        0.07484668637939121,
+        0.08611152198345574
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 45.15806165402148,
+        "references": 0.6686266890375244,
+        "all_rails_gain": 2.7341183347870577,
+        "terminal": 0.34029984718522693,
+        "total": 49.046799398691796,
+        "scalar_gain": 0.14569287366050768
+      },
+      "stage2_cost": {
+        "program": 45.15636335726963,
+        "references": 0.6677602980253174,
+        "all_rails_gain": 2.661296374648526,
+        "terminal": 0.3306886364704789,
+        "total": 48.97834339484751,
+        "scalar_gain": 0.16223472843355985
+      },
+      "cost_fj_mac": 49.01257139676966,
+      "two_stage_loaded": 0.08438430368144631,
+      "unit_brightness_heldout": 0.08467779204942694,
+      "unit_unloaded_noise_proxy": 0.04899024399588408,
+      "unit_combined_proxy": 0.09782828053861647,
+      "field_error_by_brightness": [
+        0.051821133929069334,
+        0.08595060985265103,
+        0.08230002282127759,
+        0.08146274830587094,
+        0.0844978326109517,
+        0.08498700400034724,
+        0.08134976081276946,
+        0.08688481107018102,
+        0.08455817361770011,
+        0.08668164709719295,
+        0.08209898449465378,
+        0.08564473590894096
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.04499385704481906,
+            "actual_probe": 0.04499385704481908
+          },
+          {
+            "projected_operator": 0.012836393211996696,
+            "actual_probe": 0.012836393211996694
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.04505652622438128,
+            "actual_probe": 0.04505652622438127
+          },
+          {
+            "projected_operator": 0.013122160911388323,
+            "actual_probe": 0.01312216091138832
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 47.128449456323594,
+        "references": 0.6956063637673782,
+        "all_rails_gain": 2.2773889567808,
+        "terminal": 0.2906520834295577,
+        "total": 50.39209686030132
+      },
+      "stage2_cost": {
+        "program": 47.13839373421269,
+        "references": 0.6947288413817567,
+        "all_rails_gain": 2.225131895595353,
+        "terminal": 0.2824178134325971,
+        "total": 50.34067228462239
+      },
+      "cost_fj_mac": 50.366384572461854,
+      "two_stage_loaded": 0.02509235016723598,
+      "unit_brightness_heldout": 0.01978447179790383,
+      "unit_unloaded_noise_proxy": 0.05031807759440284,
+      "unit_combined_proxy": 0.054067867140459656,
+      "field_error_by_brightness": [
+        0.09337402651149261,
+        0.09134896292480285,
+        0.06612296074876464,
+        0.03663604968968922,
+        0.02124922584467209,
+        0.014342554284664244,
+        0.012060116254711028,
+        0.01115853736446845,
+        0.028226949643514663,
+        0.02888814754751812,
+        0.010206149797178241,
+        0.01481882231659852
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.04499385704481906,
+            "actual_probe": 0.04499385704481908
+          },
+          {
+            "projected_operator": 0.012836393211996696,
+            "actual_probe": 0.012836393211996694
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.04505652622438128,
+            "actual_probe": 0.04505652622438127
+          },
+          {
+            "projected_operator": 0.013122160911388323,
+            "actual_probe": 0.01312216091138832
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 47.128449456323594,
+        "references": 0.7003011154858697,
+        "all_rails_gain": 2.872118207824945,
+        "terminal": 0.36814240957130795,
+        "total": 51.21462745030598,
+        "scalar_gain": 0.1456162611002633
+      },
+      "stage2_cost": {
+        "program": 47.13839373421269,
+        "references": 0.6994552274551133,
+        "all_rails_gain": 2.8009235984680525,
+        "terminal": 0.35871830602273347,
+        "total": 51.15729251062955,
+        "scalar_gain": 0.1598016444709671
+      },
+      "cost_fj_mac": 51.18595998046777,
+      "two_stage_loaded": 0.012965519712804671,
+      "unit_brightness_heldout": 0.012962440828335184,
+      "unit_unloaded_noise_proxy": 0.05031807759440284,
+      "unit_combined_proxy": 0.051960887261712885,
+      "field_error_by_brightness": [
+        0.027276348192438498,
+        0.012954210394146671,
+        0.013644113326089067,
+        0.012273044011087983,
+        0.012205917560131146,
+        0.014207861698184592,
+        0.014007455903616446,
+        0.013809190674505664,
+        0.013317471007776225,
+        0.01278221423916376,
+        0.011121366746368414,
+        0.012107717619834502
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": false,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 45.15806165402148,
+        "references": 0.6718095803595304,
+        "all_rails_gain": 3.4159294872573143,
+        "terminal": 0.20367215304695557,
+        "total": 49.44947287468528
+      },
+      "stage2_cost": {
+        "program": 45.15636335726963,
+        "references": 0.6684694399733998,
+        "all_rails_gain": 2.9496059205941045,
+        "terminal": 0.1772329883353115,
+        "total": 48.95167170617245
+      },
+      "cost_fj_mac": 49.200572290428866,
+      "two_stage_loaded": 0.12725752544041813,
+      "unit_brightness_heldout": 0.13267236421089995,
+      "unit_unloaded_noise_proxy": 0.038651610418703304,
+      "unit_combined_proxy": 0.13818792716177813,
+      "field_error_by_brightness": [
+        0.009252312423144747,
+        0.008909428088752743,
+        0.03329697033321917,
+        0.07244192747340547,
+        0.14027956155781915,
+        0.12537016342928012,
+        0.11235536368258134,
+        0.11853152202682173,
+        0.1466174788670303,
+        0.15249274595459597,
+        0.11618450865335614,
+        0.13204887144134214
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 0,
+      "scalar_packet_norm": true,
+      "train": [
+        [],
+        []
+      ],
+      "stage1_cost": {
+        "program": 45.15806165402148,
+        "references": 0.677777969919155,
+        "all_rails_gain": 4.302485387000983,
+        "terminal": 0.25800911422953454,
+        "total": 50.540651115163776,
+        "scalar_gain": 0.14431698999261694
+      },
+      "stage2_cost": {
+        "program": 45.15636335726963,
+        "references": 0.6765739448141648,
+        "all_rails_gain": 4.197555342080887,
+        "terminal": 0.2514355356374103,
+        "total": 50.450093230457504,
+        "scalar_gain": 0.1681650506554026
+      },
+      "cost_fj_mac": 50.49537217281064,
+      "two_stage_loaded": 0.13286739973781284,
+      "unit_brightness_heldout": 0.13330014126525624,
+      "unit_unloaded_noise_proxy": 0.038651610418703304,
+      "unit_combined_proxy": 0.1387907585154591,
+      "field_error_by_brightness": [
+        0.08275013157516628,
+        0.1333108701562295,
+        0.1292018633787098,
+        0.12906947045464387,
+        0.1334392881266587,
+        0.13352963024199813,
+        0.1285086560690048,
+        0.13707429702736382,
+        0.13311587673751227,
+        0.13626518248818603,
+        0.12973275735400577,
+        0.1337329863060504
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": false,
+      "train": [
+        [
+          {
+            "projected_operator": 0.07161081065165119,
+            "actual_probe": 0.07161081065165122
+          },
+          {
+            "projected_operator": 0.022059303843324843,
+            "actual_probe": 0.02205930384332485
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.07161880604106091,
+            "actual_probe": 0.07161880604106091
+          },
+          {
+            "projected_operator": 0.02208130675036881,
+            "actual_probe": 0.0220813067503688
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 48.45128332674204,
+        "references": 0.7259346168803595,
+        "all_rails_gain": 3.7016602615829965,
+        "terminal": 0.23106229977186418,
+        "total": 53.10994050497726
+      },
+      "stage2_cost": {
+        "program": 48.45604782142271,
+        "references": 0.7241912356534921,
+        "all_rails_gain": 3.5926160229302027,
+        "terminal": 0.2236745395338038,
+        "total": 52.996529619540205
+      },
+      "cost_fj_mac": 53.053235062258736,
+      "two_stage_loaded": 0.038714915950739996,
+      "unit_brightness_heldout": 0.030237526618600817,
+      "unit_unloaded_noise_proxy": 0.04042326258402796,
+      "unit_combined_proxy": 0.05048116652720961,
+      "field_error_by_brightness": [
+        0.15316774600352834,
+        0.14908531232154107,
+        0.10543630534979956,
+        0.053210399580542335,
+        0.03416212970261277,
+        0.018551203594343077,
+        0.013770599734991422,
+        0.011900205577920287,
+        0.04434461599824267,
+        0.0462093238341552,
+        0.013596126356799106,
+        0.022410095205653464
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 0.12,
+      "iterations": 2,
+      "scalar_packet_norm": true,
+      "train": [
+        [
+          {
+            "projected_operator": 0.07161081065165119,
+            "actual_probe": 0.07161081065165122
+          },
+          {
+            "projected_operator": 0.022059303843324843,
+            "actual_probe": 0.02205930384332485
+          }
+        ],
+        [
+          {
+            "projected_operator": 0.07161880604106091,
+            "actual_probe": 0.07161880604106091
+          },
+          {
+            "projected_operator": 0.02208130675036881,
+            "actual_probe": 0.0220813067503688
+          }
+        ]
+      ],
+      "stage1_cost": {
+        "program": 48.45128332674204,
+        "references": 0.7338585169266074,
+        "all_rails_gain": 4.682197685723531,
+        "terminal": 0.2935571948193881,
+        "total": 54.30739325819587,
+        "scalar_gain": 0.14649653398430185
+      },
+      "stage2_cost": {
+        "program": 48.45604782142271,
+        "references": 0.7321795683178691,
+        "all_rails_gain": 4.552173759343835,
+        "terminal": 0.2857086256885046,
+        "total": 54.18514350187782,
+        "scalar_gain": 0.15903372710489663
+      },
+      "cost_fj_mac": 54.246268380036845,
+      "two_stage_loaded": 0.018378167997866915,
+      "unit_brightness_heldout": 0.0184128561863457,
+      "unit_unloaded_noise_proxy": 0.04042326258402796,
+      "unit_combined_proxy": 0.04441929120186773,
+      "field_error_by_brightness": [
+        0.03826587025915644,
+        0.017585312867503842,
+        0.017944639331882405,
+        0.01759849920460989,
+        0.01881060337487107,
+        0.018653423137991794,
+        0.020295301226171368,
+        0.01908444759064636,
+        0.018971440425803017,
+        0.018327438287862104,
+        0.015879906293909892,
+        0.01689447314899227
+      ]
+    }
+  ]
+}

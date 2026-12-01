@@ -1,0 +1,245 @@
+{
+  "id": "sfg-056",
+  "date_utc": "2026-11-26T09:00:08.952401+00:00",
+  "name": "two-real-columns-per-native-iq-packet",
+  "parent": "sfg-017, sfg-026, sfg-047, sfg-055",
+  "construction": "For arbitrary real W only, take a native I/Q optical input (x\u2081+i x\u2082)/\u221a2 and preserve that same I/Q encoding across the entire MVM boundary. Linearity gives the two independent real results in the two output quadratures. Process an odd 17-column W\u00d7X as eight paired packets and one single real packet. Charge nine first/returned W and terminal reads across the seventeen useful columns, with equal total photons per physical tooth.",
+  "falsifier": "When a real matrix is reused across independent real X columns, can I/Q packing reduce pump and amplified-signal joules per real MAC under a stated and identical native input/output encoding?",
+  "parts": "N48/K2/L2 still needs three nonlinear guides, 190 addressed optical carriers and 24 SFG plus eight DFG visits per physical packet. One complete 17-column matrix batch takes 216 SFG and 72 DFG visits instead of 408/136. The paired encoding yields on average 181.3 real MACs per SFG visit for this odd batch, up from 96.",
+  "native_port": "Each input and output is a single native 48-tooth optical comb in the same paired I/Q encoding, same carrier, 25 GHz pitch and 40 ps frame. If external ports must instead contain two physically separate signed real combs, the paired result requires a separately costed all-optical unpacker. Two complex vectors or unrelated W cannot share the same pair of real quadratures.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. The 2 ns packet scenario delivers approximately one real column per ns; 0.8 dB for a tuned complete hold and 1.6 dB for two shorter trips are tested separately. Pump sources and data amplifiers are simulated for the actual finite nine packets. Native port total brightness stays 100k photons/tooth.",
+  "outcome": "N48/4\u00d7/seed101, 17 scalar issued columns cost 10.30/10.27 fJ per real MAC and give 7.54% real-axis RMS. With encoded pairs and a tuned 2 ns, 0.8 dB return, the same seventeen columns cost 5.99/5.93 fJ per real MAC at 9.7% decoded real-column RMS. Each real column now receives half the optical energy in paired packets. Full complex packet errors are recorded alongside decoded results.",
+  "source": [
+    "paired_real_columns.py",
+    "paired-real-columns-panel.jsonl",
+    "native_twin_rails.py",
+    "native-twin-rails-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "real_W_columns": 17,
+      "paired_real_IQ": false,
+      "physical_optical_packets": 17,
+      "physical_packet_spacing_ns": 1,
+      "conditional_complete_pump_return_db": 0.8,
+      "actual_real_fj_each": [
+        {
+          "W": 5.588261921625711,
+          "terminal": 2.463898930811822,
+          "signal_amp": 2.252309348431732,
+          "total": 10.304470200869265
+        },
+        {
+          "W": 5.456871793950917,
+          "terminal": 2.463898930811822,
+          "signal_amp": 2.3522566472521147,
+          "total": 10.273027372014855
+        }
+      ],
+      "real_column_energy_weighted_RMS": 0.07543063511437251,
+      "physical_complex_packet_mean_RMS": 0.10213936753486764,
+      "per_stage_projected_gain_quantiles_real": [
+        [
+          -0.0037883406764897343,
+          0.06497007866594147,
+          0.14896627045510857,
+          0.23775837609286726
+        ],
+        [
+          -0.01852282432213153,
+          0.03925020087432515,
+          0.20480373556907,
+          0.342076224142115
+        ]
+      ],
+      "mean_real_MACs_per_compute_visit": 96.0
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "real_W_columns": 17,
+      "paired_real_IQ": true,
+      "physical_optical_packets": 9,
+      "physical_packet_spacing_ns": 1,
+      "conditional_complete_pump_return_db": 0.8,
+      "actual_real_fj_each": [
+        {
+          "W": 3.3539737901864437,
+          "terminal": 1.4280313075014184,
+          "signal_amp": 1.2150252383559281,
+          "total": 5.997030336043791
+        },
+        {
+          "W": 3.2756329335302667,
+          "terminal": 1.4280313075014184,
+          "signal_amp": 1.232693819113546,
+          "total": 5.936358060145231
+        }
+      ],
+      "real_column_energy_weighted_RMS": 0.09795521802601552,
+      "physical_complex_packet_mean_RMS": 0.09972159822995477,
+      "per_stage_projected_gain_quantiles_real": [
+        [
+          0.09055848275588838,
+          0.1180051284584429,
+          0.22824446584422844,
+          0.3086082495175352
+        ],
+        [
+          -0.043675089367038,
+          -0.013604550475420979,
+          0.14053489263169275,
+          0.23228253737363108
+        ]
+      ],
+      "mean_real_MACs_per_compute_visit": 181.33333333333334
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "real_W_columns": 17,
+      "paired_real_IQ": true,
+      "physical_optical_packets": 9,
+      "physical_packet_spacing_ns": 2,
+      "conditional_complete_pump_return_db": 0.8,
+      "actual_real_fj_each": [
+        {
+          "W": 3.3539737901864437,
+          "terminal": 1.4280313075014184,
+          "signal_amp": 1.2114556014324838,
+          "total": 5.993460699120346
+        },
+        {
+          "W": 3.2756329335302667,
+          "terminal": 1.4280313075014184,
+          "signal_amp": 1.2286724586343039,
+          "total": 5.932336699665989
+        }
+      ],
+      "real_column_energy_weighted_RMS": 0.09710729836342682,
+      "physical_complex_packet_mean_RMS": 0.09889731671497967,
+      "per_stage_projected_gain_quantiles_real": [
+        [
+          0.07991413659465063,
+          0.1080214588463798,
+          0.22108251841674156,
+          0.28402393139136234
+        ],
+        [
+          -0.04330653307670322,
+          -0.012250893974977538,
+          0.14049199371825577,
+          0.22853323470410777
+        ]
+      ],
+      "mean_real_MACs_per_compute_visit": 181.33333333333334
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "real_W_columns": 17,
+      "paired_real_IQ": true,
+      "physical_optical_packets": 9,
+      "physical_packet_spacing_ns": 2,
+      "conditional_complete_pump_return_db": 1.6,
+      "actual_real_fj_each": [
+        {
+          "W": 4.154265603940446,
+          "terminal": 1.7815699596290706,
+          "signal_amp": 1.2111212568297847,
+          "total": 7.146956820399302
+        },
+        {
+          "W": 4.057081846543542,
+          "terminal": 1.7815699596290706,
+          "signal_amp": 1.2285148845817124,
+          "total": 7.067166690754325
+        }
+      ],
+      "real_column_energy_weighted_RMS": 0.0965734479911352,
+      "physical_complex_packet_mean_RMS": 0.09836735260001123,
+      "per_stage_projected_gain_quantiles_real": [
+        [
+          0.07943877872703607,
+          0.10993206199063624,
+          0.2195286934566198,
+          0.2824718641004537
+        ],
+        [
+          -0.04661587375337706,
+          -0.011791083167768803,
+          0.14195821703142225,
+          0.22806511731814652
+        ]
+      ],
+      "mean_real_MACs_per_compute_visit": 181.33333333333334
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "slope": 4.0,
+      "real_W_columns": 2,
+      "paired_real_IQ": true,
+      "physical_optical_packets": 1,
+      "physical_packet_spacing_ns": 1,
+      "conditional_complete_pump_return_db": 0.8,
+      "actual_real_fj_each": [
+        {
+          "W": 9.515970086478838,
+          "terminal": 3.3333913156236132,
+          "signal_amp": 1.3042185778688065,
+          "total": 14.153579979971258
+        },
+        {
+          "W": 9.29063125998418,
+          "terminal": 3.3333913156236132,
+          "signal_amp": 1.2654055400022786,
+          "total": 13.889428115610071
+        }
+      ],
+      "real_column_energy_weighted_RMS": 0.08950135051961869,
+      "physical_complex_packet_mean_RMS": 0.08950135051961869,
+      "per_stage_projected_gain_quantiles_real": [
+        [
+          0.1480285995632312,
+          0.1534167455856818,
+          0.18943743509198785,
+          0.27017582555170844
+        ],
+        [
+          0.03336822076347831,
+          0.038369447173641734,
+          0.11126893945356453,
+          0.14572890819256734
+        ]
+      ],
+      "mean_real_MACs_per_compute_visit": 192.0
+    }
+  ]
+}

@@ -1,0 +1,935 @@
+{
+ "status": "ok",
+ "solver_version": "material-1",
+ "settings": {
+  "material_card": "narrow_ridge_model",
+  "length_mm": 1.0,
+  "eta_sfg": 8.0,
+  "ng_signal": 2.5425,
+  "ng_partial": 2.4113,
+  "ng_pump": 2.4765,
+  "beta2_signal_ps2_km": -190.42,
+  "beta2_idler_ps2_km": -520.96,
+  "beta2_high_ps2_km": 205.17,
+  "native_loss_db_cm": 0.5,
+  "signal_loss_db_cm": 0.5,
+  "partial_loss_db_cm": 0.5,
+  "pump_loss_db_cm": 1.0,
+  "input_db": 9.5,
+  "input_mm": 0.9,
+  "rf_mm": 3.0,
+  "rf_group": 2,
+  "row_mm": 4.5,
+  "row_db": 43,
+  "brightness": 500000,
+  "mask_db": 1.65,
+  "reads": 96,
+  "seed": 493721,
+  "calls": 3,
+  "challenge": "dense",
+  "return_db": 3.3,
+  "feedback": 0.7,
+  "amplifier_return_db": 3.3,
+  "amplifier_feedback": 0.5662897437165507,
+  "amplifier_reads": 2048,
+  "native_route_scenario": "monolithic_place_spiral",
+  "error_through_release": true,
+  "extra_native_return_db": 0.01,
+  "extra_signal_return_db": 0.0,
+  "extra_partial_return_db": 0.0,
+  "guide_slices": 3,
+  "integrator": "gauss",
+  "native_gdd_compensation": 0.85,
+  "passive_signal_beta2_ps2_km": 0.0,
+  "passive_partial_beta2_ps2_km": 0.0,
+  "calibrated_passive_signal_beta2_ps2_km": null,
+  "calibrated_passive_partial_beta2_ps2_km": null,
+  "phase_mismatch_rad_mm": 0.0,
+  "calibrated_phase_mismatch_rad_mm": null,
+  "qpm_end_to_end_sweep_rad_mm": 0.0,
+  "fresh": false
+ },
+ "material": {
+  "category": "published_geometry_cross_device_low_loss_projection",
+  "eta_norm_sfg_w_inv_cm2": 8.0,
+  "native_signal_db_cm": 0.5,
+  "native_idler_db_cm": 0.5,
+  "high_db_cm": 1.0,
+  "ng_signal": 2.5425,
+  "ng_idler": 2.4113,
+  "ng_high": 2.4765,
+  "beta2_signal_ps2_km": -190.42,
+  "beta2_idler_ps2_km": -520.96,
+  "beta2_high_ps2_km": 205.17,
+  "source_urls": [
+   "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00066270/DissertationPawanKumar.pdf",
+   "https://doi.org/10.3389/fphot.2022.951949",
+   "https://arxiv.org/abs/2504.14950"
+  ],
+  "notes": "Alternative published 650 nm wide, 600 nm high type-II ridge model. Group indices and second-order dispersion are from Table 2.1. 8.0 is a design estimate within the theoretical width sweep of Fig. 2.3(d). A separate 5.44 coefficient control removes the reliance on interpolating the gain. Both native losses and high-band loss are fabrication targets. The quoted 103 nm diagonal bandwidth does not apply independently to both mode frequencies."
+ },
+ "flight": {
+  "input_lap_ps": 200.31565656565655,
+  "partial_lap_ps": 200.0,
+  "input_margin_equivalent_mm": 18.34119229895546,
+  "partial_margin_equivalent_mm": 18.35781436363636,
+  "blank_path_ng": 2.2
+ },
+ "stages": [
+  {
+   "whole_record_rms": 0.1826605402472893,
+   "min_local_gain_db": 0.2264665884102748,
+   "median_local_gain_db": 0.3260545020661773,
+   "weight_pj": 17370.356151665794,
+   "restoration_pj": 6099.035578744755,
+   "gate_pj": 14623.369034166572,
+   "fj_mac": 119.03039302726037,
+   "weak_max_compiler_residual": 2.7654482346659146e-15,
+   "raw_meter": {
+    "weight_source_optical_pj": [
+     15230.336012055075,
+     4227.981175030779,
+     4227.981175030779
+    ],
+    "weight_incident_optical_pj": [
+     7767.471366148085,
+     7767.417515293292,
+     7767.331626136732
+    ],
+    "weight_exit_optical_pj": [
+     7587.668993043513,
+     7587.531850232064,
+     7587.60711236582
+    ],
+    "signal_optical_pj": [
+     64.9933860339056,
+     66.98410870133719,
+     63.75117479102758
+    ],
+    "row_reservoir_trace": [
+     {
+      "restorer_wall_pj": 6099.035578744755,
+      "incident_optical_pj_per_rail": 322.79340061046776,
+      "return_mode_optical_pj_per_rail": 288.97979143350284,
+      "all_return_optical_pj_per_rail": 289.2004934495106
+     },
+     {
+      "restorer_wall_pj": 6099.035578744755,
+      "incident_optical_pj_per_rail": 322.5220932652573,
+      "return_mode_optical_pj_per_rail": 289.21588705080717,
+      "all_return_optical_pj_per_rail": 289.47242813274227
+     },
+     {
+      "restorer_wall_pj": 6099.035578744755,
+      "incident_optical_pj_per_rail": 322.61400016641926,
+      "return_mode_optical_pj_per_rail": 289.7490187359427,
+      "all_return_optical_pj_per_rail": 289.9838924200776
+     }
+    ],
+    "input_reservoir_trace": [
+     {
+      "restorer_wall_pj": 7733.756046936251,
+      "incident_optical_pj_per_rail": 385.24656218193996,
+      "return_mode_optical_pj_per_rail": 316.6766851456602,
+      "all_return_optical_pj_per_rail": 320.4304711549231
+     },
+     {
+      "restorer_wall_pj": 7733.756046936251,
+      "incident_optical_pj_per_rail": 388.6726194451,
+      "return_mode_optical_pj_per_rail": 317.3973229851511,
+      "all_return_optical_pj_per_rail": 321.89803765619916
+     },
+     {
+      "restorer_wall_pj": 7733.756046936251,
+      "incident_optical_pj_per_rail": 389.0816463573506,
+      "return_mode_optical_pj_per_rail": 320.96668691636427,
+      "all_return_optical_pj_per_rail": 325.71592137448016
+     }
+    ],
+    "max_guide_pump_w_by_vector": [
+     0.8793234156603355,
+     0.8792579075351152,
+     0.8790924961779022
+    ],
+    "peak_compiled_pump_field_before_trim": 0.10967037208812534,
+    "coupling_per_pj": 0.0004800000000000002,
+    "programmed_matrix_cold_peak_pump_w": 0.8793234156603355,
+    "row": {
+     "cold_source_optical_pj": 3801.393586450424,
+     "hot_source_optical_pj": 1523.6467135959276
+    },
+    "input": {
+     "cold_source_optical_pj": 4536.876552962001,
+     "hot_source_optical_pj": 1932.1671809860275
+    },
+    "row_cold_peak_pump_w": 6.917006580966781,
+    "input_cold_peak_pump_w": 8.255289608981222,
+    "before_and_after_PSA": [
+     {
+      "input_orthogonal_field_fraction": 0.7001460779686539,
+      "output_orthogonal_field_fraction": 0.019132603169589684,
+      "clean_local_gain_db": 0.42244955912242393,
+      "aligned_clean_local_target_rms": 0.17145367074305198,
+      "output_minus_deterministic_row_rms": 0.029175477944357375
+     },
+     {
+      "input_orthogonal_field_fraction": 0.7164483146941826,
+      "output_orthogonal_field_fraction": 0.02133098335714372,
+      "clean_local_gain_db": 0.3260545020661773,
+      "aligned_clean_local_target_rms": 0.1790490584783669,
+      "output_minus_deterministic_row_rms": 0.02886649359326482
+     },
+     {
+      "input_orthogonal_field_fraction": 0.7117177968507044,
+      "output_orthogonal_field_fraction": 0.020345374549450644,
+      "clean_local_gain_db": 0.2264665884102748,
+      "aligned_clean_local_target_rms": 0.177520294391455,
+      "output_minus_deterministic_row_rms": 0.03001329759186828
+     }
+    ],
+    "field_calibration_iterations": 3,
+    "field_calibration_regularization": 0.035,
+    "mask_inverse_relative_ridge": 0,
+    "field_calibration_transfer": "material-2d",
+    "spectral_partition": {
+     "before_row": [
+      {
+       "record_power": 51.54485917604541,
+       "native_in_word_power": 45.3796866735647,
+       "outside_native_in_word_power": 1.7097137734106482,
+       "outside_word_power": 4.45545872907006
+      },
+      {
+       "record_power": 52.05180455575495,
+       "native_in_word_power": 45.91067654862711,
+       "outside_native_in_word_power": 1.685585075112158,
+       "outside_word_power": 4.455542932015682
+      },
+      {
+       "record_power": 49.57333137562783,
+       "native_in_word_power": 43.35457638195625,
+       "outside_native_in_word_power": 1.7090636848033753,
+       "outside_word_power": 4.509691308868206
+      }
+     ],
+     "delivered": [
+      {
+       "record_power": 618432.512554809,
+       "native_in_word_power": 616674.8833472388,
+       "outside_native_in_word_power": 1475.4296368403593,
+       "outside_word_power": 282.1995707298629
+      },
+      {
+       "record_power": 585137.3564060559,
+       "native_in_word_power": 583169.0294162749,
+       "outside_native_in_word_power": 1625.176453545806,
+       "outside_word_power": 343.15053623518907
+      },
+      {
+       "record_power": 560877.4301366105,
+       "native_in_word_power": 558786.7908921995,
+       "outside_native_in_word_power": 1706.6611215806333,
+       "outside_word_power": 383.97812283039093
+      }
+     ]
+    },
+    "average_finite_gate_mask_residual": 0.2308293007902038,
+    "weight_direct_optical_pj": 7767.471366148088,
+    "native_signal_optical_pj": 65.24288984209012,
+    "rf_line_pj": 9505.189872208271,
+    "issue_ns": 6.7,
+    "macs": 1048576,
+    "stage": 1,
+    "rf_driver_channels": 72,
+    "rf_pulse_schedule": "single-parity-64-guides-separate-native",
+    "rf_line_pj_legacy_common": 10015.279015039154,
+    "rf_driver_channels_legacy_common_return": 72
+   },
+   "ledger": {
+    "total_fj_mac": 119.03039302726037,
+    "parts_fj_mac": {
+     "matrix_weight_pump": 58.49905068325223,
+     "row_pump": 20.540038921754203,
+     "input_pump": 26.04537195503881,
+     "rf_switches": 13.945931467215129,
+     "native_input": 0.0,
+     "fixed_bias_and_control": 0.0,
+     "weight_programming": 0.0,
+     "dynamic_control": 0.0
+    },
+    "first_fj_mac": 331.43880812445934,
+    "fresh_matrix_fj_mac": 265.69931714266636,
+    "fresh_direct_fj_mac": 165.16700949132385,
+    "synchronous_block_reset_fj_mac": 119.6833988813378,
+    "hot_fj_mac": 117.45439457351546,
+    "prepared_core_fj_mac": 88.34003303292614,
+    "legacy_launch_boundary_fj_mac": 43.70357209349954,
+    "optional_native_external_carrier_fj_mac": 0.3133237150615494,
+    "delivered_optical_pj": {
+     "matrix_weight": 4342.589037916448,
+     "row": 1524.7588946861886,
+     "input": 1933.4390117340627
+    },
+    "weights_reads": 96,
+    "amplifier_reads": 2048,
+    "hot_weight_samples": 2,
+    "delivery": {
+     "fresh_transmission": 0.7079457843841379,
+     "weight_electric_to_optical": 0.07079457843841379,
+     "amplifier_electric_to_optical": 0.07079457843841379
+    },
+    "pricing": {
+     "pump_source_efficiency": 0.1,
+     "weight_source_efficiency": null,
+     "amplifier_source_efficiency": null,
+     "pump_delivery_db": 1.5,
+     "weight_preparation_efficiency": 1.0,
+     "amplifier_pulse_efficiency": 1.0,
+     "rf_efficiency": 0.65,
+     "rf_idle_mw_per_channel": 0.0,
+     "rf_all_in_mw_per_channel": null,
+     "control_mw": 0.0,
+     "utilization": 1.0,
+     "charge_native_source": false,
+     "native_source_efficiency": 0.25,
+     "native_delivery_db": 1.0,
+     "cold_weight_program_pj": 0.0,
+     "dynamic_control_pj": 0.0
+    }
+   },
+   "matrix_row_rf_at_legacy_planes_pj": 38877.513292009244,
+   "matrix_row_rf_measured_burst_at_legacy_planes_pj": 56121.43539594391,
+   "ledger_legacy_common_return": {
+    "total_fj_mac": 119.77879135740729,
+    "parts_fj_mac": {
+     "matrix_weight_pump": 58.49905068325223,
+     "row_pump": 20.540038921754203,
+     "input_pump": 26.04537195503881,
+     "rf_switches": 14.69432979736204,
+     "native_input": 0.0,
+     "fixed_bias_and_control": 0.0,
+     "weight_programming": 0.0,
+     "dynamic_control": 0.0
+    },
+    "first_fj_mac": 332.18720645460627,
+    "fresh_matrix_fj_mac": 266.4477154728133,
+    "fresh_direct_fj_mac": 165.91540782147075,
+    "synchronous_block_reset_fj_mac": 120.4317972114847,
+    "hot_fj_mac": 118.20279290366237,
+    "prepared_core_fj_mac": 89.08843136307307,
+    "legacy_launch_boundary_fj_mac": 44.45197042364644,
+    "optional_native_external_carrier_fj_mac": 0.3133237150615494,
+    "delivered_optical_pj": {
+     "matrix_weight": 4342.589037916448,
+     "row": 1524.7588946861886,
+     "input": 1933.4390117340627
+    },
+    "weights_reads": 96,
+    "amplifier_reads": 2048,
+    "hot_weight_samples": 2,
+    "delivery": {
+     "fresh_transmission": 0.7079457843841379,
+     "weight_electric_to_optical": 0.07079457843841379,
+     "amplifier_electric_to_optical": 0.07079457843841379
+    },
+    "pricing": {
+     "pump_source_efficiency": 0.1,
+     "weight_source_efficiency": null,
+     "amplifier_source_efficiency": null,
+     "pump_delivery_db": 1.5,
+     "weight_preparation_efficiency": 1.0,
+     "amplifier_pulse_efficiency": 1.0,
+     "rf_efficiency": 0.65,
+     "rf_idle_mw_per_channel": 0.0,
+     "rf_all_in_mw_per_channel": null,
+     "control_mw": 0.0,
+     "utilization": 1.0,
+     "charge_native_source": false,
+     "native_source_efficiency": 0.25,
+     "native_delivery_db": 1.0,
+     "cold_weight_program_pj": 0.0,
+     "dynamic_control_pj": 0.0
+    }
+   },
+   "gate_pj_legacy_common_return": 15408.121561598697
+  },
+  {
+   "whole_record_rms": 0.2658230234844502,
+   "min_local_gain_db": -0.06953576365873268,
+   "median_local_gain_db": 0.06245841842720644,
+   "weight_pj": 17352.987300132383,
+   "restoration_pj": 6099.035578744755,
+   "gate_pj": 14623.369034166572,
+   "fj_mac": 118.97189904375819,
+   "weak_max_compiler_residual": 2.699831708579135e-15,
+   "raw_meter": {
+    "weight_source_optical_pj": [
+     15215.030784000679,
+     4223.7543623071215,
+     4223.7543623071215
+    ],
+    "weight_incident_optical_pj": [
+     7759.665699840343,
+     7759.5022474922125,
+     7759.508108334003
+    ],
+    "weight_exit_optical_pj": [
+     7579.790198781704,
+     7579.824199600311,
+     7579.926616812371
+    ],
+    "signal_optical_pj": [
+     75.54129172143736,
+     71.47430130213782,
+     68.51096071079343
+    ],
+    "row_reservoir_trace": [
+     {
+      "restorer_wall_pj": 6099.035578744755,
+      "incident_optical_pj_per_rail": 322.79340061046776,
+      "return_mode_optical_pj_per_rail": 288.4003165736014,
+      "all_return_optical_pj_per_rail": 288.6441886059082
+     },
+     {
+      "restorer_wall_pj": 6099.035578744755,
+      "incident_optical_pj_per_rail": 322.28007172231105,
+      "return_mode_optical_pj_per_rail": 288.6934904601842,
+      "all_return_optical_pj_per_rail": 288.9615873804556
+     },
+     {
+      "restorer_wall_pj": 6099.035578744755,
+      "incident_optical_pj_per_rail": 322.40774962435273,
+      "return_mode_optical_pj_per_rail": 289.5680494843501,
+      "all_return_optical_pj_per_rail": 289.7930686489649
+     }
+    ],
+    "input_reservoir_trace": [
+     {
+      "restorer_wall_pj": 7733.756046936251,
+      "incident_optical_pj_per_rail": 385.24656218193996,
+      "return_mode_optical_pj_per_rail": 308.87735247217717,
+      "all_return_optical_pj_per_rail": 315.26248759637207
+     },
+     {
+      "restorer_wall_pj": 7733.756046936251,
+      "incident_optical_pj_per_rail": 385.69367904361957,
+      "return_mode_optical_pj_per_rail": 312.1989738907363,
+      "all_return_optical_pj_per_rail": 319.1830202703644
+     },
+     {
+      "restorer_wall_pj": 7733.756046936251,
+      "incident_optical_pj_per_rail": 387.2139423219668,
+      "return_mode_optical_pj_per_rail": 315.68569557289766,
+      "all_return_optical_pj_per_rail": 322.37783519136417
+     }
+    ],
+    "max_guide_pump_w_by_vector": [
+     0.6652972441559116,
+     0.6652741652687827,
+     0.6652749905448098
+    ],
+    "peak_compiled_pump_field_before_trim": 0.09539439545198292,
+    "coupling_per_pj": 0.0004800000000000002,
+    "programmed_matrix_cold_peak_pump_w": 0.6652972441559116,
+    "row": {
+     "cold_source_optical_pj": 3801.393586450424,
+     "hot_source_optical_pj": 1523.6467135959276
+    },
+    "input": {
+     "cold_source_optical_pj": 4536.876552962001,
+     "hot_source_optical_pj": 1932.1671809860275
+    },
+    "row_cold_peak_pump_w": 6.917006580966781,
+    "input_cold_peak_pump_w": 8.255289608981222,
+    "before_and_after_PSA": [
+     {
+      "input_orthogonal_field_fraction": 0.7172895448760768,
+      "output_orthogonal_field_fraction": 0.015003986302851215,
+      "clean_local_gain_db": 0.06245841842720644,
+      "aligned_clean_local_target_rms": 0.1739481704784837,
+      "output_minus_deterministic_row_rms": 0.025947112204955207
+     },
+     {
+      "input_orthogonal_field_fraction": 0.7060441099752893,
+      "output_orthogonal_field_fraction": 0.02172708768089948,
+      "clean_local_gain_db": -0.06953576365873365,
+      "aligned_clean_local_target_rms": 0.17868335425497303,
+      "output_minus_deterministic_row_rms": 0.026829512367538635
+     },
+     {
+      "input_orthogonal_field_fraction": 0.7199659670105663,
+      "output_orthogonal_field_fraction": 0.012666323195288976,
+      "clean_local_gain_db": 0.12214651700205598,
+      "aligned_clean_local_target_rms": 0.18509479566240175,
+      "output_minus_deterministic_row_rms": 0.028899008272674147
+     }
+    ],
+    "field_calibration_iterations": 3,
+    "field_calibration_regularization": 0.035,
+    "mask_inverse_relative_ridge": 0,
+    "field_calibration_transfer": "material-2d",
+    "spectral_partition": {
+     "before_row": [
+      {
+       "record_power": 56.74111478545824,
+       "native_in_word_power": 50.5250944000408,
+       "outside_native_in_word_power": 1.6833868353728292,
+       "outside_word_power": 4.532633550044608
+      },
+      {
+       "record_power": 52.528568807647325,
+       "native_in_word_power": 46.24631091875945,
+       "outside_native_in_word_power": 1.7094888693704604,
+       "outside_word_power": 4.572769019517416
+      },
+      {
+       "record_power": 50.65228063500348,
+       "native_in_word_power": 44.37130757339684,
+       "outside_native_in_word_power": 1.7580434030711558,
+       "outside_word_power": 4.522929658535482
+      }
+     ],
+     "delivered": [
+      {
+       "record_power": 651952.8156270356,
+       "native_in_word_power": 650074.2926657499,
+       "outside_native_in_word_power": 1528.5262906291755,
+       "outside_word_power": 349.9966706564883
+      },
+      {
+       "record_power": 606243.8925062909,
+       "native_in_word_power": 604150.1775892454,
+       "outside_native_in_word_power": 1680.8257748614997,
+       "outside_word_power": 412.8891421840526
+      },
+      {
+       "record_power": 559432.6440348779,
+       "native_in_word_power": 557213.0390616476,
+       "outside_native_in_word_power": 1739.2469950254308,
+       "outside_word_power": 480.3579782048473
+      }
+     ]
+    },
+    "average_finite_gate_mask_residual": 0.23080885494859096,
+    "weight_direct_optical_pj": 7759.665699840347,
+    "native_signal_optical_pj": 71.84218457812287,
+    "rf_line_pj": 9505.189872208271,
+    "issue_ns": 6.7,
+    "macs": 1048576,
+    "stage": 2,
+    "rf_driver_channels": 72,
+    "rf_pulse_schedule": "single-parity-64-guides-separate-native",
+    "rf_line_pj_legacy_common": 10015.279015039154,
+    "rf_driver_channels_legacy_common_return": 72
+   },
+   "ledger": {
+    "total_fj_mac": 118.97189904375819,
+    "parts_fj_mac": {
+     "matrix_weight_pump": 58.44055669975005,
+     "row_pump": 20.540038921754203,
+     "input_pump": 26.04537195503881,
+     "rf_switches": 13.945931467215129,
+     "native_input": 0.0,
+     "fixed_bias_and_control": 0.0,
+     "weight_programming": 0.0,
+     "dynamic_control": 0.0
+    },
+    "first_fj_mac": 331.2326312783762,
+    "fresh_matrix_fj_mac": 265.4931402965832,
+    "fresh_direct_fj_mac": 165.06185929982146,
+    "synchronous_block_reset_fj_mac": 119.6249048978356,
+    "hot_fj_mac": 117.39745514646148,
+    "prepared_core_fj_mac": 88.29862246389395,
+    "legacy_launch_boundary_fj_mac": 43.687007865886656,
+    "optional_native_external_carrier_fj_mac": 0.34501629563982356,
+    "delivered_optical_pj": {
+     "matrix_weight": 4338.246825033097,
+     "row": 1524.7588946861886,
+     "input": 1933.4390117340627
+    },
+    "weights_reads": 96,
+    "amplifier_reads": 2048,
+    "hot_weight_samples": 2,
+    "delivery": {
+     "fresh_transmission": 0.7079457843841379,
+     "weight_electric_to_optical": 0.07079457843841379,
+     "amplifier_electric_to_optical": 0.07079457843841379
+    },
+    "pricing": {
+     "pump_source_efficiency": 0.1,
+     "weight_source_efficiency": null,
+     "amplifier_source_efficiency": null,
+     "pump_delivery_db": 1.5,
+     "weight_preparation_efficiency": 1.0,
+     "amplifier_pulse_efficiency": 1.0,
+     "rf_efficiency": 0.65,
+     "rf_idle_mw_per_channel": 0.0,
+     "rf_all_in_mw_per_channel": null,
+     "control_mw": 0.0,
+     "utilization": 1.0,
+     "charge_native_source": false,
+     "native_source_efficiency": 0.25,
+     "native_delivery_db": 1.0,
+     "cold_weight_program_pj": 0.0,
+     "dynamic_control_pj": 0.0
+    }
+   },
+   "matrix_row_rf_at_legacy_planes_pj": 38860.14444047584,
+   "matrix_row_rf_measured_burst_at_legacy_planes_pj": 56089.75692460831,
+   "ledger_legacy_common_return": {
+    "total_fj_mac": 119.7202973739051,
+    "parts_fj_mac": {
+     "matrix_weight_pump": 58.44055669975005,
+     "row_pump": 20.540038921754203,
+     "input_pump": 26.04537195503881,
+     "rf_switches": 14.69432979736204,
+     "native_input": 0.0,
+     "fixed_bias_and_control": 0.0,
+     "weight_programming": 0.0,
+     "dynamic_control": 0.0
+    },
+    "first_fj_mac": 331.9810296085231,
+    "fresh_matrix_fj_mac": 266.2415386267301,
+    "fresh_direct_fj_mac": 165.81025762996836,
+    "synchronous_block_reset_fj_mac": 120.37330322798252,
+    "hot_fj_mac": 118.1458534766084,
+    "prepared_core_fj_mac": 89.04702079404085,
+    "legacy_launch_boundary_fj_mac": 44.43540619603356,
+    "optional_native_external_carrier_fj_mac": 0.34501629563982356,
+    "delivered_optical_pj": {
+     "matrix_weight": 4338.246825033097,
+     "row": 1524.7588946861886,
+     "input": 1933.4390117340627
+    },
+    "weights_reads": 96,
+    "amplifier_reads": 2048,
+    "hot_weight_samples": 2,
+    "delivery": {
+     "fresh_transmission": 0.7079457843841379,
+     "weight_electric_to_optical": 0.07079457843841379,
+     "amplifier_electric_to_optical": 0.07079457843841379
+    },
+    "pricing": {
+     "pump_source_efficiency": 0.1,
+     "weight_source_efficiency": null,
+     "amplifier_source_efficiency": null,
+     "pump_delivery_db": 1.5,
+     "weight_preparation_efficiency": 1.0,
+     "amplifier_pulse_efficiency": 1.0,
+     "rf_efficiency": 0.65,
+     "rf_idle_mw_per_channel": 0.0,
+     "rf_all_in_mw_per_channel": null,
+     "control_mw": 0.0,
+     "utilization": 1.0,
+     "charge_native_source": false,
+     "native_source_efficiency": 0.25,
+     "native_delivery_db": 1.0,
+     "cold_weight_program_pj": 0.0,
+     "dynamic_control_pj": 0.0
+    }
+   },
+   "gate_pj_legacy_common_return": 15408.121561598697
+  }
+ ],
+ "issue_ns": 6.7,
+ "rate_TOPS": 313.00776119402985,
+ "rf_driver": {
+  "driver_wall_pj_vector": 14623.369034166572,
+  "rf_terminations": 72,
+  "deskew_area_mm2": 103.94681371084542,
+  "deskew_optical_length_total_mm": 283.8181818181818,
+  "longest_data_extra_mm": 10.643181818181818,
+  "extra_port_loss_db": 0.15964772727272727,
+  "edge_ps": 6.964107026033013,
+  "guard_ps": 27.398989898988688,
+  "schedule_margin_ok": true,
+  "waveforms": [
+   {
+    "wall_pj": 115.14261556134079,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.300443191460982,
+    "rf_center_spread_ps": 0.3117179095103424,
+    "equivalent_full_ramp_ps": 6.93727189883657,
+    "worst_cross_leak_power": 0.007079792779965066,
+    "worst_bar_leak_power": 0.0010772322335154184,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   },
+   {
+    "wall_pj": 77.25382038756898,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.3183426654383545,
+    "rf_center_spread_ps": 0.31617869423507017,
+    "equivalent_full_ramp_ps": 6.964107026033013,
+    "worst_cross_leak_power": 0.007309201819031164,
+    "worst_bar_leak_power": 0.0009049345300928531,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   },
+   {
+    "wall_pj": 90.21287204920029,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.313190129971179,
+    "rf_center_spread_ps": 0.31463157708946454,
+    "equivalent_full_ramp_ps": 6.956119239553439,
+    "worst_cross_leak_power": 0.0072544766341527955,
+    "worst_bar_leak_power": 0.0009702391524280276,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   }
+  ],
+  "conservative_plateau_isolation_db": 20.848791006062278,
+  "added_latency_ps": 78.1040328906473,
+  "pulse_schedule": "single-parity-64-guides-separate-native",
+  "rf_line_pj": 9505.189872208271,
+  "rf_driver_channels": 72,
+  "common_return_wall_pj": 15408.121561598697,
+  "common_return_line_pj": 10015.279015039154,
+  "extra_line_pj": 8559.687329041792,
+  "geometry_two_short_line_pj": 16442.796871284892,
+  "hypothetical_single_window_line_pj": 10571.274608606298,
+  "physical_fast_electrodes": 144,
+  "switched_electrode_windows_per_vector": 272,
+  "signal_window_ps": 62.18434343434343,
+  "partial_clear_window_ps": 41.666666666666664,
+  "partial_release_window_ps": 69.46410702603302,
+  "partial_release_waveforms": [
+   {
+    "dc_vpi": 7.666666666666667,
+    "edge_10_90_ps": 5.311562985370298,
+    "equivalent_full_ramp_ps": 6.949633601851896,
+    "peak_v": 8.0,
+    "rf_center_spread_ps": 0.3101798701390237,
+    "source_terms": 2,
+    "wall_pj": 128.50789425285868,
+    "worst_bar_leak_power": 0.0011289805540098568,
+    "worst_cross_leak_power": 0.0070281906548885775
+   }
+  ],
+  "partial_release_edge_ps": 6.949633601851896,
+  "partial_release_isolation_db": 20.884604222950777,
+  "release_rf_guard_ps": 27.398989898988688,
+  "release_rf_eligible": true,
+  "paired_rf_reference_efficiency": 0.65,
+  "line_pj_by_bank": {
+   "signal": 4789.932807351777,
+   "partial": 4279.843664520896,
+   "ingress": 200.85993300767936,
+   "shutter": 234.55346732792074
+  },
+  "deskew_routing": "External ingress and egress delays shared across ordered load/release pairs. No RF deskew inside either recirculating loop.",
+  "actuated_matrix_guides": 64,
+  "wall_pj_vector_at_reference_rf_efficiency": 14623.369034166572
+ },
+ "native_isometry": 1.6077295618272483e-13,
+ "active_pump_addresses": 267,
+ "number_of_matrix_guides": 64,
+ "visits": 66,
+ "native_route_budget": {
+  "native_spool_mm": {
+   "signal": 18.34119229895546,
+   "partial": 18.35781436363636
+  },
+  "parts_db_per_lap": {
+   "signal": {
+    "passive_spool": 0.06602829227623966,
+    "local_bends_access": 0.010799999999999999,
+    "two_native_mode_interfaces": 0.03,
+    "two_native_dichroic_passes": 0.02,
+    "phase_trim": 0.005,
+    "host_interfaces": 0.0,
+    "partial_frame_selector": 0.0,
+    "complete_fast_MZI": 0.1275
+   },
+   "partial": {
+    "passive_spool": 0.06608813170909089,
+    "local_bends_access": 0.010799999999999999,
+    "two_native_mode_interfaces": 0.03,
+    "two_native_dichroic_passes": 0.02,
+    "phase_trim": 0.005,
+    "host_interfaces": 0.0,
+    "partial_frame_selector": 0.0,
+    "complete_fast_MZI": 0.1275
+   }
+  },
+  "original_native_route_db": 0.16649999999999998,
+  "replacement_native_route_db": {
+   "signal": 0.25932829227623966,
+   "partial": 0.2593881317090909
+  },
+  "adjustment_db_per_lap": {
+   "signal": 0.09282829227623968,
+   "partial": 0.09288813170909094
+  },
+  "configured_native_return_db_excluding_guide": {
+   "signal": 0.26932829227623967,
+   "partial": 0.26938813170909093
+  },
+  "replay_overrides": {
+   "extra_native_return_db": 0.01,
+   "extra_signal_return_db": 0.09282829227623968,
+   "extra_partial_return_db": 0.09288813170909094
+  },
+  "scenario": "monolithic_place_spiral",
+  "error_through_release": true,
+  "topology": "fourth_port_release",
+  "independent_extra_losses_db": {
+   "both": 0.01,
+   "signal": 0.0,
+   "partial": 0.0
+  },
+  "route_assumptions": {
+   "spool_db_cm": 0.036,
+   "fast_total_db": 0.15,
+   "fast_total_reference_mm": 4.5,
+   "frame_selector_total_db": 0.0,
+   "frame_selector_mm": 0.0
+  }
+ },
+ "error_through_release": true,
+ "passive_dispersion": null,
+ "rf_driver_legacy_common_return": {
+  "driver_wall_pj_vector": 15408.121561598697,
+  "rf_terminations": 72,
+  "deskew_area_mm2": 187.10426467952175,
+  "deskew_optical_length_total_mm": 510.8727272727272,
+  "longest_data_extra_mm": 10.643181818181818,
+  "extra_port_loss_db": 0.15964772727272727,
+  "edge_ps": 6.964107026033013,
+  "guard_ps": 27.398989898988688,
+  "schedule_margin_ok": true,
+  "waveforms": [
+   {
+    "wall_pj": 115.14261556134079,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.300443191460982,
+    "rf_center_spread_ps": 0.3117179095103424,
+    "equivalent_full_ramp_ps": 6.93727189883657,
+    "worst_cross_leak_power": 0.007079792779965066,
+    "worst_bar_leak_power": 0.0010772322335154184,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   },
+   {
+    "wall_pj": 77.25382038756898,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.3183426654383545,
+    "rf_center_spread_ps": 0.31617869423507017,
+    "equivalent_full_ramp_ps": 6.964107026033013,
+    "worst_cross_leak_power": 0.007309201819031164,
+    "worst_bar_leak_power": 0.0009049345300928531,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   },
+   {
+    "wall_pj": 90.21287204920029,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.313190129971179,
+    "rf_center_spread_ps": 0.31463157708946454,
+    "equivalent_full_ramp_ps": 6.956119239553439,
+    "worst_cross_leak_power": 0.0072544766341527955,
+    "worst_bar_leak_power": 0.0009702391524280276,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   }
+  ],
+  "conservative_plateau_isolation_db": 20.848791006062278,
+  "added_latency_ps": 78.1040328906473
+ },
+ "rf_schedule": "single-parity-64-guides-separate-native",
+ "readout_star_ports": 8,
+ "single_parity": true,
+ "balanced_parity": true,
+ "input_fanout_outputs_per_parity": 4,
+ "row_boost_db": 2.0,
+ "physical_row_setpoint_db": 45.0,
+ "mask_calibration": "projected",
+ "reference_two_parity_rf": {
+  "driver_wall_pj_vector": 28576.87129858607,
+  "rf_terminations": 136,
+  "deskew_area_mm2": 187.10426467952175,
+  "deskew_optical_length_total_mm": 510.8727272727272,
+  "longest_data_extra_mm": 10.643181818181818,
+  "extra_port_loss_db": 0.15964772727272727,
+  "edge_ps": 6.964107026033013,
+  "guard_ps": 27.398989898988688,
+  "schedule_margin_ok": true,
+  "waveforms": [
+   {
+    "wall_pj": 115.14261556134079,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.300443191460982,
+    "rf_center_spread_ps": 0.3117179095103424,
+    "equivalent_full_ramp_ps": 6.93727189883657,
+    "worst_cross_leak_power": 0.007079792779965066,
+    "worst_bar_leak_power": 0.0010772322335154184,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   },
+   {
+    "wall_pj": 77.25382038756898,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.3183426654383545,
+    "rf_center_spread_ps": 0.31617869423507017,
+    "equivalent_full_ramp_ps": 6.964107026033013,
+    "worst_cross_leak_power": 0.007309201819031164,
+    "worst_bar_leak_power": 0.0009049345300928531,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   },
+   {
+    "wall_pj": 90.21287204920029,
+    "peak_v": 8.0,
+    "edge_10_90_ps": 5.313190129971179,
+    "rf_center_spread_ps": 0.31463157708946454,
+    "equivalent_full_ramp_ps": 6.956119239553439,
+    "worst_cross_leak_power": 0.0072544766341527955,
+    "worst_bar_leak_power": 0.0009702391524280276,
+    "source_terms": 2,
+    "dc_vpi": 7.666666666666667
+   }
+  ],
+  "conservative_plateau_isolation_db": 20.848791006062278,
+  "added_latency_ps": 78.1040328906473,
+  "pulse_schedule": "separate-native-replay-aperture-v2",
+  "rf_line_pj": 18574.966344080945,
+  "rf_driver_channels": 136,
+  "common_return_wall_pj": 15408.121561598697,
+  "common_return_line_pj": 10015.279015039154,
+  "extra_line_pj": 8559.687329041792,
+  "geometry_two_short_line_pj": 16442.796871284892,
+  "hypothetical_single_window_line_pj": 10571.274608606298,
+  "physical_fast_electrodes": 272,
+  "switched_electrode_windows_per_vector": 528,
+  "signal_window_ps": 62.18434343434343,
+  "partial_clear_window_ps": 41.666666666666664,
+  "partial_release_window_ps": 69.46410702603302,
+  "partial_release_waveforms": [
+   {
+    "dc_vpi": 7.666666666666667,
+    "edge_10_90_ps": 5.311562985370298,
+    "equivalent_full_ramp_ps": 6.949633601851896,
+    "peak_v": 8.0,
+    "rf_center_spread_ps": 0.3101798701390237,
+    "source_terms": 2,
+    "wall_pj": 128.50789425285868,
+    "worst_bar_leak_power": 0.0011289805540098568,
+    "worst_cross_leak_power": 0.0070281906548885775
+   }
+  ],
+  "partial_release_edge_ps": 6.949633601851896,
+  "partial_release_isolation_db": 20.884604222950777,
+  "release_rf_guard_ps": 27.398989898988688,
+  "release_rf_eligible": true,
+  "paired_rf_reference_efficiency": 0.65,
+  "line_pj_by_bank": {
+   "signal": 9579.865614703554,
+   "partial": 8559.687329041792,
+   "ingress": 200.85993300767936,
+   "shutter": 234.55346732792074
+  },
+  "deskew_routing": "External ingress and egress delays shared across ordered load/release pairs. No RF deskew inside either recirculating loop."
+ },
+ "scope": "Same 8 Hermitian ports at both stages; one parity per tile; eight-port row star; surviving nonlinear fields and row PSA replayed. SFG writes and reverse transfer unvalidated.",
+ "elapsed_seconds": 158.1591169461608
+}

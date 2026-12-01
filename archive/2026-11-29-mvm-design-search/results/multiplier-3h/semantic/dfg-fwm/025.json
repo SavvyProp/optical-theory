@@ -1,0 +1,1404 @@
+{
+  "number": 25,
+  "recorded_utc": "2026-11-26T07:25:15.496610+00:00",
+  "parent": 24,
+  "name": "Cost-aware singular-triplet reordering and gauge for native N-way nonlinear refactorization",
+  "hypothesis": "The same dense W admits many SVD programs with identical singular values but very different physical eigenphases, diagonal correction and pump shape returns. Select a representation upstream that minimizes positive pump action and tied-diagonal sensitivity without changing the optical hardware.",
+  "construction": "Jointly permute the singular triplets and rephase U columns and V\u2020 rows with conjugate masks. The middle native attenuation bank is assigned the reordered singular values; no extra optical permutation or phase bank is needed because the complete factors are programmed anew. A Hungarian assignment maximizes the combined real traces, then a library and greedy signed swaps/phase changes score positive eigenphase area plus a measured-algebra commutator proxy. Rectangular and complex matrices are supported.",
+  "falsifier": "Assert the reconstituted target from every gauge to 1e\u221211, and then propagate both independently programmed matrices through the actual loaded N-way Hamiltonian with two symmetric correction substeps. The phase-area/commutator proxy can favor a worse loaded transfer. Compare real electrical pump/stabilization costs, full range bounded inputs and actual complex pump-mode return without fitting any data labels.",
+  "constraints": "Selectively phase-matched N-way device at 25 GHz, conditional E\u03c02=1 pJ, 0.4 dB/guide visit and 12-slot recovery, each native gain below 20dB. Raw optical W must be precompiled; fresh matrix compilation and addressing cost unpriced and may dominate at high update rates. The physical architecture retains the same number of layers and spectral controls across representations.",
+  "tested": [
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 58.74866293496929,
+        "phase_area": 47.025199037716106,
+        "commutator_proxy": 48.847766238554925,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 61.27514233223533,
+        "phase_area": 48.25302204791743,
+        "commutator_proxy": 54.258834517991254,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 589.9706868779175,
+      "undepleted_basis": 0.12603019403637045,
+      "loaded_all": 0.24717225474342952,
+      "loaded_worst": 0.40035391242550267,
+      "min_returned_weight_mode": 0.9972304855008328,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 59.58901196239384,
+        "phase_area": 43.55918630859958,
+        "commutator_proxy": 66.79094022414276,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 49.4317083393853,
+        "phase_area": 39.803517022531814,
+        "commutator_proxy": 40.11746382022287,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 516.9786672534781,
+      "undepleted_basis": 0.18711991282863685,
+      "loaded_all": 0.23558405083590292,
+      "loaded_worst": 0.3336420591019571,
+      "min_returned_weight_mode": 0.9967341775073598,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 58.74866293496929,
+        "phase_area": 47.025199037716106,
+        "commutator_proxy": 48.847766238554925,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 49.4317083393853,
+        "phase_area": 39.803517022531814,
+        "commutator_proxy": 40.11746382022287,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 538.2297587189166,
+      "undepleted_basis": 0.15073665114932563,
+      "loaded_all": 0.19356790963450943,
+      "loaded_worst": 0.3166864438069417,
+      "min_returned_weight_mode": 0.9972304855008328,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 55.24030043635341,
+        "phase_area": 45.00784402148997,
+        "commutator_proxy": 42.63523506193097,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 45.62065869700186,
+        "phase_area": 37.39210194691844,
+        "commutator_proxy": 34.285653125347594,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 511.0249790176194,
+      "undepleted_basis": 0.13378826026976812,
+      "loaded_all": 0.19632901540617728,
+      "loaded_worst": 0.2763746777065665,
+      "min_returned_weight_mode": 0.9983622459082897,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "complex_dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 64.3058974112391,
+        "phase_area": 51.27427013915783,
+        "commutator_proxy": 54.29844696700534,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 65.76967327636893,
+        "phase_area": 49.30983544211627,
+        "commutator_proxy": 68.58265764271947,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 622.1742714506837,
+      "undepleted_basis": 0.17418218121428558,
+      "loaded_all": 0.2666857514373189,
+      "loaded_worst": 0.3088510888484929,
+      "min_returned_weight_mode": 0.9981718492232788,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "complex_dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 50.186992029634375,
+        "phase_area": 42.458200804792725,
+        "commutator_proxy": 32.203296770173544,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 56.088353072640565,
+        "phase_area": 43.45308109043048,
+        "commutator_proxy": 52.646966592542014,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 532.2558337571251,
+      "undepleted_basis": 0.10857319581371974,
+      "loaded_all": 0.19365754466660084,
+      "loaded_worst": 0.24100728160189488,
+      "min_returned_weight_mode": 0.997852974291559,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "complex_dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 50.186992029634375,
+        "phase_area": 42.458200804792725,
+        "commutator_proxy": 32.203296770173544,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 56.088353072640565,
+        "phase_area": 43.45308109043048,
+        "commutator_proxy": 52.646966592542014,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 532.2558337571251,
+      "undepleted_basis": 0.10857319581371974,
+      "loaded_all": 0.19365754466660084,
+      "loaded_worst": 0.24100728160189488,
+      "min_returned_weight_mode": 0.997852974291559,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "complex_dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 49.25545516641396,
+        "phase_area": 41.92932737723144,
+        "commutator_proxy": 30.525532454927184,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 51.65244190825016,
+        "phase_area": 41.93687709333664,
+        "commutator_proxy": 40.481520062139666,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 519.7567332388527,
+      "undepleted_basis": 0.12250774696701766,
+      "loaded_all": 0.1724558587227374,
+      "loaded_worst": 0.213672773216302,
+      "min_returned_weight_mode": 0.997736612647596,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "spiky",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 68.29863779404982,
+        "phase_area": 45.96316033605276,
+        "commutator_proxy": 93.0644894083211,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 50.691568589062996,
+        "phase_area": 39.67540820024039,
+        "commutator_proxy": 45.900668286760876,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 532.2342157642261,
+      "undepleted_basis": 0.18817800168456242,
+      "loaded_all": 0.3160053264924101,
+      "loaded_worst": 0.3755018474397192,
+      "min_returned_weight_mode": 0.9912308775193958,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "spiky",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 27.63677091182147,
+        "phase_area": 25.231755630174668,
+        "commutator_proxy": 10.020897006861675,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 35.19842872457006,
+        "phase_area": 31.314923956677877,
+        "commutator_proxy": 16.18126986621742,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 354.1064452602692,
+      "undepleted_basis": 0.048612838396013616,
+      "loaded_all": 0.1279168190777905,
+      "loaded_worst": 0.18419750284612837,
+      "min_returned_weight_mode": 0.990412623759418,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "spiky",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 27.63677091182147,
+        "phase_area": 25.231755630174668,
+        "commutator_proxy": 10.020897006861675,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 35.19842872457006,
+        "phase_area": 31.314923956677877,
+        "commutator_proxy": 16.18126986621742,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 354.1064452602692,
+      "undepleted_basis": 0.048612838396013616,
+      "loaded_all": 0.1279168190777905,
+      "loaded_worst": 0.18419750284612837,
+      "min_returned_weight_mode": 0.990412623759418,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 8,
+      "m": 13,
+      "kind": "spiky",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 27.332741853658185,
+        "phase_area": 25.02110564852038,
+        "commutator_proxy": 9.63181752140752,
+        "nonzero_spectral_pumps": 19
+      },
+      "second": {
+        "proxy_value": 34.13995406082728,
+        "phase_area": 31.361023885343833,
+        "commutator_proxy": 11.578875731181022,
+        "nonzero_spectral_pumps": 19
+      },
+      "actual_total_visits_pair": 76,
+      "cold_pump_amp_fj_mac": 353.08481514821693,
+      "undepleted_basis": 0.053684702845839954,
+      "loaded_all": 0.09357776354941118,
+      "loaded_worst": 0.12741488644198837,
+      "min_returned_weight_mode": 0.9904080330565154,
+      "required_program_pump_teeth": 13,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 109.19170383219468,
+        "phase_area": 88.76339078065155,
+        "commutator_proxy": 85.11797104809636,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 103.22317643788423,
+        "phase_area": 83.0597862807709,
+        "commutator_proxy": 84.01412565463889,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 431.1832711561634,
+      "undepleted_basis": 0.11774522687619127,
+      "loaded_all": 0.2582964857299759,
+      "loaded_worst": 0.31136846900827786,
+      "min_returned_weight_mode": 0.9984888070236153,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 85.4813485714287,
+        "phase_area": 72.48383053806502,
+        "commutator_proxy": 54.156325139015344,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 83.55414987309238,
+        "phase_area": 70.67927616335511,
+        "commutator_proxy": 53.64530712390528,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 359.94331690204365,
+      "undepleted_basis": 0.08700574973869814,
+      "loaded_all": 0.25239624984141584,
+      "loaded_worst": 0.33815915264821883,
+      "min_returned_weight_mode": 0.9977624127079586,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 85.4813485714287,
+        "phase_area": 72.48383053806502,
+        "commutator_proxy": 54.156325139015344,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 83.55414987309238,
+        "phase_area": 70.67927616335511,
+        "commutator_proxy": 53.64530712390528,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 359.94331690204365,
+      "undepleted_basis": 0.08700574973869814,
+      "loaded_all": 0.25239624984141584,
+      "loaded_worst": 0.33815915264821883,
+      "min_returned_weight_mode": 0.9977624127079586,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 83.82618910853193,
+        "phase_area": 71.76151404269233,
+        "commutator_proxy": 50.269479440998374,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 81.02236628587617,
+        "phase_area": 69.92378124549684,
+        "commutator_proxy": 46.2441043349139,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 356.26470567685436,
+      "undepleted_basis": 0.07665908671749301,
+      "loaded_all": 0.22590889930808275,
+      "loaded_worst": 0.3199289108019445,
+      "min_returned_weight_mode": 0.9966966012433107,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 105.10250235299365,
+        "phase_area": 86.31737664572928,
+        "commutator_proxy": 78.27135711360157,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 111.15170805561687,
+        "phase_area": 89.12373502264867,
+        "commutator_proxy": 91.78322097070077,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 440.4183161120218,
+      "undepleted_basis": 0.12401003178102704,
+      "loaded_all": 0.330494592253162,
+      "loaded_worst": 0.3997498677924997,
+      "min_returned_weight_mode": 0.9978452784673597,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 81.83979822415884,
+        "phase_area": 70.02074569468587,
+        "commutator_proxy": 49.24605220613735,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 87.68185515399014,
+        "phase_area": 73.68425546333309,
+        "commutator_proxy": 58.32333204440439,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 361.5092471294285,
+      "undepleted_basis": 0.08826445501603163,
+      "loaded_all": 0.2637900674637668,
+      "loaded_worst": 0.34256672777774466,
+      "min_returned_weight_mode": 0.9978532181405043,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 81.83979822415884,
+        "phase_area": 70.02074569468587,
+        "commutator_proxy": 49.24605220613735,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 87.68185515399014,
+        "phase_area": 73.68425546333309,
+        "commutator_proxy": 58.32333204440439,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 361.5092471294285,
+      "undepleted_basis": 0.08826445501603163,
+      "loaded_all": 0.2637900674637668,
+      "loaded_worst": 0.34256672777774466,
+      "min_returned_weight_mode": 0.9978532181405043,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 80.4417610727659,
+        "phase_area": 69.40286577400701,
+        "commutator_proxy": 45.99539707816202,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 82.23000317514727,
+        "phase_area": 70.8020971132731,
+        "commutator_proxy": 47.61627525780905,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 352.8330141869378,
+      "undepleted_basis": 0.08880250171230067,
+      "loaded_all": 0.24930292819425315,
+      "loaded_worst": 0.32874033487726373,
+      "min_returned_weight_mode": 0.9979755988626294,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 111.32668331016879,
+        "phase_area": 90.36678460687556,
+        "commutator_proxy": 87.33291126372178,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 108.2919260814183,
+        "phase_area": 86.25260761129044,
+        "commutator_proxy": 91.83049362553272,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 444.65592537473873,
+      "undepleted_basis": 0.09361628861725124,
+      "loaded_all": 0.5217580243944285,
+      "loaded_worst": 0.7673594422254754,
+      "min_returned_weight_mode": 0.9939441771120807,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 70.5949271045326,
+        "phase_area": 62.23615104187132,
+        "commutator_proxy": 34.82823359442201,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 73.15539692426451,
+        "phase_area": 64.8275370699872,
+        "commutator_proxy": 34.69941605948879,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 321.4206460828961,
+      "undepleted_basis": 0.049977952810818536,
+      "loaded_all": 0.3604773300521837,
+      "loaded_worst": 0.5405766074206423,
+      "min_returned_weight_mode": 0.9942882445977963,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 70.5949271045326,
+        "phase_area": 62.23615104187132,
+        "commutator_proxy": 34.82823359442201,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 73.15539692426451,
+        "phase_area": 64.8275370699872,
+        "commutator_proxy": 34.69941605948879,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 321.4206460828961,
+      "undepleted_basis": 0.049977952810818536,
+      "loaded_all": 0.3604773300521837,
+      "loaded_worst": 0.5405766074206423,
+      "min_returned_weight_mode": 0.9942882445977963,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 16,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 67.2045274647778,
+        "phase_area": 59.28415596664152,
+        "commutator_proxy": 33.00154790890116,
+        "nonzero_spectral_pumps": 30
+      },
+      "second": {
+        "proxy_value": 73.15539692426451,
+        "phase_area": 64.8275370699872,
+        "commutator_proxy": 34.69941605948879,
+        "nonzero_spectral_pumps": 30
+      },
+      "actual_total_visits_pair": 120,
+      "cold_pump_amp_fj_mac": 314.0927643638873,
+      "undepleted_basis": 0.05328963662495789,
+      "loaded_all": 0.3593930516349083,
+      "loaded_worst": 0.4993807303652916,
+      "min_returned_weight_mode": 0.992702096117614,
+      "required_program_pump_teeth": 16,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 123.11325860442938,
+        "phase_area": 102.62499190148611,
+        "commutator_proxy": 85.36777792893028,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 126.27769861677938,
+        "phase_area": 105.21480192961205,
+        "commutator_proxy": 87.76206952986384,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 348.40635421944194,
+      "undepleted_basis": 0.11882388961994128,
+      "loaded_all": 0.3462160701732766,
+      "loaded_worst": 0.42334972666183307,
+      "min_returned_weight_mode": 0.9978315554759775,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 104.40928866786005,
+        "phase_area": 88.44284346255195,
+        "commutator_proxy": 66.52685502211709,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 105.75988803864016,
+        "phase_area": 92.03615212627957,
+        "commutator_proxy": 57.182232968169096,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 302.9780179865235,
+      "undepleted_basis": 0.07513680463305718,
+      "loaded_all": 0.2698597184764669,
+      "loaded_worst": 0.3487362097645446,
+      "min_returned_weight_mode": 0.9967885286527557,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 104.40928866786005,
+        "phase_area": 88.44284346255195,
+        "commutator_proxy": 66.52685502211709,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 105.75988803864016,
+        "phase_area": 92.03615212627957,
+        "commutator_proxy": 57.182232968169096,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 302.9780179865235,
+      "undepleted_basis": 0.07513680463305718,
+      "loaded_all": 0.2698597184764669,
+      "loaded_worst": 0.3487362097645446,
+      "min_returned_weight_mode": 0.9967885286527557,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 101.44928920622043,
+        "phase_area": 85.60448259313037,
+        "commutator_proxy": 66.0200275545419,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 100.25766882878287,
+        "phase_area": 88.11678004543565,
+        "commutator_proxy": 50.58703659728008,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 291.74579457054534,
+      "undepleted_basis": 0.07977525562696841,
+      "loaded_all": 0.2505482309480374,
+      "loaded_worst": 0.3310897716680427,
+      "min_returned_weight_mode": 0.9970047295741351,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 128.7819208042893,
+        "phase_area": 105.4230089032838,
+        "commutator_proxy": 97.32879958752292,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 127.94932772485481,
+        "phase_area": 104.39407141442565,
+        "commutator_proxy": 98.14690129345482,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 352.00012488209717,
+      "undepleted_basis": 0.11828808206937656,
+      "loaded_all": 0.36113466593627264,
+      "loaded_worst": 0.5742040860909199,
+      "min_returned_weight_mode": 0.9967032400440495,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 110.68113818300841,
+        "phase_area": 95.77902627579057,
+        "commutator_proxy": 62.09213294674104,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 115.83597693715295,
+        "phase_area": 93.42444034293587,
+        "commutator_proxy": 93.38140247590452,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 317.6940769226688,
+      "undepleted_basis": 0.10001917007814404,
+      "loaded_all": 0.312310743112446,
+      "loaded_worst": 0.3857266047427413,
+      "min_returned_weight_mode": 0.9973639515489935,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 110.68113818300841,
+        "phase_area": 95.77902627579057,
+        "commutator_proxy": 62.09213294674104,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 115.83597693715295,
+        "phase_area": 93.42444034293587,
+        "commutator_proxy": 93.38140247590452,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 317.6940769226688,
+      "undepleted_basis": 0.10001917007814404,
+      "loaded_all": 0.312310743112446,
+      "loaded_worst": 0.3857266047427413,
+      "min_returned_weight_mode": 0.9973639515489935,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "complex_dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 108.39274204452954,
+        "phase_area": 92.02756295195465,
+        "commutator_proxy": 68.18824621906208,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 104.66614910896496,
+        "phase_area": 87.84663344152621,
+        "commutator_proxy": 70.08131528099477,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 302.3151078047293,
+      "undepleted_basis": 0.08805244025256105,
+      "loaded_all": 0.2892118116307875,
+      "loaded_worst": 0.39020883633568826,
+      "min_returned_weight_mode": 0.9979666047335901,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 115.14591520259341,
+        "phase_area": 90.98948625748017,
+        "commutator_proxy": 100.65178727130517,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 127.68998818318414,
+        "phase_area": 99.26097398239268,
+        "commutator_proxy": 118.4542258366311,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 320.89200486075003,
+      "undepleted_basis": 0.11032529660434094,
+      "loaded_all": 0.7088487724275205,
+      "loaded_worst": 1.136894326367118,
+      "min_returned_weight_mode": 0.9792388428807547,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 84.76715509119262,
+        "phase_area": 72.63702970645153,
+        "commutator_proxy": 50.542189103087864,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 75.38938636368718,
+        "phase_area": 68.90033609935851,
+        "commutator_proxy": 27.037709434702787,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 239.96987480277252,
+      "undepleted_basis": 0.06329583959102197,
+      "loaded_all": 0.43148684904172374,
+      "loaded_worst": 0.6986686677855338,
+      "min_returned_weight_mode": 0.9882233919673519,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 84.76715509119262,
+        "phase_area": 72.63702970645153,
+        "commutator_proxy": 50.542189103087864,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 75.38938636368718,
+        "phase_area": 68.90033609935851,
+        "commutator_proxy": 27.037709434702787,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 239.96987480277252,
+      "undepleted_basis": 0.06329583959102197,
+      "loaded_all": 0.43148684904172374,
+      "loaded_worst": 0.6986686677855338,
+      "min_returned_weight_mode": 0.9882233919673519,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 24,
+      "m": 16,
+      "kind": "spiky",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 81.17977230594933,
+        "phase_area": 71.88934202348773,
+        "commutator_proxy": 38.710126176923325,
+        "nonzero_spectral_pumps": 38
+      },
+      "second": {
+        "proxy_value": 73.84063069555268,
+        "phase_area": 67.39105333472767,
+        "commutator_proxy": 26.873239003437526,
+        "nonzero_spectral_pumps": 38
+      },
+      "actual_total_visits_pair": 152,
+      "cold_pump_amp_fj_mac": 236.00378933901882,
+      "undepleted_basis": 0.06704216635703346,
+      "loaded_all": 0.31747624571570665,
+      "loaded_worst": 0.47861147194764214,
+      "min_returned_weight_mode": 0.9884246627795227,
+      "required_program_pump_teeth": 24,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 208.5946282605091,
+        "phase_area": 181.14836730191453,
+        "commutator_proxy": 114.35942066081071,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 211.19680209558487,
+        "phase_area": 180.45585130021718,
+        "commutator_proxy": 128.08729498069877,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 227.88832645805127,
+      "undepleted_basis": 0.07955342631006372,
+      "loaded_all": 0.5543956127816465,
+      "loaded_worst": 0.6941980089438299,
+      "min_returned_weight_mode": 0.9946176063726507,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 178.39491865543005,
+        "phase_area": 157.0580558570301,
+        "commutator_proxy": 88.90359499333314,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 173.89735673122883,
+        "phase_area": 153.6118700030377,
+        "commutator_proxy": 84.52286136746304,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 196.2659604608759,
+      "undepleted_basis": 0.05719694274083602,
+      "loaded_all": 0.505220518056007,
+      "loaded_worst": 0.6612908113979741,
+      "min_returned_weight_mode": 0.9968871998384072,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 178.39491865543005,
+        "phase_area": 157.0580558570301,
+        "commutator_proxy": 88.90359499333314,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 173.89735673122883,
+        "phase_area": 153.6118700030377,
+        "commutator_proxy": 84.52286136746304,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 196.2659604608759,
+      "undepleted_basis": 0.05719694274083602,
+      "loaded_all": 0.505220518056007,
+      "loaded_worst": 0.6612908113979741,
+      "min_returned_weight_mode": 0.9968871998384072,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 172.43210606671627,
+        "phase_area": 154.88025473324984,
+        "commutator_proxy": 73.13271388944345,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 170.42133166744742,
+        "phase_area": 152.22174237906535,
+        "commutator_proxy": 75.8316220349253,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 194.07807258646102,
+      "undepleted_basis": 0.053403380862313644,
+      "loaded_all": 0.5106522659094892,
+      "loaded_worst": 0.6635322293898168,
+      "min_returned_weight_mode": 0.9958483975088825,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "complex_dense",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 214.77259230689364,
+        "phase_area": 183.40755717622088,
+        "commutator_proxy": 130.68764637780322,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 220.57499797750853,
+        "phase_area": 187.9458707179087,
+        "commutator_proxy": 135.9546969149993,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 233.99455578096354,
+      "undepleted_basis": 0.07743969151323078,
+      "loaded_all": 0.5817946284266535,
+      "loaded_worst": 0.6878737413992942,
+      "min_returned_weight_mode": 0.9956000480177009,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "complex_dense",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 185.67572796765654,
+        "phase_area": 162.0665275081732,
+        "commutator_proxy": 98.3716685811805,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 181.54070962944425,
+        "phase_area": 161.08888446899314,
+        "commutator_proxy": 85.21593816854632,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 203.99788099782862,
+      "undepleted_basis": 0.052030138744500375,
+      "loaded_all": 0.476851751281888,
+      "loaded_worst": 0.5784294161084139,
+      "min_returned_weight_mode": 0.9966477295027147,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "complex_dense",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 185.67572796765654,
+        "phase_area": 162.0665275081732,
+        "commutator_proxy": 98.3716685811805,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 181.54070962944425,
+        "phase_area": 161.08888446899314,
+        "commutator_proxy": 85.21593816854632,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 203.99788099782862,
+      "undepleted_basis": 0.052030138744500375,
+      "loaded_all": 0.476851751281888,
+      "loaded_worst": 0.5784294161084139,
+      "min_returned_weight_mode": 0.9966477295027147,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "complex_dense",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 179.91762818094816,
+        "phase_area": 159.29608983723554,
+        "commutator_proxy": 85.92307643213594,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 177.5147158120264,
+        "phase_area": 158.40226614591325,
+        "commutator_proxy": 79.63520694213813,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 200.61954748047773,
+      "undepleted_basis": 0.05397806628118194,
+      "loaded_all": 0.4973341734928646,
+      "loaded_worst": 0.5899915028304906,
+      "min_returned_weight_mode": 0.9960158610460819,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "spiky",
+      "gauge": "raw",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 213.45946053635222,
+        "phase_area": 184.14479806808745,
+        "commutator_proxy": 122.14442695110324,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 219.98922790425627,
+        "phase_area": 187.00589842954417,
+        "commutator_proxy": 137.43053947796705,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 235.02215769986432,
+      "undepleted_basis": 0.057243916076100354,
+      "loaded_all": 1.0130160787457354,
+      "loaded_worst": 1.5451374177066837,
+      "min_returned_weight_mode": 0.9776827260158508,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "spiky",
+      "gauge": "hungarian",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 154.08908263139975,
+        "phase_area": 139.9398523106013,
+        "commutator_proxy": 58.9551263366602,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 149.8341455701749,
+        "phase_area": 135.63317776338798,
+        "commutator_proxy": 59.17069919494553,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 175.60402451049612,
+      "undepleted_basis": 0.031676245538901374,
+      "loaded_all": 0.7421263059021203,
+      "loaded_worst": 1.1551187200534314,
+      "min_returned_weight_mode": 0.9840870419522982,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "spiky",
+      "gauge": "library",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 154.08908263139975,
+        "phase_area": 139.9398523106013,
+        "commutator_proxy": 58.9551263366602,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 149.8341455701749,
+        "phase_area": 135.63317776338798,
+        "commutator_proxy": 59.17069919494553,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 175.60402451049612,
+      "undepleted_basis": 0.031676245538901374,
+      "loaded_all": 0.7421263059021203,
+      "loaded_worst": 1.1551187200534314,
+      "min_returned_weight_mode": 0.9840870419522982,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    },
+    {
+      "n": 32,
+      "m": 32,
+      "kind": "spiky",
+      "gauge": "optimized",
+      "correction": "strang2",
+      "epi": 1.0,
+      "first": {
+        "proxy_value": 154.08908263139975,
+        "phase_area": 139.9398523106013,
+        "commutator_proxy": 58.9551263366602,
+        "nonzero_spectral_pumps": 62
+      },
+      "second": {
+        "proxy_value": 148.19390650407573,
+        "phase_area": 133.60976456151593,
+        "commutator_proxy": 60.7672580939992,
+        "nonzero_spectral_pumps": 62
+      },
+      "actual_total_visits_pair": 248,
+      "cold_pump_amp_fj_mac": 174.34551422990234,
+      "undepleted_basis": 0.04109558983046816,
+      "loaded_all": 0.7181156464786135,
+      "loaded_worst": 1.1408115804914487,
+      "min_returned_weight_mode": 0.9840870419522982,
+      "required_program_pump_teeth": 32,
+      "upstream_compiler": "classical W-only; no X labels",
+      "extra_coherent_hardware": 0
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "scope": "Two cascaded two-branch 64x64 Fourier stages, each programmed with its own dense signed W and kept resident over 64 independent input calls per stream. Three streams share the same simulated hardware assumptions. The 30 dB maximum available small-signal output amplifier gain is fixed. The same 0.35 gain-recovery persistence is used per vector at all rates. All rows use a 0.1 dB whole SFG weight-loop return, a 0.8 dB whole DFG pump return, a 25% tap, and the 4x archived conversion assumption. Calibration and control rails excluded.",
+  "seed": 101,
+  "vector_period_ps": 2500,
+  "reference": "fourier64-two-branch-loaded.json",
+  "reproducer": "fourier64_two_branch_performance.py --gain-db DB --margins A B --out FILE",
+  "rows": [
+    {
+      "brightness": 200000.0,
+      "db": 26.0,
+      "gain_margin_db": [
+        0.15,
+        0.25
+      ],
+      "calibration_bias_db": [
+        [
+          2.3007568359375
+        ],
+        [
+          2.63641357421875
+        ]
+      ],
+      "actual_each_stage_fj": [
+        16.774691303971636,
+        16.90237761254983
+      ],
+      "actual_stage_rails_fj": [
+        {
+          "weight": 12.165058724718106,
+          "cold_weight": 261.7069066559927,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.644052568050384
+        },
+        {
+          "weight": 11.886877666602535,
+          "cold_weight": 256.04517985114387,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 4.049919934744152
+        }
+      ],
+      "weak_input_fit_error": 0.24506757805334226,
+      "native_two_stage_weighted_rms": 0.3242041176433524,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.19870752413034085,
+          -0.007983176659934487,
+          0.24514392313440725,
+          0.4959047881816328,
+          0.7419455755214681
+        ],
+        [
+          0.016917453513467625,
+          0.12408587664649577,
+          0.474948046624167,
+          0.7551530296593476,
+          0.8977211170679013
+        ]
+      ]
+    },
+    {
+      "brightness": 200000.0,
+      "db": 28.0,
+      "gain_margin_db": [
+        0.1,
+        0.16
+      ],
+      "calibration_bias_db": [
+        [
+          0.992364501953125
+        ],
+        [
+          1.255794677734375
+        ]
+      ],
+      "actual_each_stage_fj": [
+        14.574158479791066,
+        14.11105880678016
+      ],
+      "actual_stage_rails_fj": [
+        {
+          "weight": 10.104174159053734,
+          "cold_weight": 217.57670292376488,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.5044043095341872
+        },
+        {
+          "weight": 9.484741641665643,
+          "cold_weight": 204.05511003737385,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.660737153911373
+        }
+      ],
+      "weak_input_fit_error": 0.12354318653939692,
+      "native_two_stage_weighted_rms": 0.21455495132627123,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.16281280520349534,
+          -0.018115314233282838,
+          0.1503901655333132,
+          0.3325864587142036,
+          0.46868767947878476
+        ],
+        [
+          -0.07667341154936846,
+          0.02067678750308634,
+          0.2974780847372923,
+          0.5376663987830371,
+          0.6317348932139623
+        ]
+      ]
+    },
+    {
+      "brightness": 200000.0,
+      "db": 29.0,
+      "gain_margin_db": [
+        0.3,
+        0.35
+      ],
+      "calibration_bias_db": [
+        [
+          0.863140869140625
+        ],
+        [
+          1.034539794921875
+        ]
+      ],
+      "actual_each_stage_fj": [
+        12.113697878762824,
+        12.067918529994113
+      ],
+      "actual_stage_rails_fj": [
+        {
+          "weight": 7.631736941102415,
+          "cold_weight": 163.9202151259683,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.5163809264572663
+        },
+        {
+          "weight": 7.61779490006018,
+          "cold_weight": 163.74898611576864,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.48454361873079
+        }
+      ],
+      "weak_input_fit_error": 0.060636473288915534,
+      "native_two_stage_weighted_rms": 0.16230626662271735,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.00864811035048731,
+          0.06215222563403842,
+          0.20301839957994325,
+          0.3285815076554158,
+          0.4678935408488352
+        ],
+        [
+          -0.18941480160974294,
+          -0.12140395868651208,
+          0.12173444554288526,
+          0.3235100016768175,
+          0.5171939227495622
+        ]
+      ]
+    },
+    {
+      "brightness": 200000.0,
+      "db": 29.5,
+      "gain_margin_db": [
+        0.25,
+        0.3
+      ],
+      "calibration_bias_db": [
+        [
+          3.25
+        ],
+        [
+          3.3
+        ]
+      ],
+      "actual_each_stage_fj": [
+        11.426678455122339,
+        11.337441022613366
+      ],
+      "actual_stage_rails_fj": [
+        {
+          "weight": 7.174722266831017,
+          "cold_weight": 154.17034527552593,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.2863761770881768
+        },
+        {
+          "weight": 7.291513814007333,
+          "cold_weight": 156.46433086419728,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 3.0803471974028893
+        }
+      ],
+      "weak_input_fit_error": 0.03393858627597057,
+      "native_two_stage_weighted_rms": 0.1446732130406313,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.26436174684559766,
+          -0.2157031767915348,
+          -0.08147953242256273,
+          0.021269691292422798,
+          0.17251599337209889
+        ],
+        [
+          -0.44227882198104834,
+          -0.33755800466288993,
+          -0.11178967683646952,
+          0.06537288689331815,
+          0.23424233079567006
+        ]
+      ]
+    },
+    {
+      "brightness": 200000.0,
+      "db": 30.0,
+      "gain_margin_db": [
+        0.25,
+        0.3
+      ],
+      "calibration_bias_db": [
+        [
+          3.25
+        ],
+        [
+          3.3
+        ]
+      ],
+      "actual_each_stage_fj": [
+        9.958891650602785,
+        9.684516985169328
+      ],
+      "actual_stage_rails_fj": [
+        {
+          "weight": 6.0201826658103235,
+          "cold_weight": 129.12476364554672,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 2.973128973589318
+        },
+        {
+          "weight": 6.159322745907662,
+          "cold_weight": 131.46066822720653,
+          "terminal": 0.9655800112031443,
+          "signal_amplifier": 2.559614228058521
+        }
+      ],
+      "weak_input_fit_error": 0.0011851211186814593,
+      "native_two_stage_weighted_rms": 0.1686367476778243,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          -0.7103096761444204,
+          -0.6444998325024913,
+          -0.5133483505742187,
+          -0.40741153190910967,
+          -0.2968081836244229
+        ],
+        [
+          -0.7615255820285477,
+          -0.6761918049362134,
+          -0.47709362145203194,
+          -0.33635279498081294,
+          -0.1875608692123808
+        ]
+      ]
+    }
+  ]
+}

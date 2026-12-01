@@ -1,0 +1,564 @@
+{
+  "sequence": 39,
+  "timestamp_utc": "2026-11-26T07:26:12.244706+00:00",
+  "parent": "038",
+  "name": "Recompile each XPM pump against finite temporal modes and choose smooth phase windings",
+  "construction": "For each programmed phase mask, minimize the actual modal phase residual sum_j \u222b|g_j(t)|\u00b2 |exp(i\u03bap(t)\u00b2)\u2212exp(i\u03c6_j)|\u00b2 dt over a real band-limited pump amplitude. The real parameter samples have an exact finite-FFT interpolation and analytic Fourier-adjoint gradient. A cyclic integer dynamic program optionally adds 2\u03c0 windings to smooth the square-root drive amplitude at fixed slots before optical reoptimization. The controls use the supplied W and fixed optical acceptance only.",
+  "hypothesis": "Many of the errors in 038 arise from naively truncating a rectangular target drive, creating avoidable phase ripples precisely where the signal is nonzero. Unoccupied gaps and phase-equivalent windings can improve performance under the same tooth count.",
+  "falsifier": "Replay two distinct dense W and independent complex probes through the full continuous-time Talbot propagation and physical pump comb. Compare error, pump energy and source span against 038's finite-window rectangular design. Signal finite filtering is always active.",
+  "assumptions": "Pump-only conditional .468 Kerr reference scenario as in 038. Independently optimized native encoder has four internal data replicas, 2N logical time bins, estimated fixed lossless encoding; finite strong data SPM, feedback of imprinted pump phase into filtered intensity, native power/gain, passive phase deviations and timing still require evaluation. Optimizing the finite drive does not validate a zero-self-Kerr material or full cost.",
+  "rows": [
+    {
+      "width": 4,
+      "depth": 9,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 15,
+      "physical_pump_span_thz": 0.35000000000000003,
+      "physical_signal_teeth": 32,
+      "pair_error": 0.1799166041076277,
+      "pump_only_fj_mac": 5362.972246104888,
+      "stages": [
+        {
+          "pump_fj_mac": 5370.155382193697,
+          "max_data_out_of_nominal_spectral_band": 0.02351560589173854,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 5355.789110016078,
+          "max_data_out_of_nominal_spectral_band": 0.020909289770438527,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "depth": 9,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 15,
+      "physical_pump_span_thz": 0.35000000000000003,
+      "physical_signal_teeth": 32,
+      "pair_error": 0.09354240002123686,
+      "pump_only_fj_mac": 22857.648732101563,
+      "stages": [
+        {
+          "pump_fj_mac": 22880.601999587496,
+          "max_data_out_of_nominal_spectral_band": 0.011615790783038288,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 22834.69546461563,
+          "max_data_out_of_nominal_spectral_band": 0.013854998357084364,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "depth": 9,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 31,
+      "physical_pump_span_thz": 0.75,
+      "physical_signal_teeth": 32,
+      "pair_error": 0.03811929025955612,
+      "pump_only_fj_mac": 5584.119732743057,
+      "stages": [
+        {
+          "pump_fj_mac": 5590.973728338627,
+          "max_data_out_of_nominal_spectral_band": 0.0036771462832133153,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 5577.265737147488,
+          "max_data_out_of_nominal_spectral_band": 0.003977965524473736,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "depth": 9,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 31,
+      "physical_pump_span_thz": 0.75,
+      "physical_signal_teeth": 32,
+      "pair_error": 0.03109654015471173,
+      "pump_only_fj_mac": 22882.483220093884,
+      "stages": [
+        {
+          "pump_fj_mac": 22901.59332833616,
+          "max_data_out_of_nominal_spectral_band": 0.0033210397862991877,
+          "temporal_resolution": 1024
+        },
+        {
+          "pump_fj_mac": 22863.373111851608,
+          "max_data_out_of_nominal_spectral_band": 0.0045002964462869085,
+          "temporal_resolution": 1024
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "depth": 9,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 63,
+      "physical_pump_span_thz": 1.55,
+      "physical_signal_teeth": 32,
+      "pair_error": 0.02846724501061224,
+      "pump_only_fj_mac": 5585.251807623939,
+      "stages": [
+        {
+          "pump_fj_mac": 5600.895376166735,
+          "max_data_out_of_nominal_spectral_band": 0.002625453030350288,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 5569.608239081143,
+          "max_data_out_of_nominal_spectral_band": 0.0032488843117791633,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 4,
+      "depth": 9,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 63,
+      "physical_pump_span_thz": 1.55,
+      "physical_signal_teeth": 32,
+      "pair_error": 0.027220728063253246,
+      "pump_only_fj_mac": 22859.11197810343,
+      "stages": [
+        {
+          "pump_fj_mac": 22879.592949153186,
+          "max_data_out_of_nominal_spectral_band": 0.002559241550554784,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 22838.631007053675,
+          "max_data_out_of_nominal_spectral_band": 0.003661857946338652,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "depth": 17,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 31,
+      "physical_pump_span_thz": 0.75,
+      "physical_signal_teeth": 64,
+      "pair_error": 0.3059124517263469,
+      "pump_only_fj_mac": 2937.8963944523343,
+      "stages": [
+        {
+          "pump_fj_mac": 3036.874389729128,
+          "max_data_out_of_nominal_spectral_band": 0.022499337145370835,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 2838.918399175541,
+          "max_data_out_of_nominal_spectral_band": 0.025782306454801306,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "depth": 17,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 31,
+      "physical_pump_span_thz": 0.75,
+      "physical_signal_teeth": 64,
+      "pair_error": 0.17386447414130815,
+      "pump_only_fj_mac": 9907.476656516093,
+      "stages": [
+        {
+          "pump_fj_mac": 9587.936360330292,
+          "max_data_out_of_nominal_spectral_band": 0.011173689988033525,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 10227.016952701895,
+          "max_data_out_of_nominal_spectral_band": 0.011749301996014523,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "depth": 17,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 63,
+      "physical_pump_span_thz": 1.55,
+      "physical_signal_teeth": 64,
+      "pair_error": 0.06067717143500447,
+      "pump_only_fj_mac": 3019.05657246546,
+      "stages": [
+        {
+          "pump_fj_mac": 3112.789409402972,
+          "max_data_out_of_nominal_spectral_band": 0.0043203501636616395,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 2925.3237355279475,
+          "max_data_out_of_nominal_spectral_band": 0.004065611173305464,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "depth": 17,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 63,
+      "physical_pump_span_thz": 1.55,
+      "physical_signal_teeth": 64,
+      "pair_error": 0.04754544753908041,
+      "pump_only_fj_mac": 9923.408471485347,
+      "stages": [
+        {
+          "pump_fj_mac": 9605.284565597989,
+          "max_data_out_of_nominal_spectral_band": 0.0037297925477048346,
+          "temporal_resolution": 2048
+        },
+        {
+          "pump_fj_mac": 10241.532377372705,
+          "max_data_out_of_nominal_spectral_band": 0.004390460679052937,
+          "temporal_resolution": 2048
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "depth": 17,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 127,
+      "physical_pump_span_thz": 3.1500000000000004,
+      "physical_signal_teeth": 64,
+      "pair_error": 0.043419548140044284,
+      "pump_only_fj_mac": 3022.1568020488326,
+      "stages": [
+        {
+          "pump_fj_mac": 3113.5058940532595,
+          "max_data_out_of_nominal_spectral_band": 0.0033464630873499715,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2930.8077100444057,
+          "max_data_out_of_nominal_spectral_band": 0.003666411899892833,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 8,
+      "depth": 17,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 127,
+      "physical_pump_span_thz": 3.1500000000000004,
+      "physical_signal_teeth": 64,
+      "pair_error": 0.04016382770751713,
+      "pump_only_fj_mac": 9917.81535641472,
+      "stages": [
+        {
+          "pump_fj_mac": 9602.747046519446,
+          "max_data_out_of_nominal_spectral_band": 0.0032361212502588946,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 10232.883666309994,
+          "max_data_out_of_nominal_spectral_band": 0.003937720887728423,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "depth": 25,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 47,
+      "physical_pump_span_thz": 1.1500000000000001,
+      "physical_signal_teeth": 96,
+      "pair_error": 0.3943402648552046,
+      "pump_only_fj_mac": 2033.3899079717157,
+      "stages": [
+        {
+          "pump_fj_mac": 2070.8565566360753,
+          "max_data_out_of_nominal_spectral_band": 0.022749277187462176,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 1995.9232593073564,
+          "max_data_out_of_nominal_spectral_band": 0.023341422029133606,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "depth": 25,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 47,
+      "physical_pump_span_thz": 1.1500000000000001,
+      "physical_signal_teeth": 96,
+      "pair_error": 0.258154552718795,
+      "pump_only_fj_mac": 6529.771318776374,
+      "stages": [
+        {
+          "pump_fj_mac": 6593.643713808651,
+          "max_data_out_of_nominal_spectral_band": 0.012684609575914559,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 6465.8989237440965,
+          "max_data_out_of_nominal_spectral_band": 0.01208798979557973,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "depth": 25,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 95,
+      "physical_pump_span_thz": 2.35,
+      "physical_signal_teeth": 96,
+      "pair_error": 0.07605494820472201,
+      "pump_only_fj_mac": 2083.6102602116007,
+      "stages": [
+        {
+          "pump_fj_mac": 2122.3843312150916,
+          "max_data_out_of_nominal_spectral_band": 0.003950578386290092,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 2044.8361892081093,
+          "max_data_out_of_nominal_spectral_band": 0.0043080984934452966,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "depth": 25,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 95,
+      "physical_pump_span_thz": 2.35,
+      "physical_signal_teeth": 96,
+      "pair_error": 0.06732300695261462,
+      "pump_only_fj_mac": 6541.227665624987,
+      "stages": [
+        {
+          "pump_fj_mac": 6605.405027570547,
+          "max_data_out_of_nominal_spectral_band": 0.0033670913139111133,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 6477.050303679428,
+          "max_data_out_of_nominal_spectral_band": 0.004126158461295991,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "depth": 25,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 191,
+      "physical_pump_span_thz": 4.75,
+      "physical_signal_teeth": 96,
+      "pair_error": 0.05498097244386806,
+      "pump_only_fj_mac": 2083.2849945519015,
+      "stages": [
+        {
+          "pump_fj_mac": 2124.174370776915,
+          "max_data_out_of_nominal_spectral_band": 0.0031952503051547554,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 2042.395618326888,
+          "max_data_out_of_nominal_spectral_band": 0.0038451521698770297,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 12,
+      "depth": 25,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 191,
+      "physical_pump_span_thz": 4.75,
+      "physical_signal_teeth": 96,
+      "pair_error": 0.05299361589797907,
+      "pump_only_fj_mac": 6536.447502903688,
+      "stages": [
+        {
+          "pump_fj_mac": 6601.376374824272,
+          "max_data_out_of_nominal_spectral_band": 0.003044509691873173,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 6471.518630983104,
+          "max_data_out_of_nominal_spectral_band": 0.0037907714727012775,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "depth": 33,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 63,
+      "physical_pump_span_thz": 1.55,
+      "physical_signal_teeth": 128,
+      "pair_error": 0.5075048950827143,
+      "pump_only_fj_mac": 1600.5576213326462,
+      "stages": [
+        {
+          "pump_fj_mac": 1607.015214948497,
+          "max_data_out_of_nominal_spectral_band": 0.02409542628650001,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 1594.1000277167955,
+          "max_data_out_of_nominal_spectral_band": 0.027165006338476495,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "depth": 33,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 63,
+      "physical_pump_span_thz": 1.55,
+      "physical_signal_teeth": 128,
+      "pair_error": 0.3138706031059595,
+      "pump_only_fj_mac": 4874.0116946762555,
+      "stages": [
+        {
+          "pump_fj_mac": 4689.830870793916,
+          "max_data_out_of_nominal_spectral_band": 0.011278548103105843,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 5058.192518558594,
+          "max_data_out_of_nominal_spectral_band": 0.013340646991093406,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "depth": 33,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 127,
+      "physical_pump_span_thz": 3.1500000000000004,
+      "physical_signal_teeth": 128,
+      "pair_error": 0.1036902833930309,
+      "pump_only_fj_mac": 1637.5703231530492,
+      "stages": [
+        {
+          "pump_fj_mac": 1646.2962593855661,
+          "max_data_out_of_nominal_spectral_band": 0.004863408313932161,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 1628.844386920532,
+          "max_data_out_of_nominal_spectral_band": 0.005578629706358924,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "depth": 33,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 127,
+      "physical_pump_span_thz": 3.1500000000000004,
+      "physical_signal_teeth": 128,
+      "pair_error": 0.08375117549804728,
+      "pump_only_fj_mac": 4882.609998697509,
+      "stages": [
+        {
+          "pump_fj_mac": 4698.981751784408,
+          "max_data_out_of_nominal_spectral_band": 0.003778471050268238,
+          "temporal_resolution": 4096
+        },
+        {
+          "pump_fj_mac": 5066.23824561061,
+          "max_data_out_of_nominal_spectral_band": 0.00538569448281291,
+          "temporal_resolution": 4096
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "depth": 33,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": false,
+      "physical_pump_teeth": 255,
+      "physical_pump_span_thz": 6.3500000000000005,
+      "physical_signal_teeth": 128,
+      "pair_error": 0.06753664200166462,
+      "pump_only_fj_mac": 1639.9763465513731,
+      "stages": [
+        {
+          "pump_fj_mac": 1650.9329276682495,
+          "max_data_out_of_nominal_spectral_band": 0.003627834364293993,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 1629.0197654344968,
+          "max_data_out_of_nominal_spectral_band": 0.004653371638163276,
+          "temporal_resolution": 8192
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "depth": 33,
+      "mode_aware_fit": true,
+      "energy_slew_wrap": true,
+      "physical_pump_teeth": 255,
+      "physical_pump_span_thz": 6.3500000000000005,
+      "physical_signal_teeth": 128,
+      "pair_error": 0.06413880713433927,
+      "pump_only_fj_mac": 4878.271028496349,
+      "stages": [
+        {
+          "pump_fj_mac": 4695.871027665581,
+          "max_data_out_of_nominal_spectral_band": 0.0033941543171064014,
+          "temporal_resolution": 8192
+        },
+        {
+          "pump_fj_mac": 5060.671029327117,
+          "max_data_out_of_nominal_spectral_band": 0.0046402030520614,
+          "temporal_resolution": 8192
+        }
+      ]
+    }
+  ]
+}

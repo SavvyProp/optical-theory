@@ -1,0 +1,882 @@
+{
+  "number": 51,
+  "recorded_utc": "2026-11-26T08:59:34.523609+00:00",
+  "parent": 49,
+  "name": "Stokes-QND bright-reference and shaped-program quantum fluctuations through actual native matrix cascades",
+  "construction": "The conserved operator X=a\u2020q+q\u2020a is the photon number difference after a 50:50 beamsplitter. For two independent coherent modes A,Q it has a Skellam distribution with exact characteristic function exp[(|A|\u00b2+|Q|\u00b2)(cos t\u22121)+i 2 Re(A*Q) sin t]. The corresponding expression on the B,P pair proves that a classically unchanged stored A has a small nonzero coherent mean attenuation when the input B is vacuum and P is bright. Separately linearize the exact classical all-four-field rotation around the actual bright fields, retaining derivatives of both rotation angles, independent quadrature vacua of the new W comb, incoming data, mono reference and read register. Return the mono through a CW filter and eight physical heads, with shot-normalized loss injection. Restore optical loss at every visit at 5 dB NF; the complete complex fluctuations are the second matrix input.",
+  "hypothesis": "Zero mean Stokes exchange on the input/reference pair does not imply absence of optical quantum backaction. The reference and shaped beams control operators rather than fixed phases. Coherent-shot fluctuations around bright inputs can limit repeated signed native MVM even when deterministic finite-pump propagation passes.",
+  "falsifier": "Follow 96 independent Gaussian fluctuation trajectories under two independently programmed dense bounded real matrices. Compare quantum pumps vs hypothetical noiseless pumps, fresh vs circulating mono and 0 vs .35dB per traversal loss restored. Normalize FFT temporal cells to the actual shot energy per mode. Report exact first-visit characteristic diagnostics separately from the approximate bright multivisit Gaussian propagation; output numbers use the RMS of the complex error relative to the given public signal.",
+  "constraints": "Computational bandwidth is finite and includes both signs of the first raw idler family. The model linearizes in the quantum fluctuations around the classically balanced mean, excludes higher non-Gaussian state evolution and treats zero extra diagonal Kerr. Terminal norm-correcting gain has no adaptive measurement uncertainty here and fixed coding errors are excluded. Fresh prepared control fields are coherent; a real reciprocal generation scheme can correlate their noises but the one-control Stokes circuit here does not require a conjugating OPA.",
+  "tested": [
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.00033244789876653996,
+      "complex_noise_relative": 0.07113296772267193,
+      "real_signed_noise_at_fullscale": 0.02135971102840936,
+      "combined_complex_relative": 0.07113374458469118,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0008475407199978952,
+        "actual_resident_input_noise_native": 0.0030649712743725036,
+        "terminal_power_gain_db": 12.049789759504538,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001179435568178907,
+        "actual_resident_input_noise_native": 0.020298651574029828,
+        "terminal_power_gain_db": 12.04978976342202,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.00033244789876653996,
+      "complex_noise_relative": 0.07114130052725973,
+      "real_signed_noise_at_fullscale": 0.02135189067177752,
+      "combined_complex_relative": 0.07114207729828585,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0008475407199978952,
+        "actual_resident_input_noise_native": 0.0030649712743725036,
+        "terminal_power_gain_db": 12.049789759504538,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001179435568178907,
+        "actual_resident_input_noise_native": 0.020312051833388602,
+        "terminal_power_gain_db": 12.04978976342202,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "pumps_classical",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.00033244789876653996,
+      "complex_noise_relative": 0.09837529003130364,
+      "real_signed_noise_at_fullscale": 0.02959060535242947,
+      "combined_complex_relative": 0.09837585176428464,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0008475407199978952,
+        "actual_resident_input_noise_native": 0.0066692218870342745,
+        "terminal_power_gain_db": 12.049789759504538,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001179435568178907,
+        "actual_resident_input_noise_native": 0.0289296161899955,
+        "terminal_power_gain_db": 12.04978976342202,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.00033244789876653996,
+      "complex_noise_relative": 0.10010194326386158,
+      "real_signed_noise_at_fullscale": 0.03012251245099833,
+      "combined_complex_relative": 0.1001024953075934,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0008475407199978952,
+        "actual_resident_input_noise_native": 0.0066704929569846505,
+        "terminal_power_gain_db": 12.049789759504538,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001179435568178907,
+        "actual_resident_input_noise_native": 0.02937807811824469,
+        "terminal_power_gain_db": 12.04978976342202,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 0,
+      "epi": 3.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.00033244789876660594,
+      "complex_noise_relative": 0.09853431437146873,
+      "real_signed_noise_at_fullscale": 0.029640290823199755,
+      "combined_complex_relative": 0.09853487519787511,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 8.269959957063477e-06,
+        "first_stokes_angle_standard_deviation_max": 0.00044426783150705633,
+        "actual_resident_input_noise_native": 0.006670492956984652,
+        "terminal_power_gain_db": 12.049789759504538,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.419257957190894e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0005216542216235227,
+        "actual_resident_input_noise_native": 0.028975288688083727,
+        "terminal_power_gain_db": 12.04978976342202,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.006227316687664531,
+      "complex_noise_relative": 0.03596100908154027,
+      "real_signed_noise_at_fullscale": 0.029328104408179866,
+      "combined_complex_relative": 0.03649621415011545,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004256351899187631,
+        "actual_resident_input_noise_native": 0.0030701286396406955,
+        "terminal_power_gain_db": 12.102557007091953,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004270098540662062,
+        "actual_resident_input_noise_native": 0.028007496055022604,
+        "terminal_power_gain_db": 12.102956488851827,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.006227316687664531,
+      "complex_noise_relative": 0.035913485734994345,
+      "real_signed_noise_at_fullscale": 0.029279782408870917,
+      "combined_complex_relative": 0.036449388619922106,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004256351899187631,
+        "actual_resident_input_noise_native": 0.0030701286396406955,
+        "terminal_power_gain_db": 12.102557007091953,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004270098540662062,
+        "actual_resident_input_noise_native": 0.027998494780888998,
+        "terminal_power_gain_db": 12.102956488851827,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "pumps_classical",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.006227316687664531,
+      "complex_noise_relative": 0.036823108860215704,
+      "real_signed_noise_at_fullscale": 0.029615222820990626,
+      "combined_complex_relative": 0.03734596121751001,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004256351899187631,
+        "actual_resident_input_noise_native": 0.006667498961525538,
+        "terminal_power_gain_db": 12.102557007091953,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004270098540662062,
+        "actual_resident_input_noise_native": 0.028966232015901015,
+        "terminal_power_gain_db": 12.102956488851827,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.006227316687664531,
+      "complex_noise_relative": 0.04287854477015348,
+      "real_signed_noise_at_fullscale": 0.03510050282536778,
+      "combined_complex_relative": 0.04332838647739518,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.442727581541408e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004256351899187631,
+        "actual_resident_input_noise_native": 0.006673167917801264,
+        "terminal_power_gain_db": 12.102557007091953,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 5.777191447353669e-05,
+        "first_stokes_angle_standard_deviation_max": 0.004270098540662062,
+        "actual_resident_input_noise_native": 0.03445715972492815,
+        "terminal_power_gain_db": 12.102956488851827,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "case": "ones",
+      "input": 5,
+      "epi": 3.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.006227316687664492,
+      "complex_noise_relative": 0.037347436728494623,
+      "real_signed_noise_at_fullscale": 0.030147302778650485,
+      "combined_complex_relative": 0.03786304931351111,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 8.269959957063477e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0014596259556121994,
+        "actual_resident_input_noise_native": 0.006673167917801264,
+        "terminal_power_gain_db": 12.102557007091953,
+        "physical_vacuum_temporal_cells": 64
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.419257957190894e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0014640803495678915,
+        "actual_resident_input_noise_native": 0.029750075094286916,
+        "terminal_power_gain_db": 12.102956488851827,
+        "physical_vacuum_temporal_cells": 64
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.0005284379559913205,
+      "complex_noise_relative": 0.0787230609763949,
+      "real_signed_noise_at_fullscale": 0.021465310898651172,
+      "combined_complex_relative": 0.07872483455788601,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0014405899644565972,
+        "actual_resident_input_noise_native": 0.0031255589264256403,
+        "terminal_power_gain_db": 12.070953652113655,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0015381870084779225,
+        "actual_resident_input_noise_native": 0.020067560050944955,
+        "terminal_power_gain_db": 12.07094914842504,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.0005284379559913205,
+      "complex_noise_relative": 0.07875291311949459,
+      "real_signed_noise_at_fullscale": 0.02147767461898223,
+      "combined_complex_relative": 0.07875468602870558,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0014405899644565972,
+        "actual_resident_input_noise_native": 0.0031255589264256403,
+        "terminal_power_gain_db": 12.070953652113655,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0015381870084779225,
+        "actual_resident_input_noise_native": 0.020064134643873254,
+        "terminal_power_gain_db": 12.07094914842504,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "pumps_classical",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.0005284379559913205,
+      "complex_noise_relative": 0.186071750860973,
+      "real_signed_noise_at_fullscale": 0.05070755213594905,
+      "combined_complex_relative": 0.1860725012330982,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0014405899644565972,
+        "actual_resident_input_noise_native": 0.01250878338471084,
+        "terminal_power_gain_db": 12.070953652113655,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0015381870084779225,
+        "actual_resident_input_noise_native": 0.0479267364693669,
+        "terminal_power_gain_db": 12.07094914842504,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.0005284379559913205,
+      "complex_noise_relative": 0.18713542100712854,
+      "real_signed_noise_at_fullscale": 0.05096856607612139,
+      "combined_complex_relative": 0.1871361671141861,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0014405899644565972,
+        "actual_resident_input_noise_native": 0.012505184258762446,
+        "terminal_power_gain_db": 12.070953652113655,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0015381870084779225,
+        "actual_resident_input_noise_native": 0.04829522469442474,
+        "terminal_power_gain_db": 12.07094914842504,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 3.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.0005284379559913792,
+      "complex_noise_relative": 0.1862859975862423,
+      "real_signed_noise_at_fullscale": 0.050734952031315436,
+      "combined_complex_relative": 0.18628674709537127,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.9840934508973405e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0005900413665956302,
+        "actual_resident_input_noise_native": 0.012505184258762448,
+        "terminal_power_gain_db": 12.070953652113655,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.6740605786622638e-06,
+        "first_stokes_angle_standard_deviation_max": 0.000616807115177612,
+        "actual_resident_input_noise_native": 0.04800115682288215,
+        "terminal_power_gain_db": 12.07094914842504,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.013125821009016339,
+      "complex_noise_relative": 0.037827671515513674,
+      "real_signed_noise_at_fullscale": 0.029949377794324532,
+      "combined_complex_relative": 0.040040228638787013,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008489367526663284,
+        "actual_resident_input_noise_native": 0.003130355816688831,
+        "terminal_power_gain_db": 12.285759676890676,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008544127316109552,
+        "actual_resident_input_noise_native": 0.028463433820727416,
+        "terminal_power_gain_db": 12.28891815522516,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.013125821009016339,
+      "complex_noise_relative": 0.03779189179709521,
+      "real_signed_noise_at_fullscale": 0.029917591345366205,
+      "combined_complex_relative": 0.040006427768098554,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008489367526663284,
+        "actual_resident_input_noise_native": 0.003130355816688831,
+        "terminal_power_gain_db": 12.285759676890676,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008544127316109552,
+        "actual_resident_input_noise_native": 0.028478342247434594,
+        "terminal_power_gain_db": 12.28891815522516,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "pumps_classical",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.013125821009016339,
+      "complex_noise_relative": 0.06489679882410682,
+      "real_signed_noise_at_fullscale": 0.05077160350670336,
+      "combined_complex_relative": 0.06621088788694293,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008489367526663284,
+        "actual_resident_input_noise_native": 0.012496980598276329,
+        "terminal_power_gain_db": 12.285759676890676,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008544127316109552,
+        "actual_resident_input_noise_native": 0.04804665815717884,
+        "terminal_power_gain_db": 12.28891815522516,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.013125821009016339,
+      "complex_noise_relative": 0.0697326556139642,
+      "real_signed_noise_at_fullscale": 0.05465922629533558,
+      "combined_complex_relative": 0.07095724371856948,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.685648502409599e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008489367526663284,
+        "actual_resident_input_noise_native": 0.012512908480766511,
+        "terminal_power_gain_db": 12.285759676890676,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.306601559616151e-05,
+        "first_stokes_angle_standard_deviation_max": 0.008544127316109552,
+        "actual_resident_input_noise_native": 0.0511140965787492,
+        "terminal_power_gain_db": 12.28891815522516,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 16,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 3.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.013125821009016391,
+      "complex_noise_relative": 0.06555756677025351,
+      "real_signed_noise_at_fullscale": 0.05122899162126661,
+      "combined_complex_relative": 0.06685866987905895,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 2.9840934508973405e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0028504853560542658,
+        "actual_resident_input_noise_native": 0.01251290848076651,
+        "terminal_power_gain_db": 12.285759676890676,
+        "physical_vacuum_temporal_cells": 128
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 3.6740605786622638e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0028686069301403403,
+        "actual_resident_input_noise_native": 0.04832565807574869,
+        "terminal_power_gain_db": 12.28891815522516,
+        "physical_vacuum_temporal_cells": 128
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.0007897536423590841,
+      "complex_noise_relative": 0.14728682889423625,
+      "real_signed_noise_at_fullscale": 0.023413699364276012,
+      "combined_complex_relative": 0.1472889462129988,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001832862431715905,
+        "actual_resident_input_noise_native": 0.003145704208961173,
+        "terminal_power_gain_db": 12.087121501738377,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0018300811238861005,
+        "actual_resident_input_noise_native": 0.021447685949555415,
+        "terminal_power_gain_db": 12.087134154913029,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.0007897536423590841,
+      "complex_noise_relative": 0.14729493433691188,
+      "real_signed_noise_at_fullscale": 0.023417140701680522,
+      "combined_complex_relative": 0.14729705153916287,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001832862431715905,
+        "actual_resident_input_noise_native": 0.003145704208961173,
+        "terminal_power_gain_db": 12.087121501738377,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0018300811238861005,
+        "actual_resident_input_noise_native": 0.021450552000070438,
+        "terminal_power_gain_db": 12.087134154913029,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "pumps_classical",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.0007897536423590841,
+      "complex_noise_relative": 0.46877602168700494,
+      "real_signed_noise_at_fullscale": 0.07403919595433903,
+      "combined_complex_relative": 0.46877668694113933,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001832862431715905,
+        "actual_resident_input_noise_native": 0.017595961820613293,
+        "terminal_power_gain_db": 12.087121501738377,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0018300811238861005,
+        "actual_resident_input_noise_native": 0.07124530265607629,
+        "terminal_power_gain_db": 12.087134154913029,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.0007897536423590841,
+      "complex_noise_relative": 0.47089845684683956,
+      "real_signed_noise_at_fullscale": 0.07420082191269449,
+      "combined_complex_relative": 0.4708991191025424,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.001832862431715905,
+        "actual_resident_input_noise_native": 0.017597004922669822,
+        "terminal_power_gain_db": 12.087121501738377,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.0018300811238861005,
+        "actual_resident_input_noise_native": 0.07137222108384564,
+        "terminal_power_gain_db": 12.087134154913029,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 0,
+      "epi": 3.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.0007897536423591146,
+      "complex_noise_relative": 0.4693842799849289,
+      "real_signed_noise_at_fullscale": 0.07405913972284682,
+      "combined_complex_relative": 0.46938494437698547,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.746701528448362e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0007799903460586419,
+        "actual_resident_input_noise_native": 0.017597004922669822,
+        "terminal_power_gain_db": 12.087121501738377,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.44581120137866e-06,
+        "first_stokes_angle_standard_deviation_max": 0.0007792643743308166,
+        "actual_resident_input_noise_native": 0.07125610938306016,
+        "terminal_power_gain_db": 12.087134154913029,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.06400611180784169,
+      "complex_noise_relative": 0.055069550501488235,
+      "real_signed_noise_at_fullscale": 0.04235568414141593,
+      "combined_complex_relative": 0.08443599789896425,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.023995027778894208,
+        "actual_resident_input_noise_native": 0.0031711918186062217,
+        "terminal_power_gain_db": 13.005544574111136,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.02469669910601235,
+        "actual_resident_input_noise_native": 0.039021439529752226,
+        "terminal_power_gain_db": 13.06187634120674,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.0,
+      "trajectories": 96,
+      "deterministic": 0.06400611180784169,
+      "complex_noise_relative": 0.055244936297235266,
+      "real_signed_noise_at_fullscale": 0.042473308563977526,
+      "combined_complex_relative": 0.08455048985809316,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.023995027778894208,
+        "actual_resident_input_noise_native": 0.0031711918186062217,
+        "terminal_power_gain_db": 13.005544574111136,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.02469669910601235,
+        "actual_resident_input_noise_native": 0.03919045300222171,
+        "terminal_power_gain_db": 13.06187634120674,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "pumps_classical",
+      "reference_states": "fresh",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.06400611180784169,
+      "complex_noise_relative": 0.1020098208993922,
+      "real_signed_noise_at_fullscale": 0.07453375507476548,
+      "combined_complex_relative": 0.12042751308851316,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.023995027778894208,
+        "actual_resident_input_noise_native": 0.017522426380940637,
+        "terminal_power_gain_db": 13.005544574111136,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.02469669910601235,
+        "actual_resident_input_noise_native": 0.07192623263410916,
+        "terminal_power_gain_db": 13.06187634120674,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 1.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.06400611180784169,
+      "complex_noise_relative": 0.112069696618169,
+      "real_signed_noise_at_fullscale": 0.08299094121906543,
+      "combined_complex_relative": 0.1290596732091259,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.0718680145788184e-05,
+        "first_stokes_angle_standard_deviation_max": 0.023995027778894208,
+        "actual_resident_input_noise_native": 0.017531497937226453,
+        "terminal_power_gain_db": 13.005544574111136,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.70103105330222e-05,
+        "first_stokes_angle_standard_deviation_max": 0.02469669910601235,
+        "actual_resident_input_noise_native": 0.07829537847359799,
+        "terminal_power_gain_db": 13.06187634120674,
+        "physical_vacuum_temporal_cells": 256
+      }
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "case": "ones",
+      "input": 5,
+      "epi": 3.0,
+      "mode": "quantum",
+      "reference_states": "retained_mono",
+      "loop_loss_db": 0.35,
+      "trajectories": 96,
+      "deterministic": 0.06400611180784167,
+      "complex_noise_relative": 0.10363680114139007,
+      "real_signed_noise_at_fullscale": 0.07599102451484809,
+      "combined_complex_relative": 0.1218087390115256,
+      "first": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 6.746701528448362e-06,
+        "first_stokes_angle_standard_deviation_max": 0.008013027156351304,
+        "actual_resident_input_noise_native": 0.017531497937226453,
+        "terminal_power_gain_db": 13.005544574111136,
+        "physical_vacuum_temporal_cells": 256
+      },
+      "second": {
+        "first_exact_coherent_mean_A_fractional_attenuation_max": 7.44581120137866e-06,
+        "first_stokes_angle_standard_deviation_max": 0.00824650111999573,
+        "actual_resident_input_noise_native": 0.07294955030271345,
+        "terminal_power_gain_db": 13.06187634120674,
+        "physical_vacuum_temporal_cells": 256
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "sfg-049",
+  "date_utc": "2026-11-26T08:54:54.167225+00:00",
+  "name": "linearized-quantum-returned-pump-noise",
+  "parent": "sfg-019, sfg-029, sfg-043, sfg-047",
+  "construction": "Linearize the full three-wave Hamiltonian about the actual depleted trajectory inside each SFG transit, preserving the conjugating blocks of the Bogoliubov map. Propagate ensembles of complex vacuum fluctuations with the physical normalization of temporal bins. Inject vacuum at lossy signal loops and pump replenishment. Project and reuse the exiting W fluctuations on the actual finite optical mode basis across seventeen columns. Use a passive number-conserving common-random reference to resolve small excesses.",
+  "falsifier": "Is treating quantum-limited signal amplification as the dominant noise source consistent with the retained pumps, within a proper linearized fluctuation model?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Same core; the fluctuation study uses numerical ensembles only. Single local symplecticity and passive vacuum preservation are asserted as numerical tests.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. Propagate both native quadratures. For this precision test the terminal frequency converter is passive at the fluctuation level; its full classical three-wave return is separately available in sfg-043.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. The energy quote in this focused probe represents fixed nominal injection and the stated finite number of calls. Signal-band quantum-limited amplified spontaneous emission is compared to physically generated excess variance in each native mode.",
+  "outcome": "For N24 and N48 dense examples at +25 dB and 100k photons/tooth, the paired estimated excess before the output amplifier was on the order of 10\u207b\u2074 photons per mode or smaller on average, comparable to finite-ensemble uncertainty in those runs. These data support the dominant role of phase-insensitive output amplifier noise in this operating range. They do not justify independent fictitious pump shot-noise errors on every classical MAC.",
+  "source": [
+    "pump_quantum_noise.py",
+    "pump-quantum-noise-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "seed": 101,
+      "profile": "dense",
+      "W_feedback": false,
+      "calls": 17,
+      "independent_vacuum_trajectories": 16,
+      "linearized_three_wave_check_max_mean_Manley_drift": 1.5843271139459603e-10,
+      "optical_floor_ase_photons_per_native_mode": 315.22776601683796,
+      "paired_excess_native_input_variance_before_amp": 6.455280690330662e-05,
+      "relative_increase_in_output_variance_vs_quantum_limited_ase": 6.475758837836189e-05,
+      "modeled_energy_fj": 18.248234757656533,
+      "avg_paired_trajectory_standard_error": 0.00014751601814403252
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "profile": "dense",
+      "W_feedback": true,
+      "calls": 17,
+      "independent_vacuum_trajectories": 16,
+      "linearized_three_wave_check_max_mean_Manley_drift": 1.5472600978228002e-10,
+      "optical_floor_ase_photons_per_native_mode": 315.22776601683796,
+      "paired_excess_native_input_variance_before_amp": 8.593561729724579e-05,
+      "relative_increase_in_output_variance_vs_quantum_limited_ase": 8.620823166235427e-05,
+      "modeled_energy_fj": 8.879322074660019,
+      "avg_paired_trajectory_standard_error": 0.00016652887530375183
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "profile": "crest",
+      "W_feedback": false,
+      "calls": 17,
+      "independent_vacuum_trajectories": 16,
+      "linearized_three_wave_check_max_mean_Manley_drift": 2.0940264855440205e-08,
+      "optical_floor_ase_photons_per_native_mode": 315.22776601683796,
+      "paired_excess_native_input_variance_before_amp": 2.9345406835654345e-05,
+      "relative_increase_in_output_variance_vs_quantum_limited_ase": 2.943849954511474e-05,
+      "modeled_energy_fj": 18.248234757656533,
+      "avg_paired_trajectory_standard_error": 0.00013123076711831204
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "profile": "crest",
+      "W_feedback": true,
+      "calls": 17,
+      "independent_vacuum_trajectories": 16,
+      "linearized_three_wave_check_max_mean_Manley_drift": 2.0940264855440205e-08,
+      "optical_floor_ase_photons_per_native_mode": 315.22776601683796,
+      "paired_excess_native_input_variance_before_amp": -1.163944252656226e-05,
+      "relative_increase_in_output_variance_vs_quantum_limited_ase": -1.1676366439305216e-05,
+      "modeled_energy_fj": 8.879322074660019,
+      "avg_paired_trajectory_standard_error": 0.00010514720496644008
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "profile": "correlated_W",
+      "W_feedback": false,
+      "calls": 17,
+      "independent_vacuum_trajectories": 16,
+      "linearized_three_wave_check_max_mean_Manley_drift": 1.8064200912881745e-08,
+      "optical_floor_ase_photons_per_native_mode": 315.22776601683796,
+      "paired_excess_native_input_variance_before_amp": 1.454798011502724e-05,
+      "relative_increase_in_output_variance_vs_quantum_limited_ase": 1.4594130808853652e-05,
+      "modeled_energy_fj": 21.659195944019043,
+      "avg_paired_trajectory_standard_error": 0.00014603842154138795
+    },
+    {
+      "n": 48,
+      "seed": 101,
+      "profile": "correlated_W",
+      "W_feedback": true,
+      "calls": 17,
+      "independent_vacuum_trajectories": 16,
+      "linearized_three_wave_check_max_mean_Manley_drift": 1.7743367775047147e-08,
+      "optical_floor_ase_photons_per_native_mode": 315.22776601683796,
+      "paired_excess_native_input_variance_before_amp": 9.700768165428848e-06,
+      "relative_increase_in_output_variance_vs_quantum_limited_ase": 9.731542003304889e-06,
+      "modeled_energy_fj": 9.865819313046917,
+      "avg_paired_trajectory_standard_error": 0.00015432363444321532
+    }
+  ]
+}

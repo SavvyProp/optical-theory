@@ -1,0 +1,145 @@
+{
+  "id": "sfg-007",
+  "date_utc": "2026-11-26T06:36:54.569964+00:00",
+  "name": "realized-pump-return-and-gate-jitter",
+  "parent": "sfg-004",
+  "construction": "Store every chronological complex pump after its actual three-wave read, project onto its N comb teeth, and make one 0.8 dB return journey before applying it to a new column. Compare passive, scalar-gain, coherent-coupler injection, and ideal whole-mode projection. Reapply the complete second independent program to the noisy output. Separately sweep finite gate timing on four independent pairs of weights.",
+  "falsifier": "Do in-band pump distortions silently invalidate the required phase-matched reuse, or does uncontrolled gate timing dominate?",
+  "reported_17call": [
+    {
+      "width": 48,
+      "branches": 4,
+      "db": 24,
+      "seed": 101,
+      "streams": 6,
+      "policy": "scalar",
+      "return_db": 0.8,
+      "edge_ps": 0.3,
+      "profile": "dense",
+      "calls": 17,
+      "fresh_fj": 37.875596929255614,
+      "same17_fj": 9.353669094980908,
+      "other_W_same17_fj": 9.414002823864895,
+      "mean_pair": 0.09882415750785374,
+      "max_pair": 0.11395025793861473
+    },
+    {
+      "width": 48,
+      "branches": 4,
+      "db": 24,
+      "seed": 101,
+      "streams": 6,
+      "policy": "coherent_tap",
+      "return_db": 0.8,
+      "edge_ps": 0.3,
+      "profile": "dense",
+      "calls": 17,
+      "fresh_fj": 37.875596929255614,
+      "same17_fj": 9.264206550284182,
+      "other_W_same17_fj": 9.32523459449015,
+      "mean_pair": 0.09805879954197266,
+      "max_pair": 0.11062278095853935
+    },
+    {
+      "width": 48,
+      "branches": 4,
+      "db": 24,
+      "seed": 101,
+      "streams": 6,
+      "policy": "project",
+      "return_db": 0.8,
+      "edge_ps": 0.3,
+      "profile": "dense",
+      "calls": 17,
+      "fresh_fj": 37.875596929255614,
+      "same17_fj": 9.354340601229898,
+      "other_W_same17_fj": 9.414850883151866,
+      "mean_pair": 0.09618003848860045,
+      "max_pair": 0.10973233623019811
+    },
+    {
+      "width": 48,
+      "branches": 4,
+      "db": 24,
+      "seed": 101,
+      "streams": 6,
+      "policy": "passive",
+      "return_db": 0.8,
+      "edge_ps": 0.3,
+      "profile": "dense",
+      "calls": 17,
+      "fresh_fj": 37.875596929255614,
+      "same17_fj": 3.477139851663437,
+      "other_W_same17_fj": 3.4936706443399976,
+      "mean_pair": 0.6572461973892336,
+      "max_pair": 0.9397966502272772
+    }
+  ],
+  "new_weight_errors": [
+    {
+      "seed": 101,
+      "residual_edge_offset_ps": 0,
+      "noisy_pair": 0.09083956677711956,
+      "same17_fj": 9.588624258715795,
+      "fresh_fj": 38.04584220915605
+    },
+    {
+      "seed": 101,
+      "residual_edge_offset_ps": 0.1,
+      "noisy_pair": 0.12108823816013575,
+      "same17_fj": 9.588624258715795,
+      "fresh_fj": 38.04584220915605
+    },
+    {
+      "seed": 117,
+      "residual_edge_offset_ps": 0,
+      "noisy_pair": 0.08971928694191023,
+      "same17_fj": 9.553484668193756,
+      "fresh_fj": 37.88966061101088
+    },
+    {
+      "seed": 117,
+      "residual_edge_offset_ps": 0.1,
+      "noisy_pair": 0.11874958648296227,
+      "same17_fj": 9.553484668193756,
+      "fresh_fj": 37.88966061101088
+    },
+    {
+      "seed": 159,
+      "residual_edge_offset_ps": 0,
+      "noisy_pair": 0.08824814982143915,
+      "same17_fj": 9.665122886364228,
+      "fresh_fj": 38.385848388640326
+    },
+    {
+      "seed": 159,
+      "residual_edge_offset_ps": 0.1,
+      "noisy_pair": 0.12034982748151671,
+      "same17_fj": 9.665122886364228,
+      "fresh_fj": 38.385848388640326
+    },
+    {
+      "seed": 211,
+      "residual_edge_offset_ps": 0,
+      "noisy_pair": 0.09715915912481969,
+      "same17_fj": 9.765983672960278,
+      "fresh_fj": 38.8341347404937
+    },
+    {
+      "seed": 211,
+      "residual_edge_offset_ps": 0.1,
+      "noisy_pair": 0.1305335178597094,
+      "same17_fj": 9.765983672960278,
+      "fresh_fj": 38.8341347404937
+    }
+  ],
+  "parts": "Same four SFG guides and 48 active pump teeth as sfg-004. Each weight mask has a synchronized return slot. Scalar-gain restoration adds a balance loop; coherent injection uses one return coupler plus a phase-locked fresh template.",
+  "port_and_reuse": "Native N signed/IQ teeth spaced 25 GHz at both ports and the same 40 ps symbol. Physical gain and compression under load, component path loss and paid auxiliary sources remain open; the amplifier gain used in each trial is nominal. Energy estimates include the weight pump wall at 25% and signal restoration at 12.1% added-light efficiency only. The 17-call estimator requires the same matrix on the pump clock, 0.8 dB complete return and only 1% usable modal loss. Distinct matrix load costs fresh. In all two-stage precision tests the matrices are independent.",
+  "conclusion": "A coherent reservoir or a scalar gain can replenish average return loss; in-band modal error remains. Pure passive reuse fails severely over 17 calls. At N48 a 0.1 ps gate offset violates the sampled 10% paired-field mark in every independent nominal test although aligned gates narrowly pass. The pump-only assumed 99% retention is now bounded on these simulated waveforms.",
+  "source": [
+    "wrap_return.py",
+    "wrap-return-panel.jsonl",
+    "wrap-validation.jsonl"
+  ],
+  "primary_switch_comparison": "A different nonlinear splitter experimentally reached 80 fJ optical switching energy and ~46 fs shortest response. It does not constitute a driven arbitrary-signal 2x2 implementation. Reference scale only: https://www.nature.com/articles/s41566-022-01044-5"
+}

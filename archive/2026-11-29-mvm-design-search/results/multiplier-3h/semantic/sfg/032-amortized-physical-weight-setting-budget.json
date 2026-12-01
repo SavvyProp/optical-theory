@@ -1,0 +1,55 @@
+{
+  "id": "sfg-032",
+  "date_utc": "2026-11-26T07:57:59.181880+00:00",
+  "name": "amortized-physical-weight-setting-budget",
+  "parent": "sfg-024, sfg-026, sfg-031",
+  "construction": "Count N(2N\u22121) complex W source settings across a complete ordinary-diagonal mask sequence. Distinguish a direct supplied precompiled optical pump, a shaper that distributes one program to many replicas, and separate electronic IQ writes in each replica. Solve for the remaining per-write budget, required W lifetime and recurring optics floor.",
+  "falsifier": "How many consecutive independent input columns can amortize a newly programmed arbitrary dense matrix and how much setting power can be accommodated under 10 fJ/MAC?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "N48 requires 4,560 complex or 9,120 real per-W settings. The 8.13 single-bank 17-column case leaves 8.02 fJ/real write if programmed once. At the archived 1 Gvector/s schedule 10.49 already exhausts the target before writes; 10 fJ/real setting requires 34 columns if written once or 75 if programmed in four copies. The modeled optical floor is about 7.09 with very many columns and a tuned 0.8 dB loop.",
+  "source": [
+    "program_costs.py",
+    "program-cost-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "placement": "one_core_lower_rate",
+      "core_replicas": 1,
+      "terminal_replicas": 1,
+      "complex_settings_per_W": 4560,
+      "real_setting_commands_per_W": 9120,
+      "nominal_B17_remaining_fj_per_real_setting_once": 8.023555533497188,
+      "total_allowed_mw_for_constant_auxiliaries_at_1g_if_no_writes": null,
+      "minimum_same_W_columns_for_10": {
+        "0fJ_1setting_copies": 7,
+        "2fJ_1setting_copies": 9,
+        "10fJ_1setting_copies": 20,
+        "50fJ_1setting_copies": 75,
+        "100fJ_1setting_copies": 143
+      }
+    },
+    {
+      "placement": "1_gvec_separate_programs",
+      "core_replicas": 4,
+      "terminal_replicas": 2,
+      "complex_settings_per_W": 4560,
+      "real_setting_commands_per_W": 9120,
+      "nominal_B17_remaining_fj_per_real_setting_once": -2.1182647991639243,
+      "total_allowed_mw_for_constant_auxiliaries_at_1g_if_no_writes": -1.1363867628455877,
+      "minimum_same_W_columns_for_10": {
+        "0fJ_1setting_copies": 20,
+        "0fJ_4setting_copies": 20,
+        "2fJ_1setting_copies": 23,
+        "2fJ_4setting_copies": 31,
+        "10fJ_1setting_copies": 34,
+        "10fJ_4setting_copies": 75,
+        "50fJ_1setting_copies": 88,
+        "50fJ_4setting_copies": 292,
+        "100fJ_1setting_copies": 156,
+        "100fJ_4setting_copies": 564
+      }
+    }
+  ]
+}

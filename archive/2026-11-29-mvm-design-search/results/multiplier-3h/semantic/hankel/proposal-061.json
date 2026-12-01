@@ -1,0 +1,2378 @@
+{
+  "sequence": 61,
+  "timestamp_utc": "2026-11-26T08:22:34.003896+00:00",
+  "complete": true,
+  "parent": "025/059/060",
+  "name": "Expose generated reference sidebands and time-resolved Kerr phase in all six optical fields of the folded FWM QND",
+  "construction": "Evolve actual complex temporal envelopes for both native input rails, native accumulating rail, programmed comb P and two reference combs R,S. Instead of holding reference carriers and guard projections artificially fixed through a guide, compute time-local phase-matched four-wave polarization on a 4N or 8N frequency window. This generates sidebands on EVERY reference and programmable field inside the guide. Between slots, filter the actual reference fields to their central tones before scalar return and account for outcoupled power. Add self-phase and twice the cross-phase terms on all six waveforms and permit no phase correction, a uniform source-power correction, or an optimistic predetermined distributed negative phase from the known initial source temporal intensity.",
+  "hypothesis": "Conditional #059/#060 near-threshold curves might fail once nominally single-tone references acquire sidebands or unknown x drives Kerr phase. Physically attainable common-mode phase cancellation must be measured; a numerical phase correction based only on input-independent source powers cannot remove unknown evolving data/accumulator powers.",
+  "falsifier": "Use #060 finite-load-calibrated fresh W, genuinely new held-out inputs, and two independently programmed stages with the FULL complex first-stage output feeding the next, including its unwanted quadrature. Sweep native guards, broaden FFT support and vary Kerr coefficient from 0.01\u00d7 to 1\u00d7 where modeled \u03b3=\u03ba_B/2, with physical 0.3% coupling mismatch. Track photon invariant, accumulated output Q, filtered pump/reference sideband energy and native X preservation.",
+  "assumptions": "This is a favorable six-field envelope model, with exactly desired Bragg/pair four-wave manifolds plus broad SPM/XPM among distinguishable spatial modes; other phase-matched \u03c7\u00b3 pathways, dispersion, group delays and actual sign filters are unmodeled. Kerr transfer is loaded classical mean field; the unloaded covariance of 059/060 remains insufficient for quantum qualification. Program/refs and all three data gain paths priced, positive optical loss when filtering references included; discarded signal guard energy is reported, not automatically restored mode by mode. A distributed cancellation waveform defined from known incident pumps is an optimistic mathematical control with unpriced hardware.",
+  "rows": [
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.01926511287938535,
+      "single": 0.008935072734977576,
+      "imaginary_output_ratio": 3.57284369110157e-16,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.11885950686362,
+          "all_mode_signal_gain": 1.8348597529278814,
+          "terminal": 2.988064916635328,
+          "scoped_fj_mac": 225.09038972229249,
+          "max_R_sideband_fraction": 5.425232229483434e-05,
+          "max_S_sideband_fraction": 0.00011529576961966104,
+          "max_program_outside_supplied_band": 6.248982739043285e-07,
+          "data_signal_filter_discard_pj": 0.004989671824247396,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 1.63655041050692e-10,
+          "native_input_X_hold_error": 0.005478824328291806,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.15001284548878,
+          "all_mode_signal_gain": 1.7733103413569382,
+          "terminal": 4.017347310891775,
+          "scoped_fj_mac": 225.96479866625307,
+          "max_R_sideband_fraction": 0.00011104069282363849,
+          "max_S_sideband_fraction": 0.0009586880571444967,
+          "max_program_outside_supplied_band": 4.708129659469762e-07,
+          "data_signal_filter_discard_pj": 0.006597711917712154,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 6.182404599590024e-10,
+          "native_input_X_hold_error": 0.007766972079063327,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 225.52759419427278
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.017184051663365146,
+      "single": 0.008348928548548832,
+      "imaginary_output_ratio": 5.474387771322392e-16,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.12146370500264,
+          "all_mode_signal_gain": 1.8961182069033187,
+          "terminal": 2.9927847482528467,
+          "scoped_fj_mac": 225.1589722060245,
+          "max_R_sideband_fraction": 7.362418686085448e-05,
+          "max_S_sideband_fraction": 0.00011603855538266927,
+          "max_program_outside_supplied_band": 3.095135725050824e-06,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 1.2950851166354436e-10,
+          "native_input_X_hold_error": 0.00606453677576657,
+          "window_rolloff": 2.0783916006283585e-05
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.15313869898845,
+          "all_mode_signal_gain": 1.8727912787868817,
+          "terminal": 4.031658427392311,
+          "scoped_fj_mac": 226.0817165736832,
+          "max_R_sideband_fraction": 0.0001581161117112373,
+          "max_S_sideband_fraction": 0.0006851165760236588,
+          "max_program_outside_supplied_band": 3.2193070780284216e-06,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 4.773387817931864e-10,
+          "native_input_X_hold_error": 0.007722154465044022,
+          "window_rolloff": 7.066681576679895e-05
+        }
+      ],
+      "loaded_cost": 225.62034438985384
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.01,
+      "source_phase_precorrection": "none",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.052352336841267215,
+      "single": 0.053409059890645476,
+      "imaginary_output_ratio": 0.04746044478047294,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.119471631458225,
+          "all_mode_signal_gain": 1.8348143150438265,
+          "terminal": 2.9873814826061498,
+          "scoped_fj_mac": 225.09027297497383,
+          "max_R_sideband_fraction": 6.239941346930511e-05,
+          "max_S_sideband_fraction": 0.00011899700603079655,
+          "max_program_outside_supplied_band": 1.1776271802155236e-06,
+          "data_signal_filter_discard_pj": 0.004990153219229172,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 1.680527032894101e-10,
+          "native_input_X_hold_error": 0.09309458151240163,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.14996760297102,
+          "all_mode_signal_gain": 1.7693423586100698,
+          "terminal": 3.9998507425815903,
+          "scoped_fj_mac": 225.94328887267827,
+          "max_R_sideband_fraction": 0.00012257674096594062,
+          "max_S_sideband_fraction": 0.0009552782116259984,
+          "max_program_outside_supplied_band": 1.5626233134113932e-06,
+          "data_signal_filter_discard_pj": 0.006573019373186256,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 6.184729819475068e-10,
+          "native_input_X_hold_error": 0.0871622031834749,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 225.51678092382605
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.036366776214578574,
+      "single": 0.03994620912808144,
+      "imaginary_output_ratio": 0.028294364804163377,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.13407116981542,
+          "all_mode_signal_gain": 1.8336235440998385,
+          "terminal": 2.9824303410920048,
+          "scoped_fj_mac": 225.09873060087293,
+          "max_R_sideband_fraction": 0.0006317151225145867,
+          "max_S_sideband_fraction": 0.0006446538442980154,
+          "max_program_outside_supplied_band": 2.6901214725816303e-05,
+          "data_signal_filter_discard_pj": 0.005008605350352006,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 1.6316132338297894e-10,
+          "native_input_X_hold_error": 0.044707152966163434,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.1665288899929,
+          "all_mode_signal_gain": 1.7656222632217708,
+          "terminal": 3.988196577144519,
+          "scoped_fj_mac": 225.94447589887477,
+          "max_R_sideband_fraction": 0.0007325079496239839,
+          "max_S_sideband_fraction": 0.0013452828997662092,
+          "max_program_outside_supplied_band": 3.7252400133080954e-05,
+          "data_signal_filter_discard_pj": 0.006601376552266458,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 3.968951719747559e-10,
+          "native_input_X_hold_error": 0.06705981754107423,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 225.52160324987386
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.020390433019714705,
+      "single": 0.011065477169202571,
+      "imaginary_output_ratio": 0.006503393048595188,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.118872606510333,
+          "all_mode_signal_gain": 1.8348568397178477,
+          "terminal": 2.9880444200943432,
+          "scoped_fj_mac": 225.09037941218818,
+          "max_R_sideband_fraction": 5.4578171480024196e-05,
+          "max_S_sideband_fraction": 0.00011593429589717985,
+          "max_program_outside_supplied_band": 6.638165770400661e-07,
+          "data_signal_filter_discard_pj": 0.00498966390301738,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 1.5558025900658337e-10,
+          "native_input_X_hold_error": 0.012499962249736648,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.150015905478494,
+          "all_mode_signal_gain": 1.7732454970442848,
+          "terminal": 4.017033760549282,
+          "scoped_fj_mac": 225.96442333158765,
+          "max_R_sideband_fraction": 0.00011203852982155649,
+          "max_S_sideband_fraction": 0.0009591852537876866,
+          "max_program_outside_supplied_band": 5.34710799748872e-07,
+          "data_signal_filter_discard_pj": 0.006597292605858871,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 3.702325351080302e-10,
+          "native_input_X_hold_error": 0.013073564826993504,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 225.52740137188792
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.25,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.03852506888991632,
+      "single": 0.03383455731675815,
+      "imaginary_output_ratio": 0.03243553398470611,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.119186953164196,
+          "all_mode_signal_gain": 1.834786930617272,
+          "terminal": 2.9875523657540026,
+          "scoped_fj_mac": 225.09013179540113,
+          "max_R_sideband_fraction": 6.239763795801156e-05,
+          "max_S_sideband_fraction": 0.00013125176363149027,
+          "max_program_outside_supplied_band": 2.121201422733421e-06,
+          "data_signal_filter_discard_pj": 0.004989473703304058,
+          "max_RK_steps_per_slot": 13,
+          "total_photon_invariant": 7.652191407795092e-11,
+          "native_input_X_hold_error": 0.056430460804480144,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.150089065237587,
+          "all_mode_signal_gain": 1.7716905808008125,
+          "terminal": 4.009518220044169,
+          "scoped_fj_mac": 225.95542603459813,
+          "max_R_sideband_fraction": 0.00013590530475848794,
+          "max_S_sideband_fraction": 0.0009710841898564748,
+          "max_program_outside_supplied_band": 3.7695694578010475e-06,
+          "data_signal_filter_discard_pj": 0.006587238260540617,
+          "max_RK_steps_per_slot": 13,
+          "total_photon_invariant": 1.2036626155073742e-10,
+          "native_input_X_hold_error": 0.05310638603172505,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 225.52277891499963
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.8376704457045928,
+      "single": 0.7386414003317006,
+      "imaginary_output_ratio": 0.18346385836635104,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 29.73535976694017,
+          "all_mode_signal_gain": 1.40774553168457,
+          "terminal": 1.394792539316171,
+          "scoped_fj_mac": 228.68650338380658,
+          "max_R_sideband_fraction": 0.2052074632548102,
+          "max_S_sideband_fraction": 0.2053025626034647,
+          "max_program_outside_supplied_band": 0.010609092601724157,
+          "data_signal_filter_discard_pj": 0.01114639821429608,
+          "max_RK_steps_per_slot": 26,
+          "total_photon_invariant": 2.4272144570973285e-10,
+          "native_input_X_hold_error": 0.7410708141485008,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 30.437266945762424,
+          "all_mode_signal_gain": 0.504233505233373,
+          "terminal": 0.46880624282415184,
+          "scoped_fj_mac": 227.43443486233554,
+          "max_R_sideband_fraction": 0.22790090496283777,
+          "max_S_sideband_fraction": 0.22727425807722368,
+          "max_program_outside_supplied_band": 0.013915630473035345,
+          "data_signal_filter_discard_pj": 0.005401621523298786,
+          "max_RK_steps_per_slot": 28,
+          "total_photon_invariant": 1.3734095576296643e-10,
+          "native_input_X_hold_error": 0.8203568354934805,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 228.06046912307107
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 2,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.13251293064338332,
+      "single": 0.13056266600285787,
+      "imaginary_output_ratio": 0.12482413457630494,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.124092583343003,
+          "all_mode_signal_gain": 1.8336968191640846,
+          "terminal": 2.9798949802885284,
+          "scoped_fj_mac": 225.08628992866127,
+          "max_R_sideband_fraction": 0.0002743720756331891,
+          "max_S_sideband_fraction": 0.00036881368035412976,
+          "max_program_outside_supplied_band": 3.0198187390806375e-05,
+          "data_signal_filter_discard_pj": 0.004986519947164357,
+          "max_RK_steps_per_slot": 26,
+          "total_photon_invariant": 1.8458599503331696e-11,
+          "native_input_X_hold_error": 0.22394039598271126,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.15117351263302,
+          "all_mode_signal_gain": 1.747757409964049,
+          "terminal": 3.8946709693920982,
+          "scoped_fj_mac": 225.81773006050474,
+          "max_R_sideband_fraction": 0.0005149812967512046,
+          "max_S_sideband_fraction": 0.0011489553240614514,
+          "max_program_outside_supplied_band": 5.469774687871798e-05,
+          "data_signal_filter_discard_pj": 0.006432622275272159,
+          "max_RK_steps_per_slot": 28,
+          "total_photon_invariant": 2.1067432989920406e-11,
+          "native_input_X_hold_error": 0.20748475039166578,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 225.45200999458302
+    },
+    {
+      "width": 16,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 31,
+        "total_source_addresses": 32,
+        "pump_centers_offset_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "union_source_span_thz": 1.55,
+        "each_program_span_thz": 0.75,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.01902814050569761,
+      "single": 0.010848743248341374,
+      "imaginary_output_ratio": 0.008010327120300541,
+      "stages": [
+        {
+          "main_pump": 196.14860554586565,
+          "two_references": 24.12147736734957,
+          "all_mode_signal_gain": 1.8961166803899867,
+          "terminal": 2.9927615410886212,
+          "scoped_fj_mac": 225.1589611346938,
+          "max_R_sideband_fraction": 7.390924011896338e-05,
+          "max_S_sideband_fraction": 0.00011661359674242089,
+          "max_program_outside_supplied_band": 3.1282413622824023e-06,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 1.3045311881444224e-10,
+          "native_input_X_hold_error": 0.013367814768339991,
+          "window_rolloff": 2.0771098889596644e-05
+        },
+        {
+          "main_pump": 196.02412816851557,
+          "two_references": 24.153145124660565,
+          "all_mode_signal_gain": 1.8727146518430882,
+          "terminal": 4.031287769955526,
+          "scoped_fj_mac": 226.08127571497477,
+          "max_R_sideband_fraction": 0.00015921218278280858,
+          "max_S_sideband_fraction": 0.0006855184756516808,
+          "max_program_outside_supplied_band": 3.2981938514753395e-06,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 2.860265306698965e-10,
+          "native_input_X_hold_error": 0.014054336397916825,
+          "window_rolloff": 7.304864806491385e-05
+        }
+      ],
+      "loaded_cost": 225.6201184248343
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.03538552218226891,
+      "single": 0.020864638086182132,
+      "imaginary_output_ratio": 1.094720039910389e-15,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.144412982838164,
+          "all_mode_signal_gain": 1.7895347515840665,
+          "terminal": 1.3146332353774817,
+          "scoped_fj_mac": 77.32121940511892,
+          "max_R_sideband_fraction": 0.00018445685645329668,
+          "max_S_sideband_fraction": 0.0005999810953877249,
+          "max_program_outside_supplied_band": 1.0770670804127747e-06,
+          "data_signal_filter_discard_pj": 0.013713667578592147,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.857805879975948e-10,
+          "native_input_X_hold_error": 0.01631882878991338,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.148706135355376,
+          "all_mode_signal_gain": 1.422128888127645,
+          "terminal": 1.3523576024066652,
+          "scoped_fj_mac": 77.01151667013588,
+          "max_R_sideband_fraction": 0.000267982545895995,
+          "max_S_sideband_fraction": 0.0009409975999680187,
+          "max_program_outside_supplied_band": 5.673280635276612e-07,
+          "data_signal_filter_discard_pj": 0.009010274428373091,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 5.369984783197027e-10,
+          "native_input_X_hold_error": 0.016101042588659832,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 77.1663680376274
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.030366642021010897,
+      "single": 0.017903407928089782,
+      "imaginary_output_ratio": 7.515276560467436e-16,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.1476319627095,
+          "all_mode_signal_gain": 1.8989057421487356,
+          "terminal": 1.3238106518300294,
+          "scoped_fj_mac": 77.44298679200747,
+          "max_R_sideband_fraction": 0.00032670592179129265,
+          "max_S_sideband_fraction": 0.0005911798936540924,
+          "max_program_outside_supplied_band": 1.4032918660644711e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.372647162056959e-10,
+          "native_input_X_hold_error": 0.01824997869298848,
+          "window_rolloff": 0.00016940595599802211
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.145805466918743,
+          "all_mode_signal_gain": 1.4779804534137981,
+          "terminal": 1.3666853514975623,
+          "scoped_fj_mac": 77.0787953160763,
+          "max_R_sideband_fraction": 0.00035204287241696886,
+          "max_S_sideband_fraction": 0.0007356610997528712,
+          "max_program_outside_supplied_band": 8.213275189072888e-06,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 5.081904550485531e-10,
+          "native_input_X_hold_error": 0.017164862770096854,
+          "window_rolloff": 3.842083617613649e-05
+        }
+      ],
+      "loaded_cost": 77.26089105404188
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.01,
+      "source_phase_precorrection": "none",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.08128237182517277,
+      "single": 0.08146861984062101,
+      "imaginary_output_ratio": 0.06996557443886117,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.144545624735187,
+          "all_mode_signal_gain": 1.7893849089863034,
+          "terminal": 1.3139251129830478,
+          "scoped_fj_mac": 77.32049408202373,
+          "max_R_sideband_fraction": 0.00019391054645379047,
+          "max_S_sideband_fraction": 0.0006094518750281441,
+          "max_program_outside_supplied_band": 1.975317211244665e-06,
+          "data_signal_filter_discard_pj": 0.013715086535025903,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.888941733195932e-10,
+          "native_input_X_hold_error": 0.14030183277756417,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.148420142980308,
+          "all_mode_signal_gain": 1.4173329418264844,
+          "terminal": 1.3418662418308724,
+          "scoped_fj_mac": 76.99594337088386,
+          "max_R_sideband_fraction": 0.00027691641831228964,
+          "max_S_sideband_fraction": 0.0009287881174050439,
+          "max_program_outside_supplied_band": 8.024604394307744e-07,
+          "data_signal_filter_discard_pj": 0.008943335983443039,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 5.378359141251172e-10,
+          "native_input_X_hold_error": 0.12992479432349355,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 77.1582187264538
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.06404571185090883,
+      "single": 0.057286065674486346,
+      "imaginary_output_ratio": 0.04967409496076156,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.147624084944734,
+          "all_mode_signal_gain": 1.7880968358987315,
+          "terminal": 1.311528234127465,
+          "scoped_fj_mac": 77.31988759029014,
+          "max_R_sideband_fraction": 0.00046170398425260384,
+          "max_S_sideband_fraction": 0.0008446599624133411,
+          "max_program_outside_supplied_band": 2.5082998936887257e-05,
+          "data_signal_filter_discard_pj": 0.013769341550321596,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 2.7308677893999127e-10,
+          "native_input_X_hold_error": 0.07637424172515685,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.15149807144073,
+          "all_mode_signal_gain": 1.4161183139710276,
+          "terminal": 1.3425714168546519,
+          "scoped_fj_mac": 76.99851184651261,
+          "max_R_sideband_fraction": 0.0005257663376206922,
+          "max_S_sideband_fraction": 0.0011271791583807866,
+          "max_program_outside_supplied_band": 1.6910050145257927e-05,
+          "data_signal_filter_discard_pj": 0.00900542991855107,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 4.223290276354139e-10,
+          "native_input_X_hold_error": 0.0639124802462444,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 77.15919971840137
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.04173550711874025,
+      "single": 0.03293979942075136,
+      "imaginary_output_ratio": 0.02100539686926128,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.144436629685597,
+          "all_mode_signal_gain": 1.7894995888992196,
+          "terminal": 1.3144909779148253,
+          "scoped_fj_mac": 77.32106563181885,
+          "max_R_sideband_fraction": 0.00018548577207133654,
+          "max_S_sideband_fraction": 0.0006006368048220301,
+          "max_program_outside_supplied_band": 1.159139066064796e-06,
+          "data_signal_filter_discard_pj": 0.013712792778597375,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 2.3967304956362764e-10,
+          "native_input_X_hold_error": 0.05138453613035042,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.148675515753332,
+          "all_mode_signal_gain": 1.4215263944773655,
+          "terminal": 1.3510830492618247,
+          "scoped_fj_mac": 77.00960900373873,
+          "max_R_sideband_fraction": 0.00026841051270132255,
+          "max_S_sideband_fraction": 0.0009391100505304895,
+          "max_program_outside_supplied_band": 7.130014151313091e-07,
+          "data_signal_filter_discard_pj": 0.00900192869464669,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 4.02567218907582e-10,
+          "native_input_X_hold_error": 0.04149019954859963,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 77.16533731777879
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.25,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.11507650164227233,
+      "single": 0.12890856648115365,
+      "imaginary_output_ratio": 0.10235582578124121,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.145003840270814,
+          "all_mode_signal_gain": 1.7886574521409273,
+          "terminal": 1.3110860208715014,
+          "scoped_fj_mac": 77.31738574860243,
+          "max_R_sideband_fraction": 0.0002102023036971712,
+          "max_S_sideband_fraction": 0.0006164602765339477,
+          "max_program_outside_supplied_band": 7.484691374237684e-06,
+          "data_signal_filter_discard_pj": 0.013691888988410915,
+          "max_RK_steps_per_slot": 11,
+          "total_photon_invariant": 1.0336429460334977e-10,
+          "native_input_X_hold_error": 0.2432916355350162,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.147948193973043,
+          "all_mode_signal_gain": 1.40721297381907,
+          "terminal": 1.3209292454843928,
+          "scoped_fj_mac": 76.96441445752271,
+          "max_R_sideband_fraction": 0.0002782683565402122,
+          "max_S_sideband_fraction": 0.0008960957814050374,
+          "max_program_outside_supplied_band": 5.4125585953190836e-06,
+          "data_signal_filter_discard_pj": 0.008804249706387643,
+          "max_RK_steps_per_slot": 10,
+          "total_photon_invariant": 9.613152236808539e-11,
+          "native_input_X_hold_error": 0.1897831640066896,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 77.14090010306256
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.9010062494458501,
+      "single": 0.8034312094045898,
+      "imaginary_output_ratio": 0.22879473478697304,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 9.365029221182986,
+          "all_mode_signal_gain": 1.3556019699817798,
+          "terminal": 0.6403970864687936,
+          "scoped_fj_mac": 77.43366671295276,
+          "max_R_sideband_fraction": 0.09934321993789874,
+          "max_S_sideband_fraction": 0.09859266965291558,
+          "max_program_outside_supplied_band": 0.00967706959685799,
+          "data_signal_filter_discard_pj": 0.03088736841453953,
+          "max_RK_steps_per_slot": 23,
+          "total_photon_invariant": 1.6595698481762048e-10,
+          "native_input_X_hold_error": 0.9693328090026204,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 9.294751284260405,
+          "all_mode_signal_gain": 0.46511380514083733,
+          "terminal": 0.22327364944839115,
+          "scoped_fj_mac": 76.07146278309582,
+          "max_R_sideband_fraction": 0.09559029961760612,
+          "max_S_sideband_fraction": 0.09526344839702539,
+          "max_program_outside_supplied_band": 0.006557133988785546,
+          "data_signal_filter_discard_pj": 0.008961095986030867,
+          "max_RK_steps_per_slot": 21,
+          "total_photon_invariant": 1.1675603189046937e-10,
+          "native_input_X_hold_error": 0.7836174648879372,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 76.7525647480243
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 4,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.3892747341713091,
+      "single": 0.49502282840806766,
+      "imaginary_output_ratio": 0.2836143099427662,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.153796289944065,
+          "all_mode_signal_gain": 1.7759282530143061,
+          "terminal": 1.2601796481179468,
+          "scoped_fj_mac": 77.2625426263955,
+          "max_R_sideband_fraction": 0.0008074675885249016,
+          "max_S_sideband_fraction": 0.0009553586830104432,
+          "max_program_outside_supplied_band": 0.00010516664147464105,
+          "data_signal_filter_discard_pj": 0.01338740098923529,
+          "max_RK_steps_per_slot": 23,
+          "total_photon_invariant": 6.234517422941149e-11,
+          "native_input_X_hold_error": 0.918454611655348,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.13827480901014,
+          "all_mode_signal_gain": 1.2159955529441742,
+          "terminal": 0.9409725818831446,
+          "scoped_fj_mac": 76.38356698808366,
+          "max_R_sideband_fraction": 0.0008716473467890173,
+          "max_S_sideband_fraction": 0.0007541296287736365,
+          "max_program_outside_supplied_band": 5.5851917455607136e-05,
+          "data_signal_filter_discard_pj": 0.006276165912446986,
+          "max_RK_steps_per_slot": 21,
+          "total_photon_invariant": 2.0018889051207062e-11,
+          "native_input_X_hold_error": 0.6507691708560319,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 76.82305480723957
+    },
+    {
+      "width": 32,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 63,
+        "total_source_addresses": 64,
+        "pump_centers_offset_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "union_source_span_thz": 3.15,
+        "each_program_span_thz": 1.55,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.038647258433801554,
+      "single": 0.03346775624459088,
+      "imaginary_output_ratio": 0.022902698847113316,
+      "stages": [
+        {
+          "main_pump": 66.0726384353192,
+          "two_references": 8.147660831567904,
+          "all_mode_signal_gain": 1.8988897798840556,
+          "terminal": 1.323632242155961,
+          "scoped_fj_mac": 77.44282128892712,
+          "max_R_sideband_fraction": 0.0003275393760612255,
+          "max_S_sideband_fraction": 0.0005920483207578764,
+          "max_program_outside_supplied_band": 1.4113240628277346e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 3.1490516618630673e-10,
+          "native_input_X_hold_error": 0.05563402047069776,
+          "window_rolloff": 0.0001733617776271368
+        },
+        {
+          "main_pump": 66.08832404424619,
+          "two_references": 8.145774908424658,
+          "all_mode_signal_gain": 1.4772385784701174,
+          "terminal": 1.3651609125802298,
+          "scoped_fj_mac": 77.07649844372122,
+          "max_R_sideband_fraction": 0.0003520194163882939,
+          "max_S_sideband_fraction": 0.0007346925411596539,
+          "max_program_outside_supplied_band": 8.320886320634102e-06,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.3607458350010164e-10,
+          "native_input_X_hold_error": 0.04416627589567282,
+          "window_rolloff": 4.146899991778855e-05
+        }
+      ],
+      "loaded_cost": 77.25965986632417
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.11005943962397954,
+      "single": 0.059246434216895544,
+      "imaginary_output_ratio": 1.9402861115422658e-15,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.90448326103598,
+          "all_mode_signal_gain": 1.9651754229413834,
+          "terminal": 0.8331921111572576,
+          "scoped_fj_mac": 29.113041984852547,
+          "max_R_sideband_fraction": 0.0011148829747752442,
+          "max_S_sideband_fraction": 0.0031797736153810208,
+          "max_program_outside_supplied_band": 5.058463467766394e-06,
+          "data_signal_filter_discard_pj": 0.028301794053975354,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 1.3481449374905805e-09,
+          "native_input_X_hold_error": 0.050957791195493256,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.913255681680851,
+          "all_mode_signal_gain": 1.891007781212356,
+          "terminal": 0.9148253892364238,
+          "scoped_fj_mac": 29.151594578975523,
+          "max_R_sideband_fraction": 0.0013043731751495313,
+          "max_S_sideband_fraction": 0.003257227948326835,
+          "max_program_outside_supplied_band": 8.49353993215285e-06,
+          "data_signal_filter_discard_pj": 0.0280681880110273,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 6.159671092399856e-10,
+          "native_input_X_hold_error": 0.05368224595430619,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 29.132318281914035
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.10028327445438208,
+      "single": 0.053028425899087364,
+      "imaginary_output_ratio": 2.2157914540200078e-15,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.9033905180993718,
+          "all_mode_signal_gain": 2.054198850406456,
+          "terminal": 0.8449985044484348,
+          "scoped_fj_mac": 29.21277906267219,
+          "max_R_sideband_fraction": 0.0015883537412391124,
+          "max_S_sideband_fraction": 0.002920430080107672,
+          "max_program_outside_supplied_band": 3.313226400780689e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 9.257138005053399e-10,
+          "native_input_X_hold_error": 0.05550072762375417,
+          "window_rolloff": 9.94638407306206e-05
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.910094917959305,
+          "all_mode_signal_gain": 1.9925758715380004,
+          "terminal": 0.9356080105269634,
+          "scoped_fj_mac": 29.270784526870163,
+          "max_R_sideband_fraction": 0.0021383803896068976,
+          "max_S_sideband_fraction": 0.003480826566741424,
+          "max_program_outside_supplied_band": 6.686123641019837e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 6.659974867856831e-10,
+          "native_input_X_hold_error": 0.05997574753374794,
+          "window_rolloff": 0.0003122745951746543
+        }
+      ],
+      "loaded_cost": 29.24178179477118
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.01,
+      "source_phase_precorrection": "none",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.15773448273431412,
+      "single": 0.1308952264473661,
+      "imaginary_output_ratio": 0.09779621171669681,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.904433104736158,
+          "all_mode_signal_gain": 1.9643130868966674,
+          "terminal": 0.8313127987511467,
+          "scoped_fj_mac": 29.1102501801019,
+          "max_R_sideband_fraction": 0.0011123768540460821,
+          "max_S_sideband_fraction": 0.0031682483937979233,
+          "max_program_outside_supplied_band": 5.1829636733558004e-06,
+          "data_signal_filter_discard_pj": 0.02829356230645904,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 1.3463410883429465e-09,
+          "native_input_X_hold_error": 0.2204993914725932,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.912366990366462,
+          "all_mode_signal_gain": 1.8729355968947679,
+          "terminal": 0.8972981549426575,
+          "scoped_fj_mac": 29.11510646904978,
+          "max_R_sideband_fraction": 0.001294005873609394,
+          "max_S_sideband_fraction": 0.003175215838924217,
+          "max_program_outside_supplied_band": 8.357075767295719e-06,
+          "data_signal_filter_discard_pj": 0.02754650529123845,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 5.910802837400598e-10,
+          "native_input_X_hold_error": 0.21293029034297253,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 29.11267832457584
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.15793480176868838,
+      "single": 0.13173170140644236,
+      "imaginary_output_ratio": 0.09417431043838745,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.9050170759853033,
+          "all_mode_signal_gain": 1.9624486236966252,
+          "terminal": 0.8297885437808332,
+          "scoped_fj_mac": 29.10744543318069,
+          "max_R_sideband_fraction": 0.0012025825742907337,
+          "max_S_sideband_fraction": 0.0032203026271034885,
+          "max_program_outside_supplied_band": 1.2772779630410014e-05,
+          "data_signal_filter_discard_pj": 0.0283903669335004,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 1.3591571749976856e-09,
+          "native_input_X_hold_error": 0.20736139222613767,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.912854512363662,
+          "all_mode_signal_gain": 1.8672307800722272,
+          "terminal": 0.8928282798732143,
+          "scoped_fj_mac": 29.105419299155,
+          "max_R_sideband_fraction": 0.0013869746735299948,
+          "max_S_sideband_fraction": 0.003225819195511015,
+          "max_program_outside_supplied_band": 1.5210148238464782e-05,
+          "data_signal_filter_discard_pj": 0.02754548895146549,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 6.337323557850176e-10,
+          "native_input_X_hold_error": 0.19389879578681066,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 29.106432366167844
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.15381117921831175,
+      "single": 0.12388290721716248,
+      "imaginary_output_ratio": 0.09225054524167693,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.9044682127096677,
+          "all_mode_signal_gain": 1.9642607944690815,
+          "terminal": 0.8313776599360735,
+          "scoped_fj_mac": 29.110297856832748,
+          "max_R_sideband_fraction": 0.0011199422208483245,
+          "max_S_sideband_fraction": 0.0031708229044901115,
+          "max_program_outside_supplied_band": 5.427290641346616e-06,
+          "data_signal_filter_discard_pj": 0.02826973189259842,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 1.360152250333831e-09,
+          "native_input_X_hold_error": 0.20590881767545113,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.9125687663366104,
+          "all_mode_signal_gain": 1.8751695801989805,
+          "terminal": 0.898963146639278,
+          "scoped_fj_mac": 29.119207220020765,
+          "max_R_sideband_fraction": 0.0013162680417740935,
+          "max_S_sideband_fraction": 0.0031808808982047854,
+          "max_program_outside_supplied_band": 8.59363146976655e-06,
+          "data_signal_filter_discard_pj": 0.02756924983761861,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 6.006636900376556e-10,
+          "native_input_X_hold_error": 0.18887223495102354,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 29.114752538426757
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.25,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.4699291569318937,
+      "single": 0.5263431421593586,
+      "imaginary_output_ratio": 0.2949721557996705,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.904152487460251,
+          "all_mode_signal_gain": 1.943124682667253,
+          "terminal": 0.7904226754458461,
+          "scoped_fj_mac": 29.047891035291283,
+          "max_R_sideband_fraction": 0.00121822117739534,
+          "max_S_sideband_fraction": 0.0029637643774833577,
+          "max_program_outside_supplied_band": 3.143754921264286e-05,
+          "data_signal_filter_discard_pj": 0.02755465760822562,
+          "max_RK_steps_per_slot": 9,
+          "total_photon_invariant": 3.4737393933031963e-10,
+          "native_input_X_hold_error": 0.930497305229461,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.899616539426536,
+          "all_mode_signal_gain": 1.5619310635074821,
+          "terminal": 0.6007157755615982,
+          "scoped_fj_mac": 28.49476910534151,
+          "max_R_sideband_fraction": 0.0013477311429654915,
+          "max_S_sideband_fraction": 0.001845715252540292,
+          "max_program_outside_supplied_band": 2.800602545982578e-05,
+          "data_signal_filter_discard_pj": 0.018249264996242402,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 1.5240378131716839e-10,
+          "native_input_X_hold_error": 0.7673432431986225,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 28.771330070316395
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.9719435393227891,
+      "single": 1.057881772326962,
+      "imaginary_output_ratio": 0.16317598216179763,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 3.139015682287055,
+          "all_mode_signal_gain": 1.3669618402428154,
+          "terminal": 0.32677664299540593,
+          "scoped_fj_mac": 28.242945355243204,
+          "max_R_sideband_fraction": 0.05169431303745209,
+          "max_S_sideband_fraction": 0.05158537264924401,
+          "max_program_outside_supplied_band": 0.004183992766947919,
+          "data_signal_filter_discard_pj": 0.060560949186792175,
+          "max_RK_steps_per_slot": 18,
+          "total_photon_invariant": 4.3233022474234504e-10,
+          "native_input_X_hold_error": 1.5078841200391513,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 3.1100927137362153,
+          "all_mode_signal_gain": 0.43694713950537184,
+          "terminal": 0.09882422243660637,
+          "scoped_fj_mac": 27.078369802524087,
+          "max_R_sideband_fraction": 0.04216105409327209,
+          "max_S_sideband_fraction": 0.04183861057739202,
+          "max_program_outside_supplied_band": 0.004697136433858606,
+          "data_signal_filter_discard_pj": 0.0181560883203089,
+          "max_RK_steps_per_slot": 17,
+          "total_photon_invariant": 6.042424101084453e-11,
+          "native_input_X_hold_error": 0.8730510010610752,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 27.660657578883644
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 8,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 1.1843292805446488,
+      "single": 1.366749644858598,
+      "imaginary_output_ratio": 0.30809256549856234,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.905505251224978,
+          "all_mode_signal_gain": 1.7473280420372277,
+          "terminal": 0.4890250336298235,
+          "scoped_fj_mac": 28.55204951660996,
+          "max_R_sideband_fraction": 0.0027729983648921985,
+          "max_S_sideband_fraction": 0.00332794993867902,
+          "max_program_outside_supplied_band": 0.00025237969257618786,
+          "data_signal_filter_discard_pj": 0.02355224514674344,
+          "max_RK_steps_per_slot": 20,
+          "total_photon_invariant": 1.3832801614790017e-10,
+          "native_input_X_hold_error": 1.7139877318335208,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.8829687930840224,
+          "all_mode_signal_gain": 0.8066538184210383,
+          "terminal": 0.24138652752344114,
+          "scoped_fj_mac": 27.363514865874397,
+          "max_R_sideband_fraction": 0.000697078457316147,
+          "max_S_sideband_fraction": 0.000811506646893112,
+          "max_program_outside_supplied_band": 7.003065896293847e-05,
+          "data_signal_filter_discard_pj": 0.007614689295867115,
+          "max_RK_steps_per_slot": 17,
+          "total_photon_invariant": 2.768843738361681e-11,
+          "native_input_X_hold_error": 1.3271770702682557,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 27.957782191242178
+    },
+    {
+      "width": 64,
+      "grid": {
+        "pitch_GHz": 25.0,
+        "programmable_teeth": 127,
+        "total_source_addresses": 128,
+        "pump_centers_offset_thz": [
+          -2.3874999999999997,
+          2.3874999999999997
+        ],
+        "union_source_span_thz": 6.35,
+        "each_program_span_thz": 3.15,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.15494882983733643,
+      "single": 0.12733395848947726,
+      "imaginary_output_ratio": 0.10275888810300082,
+      "stages": [
+        {
+          "main_pump": 23.410191189717928,
+          "two_references": 2.9034044373639434,
+          "all_mode_signal_gain": 2.053502006503467,
+          "terminal": 0.8428559232618029,
+          "scoped_fj_mac": 29.20995355684714,
+          "max_R_sideband_fraction": 0.001595283864256114,
+          "max_S_sideband_fraction": 0.002913731062004987,
+          "max_program_outside_supplied_band": 3.4150138409794195e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 9.381121531518578e-10,
+          "native_input_X_hold_error": 0.21909463024571188,
+          "window_rolloff": 0.0001755982681962805
+        },
+        {
+          "main_pump": 23.432505726845896,
+          "two_references": 2.909478687302732,
+          "all_mode_signal_gain": 1.9739441669404192,
+          "terminal": 0.9164781687146926,
+          "scoped_fj_mac": 29.23240674980374,
+          "max_R_sideband_fraction": 0.0021353198247727745,
+          "max_S_sideband_fraction": 0.003422510215110086,
+          "max_program_outside_supplied_band": 6.492453545359211e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 6.469039845244748e-10,
+          "native_input_X_hold_error": 0.20800446926413443,
+          "window_rolloff": 0.00042583483495664624
+        }
+      ],
+      "loaded_cost": 29.22118015332544
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.0807316349898958,
+      "single": 0.04911458269957554,
+      "imaginary_output_ratio": 4.423733699168093e-15,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.4406152518947573,
+          "all_mode_signal_gain": 2.1954443510619672,
+          "terminal": 0.49026612422171095,
+          "scoped_fj_mac": 24.891850678264227,
+          "max_R_sideband_fraction": 0.0005733661510182175,
+          "max_S_sideband_fraction": 0.002001643896030081,
+          "max_program_outside_supplied_band": 3.731450325505925e-06,
+          "data_signal_filter_discard_pj": 0.030011337485562985,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 3.429560845846625e-10,
+          "native_input_X_hold_error": 0.048307875617252395,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.438194878330616,
+          "all_mode_signal_gain": 1.8495069478882586,
+          "terminal": 0.4098092122285804,
+          "scoped_fj_mac": 24.475447268246963,
+          "max_R_sideband_fraction": 0.0004803230031837913,
+          "max_S_sideband_fraction": 0.001365948003500983,
+          "max_program_outside_supplied_band": 1.553367505069403e-06,
+          "data_signal_filter_discard_pj": 0.02512389840168444,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 2.559489790731565e-10,
+          "native_input_X_hold_error": 0.03874584767042831,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 24.683648973255593
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.07469648899907096,
+      "single": 0.04569156643238803,
+      "imaginary_output_ratio": 3.737736405286169e-15,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.440536368943627,
+          "all_mode_signal_gain": 2.305134826109661,
+          "terminal": 0.4940003764343262,
+          "scoped_fj_mac": 25.00519652257341,
+          "max_R_sideband_fraction": 0.000893616336601788,
+          "max_S_sideband_fraction": 0.0020532165644179257,
+          "max_program_outside_supplied_band": 4.5246301384138654e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 2.6985519931305003e-10,
+          "native_input_X_hold_error": 0.05410847963736578,
+          "window_rolloff": 5.644978440674415e-06
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.4384162234528453,
+          "all_mode_signal_gain": 1.9585936711961114,
+          "terminal": 0.41543770007619746,
+          "scoped_fj_mac": 24.590383824524665,
+          "max_R_sideband_fraction": 0.000735246428453018,
+          "max_S_sideband_fraction": 0.0012502152430213798,
+          "max_program_outside_supplied_band": 3.13971953469494e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 2.560182750466155e-10,
+          "native_input_X_hold_error": 0.04396211698932368,
+          "window_rolloff": 2.485783081118829e-06
+        }
+      ],
+      "loaded_cost": 24.79779017354904
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.01,
+      "source_phase_precorrection": "none",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.15790019474393702,
+      "single": 0.15232618284842955,
+      "imaginary_output_ratio": 0.11946183651808492,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.4405016546022917,
+          "all_mode_signal_gain": 2.1930081253690936,
+          "terminal": 0.48744620562093094,
+          "scoped_fj_mac": 24.886480936678108,
+          "max_R_sideband_fraction": 0.0005695639120196772,
+          "max_S_sideband_fraction": 0.001971569851536681,
+          "max_program_outside_supplied_band": 3.794565772152758e-06,
+          "data_signal_filter_discard_pj": 0.029982219200590444,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 3.270357214017153e-10,
+          "native_input_X_hold_error": 0.27452133330829626,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.437573002344572,
+          "all_mode_signal_gain": 1.8214809929897675,
+          "terminal": 0.3962896643989385,
+          "scoped_fj_mac": 24.433279889532788,
+          "max_R_sideband_fraction": 0.000471714071061502,
+          "max_S_sideband_fraction": 0.001275267461147922,
+          "max_program_outside_supplied_band": 1.5310175995875142e-06,
+          "data_signal_filter_discard_pj": 0.024319873954246535,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 2.4561905488725653e-10,
+          "native_input_X_hold_error": 0.26603102005535056,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 24.659880413105448
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.16598509161755612,
+      "single": 0.17968286234975162,
+      "imaginary_output_ratio": 0.12100571992495862,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.440648657831986,
+          "all_mode_signal_gain": 2.190616041890611,
+          "terminal": 0.4857605760474062,
+          "scoped_fj_mac": 24.8825502268558,
+          "max_R_sideband_fraction": 0.0006020918284687093,
+          "max_S_sideband_fraction": 0.0019401819248769936,
+          "max_program_outside_supplied_band": 5.8353259571042315e-06,
+          "data_signal_filter_discard_pj": 0.030015125768429938,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 3.1426177691164914e-10,
+          "native_input_X_hold_error": 0.31975274837684897,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.4375612565042077,
+          "all_mode_signal_gain": 1.807241930315132,
+          "terminal": 0.38916663814451685,
+          "scoped_fj_mac": 24.411906054763367,
+          "max_R_sideband_fraction": 0.0005099355172860642,
+          "max_S_sideband_fraction": 0.0012621241538532946,
+          "max_program_outside_supplied_band": 6.479150946314682e-06,
+          "data_signal_filter_discard_pj": 0.023916511733527775,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 2.437731950072594e-10,
+          "native_input_X_hold_error": 0.27826656165357744,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 24.64722814080958
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.1599573445929864,
+      "single": 0.17143035461924286,
+      "imaginary_output_ratio": 0.11679280099049515,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.4405011234859306,
+          "all_mode_signal_gain": 2.1924427574991223,
+          "terminal": 0.4868543161775317,
+          "scoped_fj_mac": 24.88532314824838,
+          "max_R_sideband_fraction": 0.0005779438348263444,
+          "max_S_sideband_fraction": 0.0019631909170919615,
+          "max_program_outside_supplied_band": 3.93688606803444e-06,
+          "data_signal_filter_discard_pj": 0.029923262595317853,
+          "max_RK_steps_per_slot": 4,
+          "total_photon_invariant": 3.1833041200842254e-10,
+          "native_input_X_hold_error": 0.3128061930821202,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.4374714940137845,
+          "all_mode_signal_gain": 1.814214259113739,
+          "terminal": 0.39177867937780964,
+          "scoped_fj_mac": 24.421400662304844,
+          "max_R_sideband_fraction": 0.0004714789015042298,
+          "max_S_sideband_fraction": 0.0012528385952367271,
+          "max_program_outside_supplied_band": 1.5098319703366059e-06,
+          "data_signal_filter_discard_pj": 0.023974956434572366,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 2.390733290178517e-10,
+          "native_input_X_hold_error": 0.27511418512288327,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 24.65336190527661
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.25,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.6054983620797088,
+      "single": 0.7467767319977756,
+      "imaginary_output_ratio": 0.22928729978918094,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.438188271036646,
+          "all_mode_signal_gain": 2.126949424833959,
+          "terminal": 0.4160482309384346,
+          "scoped_fj_mac": 24.746710877894834,
+          "max_R_sideband_fraction": 0.0006662707063298523,
+          "max_S_sideband_fraction": 0.0013136800379519586,
+          "max_program_outside_supplied_band": 1.7608960927950612e-05,
+          "data_signal_filter_discard_pj": 0.02806178124764677,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 1.703983325105972e-10,
+          "native_input_X_hold_error": 1.3152749213805142,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.4280685209959905,
+          "all_mode_signal_gain": 1.257877865424542,
+          "terminal": 0.14193744350350557,
+          "scoped_fj_mac": 23.605820059723545,
+          "max_R_sideband_fraction": 0.0002292899602045484,
+          "max_S_sideband_fraction": 0.00023013610668043416,
+          "max_program_outside_supplied_band": 5.279089662746372e-06,
+          "data_signal_filter_discard_pj": 0.008645557360833818,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 2.119046717607181e-11,
+          "native_input_X_hold_error": 0.9586098921702594,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 24.17626546880919
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 1.080673224549361,
+      "single": 1.1958197047586305,
+      "imaginary_output_ratio": 0.14549136891855366,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.510025654113957,
+          "all_mode_signal_gain": 1.5307679810594008,
+          "terminal": 0.12281351202662134,
+          "scoped_fj_mac": 23.929132098285773,
+          "max_R_sideband_fraction": 0.015224260528051481,
+          "max_S_sideband_fraction": 0.014357150364929017,
+          "max_program_outside_supplied_band": 0.0014384616330278543,
+          "data_signal_filter_discard_pj": 0.057848124083450796,
+          "max_RK_steps_per_slot": 12,
+          "total_photon_invariant": 1.914128542816244e-10,
+          "native_input_X_hold_error": 1.4222219161416236,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.5018864247905093,
+          "all_mode_signal_gain": 0.32042496858602476,
+          "terminal": 0.031179803287390093,
+          "scoped_fj_mac": 22.631427426463432,
+          "max_R_sideband_fraction": 0.01435230560781442,
+          "max_S_sideband_fraction": 0.0144178330091278,
+          "max_program_outside_supplied_band": 0.002019519387908675,
+          "data_signal_filter_discard_pj": 0.010670607841948386,
+          "max_RK_steps_per_slot": 12,
+          "total_photon_invariant": 3.5891993634782595e-11,
+          "native_input_X_hold_error": 0.895943114448084,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 23.280279762374605
+    },
+    {
+      "width": 96,
+      "grid": {
+        "pitch_GHz": 16.0,
+        "programmable_teeth": 191,
+        "total_source_addresses": 192,
+        "pump_centers_offset_thz": [
+          -2.2960000000000003,
+          2.2960000000000003
+        ],
+        "union_source_span_thz": 6.112,
+        "each_program_span_thz": 3.04,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 12,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 1.2110930906930717,
+      "single": 1.322889526320579,
+      "imaginary_output_ratio": 0.26389321131691895,
+      "stages": [
+        {
+          "main_pump": 19.765524951085794,
+          "two_references": 2.4352916392494453,
+          "all_mode_signal_gain": 1.797033789656824,
+          "terminal": 0.15581438866940986,
+          "scoped_fj_mac": 24.15366476866147,
+          "max_R_sideband_fraction": 0.0022781909986572257,
+          "max_S_sideband_fraction": 0.0021677772575587895,
+          "max_program_outside_supplied_band": 0.00014922579919818268,
+          "data_signal_filter_discard_pj": 0.022260985378913318,
+          "max_RK_steps_per_slot": 12,
+          "total_photon_invariant": 1.1246285150480969e-10,
+          "native_input_X_hold_error": 1.3399832148601802,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 19.777936229799508,
+          "two_references": 2.425875733468807,
+          "all_mode_signal_gain": 0.5078572342019196,
+          "terminal": 0.07520072848149958,
+          "scoped_fj_mac": 22.786869925951734,
+          "max_R_sideband_fraction": 0.00017106281249334998,
+          "max_S_sideband_fraction": 0.00018782097027081335,
+          "max_program_outside_supplied_band": 1.208124489282536e-05,
+          "data_signal_filter_discard_pj": 0.004485498706907605,
+          "max_RK_steps_per_slot": 12,
+          "total_photon_invariant": 5.025592244068068e-12,
+          "native_input_X_hold_error": 1.1625421193879304,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 23.470267347306603
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.11208178049776304,
+      "single": 0.06773605840818782,
+      "imaginary_output_ratio": 4.612249407428266e-15,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.058259854427112,
+          "all_mode_signal_gain": 1.7970068290998946,
+          "terminal": 0.379686241860838,
+          "scoped_fj_mac": 20.885880252882355,
+          "max_R_sideband_fraction": 0.0006174058017840434,
+          "max_S_sideband_fraction": 0.0018758487216895547,
+          "max_program_outside_supplied_band": 3.6364734447014158e-06,
+          "data_signal_filter_discard_pj": 0.055079926453257926,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 3.5589766907513147e-10,
+          "native_input_X_hold_error": 0.06425057928718501,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.0541052572499194,
+          "all_mode_signal_gain": 1.5341116734286102,
+          "terminal": 0.3196351237980597,
+          "scoped_fj_mac": 20.556716795426404,
+          "max_R_sideband_fraction": 0.0005070074820369141,
+          "max_S_sideband_fraction": 0.001361142174314045,
+          "max_program_outside_supplied_band": 3.947499373269103e-06,
+          "data_signal_filter_discard_pj": 0.04886775661214809,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 2.379130423676157e-10,
+          "native_input_X_hold_error": 0.053346024801707644,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 20.721298524154378
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.0,
+      "source_phase_precorrection": "none",
+      "packet_guard": -1,
+      "FFT_grid_factor": 8,
+      "signed_complex_pair_error": 0.1031632111557227,
+      "single": 0.06187048043073669,
+      "imaginary_output_ratio": 4.2402314452737675e-15,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.057244035660751,
+          "all_mode_signal_gain": 1.8847013815827995,
+          "terminal": 0.38480770401400505,
+          "scoped_fj_mac": 20.977680448752068,
+          "max_R_sideband_fraction": 0.000945430014322679,
+          "max_S_sideband_fraction": 0.00181643688128319,
+          "max_program_outside_supplied_band": 4.445361610128096e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.519513307864613e-10,
+          "native_input_X_hold_error": 0.07210769349696608,
+          "window_rolloff": 0.00020726417658913874
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.053587405741627,
+          "all_mode_signal_gain": 1.6387966246334014,
+          "terminal": 0.3265543725178226,
+          "scoped_fj_mac": 20.667803143842665,
+          "max_R_sideband_fraction": 0.0009154672502866834,
+          "max_S_sideband_fraction": 0.0013553699155104404,
+          "max_program_outside_supplied_band": 3.2859225517545276e-05,
+          "data_signal_filter_discard_pj": 0.0,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 2.1750550248902572e-10,
+          "native_input_X_hold_error": 0.06193921645365739,
+          "window_rolloff": 0.00021379948692456887
+        }
+      ],
+      "loaded_cost": 20.822741796297365
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.01,
+      "source_phase_precorrection": "none",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.19607448452931237,
+      "single": 0.1816202509203734,
+      "imaginary_output_ratio": 0.13819337581893248,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.058184993182325,
+          "all_mode_signal_gain": 1.7953814831694415,
+          "terminal": 0.37766626127474023,
+          "scoped_fj_mac": 20.88216006512102,
+          "max_R_sideband_fraction": 0.0006172640937582852,
+          "max_S_sideband_fraction": 0.0018613105828161336,
+          "max_program_outside_supplied_band": 3.720025464670762e-06,
+          "data_signal_filter_discard_pj": 0.0550341260220758,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 3.5661689303327643e-10,
+          "native_input_X_hold_error": 0.3268657572717253,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.0535663189006823,
+          "all_mode_signal_gain": 1.5085713935807008,
+          "terminal": 0.30824986434559937,
+          "scoped_fj_mac": 20.519252317776797,
+          "max_R_sideband_fraction": 0.0004899783782669198,
+          "max_S_sideband_fraction": 0.001275544076184687,
+          "max_program_outside_supplied_band": 3.716384674445905e-06,
+          "data_signal_filter_discard_pj": 0.04695192572505567,
+          "max_RK_steps_per_slot": 5,
+          "total_photon_invariant": 2.2108455156091582e-10,
+          "native_input_X_hold_error": 0.3202739222071429,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 20.70070619144891
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.20115987480696898,
+      "single": 0.20556756740299423,
+      "imaginary_output_ratio": 0.13564464982429922,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.058382901944401,
+          "all_mode_signal_gain": 1.7930562153527057,
+          "terminal": 0.37636062828986105,
+          "scoped_fj_mac": 20.87872707308148,
+          "max_R_sideband_fraction": 0.0006526391841782386,
+          "max_S_sideband_fraction": 0.0018986432006875553,
+          "max_program_outside_supplied_band": 1.5288540599289746e-05,
+          "data_signal_filter_discard_pj": 0.05510483799764333,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.7324606719233305e-10,
+          "native_input_X_hold_error": 0.35994781647094504,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.0535746901933862,
+          "all_mode_signal_gain": 1.494654538867862,
+          "terminal": 0.30209723988837184,
+          "scoped_fj_mac": 20.499191209899436,
+          "max_R_sideband_fraction": 0.000509196101300069,
+          "max_S_sideband_fraction": 0.001250898384745125,
+          "max_program_outside_supplied_band": 7.562369483959941e-06,
+          "data_signal_filter_discard_pj": 0.04609835531814998,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 2.2545001186491788e-10,
+          "native_input_X_hold_error": 0.3137222557473885,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 20.688959141490457
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.05,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.19359057808390856,
+      "single": 0.20143515782196622,
+      "imaginary_output_ratio": 0.12918772025028544,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.0581946885426596,
+          "all_mode_signal_gain": 1.794795340992944,
+          "terminal": 0.3772002786656994,
+          "scoped_fj_mac": 20.881117635695816,
+          "max_R_sideband_fraction": 0.0006246320405057793,
+          "max_S_sideband_fraction": 0.0018731701760812403,
+          "max_program_outside_supplied_band": 3.888821670239295e-06,
+          "data_signal_filter_discard_pj": 0.054897461418027683,
+          "max_RK_steps_per_slot": 7,
+          "total_photon_invariant": 3.5784720838985317e-10,
+          "native_input_X_hold_error": 0.3559296625913356,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.053433846403169,
+          "all_mode_signal_gain": 1.500449577852231,
+          "terminal": 0.30398943171620185,
+          "scoped_fj_mac": 20.506737596921415,
+          "max_R_sideband_fraction": 0.0004954941068572305,
+          "max_S_sideband_fraction": 0.0012424971753890457,
+          "max_program_outside_supplied_band": 3.7061519959635802e-06,
+          "data_signal_filter_discard_pj": 0.04615242133670278,
+          "max_RK_steps_per_slot": 6,
+          "total_photon_invariant": 2.1355239532840556e-10,
+          "native_input_X_hold_error": 0.3075222400188226,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 20.693927616308613
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 0.25,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 0.7022472399548819,
+      "single": 0.8566947268636227,
+      "imaginary_output_ratio": 0.2406224178845111,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.0568529355307152,
+          "all_mode_signal_gain": 1.745707458777261,
+          "terminal": 0.3258584011743782,
+          "scoped_fj_mac": 20.779346122976868,
+          "max_R_sideband_fraction": 0.0007554078467022496,
+          "max_S_sideband_fraction": 0.0017670582648080524,
+          "max_program_outside_supplied_band": 2.5425569227133238e-05,
+          "data_signal_filter_discard_pj": 0.05107926896536086,
+          "max_RK_steps_per_slot": 10,
+          "total_photon_invariant": 2.2529404496632479e-10,
+          "native_input_X_hold_error": 1.4372273545483685,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.0445919779482824,
+          "all_mode_signal_gain": 1.00290494902334,
+          "terminal": 0.101048630211104,
+          "scoped_fj_mac": 19.79741029813254,
+          "max_R_sideband_fraction": 0.000309884925059567,
+          "max_S_sideband_fraction": 0.0002807611580432079,
+          "max_program_outside_supplied_band": 6.174064134500945e-06,
+          "data_signal_filter_discard_pj": 0.013854994046258184,
+          "max_RK_steps_per_slot": 8,
+          "total_photon_invariant": 1.6960326732915678e-11,
+          "native_input_X_hold_error": 1.0297632747216268,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 20.288378210554704
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "scalar",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 1.0986838717965706,
+      "single": 1.2417613478262086,
+      "imaginary_output_ratio": 0.1982139030538955,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.143570851606337,
+          "all_mode_signal_gain": 1.1833173632209406,
+          "terminal": 0.11905328229424011,
+          "scoped_fj_mac": 20.096868824616028,
+          "max_R_sideband_fraction": 0.030214461711972618,
+          "max_S_sideband_fraction": 0.027850025147037494,
+          "max_program_outside_supplied_band": 0.005513541905304842,
+          "data_signal_filter_discard_pj": 0.10734458575551234,
+          "max_RK_steps_per_slot": 21,
+          "total_photon_invariant": 2.77418668520522e-10,
+          "native_input_X_hold_error": 1.3133200274313805,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.1331123266764793,
+          "all_mode_signal_gain": 0.3282956693655066,
+          "terminal": 0.03980216109903644,
+          "scoped_fj_mac": 19.15007489809084,
+          "max_R_sideband_fraction": 0.02081002422212319,
+          "max_S_sideband_fraction": 0.02077149225724051,
+          "max_program_outside_supplied_band": 0.002246505104135599,
+          "data_signal_filter_discard_pj": 0.027975523327658448,
+          "max_RK_steps_per_slot": 16,
+          "total_photon_invariant": 4.0488681904531844e-11,
+          "native_input_X_hold_error": 1.0996848496934801,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 19.623471861353433
+    },
+    {
+      "width": 128,
+      "grid": {
+        "pitch_GHz": 12.5,
+        "programmable_teeth": 255,
+        "total_source_addresses": 256,
+        "pump_centers_offset_thz": [
+          -2.39375,
+          2.39375
+        ],
+        "union_source_span_thz": 6.375,
+        "each_program_span_thz": 3.175,
+        "extra_fixed_lower_tone": 1
+      },
+      "kerr_fraction_of_nominal": 1.0,
+      "source_phase_precorrection": "waveform",
+      "packet_guard": 16,
+      "FFT_grid_factor": 4,
+      "signed_complex_pair_error": 1.127993115664488,
+      "single": 1.3117789010170144,
+      "imaginary_output_ratio": 0.3685589693379567,
+      "stages": [
+        {
+          "main_pump": 16.65092732749451,
+          "two_references": 2.0574457787321654,
+          "all_mode_signal_gain": 1.4948164281157024,
+          "terminal": 0.18152920883858922,
+          "scoped_fj_mac": 20.384718743180965,
+          "max_R_sideband_fraction": 0.0018792202570766525,
+          "max_S_sideband_fraction": 0.002308630077489937,
+          "max_program_outside_supplied_band": 0.00021154930155442564,
+          "data_signal_filter_discard_pj": 0.04166019250331364,
+          "max_RK_steps_per_slot": 21,
+          "total_photon_invariant": 1.0870054112645859e-10,
+          "native_input_X_hold_error": 1.2559242746588348,
+          "window_rolloff": 0.0
+        },
+        {
+          "main_pump": 16.648864740949815,
+          "two_references": 2.0441946842011576,
+          "all_mode_signal_gain": 0.6043677311534734,
+          "terminal": 0.07665701745454162,
+          "scoped_fj_mac": 19.374084173758984,
+          "max_R_sideband_fraction": 0.00040901790878766775,
+          "max_S_sideband_fraction": 0.00043359609005499955,
+          "max_program_outside_supplied_band": 3.05670458742302e-05,
+          "data_signal_filter_discard_pj": 0.01133168878885281,
+          "max_RK_steps_per_slot": 16,
+          "total_photon_invariant": 5.5839821985432605e-12,
+          "native_input_X_hold_error": 1.6949523565179934,
+          "window_rolloff": 0.0
+        }
+      ],
+      "loaded_cost": 19.879401458469975
+    }
+  ]
+}

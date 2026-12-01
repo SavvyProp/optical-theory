@@ -1,0 +1,17 @@
+{
+  "round": 7,
+  "directory": "agent-rounds/round-0007",
+  "started_utc": "2026-11-27T15:17:21+00:00",
+  "finished_utc": "2026-11-27T15:21:38+00:00",
+  "client_exit": null,
+  "deadline_or_round_timeout": true,
+  "name": "Residual-input Fourier projector with two-sided Toeplitz synthesis",
+  "family": "Coherent sum of two-factor full-output Toeplitz products",
+  "parent": "Serial repeated-Hankel multiplier and the full-output Hankel accumulator",
+  "construction": "At 25 GHz pitch, an SFG guide selects one Fourier mode per slot and a DFG guide maps it to a programmed output on the native 64-tooth comb. Two-sided taps minimize pump coefficient norm. Return the unconverted input for the next mode and combine 64 writes coherently. Each column earns 4,096 useful MACs in 128 guide visits.",
+  "falsifier": "Test two independent signed 64 by 64 matrices in cascade on one real column and four independent complex columns at 25 GHz pitch. Apply the finite-drive sine conversion in both guides and limit each stage to 30 dB of common restoration.",
+  "finding": "Recycling the input saved about 18 dB over passive splitting. At one radian peak drive, lossless loops and unrestricted scalar gain gave 5.7% cascade RMS for one real column and 5.0% for four complex columns. Each stage needed 54.6\u201355.4 dB of gain. At the 30 dB cap both cascades exceeded 99.6% RMS. Fresh pumps alone cost an estimated 619\u2013705 electrical fJ/MAC. The 21.77 mm\u00b2 area lower bound gives at most 9.19 scheduled GMAC/s/mm\u00b2. Filter internals and complete area remain unverified.",
+  "next_test": "Replace the second convolution with a mode-selective spectral writer and measure native-mode transfer on individual Fourier inputs. It must recover at least 25.4 dB on the weakest tested stage while preserving both quadratures.",
+  "status": "proposal_with_numerical_evidence",
+  "measurement_rows": 24
+}

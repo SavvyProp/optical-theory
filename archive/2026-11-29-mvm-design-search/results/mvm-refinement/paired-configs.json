@@ -1,0 +1,93 @@
+[
+  {
+    "provider": "search_hankel",
+    "config": {
+      "kind": "masked",
+      "width": 64,
+      "carry": 32,
+      "reuse": 32,
+      "stages": 8,
+      "rate": 1.0,
+      "slope": 4.0,
+      "read_rms": 0.075,
+      "pump_scale": 0.75,
+      "signs": "golay",
+      "lock": "pilot",
+      "output_signs": "golay",
+      "input_headroom": 3.0
+    },
+    "reason": "Pilot-locked full-output half-Fourier tiles"
+  },
+  {
+    "provider": "search_rows",
+    "config": {
+      "encoding": "iq",
+      "rows": 2,
+      "group": 64,
+      "rate": 1.0,
+      "topology": "straight",
+      "stations": 32,
+      "slope": 4.0,
+      "read_rms": 0.093,
+      "power_scale": 0.79,
+      "calibration": "depth"
+    },
+    "reason": "Lowest nominal energy screened two-row native-complex point"
+  },
+  {
+    "provider": "search_rows",
+    "config": {
+      "encoding": "iq",
+      "rows": 2,
+      "group": 32,
+      "rate": 1.0,
+      "topology": "straight",
+      "stations": 16,
+      "slope": 4.0,
+      "read_rms": 0.093,
+      "power_scale": 1.12,
+      "calibration": "global"
+    },
+    "reason": "Fewest guides among screened two-row native-complex points"
+  },
+  {
+    "provider": "search_hankel",
+    "config": {
+      "kind": "masked",
+      "width": 64,
+      "carry": 32,
+      "reuse": 32,
+      "stages": 8,
+      "rate": 1.0,
+      "slope": 4.0,
+      "read_rms": 0.075,
+      "pump_scale": 0.75,
+      "signs": "golay",
+      "lock": "pilot",
+      "output_signs": "golay",
+      "input_headroom": 3.0,
+      "compiler": "weighted"
+    },
+    "reason": "Same pilot-locked tiled guide schedule with loss-weighted Hankel synthesis"
+  },
+  {
+    "provider": "search_hankel",
+    "config": {
+      "kind": "masked",
+      "width": 128,
+      "carry": 32,
+      "reuse": 32,
+      "stages": 8,
+      "rate": 1.0,
+      "slope": 4.0,
+      "read_rms": 0.075,
+      "pump_scale": 0.75,
+      "signs": "golay",
+      "lock": "pilot",
+      "output_signs": "golay",
+      "input_headroom": 3.0,
+      "cyclic": true
+    },
+    "reason": "Full-width circular optical fold at the same rate and pump slope"
+  }
+]

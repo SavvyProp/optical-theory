@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 715" width="1280" height="715" role="img" aria-labelledby="title desc">
+<title id="title">How one optical input rail supplies 16 or 32 weight steps</title>
+<desc id="desc">One native input comb enters a programmable two-by-two coupler. One output feeds a fiber-free on-chip delay loop returning to the other input, and the other feeds a four-copy passive splitter. Two delay interferometers, one with a one-slot arm and one with a two-slot arm, feed disjoint parallel DFG paths. A four-slot loop round trip makes four such bursts for 64 rows per step or eight for 32. This is one of eight input replay circuits.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M0 0 10 4 0 8z" fill="#167078"/></marker>
+  <marker id="brown" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M0 0 10 4 0 8z" fill="#926223"/></marker>
+  <style>text{font-family:"Atkinson Hyperlegible", "DejaVu Sans",sans-serif;fill:#193642}.title{font-size:36px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:18px}.small{font-size:16px}.dim{fill:#4e666f}.a{fill:none;stroke:#167078;stroke-width:3;stroke-linejoin:round}.source{fill:none;stroke:#926223;stroke-width:2.2}.box{fill:#e8f2f2;stroke:#4f868e;stroke-width:1.7}.tapbox{fill:#f3eddf;stroke:#9a793e;stroke-width:1.7}.cell{fill:#e7f1f1;stroke:#abc6c9;stroke-width:1}.alternate{fill:#eaf0f6;stroke:#bdccd9;stroke-width:1}</style>
+</defs>
+<rect width="1280" height="715" fill="#fbfcf9"/>
+<text x="40" y="56" class="title">How one input comb supplies repeated weight steps</text>
+<text x="42" y="92" class="body dim">Eight identical circuits serve the eight input rails. This drawing follows one 128-value input.</text>
+<path d="M40 117H1240" stroke="#b8c9c8"/>
+<text x="40" y="163" class="head">Release a portion once every four steps</text>
+<text x="632" y="163" class="head">Divide each release into four timed copies</text>
+<path d="M44 280H248" class="a" marker-end="url(#arrow)"/>
+<text x="44" y="242" class="body">New input comb</text>
+<text x="44" y="265" class="small dim">once per vector</text>
+<!-- Electrical setting, the two optical ports, and a closed four-slot loop. -->
+<path d="M352 208V249" class="source" marker-end="url(#brown)"/>
+<text x="348" y="199" class="small dim" text-anchor="middle">RF controls tap fraction</text>
+<rect x="250" y="252" width="194" height="79" rx="7" class="tapbox"/>
+<path d="M251 280H274Q285 280 292 287Q300 279 311 279H382Q393 279 400 287Q408 280 418 280H443 M251 307H274Q285 307 292 293Q300 300 311 300H382Q393 300 400 293Q408 307 418 307H443" fill="none" stroke="#926223" stroke-width="2"/>
+<text x="348" y="322" class="small" text-anchor="middle">tunable MZI coupler</text>
+<path d="M444 307H473Q490 307 490 325V378Q490 397 469 397H235Q216 397 216 379V327Q216 307 234 307H249" class="a" marker-end="url(#arrow)"/>
+<text x="354" y="372" text-anchor="middle" class="body">Optical delay loop</text>
+<text x="354" y="423" text-anchor="middle" class="small dim">round trip = four step intervals</text>
+<!-- A splitter + two consecutive balanced interferometers, both output ports used. -->
+<path d="M444 280H622" class="a" marker-end="url(#arrow)"/>
+<text x="531" y="264" class="small dim" text-anchor="middle">extracted light</text>
+<rect x="625" y="263" width="19" height="48" rx="4" class="box"/>
+<path d="M644 274H677V224Q677 209 693 209H721Q737 209 737 225V273H794 M644 299H794" class="a"/>
+<rect x="794" y="262" width="20" height="48" rx="4" class="box"/>
+<text x="710" y="197" class="small" text-anchor="middle">+1 step</text>
+<path d="M814 274H846V220Q846 200 864 200H919Q937 200 937 219V274H981 M814 299H981" class="a"/>
+<text x="897" y="188" class="small" text-anchor="middle">+2 steps</text>
+<rect x="981" y="262" width="20" height="48" rx="4" class="box"/>
+<path d="M1001 274H1080" class="a" marker-end="url(#arrow)"/>
+<path d="M1001 299H1080" class="a" marker-end="url(#arrow)"/>
+<text x="1091" y="278" class="small">DFG paths, group 1</text>
+<text x="1091" y="306" class="small">DFG paths, group 2</text>
+<text x="811" y="344" text-anchor="middle" class="small dim">balanced couplers and delay arms</text>
+<text x="632" y="381" class="small dim">Both output ports carry all four times. Their known phase signs</text>
+<text x="632" y="405" class="small dim">are included in the weight comb for each guide and step.</text>
+<path d="M40 451H1240" stroke="#b8c9c8"/>
+<text x="40" y="492" class="head">How many times is the same input used?</text>
+<text x="40" y="541" class="body">64 rows/step</text><text x="40" y="595" class="body">32 rows/step</text>
+<g class="small" text-anchor="middle">
+<rect x="202" y="513" width="119" height="39" rx="5" class="cell"/><text x="261" y="539">steps 1–4</text>
+<rect x="326" y="513" width="119" height="39" rx="5" class="alternate"/><text x="385" y="539">5–8</text>
+<rect x="450" y="513" width="119" height="39" rx="5" class="cell"/><text x="509" y="539">9–12</text>
+<rect x="574" y="513" width="119" height="39" rx="5" class="alternate"/><text x="633" y="539">13–16</text>
+<rect x="202" y="568" width="119" height="39" rx="5" class="cell"/><text x="261" y="594">steps 1–4</text>
+<rect x="326" y="568" width="119" height="39" rx="5" class="alternate"/><text x="385" y="594">5–8</text>
+<rect x="450" y="568" width="119" height="39" rx="5" class="cell"/><text x="509" y="594">9–12</text>
+<rect x="574" y="568" width="119" height="39" rx="5" class="alternate"/><text x="633" y="594">13–16</text>
+<rect x="698" y="568" width="119" height="39" rx="5" class="cell"/><text x="757" y="594">17–20</text>
+<rect x="822" y="568" width="119" height="39" rx="5" class="alternate"/><text x="881" y="594">21–24</text>
+<rect x="946" y="568" width="119" height="39" rx="5" class="cell"/><text x="1005" y="594">25–28</text>
+<rect x="1070" y="568" width="119" height="39" rx="5" class="alternate"/><text x="1129" y="594">29–32</text>
+</g>
+<text x="40" y="646" class="body">Each group of four uses one tap event. Every step uses a different set of matrix weights.</text>
+<text x="40" y="679" class="small dim">Input loop round trip: 580 ps at 64 rows/step or 512 ps at 32. The external weight loops connect separately to the DFG guides.</text>
+</svg>

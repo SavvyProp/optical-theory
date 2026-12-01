@@ -1,0 +1,442 @@
+{
+  "id": "sfg-044",
+  "date_utc": "2026-11-26T08:39:15.238579+00:00",
+  "name": "worst-direction-native-field-gain",
+  "parent": "sfg-018, sfg-022, sfg-030",
+  "construction": "Measure the full 2N-by-2N real differential field operator of the actual nonlinear N-complex-tooth port near legal finite inputs. Within a chosen singular-value support of W, compute the minimum eigenvalue of the symmetric in-phase Jacobian relative to the intended W. Reapply its worst direction at a smaller finite-difference step. Compare whole-vector gain, differential gain, tiny singular modes and W-specific positive pump bias.",
+  "falsifier": "Does a calibrated gain near unity on ordinary random vectors imply every real and imaginary perturbation receives positive projected native gain?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. Projected differential gain is measured relative to each intended W perturbation. Noise and nonlinear variation are independent obstacles to indefinitely chaining finite-precision stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "N48 orthogonal W at +25 dB is unity near zero input and drops to 0.945 near one iid full-scale vector or 0.833 near an all-ones comb. For dense W its all-mode worst in-phase gain is 0.355 and \u22121.172 in these two cases. Restricting to target singulars at least 10% of maximum raises these to 0.921/0.785. A nominal restoring amplifier or mean projected gain does not guarantee an arbitrary-direction positive transfer.",
+  "source": [
+    "native_gain_operator.py",
+    "native-gain-operator-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "profile": "orthogonal",
+      "seed": 101,
+      "fit_error": 7.702604132227848e-07,
+      "fresh_W_fj": 18.220928042532456,
+      "same17_fj": 8.026664681601192,
+      "local_gain": [
+        {
+          "input": "origin",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.9999981386239244,
+            "amplitude_margin_db_for_unity": 1.6167722214767255e-05,
+            "maximum_inphase_projected_field_gain": 1.0000013683298863,
+            "complex_error_norm_on_worst_direction": 2.148444879199596e-06,
+            "directional_absolute_error": 2.148444879199596e-06
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.9999981386239244,
+            "amplitude_margin_db_for_unity": 1.6167722214767255e-05,
+            "maximum_inphase_projected_field_gain": 1.0000013683298863,
+            "complex_error_norm_on_worst_direction": 2.148444879199596e-06,
+            "directional_absolute_error": 2.148444879199596e-06
+          },
+          "numerical_jacobian_check": 9.94927498099522e-11
+        },
+        {
+          "input": "iid",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.9445148315887835,
+            "amplitude_margin_db_for_unity": 0.4958243604206547,
+            "maximum_inphase_projected_field_gain": 1.0000996133256421,
+            "complex_error_norm_on_worst_direction": 0.05951957221965726,
+            "directional_absolute_error": 0.05951957221965725
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.9445148315887835,
+            "amplitude_margin_db_for_unity": 0.4958243604206547,
+            "maximum_inphase_projected_field_gain": 1.0000996133256421,
+            "complex_error_norm_on_worst_direction": 0.05951957221965726,
+            "directional_absolute_error": 0.05951957221965725
+          },
+          "numerical_jacobian_check": 1.439520927532512e-10
+        },
+        {
+          "input": "all_ones",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.8326763491597055,
+            "amplitude_margin_db_for_unity": 1.5904754121373388,
+            "maximum_inphase_projected_field_gain": 1.0126980083933492,
+            "complex_error_norm_on_worst_direction": 0.17724546287793277,
+            "directional_absolute_error": 0.17724546287793275
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.8326763491597055,
+            "amplitude_margin_db_for_unity": 1.5904754121373388,
+            "maximum_inphase_projected_field_gain": 1.0126980083933492,
+            "complex_error_norm_on_worst_direction": 0.17724546287793277,
+            "directional_absolute_error": 0.17724546287793275
+          },
+          "numerical_jacobian_check": 1.4160623172899571e-10
+        },
+        {
+          "input": "bounded_phase_crest",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.8569692183695238,
+            "amplitude_margin_db_for_unity": 1.340695545954846,
+            "maximum_inphase_projected_field_gain": 1.0100045916630171,
+            "complex_error_norm_on_worst_direction": 0.1530864585116207,
+            "directional_absolute_error": 0.1530864585116207
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.9999999999999996,
+            "minimum_inphase_projected_field_gain": 0.8569692183695238,
+            "amplitude_margin_db_for_unity": 1.340695545954846,
+            "maximum_inphase_projected_field_gain": 1.0100045916630171,
+            "complex_error_norm_on_worst_direction": 0.1530864585116207,
+            "directional_absolute_error": 0.1530864585116207
+          },
+          "numerical_jacobian_check": 1.405113229376292e-10
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "profile": "dense",
+      "seed": 101,
+      "fit_error": 1.2057479139421564e-06,
+      "fresh_W_fj": 18.249935670351576,
+      "same17_fj": 8.033191162157705,
+      "local_gain": [
+        {
+          "input": "origin",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.008100168972503591,
+            "minimum_inphase_projected_field_gain": 0.9999363647645508,
+            "amplitude_margin_db_for_unity": 0.0005527462194581857,
+            "maximum_inphase_projected_field_gain": 1.0000580860692692,
+            "complex_error_norm_on_worst_direction": 8.714081037924954e-05,
+            "directional_absolute_error": 1.0370031227646133e-06
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 84,
+            "smallest_kept_target_singular": 0.1879927946879181,
+            "minimum_inphase_projected_field_gain": 0.999996090318132,
+            "amplitude_margin_db_for_unity": 3.395913161040195e-05,
+            "maximum_inphase_projected_field_gain": 1.0000040254518612,
+            "complex_error_norm_on_worst_direction": 4.960095453013803e-06,
+            "directional_absolute_error": 1.5637815641236558e-06
+          },
+          "numerical_jacobian_check": 5.919417850597082e-09
+        },
+        {
+          "input": "iid",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.008100168972503591,
+            "minimum_inphase_projected_field_gain": 0.35452219996714446,
+            "amplitude_margin_db_for_unity": 9.007131287397925,
+            "maximum_inphase_projected_field_gain": 1.8201963341878267,
+            "complex_error_norm_on_worst_direction": 0.9491809642705394,
+            "directional_absolute_error": 0.011596851813092052
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 84,
+            "smallest_kept_target_singular": 0.1879927946879181,
+            "minimum_inphase_projected_field_gain": 0.92077300948643,
+            "amplitude_margin_db_for_unity": 0.7169483923199803,
+            "maximum_inphase_projected_field_gain": 1.0338408750781398,
+            "complex_error_norm_on_worst_direction": 0.09712535196613134,
+            "directional_absolute_error": 0.03413482206623391
+          },
+          "numerical_jacobian_check": 7.086713790051051e-09
+        },
+        {
+          "input": "all_ones",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.008100168972503591,
+            "minimum_inphase_projected_field_gain": -1.1715641086815667,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 3.1915097066349967,
+            "complex_error_norm_on_worst_direction": 3.0707552823503668,
+            "directional_absolute_error": 0.04320732227057952
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 84,
+            "smallest_kept_target_singular": 0.1879927946879181,
+            "minimum_inphase_projected_field_gain": 0.7845798178940885,
+            "amplitude_margin_db_for_unity": 2.107257352372389,
+            "maximum_inphase_projected_field_gain": 1.0988976552645846,
+            "complex_error_norm_on_worst_direction": 0.260295306421002,
+            "directional_absolute_error": 0.1063010678102884
+          },
+          "numerical_jacobian_check": 2.0187737568436345e-09
+        },
+        {
+          "input": "bounded_phase_crest",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.008100168972503591,
+            "minimum_inphase_projected_field_gain": -0.8613198928032707,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 2.6258636763007783,
+            "complex_error_norm_on_worst_direction": 2.542787192762034,
+            "directional_absolute_error": 0.030934108288504434
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 84,
+            "smallest_kept_target_singular": 0.1879927946879181,
+            "minimum_inphase_projected_field_gain": 0.8321273567458192,
+            "amplitude_margin_db_for_unity": 1.5962040006491072,
+            "maximum_inphase_projected_field_gain": 1.063352240754303,
+            "complex_error_norm_on_worst_direction": 0.19790167251471696,
+            "directional_absolute_error": 0.10120789492216031
+          },
+          "numerical_jacobian_check": 2.9413577409114485e-09
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "profile": "correlated",
+      "seed": 101,
+      "fit_error": 0.27335992478224463,
+      "fresh_W_fj": 22.480940488618508,
+      "same17_fj": 8.985132867047396,
+      "local_gain": [
+        {
+          "input": "origin",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.0014483406857448765,
+            "minimum_inphase_projected_field_gain": -37.89132500770711,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 36.299079384144115,
+            "complex_error_norm_on_worst_direction": 53.68959621548909,
+            "directional_absolute_error": 0.11721670387103239
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 10,
+            "smallest_kept_target_singular": 0.6455942718555668,
+            "minimum_inphase_projected_field_gain": 0.6491561097027336,
+            "amplitude_margin_db_for_unity": 3.753017021471802,
+            "maximum_inphase_projected_field_gain": 1.0936206518909264,
+            "complex_error_norm_on_worst_direction": 0.4171864622621734,
+            "directional_absolute_error": 0.5147313649191877
+          },
+          "numerical_jacobian_check": 3.2344478964867893e-10
+        },
+        {
+          "input": "iid",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.0014483406857448765,
+            "minimum_inphase_projected_field_gain": -40.263290472185325,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 38.8732447593529,
+            "complex_error_norm_on_worst_direction": 57.124908603339705,
+            "directional_absolute_error": 0.12400911891924495
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 10,
+            "smallest_kept_target_singular": 0.6455942718555668,
+            "minimum_inphase_projected_field_gain": 0.6350853519989796,
+            "amplitude_margin_db_for_unity": 3.9433580796344083,
+            "maximum_inphase_projected_field_gain": 1.0874519501618174,
+            "complex_error_norm_on_worst_direction": 0.4310393066694748,
+            "directional_absolute_error": 0.5261396758423068
+          },
+          "numerical_jacobian_check": 3.0627926825221964e-10
+        },
+        {
+          "input": "all_ones",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.0014483406857448765,
+            "minimum_inphase_projected_field_gain": -40.378247904402045,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 39.408281974959294,
+            "complex_error_norm_on_worst_direction": 57.41731943849541,
+            "directional_absolute_error": 0.1258065429138527
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 10,
+            "smallest_kept_target_singular": 0.6455942718555668,
+            "minimum_inphase_projected_field_gain": 0.6358129772641475,
+            "amplitude_margin_db_for_unity": 3.9334122432191068,
+            "maximum_inphase_projected_field_gain": 1.0914698601232262,
+            "complex_error_norm_on_worst_direction": 0.43061675074766126,
+            "directional_absolute_error": 0.518374345505831
+          },
+          "numerical_jacobian_check": 3.013980991561695e-10
+        },
+        {
+          "input": "bounded_phase_crest",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.0014483406857448765,
+            "minimum_inphase_projected_field_gain": -45.688083165981894,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 44.407725105559805,
+            "complex_error_norm_on_worst_direction": 64.83245822299891,
+            "directional_absolute_error": 0.1389836947721351
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 10,
+            "smallest_kept_target_singular": 0.6455942718555668,
+            "minimum_inphase_projected_field_gain": 0.6272658805343301,
+            "amplitude_margin_db_for_unity": 4.050966696205666,
+            "maximum_inphase_projected_field_gain": 1.0902573789521328,
+            "complex_error_norm_on_worst_direction": 0.43952007471557697,
+            "directional_absolute_error": 0.5330884466227125
+          },
+          "numerical_jacobian_check": 2.6467115760547423e-10
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "profile": "complex",
+      "seed": 101,
+      "fit_error": 1.3706637903806875e-06,
+      "fresh_W_fj": 17.977339891217593,
+      "same17_fj": 7.97185932684185,
+      "local_gain": [
+        {
+          "input": "origin",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.012395915871943233,
+            "minimum_inphase_projected_field_gain": 0.9999414142035221,
+            "amplitude_margin_db_for_unity": 0.0005088846694174302,
+            "maximum_inphase_projected_field_gain": 1.0000725465092755,
+            "complex_error_norm_on_worst_direction": 8.735428149426703e-05,
+            "directional_absolute_error": 1.6741529731613094e-06
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 86,
+            "smallest_kept_target_singular": 0.20675815463066208,
+            "minimum_inphase_projected_field_gain": 0.9999957495523915,
+            "amplitude_margin_db_for_unity": 3.6918997301384726e-05,
+            "maximum_inphase_projected_field_gain": 1.0000056088296556,
+            "complex_error_norm_on_worst_direction": 5.601020157458141e-06,
+            "directional_absolute_error": 2.4926844090678295e-06
+          },
+          "numerical_jacobian_check": 4.266586615326826e-09
+        },
+        {
+          "input": "iid",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.012395915871943233,
+            "minimum_inphase_projected_field_gain": 0.07696449527901282,
+            "amplitude_margin_db_for_unity": 22.27419148628238,
+            "maximum_inphase_projected_field_gain": 1.7085475707910063,
+            "complex_error_norm_on_worst_direction": 1.2272394309583714,
+            "directional_absolute_error": 0.02066367122668255
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 86,
+            "smallest_kept_target_singular": 0.20675815463066208,
+            "minimum_inphase_projected_field_gain": 0.884480809930174,
+            "amplitude_margin_db_for_unity": 1.0662317057769117,
+            "maximum_inphase_projected_field_gain": 1.0423460451266116,
+            "complex_error_norm_on_worst_direction": 0.14055489500655158,
+            "directional_absolute_error": 0.057829607712193885
+          },
+          "numerical_jacobian_check": 5.73455115622476e-09
+        },
+        {
+          "input": "all_ones",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.012395915871943233,
+            "minimum_inphase_projected_field_gain": -0.7929982420302614,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 2.4849737492251265,
+            "complex_error_norm_on_worst_direction": 2.428523159581708,
+            "directional_absolute_error": 0.04132539394624174
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 86,
+            "smallest_kept_target_singular": 0.20675815463066208,
+            "minimum_inphase_projected_field_gain": 0.7462924964480124,
+            "amplitude_margin_db_for_unity": 2.5418184988960006,
+            "maximum_inphase_projected_field_gain": 1.0968981680807803,
+            "complex_error_norm_on_worst_direction": 0.29823444720135145,
+            "directional_absolute_error": 0.11286191453765872
+          },
+          "numerical_jacobian_check": 2.599737681982193e-09
+        },
+        {
+          "input": "bounded_phase_crest",
+          "all_target_singular_directions": {
+            "relative_singular_cutoff": 1e-10,
+            "directions": 96,
+            "smallest_kept_target_singular": 0.012395915871943233,
+            "minimum_inphase_projected_field_gain": -1.346463068599635,
+            "amplitude_margin_db_for_unity": null,
+            "maximum_inphase_projected_field_gain": 2.6781863855578525,
+            "complex_error_norm_on_worst_direction": 3.0769213298773797,
+            "directional_absolute_error": 0.0509306724262622
+          },
+          "singulars_above_10_percent": {
+            "relative_singular_cutoff": 0.1,
+            "directions": 86,
+            "smallest_kept_target_singular": 0.20675815463066208,
+            "minimum_inphase_projected_field_gain": 0.8390444431472085,
+            "amplitude_margin_db_for_unity": 1.5243006904010594,
+            "maximum_inphase_projected_field_gain": 1.067380482332507,
+            "complex_error_norm_on_worst_direction": 0.19094492378029532,
+            "directional_absolute_error": 0.09984329676723502
+          },
+          "numerical_jacobian_check": 2.788766552239607e-09
+        }
+      ]
+    }
+  ]
+}

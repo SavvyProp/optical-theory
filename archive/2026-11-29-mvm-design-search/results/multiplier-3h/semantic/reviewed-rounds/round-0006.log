@@ -1,0 +1,554 @@
+2026-11-26T07:05:11.322902Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a216ac-297a-7fe0-ba59-462e6d18b706
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll read bounded excerpts from the three files and check the matched results against the probe’s selection rules.
+exec
+/bin/bash -lc 'wc -lc brief.txt probe.py measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+    21   6390 brief.txt
+   479  31329 probe.py
+ 20030 662837 measurements.json
+ 20530 700556 total
+
+exec
+/bin/bash -lc 'head -c 3400 measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+{
+ "seed": 631926,
+ "settings": {
+  "seed": 631926,
+  "pitch_GHz": 25.0,
+  "frame_ps": 1000.0,
+  "active_period_ps": 40.0,
+  "photons_per_unit": 60000.0,
+  "primary_total_pi2_pj": 8.340036039306597,
+  "photon_pj": 1.289899907239564e-07,
+  "native_gain_target_db": 0.0,
+  "per_part_gain_cap_db": 20.0,
+  "cap_teeth": [
+   64,
+   128,
+   256,
+   516
+  ],
+  "source_span_limit_THz": 6.5,
+  "wall_efficiencies": {
+   "pumps": 0.25,
+   "loaded_signal_amplifier": 0.121
+  },
+  "evidence": "Simulated four-envelope Kerr exchange and conditional finite-frame photonic network. No measured device.",
+  "parent": "Read round-0005/probe.py and measurements.json. Its 8-pair signed panel passed full RMS <= .1 on 5/8 for each B. Median .0986 and .0959. It used a 2 pJ pi/2 anchor; the primary test here uses 8.340036 pJ inferred from the archived .468 isolated-pair conversion at 4 pJ. Paired parent reruns use the same anchor.",
+  "compile": "Use round-five crest completion, continuous square-root mirrored pump, scalar Kerr precompensation and finite bandwidth. For leaf r, shift Q teeth by -j_r at 25 GHz: the idler now has its row dot product at j_r. The four-envelope equations are exactly carrier-gauge covariant without dispersion. Each capture memory selects the flat complex 40 ps mode at its own carrier. Emit into that same mode. Capture and release efficiency T/(T+0.1 ps).",
+  "router": "Combine rows separated by 8,4,2,1 bins successively through 50:50 Mach-Zehnders, trimming arm phase by the residue class. Delayed arm implements finite-frame cyclic shift T/16,T/8,T/4,T/2. A timed input switch and timed output switch choose actual delays tau or T+tau for the two packet segments; the straight arm delays T. Every stage gates its retained T-window, with all wrong-port and out-of-frame energy dumped. The two finite switch transitions multiply FIELD amplitudes. A full stage takes one common 40 ps latency plus propagation; use common optical phase across wraps. Linear control grants aligned direct and ordinary delayed arms with all tails dumped at each step.",
+  "optimization": "For each unseen W, match a W-only estimated wall budget to that matrix on the parent staircase by bisection on both pump field amplitudes. Includes expected isotropic signal load and selected ASE, switch transitions, program settings and incoming W. Report the actual cost on each independent X with the same finite 20 dB gain ceiling. Realized bill can differ from design budget. No correction fit to X or cascade outputs.",
+  "workload": "Two independent signed Gaussian N x N matrices with entry variance 1/N. Independent bounded real inputs and optional complex, row-null and crest inputs. B columns run sequentially, reissue fresh W and all pump fields every vector, no reuse credit. For two layers charge 2*N*N*B. Complex stress cases retain the same conservative useful count. Full emitted time waveform drives the next layer. Coordinate projection and I/Q errors reported separately.",
+  "parts": "Per layer N parallel nonlinear guides, 2N shaper ports, N frequency-selective memories, N gain/phase channels, one programmable 1:N splitter. Wrap uses N-1 interferometers (2 couplers each), 2(N-1) timing switches, N-1 straight delays and 2(N-1) switched delay paths plus dump gates/ports. Stair uses 128 ports, 448 fixed butterflies, 128 delays and a 127-node serializer. Two complete layer banks; 1 Gvec
+exec
+/bin/bash -lc 'head -c 4200 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/search-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/016.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-policy.json"].
+Recent verified-or-failed proposer rounds: [{"round": 1, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0001"}, {"round": 2, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0002"}, {"round": 3, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0003"}, {"round": 4, "name": "Spectral phase echoes for finite-packet Bragg-scattering multiplication", "finding": "The 41-row probe tested a 480 ps packet, two flips and calibration derived from W alone. On one complex 16\u00d716 case, cascade error fell from 35.0% with the flips disabled to 6.7% with them enabled. The first layer required 16.34 dB terminal gain and no intermediate gain. Across three fresh signed matrix pairs with sampled amplifier noise, median cascade RMS was 12.5% for B=1 and 8.1% for B=3. Partial fresh costs averaged 621 and 623 fJ/useful MAC. The matched balanced serial Hankel control estimated 716 fJ/MAC with a narrower ledger. Full scalar Kerr phase modulation raised the refined cascade error to 54.9%. The 10% precision target therefore remains unmet across conditions. Switching, filter stabilization, compiler energy and amplifier bias remain unpriced.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0004"}, {"round": 5, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0005"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "d5d42ab3a0fb8d6d", "width": 128, "family": "4x4 column-tiled real SFG ring", "energy_fj_mac": 763.8758024542608, "rms": 0.10458680757191194, "guides": 512, "scope": "isolated", "spectral_caps": [516]}, {"worker": "controls128", "id": "57fa4cbfdf339b20", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 71.84149304436735, "rms": 0.6434686008504854, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "9ae2ff48cd0c3091", "width": 128, "family": "Coherently accumulated SFG Hankel sum", "energy_fj_mac": 8.373835326132104, "rms": 0.08835440912160923, "guides": 16, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "hankel256", "id": "bde407d1f430cc57", "width": 256, "family": "Two interleaved circular SFG programs with local charge accumulation", "energy_fj_mac": 12.023899893988492, "rms": 0.09799922580726446, "guides": 64, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "rows128", "id": "29127e8cb1b69f8c", "width": 128, "family": "2-row SFG real ring", "energy_fj_mac": 16.778391918692243, "rms": 0.09181353260582314, "guides": 32, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "rows256", "id": "3a9a757378b801d4", "width"
+exec
+/bin/bash -lc "rg -n '"'^def |''^#|''^class |''^if __name__'"' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+26:def collector(n, m, kind, edge, loss, bins, phase=0.):
+60:def switches(n, kind, bins):
+65:def make_program(w,m,h,peak):
+74:def budget_coeff(w,p,q,response,drive,energy,fixed):
+95:def stage(w,x,rng,*,kind,h,edge,loss,energy,bins,steps,noise,match,lam,phase,peak,wall_target=None):
+170:def trial(seed,b,kind,case='signed',n=N,m=512,steps=24,h=23,edge=.30,loss=.20,energy=ANCHOR,bins=128,
+209:def save(rows):
+246:def serial_propagate(pump,ref,data,lam,steps=32):
+264:def serial_control(seed,rows):
+361:def sfg_control(seed,b):
+391:def finish(rows):
+409:if __name__=='__main__':
+
+exec
+/bin/bash -lc "sed -n '209,245p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+def save(rows):
+    panel=[]
+    for b in (1,3):
+        for kind in ('stair','wrap'):
+            sub=[r for r in rows if r.get('role')=='holdout' and r['B']==b and r['family']==kind]
+            if sub:
+                panel.append(dict(B=b,family=kind,count=len(sub),passes=sum(r['pass_precision_and_gain'] for r in sub),
+                                  rms_min_median_max=np.quantile([r['cascade_full']['rms'] for r in sub],[0,.5,1]).tolist(),
+                                  mean_fj_mac=np.mean([r['partial_fj_mac'] for r in sub])))
+    alternatives=[]
+    for role in ('full-aperture staircase at matched budget','lower-energy panel','lower-energy full-aperture staircase'):
+        for kind in ('stair','wrap'):
+            for b in (1,3):
+                sub=[r for r in rows if r.get('role')==role and r['family']==kind and r['B']==b]
+                if sub:
+                    alternatives.append(dict(role=role,B=b,family=kind,count=len(sub),
+                        passes=sum(r['pass_precision_and_gain'] for r in sub),mean_fj_mac=np.mean([r['partial_fj_mac'] for r in sub]),
+                        median_full_rms=np.median([r['cascade_full']['rms'] for r in sub])))
+    pairs=[]
+    for b in (1,3):
+        revised=[r for r in rows if r.get('role')=='holdout' and r['family']=='wrap' and r['B']==b]
+        if not revised:continue
+        parent=[next(s for s in rows if s.get('role')=='holdout' and s['family']=='stair' and s['seed']==r['seed'] and s['B']==b) for r in revised]
+        costs=np.array([r['partial_fj_mac']-s['partial_fj_mac'] for r,s in zip(revised,parent)])
+        delta=np.array([r['cascade_full']['rms']-s['cascade_full']['rms'] for r,s in zip(revised,parent)])
+        rng=np.random.default_rng(7355)
+        boot=np.mean(rng.choice(delta,(4000,len(delta))),axis=1)
+        pairs.append(dict(B=b,paired_model_cost_delta_fj_mac_range=[min(costs),max(costs)],
+                          mean_paired_RMS_change=np.mean(delta),paired_mean_bootstrap_95pct=np.quantile(boot,[.025,.975]).tolist(),
+                          peak_source_teeth=max(r[s]['pump_source_union'] for r in revised for s in ('first','second')),
+                          projected_cascade_gain_db_range=[min(r['cascade_full']['projected_gain_db'] for r in revised),
+                                                          max(r['cascade_full']['projected_gain_db'] for r in revised)]))
+    OUT.write_text(json.dumps(dict(seed=SEED,settings=SETTINGS,rows=rows,panel=panel,paired_summary=pairs,alternative_panels=alternatives,
+                                   finding=SETTINGS.get('completed_finding','Pilot: finite-window ordinary delays lose row interference at packet boundaries. Cyclic switching restores the native field in the model.')),
+                              indent=1,allow_nan=False,default=lambda x:x.item())+'\n')
+
+
+
+exec
+/bin/bash -lc "sed -n '391,479p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+def finish(rows):
+    low=[r for r in rows if r.get('role')=='lower-energy panel' and r['family']=='stair']
+    for base in low:
+        budget=tuple(base[k]['expected_wall_pj_per_vector'] for k in ('first','second'))
+        r=trial(base['seed'],base['B'],'stair',h=31,peak=.88,budgets=budget)
+        r['role']='lower-energy full-aperture staircase'
+        rows.append(r)
+    a=[r for r in rows if r.get('role')=='lower-energy panel' and r['family']=='wrap']
+    c=[r for r in rows if r.get('role')=='lower-energy full-aperture staircase']
+    SETTINGS['completed_finding']=(
+        f"At {np.mean([r['partial_fj_mac'] for r in a]):.1f} modeled fresh fJ/MAC, the cyclic tree passed the 10% full-packet "
+        f"two-layer target and +/-1 dB gain test in {sum(r['pass_precision_and_gain'] for r in a)}/{len(a)} paired batch cases "
+        f"(eight independent W,V pairs, B=1 and 3). The full-aperture staircase passed "
+        f"{sum(r['pass_precision_and_gain'] for r in c)}/{len(c)} at matched expected energy. One width-128 stress failed the 20 dB gain cap.")
+    SETTINGS['uncertainty']='The eight matrix pairs are independent across seeds and shared between B values and circuits. One common ASE realization per paired workload. Paired percentile bootstrap resamples the eight pairs within each B, 4000 times, seed 7355. These intervals describe the sampled model, excluding parameter and device uncertainty. Static phase stress applies signed opposite arm offsets to alternate residue classes after nominal calibration.'
+    save(rows)
+
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--pilot',action='store_true')
+    args=ap.parse_args()
+    rows=[]
+    for kind in ('linear','stair','wrap'):
+        r=trial(SEED,1,kind,case='iq')
+        r['role']='initial falsifier'
+        rows.append(r); save(rows)
+        print(kind,r['cascade_full']['rms'],r['partial_fj_mac'],flush=True)
+    if not args.pilot:
+        for seed in range(SEED+10,SEED+18):
+            for b in (1,3):
+                for kind in ('stair','wrap'):
+                    r=trial(seed,b,kind)
+                    r['role']='holdout'; rows.append(r)
+            save(rows)
+        print(json.loads(OUT.read_text())['panel'],flush=True)
+        for b in (1,3):
+            rows.append(sfg_control(SEED+10,b))
+        for case in ('iq','null','crest'):
+            for kind in ('stair','wrap'):
+                rows.append(trial(SEED+25,3,kind,case=case))
+        for kwargs in [dict(edge=0.), dict(edge=1.),dict(edge=2.),dict(loss=.6),dict(phase=.06),
+                       dict(lam=.97),dict(lam=1.03),dict(energy=2.),dict(h=31),dict(peak=.80),
+                       dict(m=1024,steps=48),dict(m=2048,steps=64)]:
+            r=trial(SEED,1,'wrap',case='iq',**kwargs); r['role']='one-factor sensitivity'; rows.append(r)
+        # Exact frame transform in the lossless, zero-edge route including finite release efficiency.
+        j=old.modes(N)
+        ideal=collector(N,512,'wrap',0.,0.,128)
+        exact=old.launch(np.eye(N),j,512)*np.sqrt(T/(T+.1))
+        SETTINGS['ideal_cyclic_tree_basis_max_abs_residual']=float(abs(ideal-exact).max())
+        assert SETTINGS['ideal_cyclic_tree_basis_max_abs_residual']<1e-12
+        save(rows)
+        # Parent can devote the entire 64-tooth ceiling to pump approximation.
+        # Give this stronger control the identical per-W rail target used in the main paired trial.
+        for seed in range(SEED+10,SEED+18):
+            for b in (1,3):
+                base=next(r for r in rows if r.get('role')=='holdout' and r['family']=='stair' and r['seed']==seed and r['B']==b)
+                budget=tuple(base[k]['expected_wall_pj_per_vector'] for k in ('first','second'))
+                wide=trial(seed,b,'stair',h=31,budgets=budget)
+                wide['role']='full-aperture staircase at matched budget'
+                rows.append(wide)
+                for kind in ('stair','wrap'):
+                    r=trial(seed,b,kind,peak=.88)
+                    r['role']='lower-energy panel'
+                    rows.append(r)
+            save(rows)
+        for kind in ('stair','wrap'):
+            r=trial(SEED+12,1,kind,n=128,m=2048,steps=32,h=63,bins=512)
+            r['role']='width-128 gain-cap falsifier'
+            rows.append(r)
+        # Explicit carrier-shift check using unreduced physical envelopes.
+        n=16;m=512;j=old.modes(n); w,_,x=old.operands(SEED,n,1,'iq')
+        p,q,*_=make_program(w,m,23,.94)
+        shift=np.exp(2j*np.pi*j[:,None]*np.arange(m)/m)
+        inp=old.launch(x,j,m)*.01
+        s=np.stack((np.broadcast_to(inp,p.shape),np.zeros_like(p),p,q))
+        native=old.propagate(s.copy(),1.,32)[1]
+        s[3]*=shift.conj()
+        physical=old.propagate(s,1.,32)[1]
+        SETTINGS['explicit_shift_relative_field_residual']=old.normerr(physical,native*shift)
+        assert SETTINGS['explicit_shift_relative_field_residual']<1e-10
+        settings_route=collector(16,512,'wrap',.3,.2,128)
+        SETTINGS['largest_measured_power_transmission_of_row_to_waveform_operator']=float(np.linalg.norm(settings_route/np.sqrt(512),2)**2)
+        assert SETTINGS['largest_measured_power_transmission_of_row_to_waveform_operator']<=1.
+        save(rows)
+        for seed in (SEED+10,SEED+11):
+            rows.extend(serial_control(seed,rows)); save(rows)
+        finish(rows)
+        print('completed',len(rows),flush=True)
+
+exec
+/bin/bash -lc 'tail -c 2100 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+6139595867441, "guides": 128, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "stripes128", "id": "0e417b55fe45f207", "width": 128, "family": "4x32 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 48.89194117697164, "rms": 0.08702896938716266, "guides": 32, "scope": "isolated", "spectral_caps": [128, 256, 516]}, {"worker": "stripes256", "id": "6dd873176f04f96f", "width": 256, "family": "1x64 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 45.52678559537878, "rms": 0.11546271486444211, "guides": 256, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}].
+Round 6 exploration focus: Revisit a promising program at matched energy AND precision on unseen matrices, and revise its design.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+
+exec
+/bin/bash -lc "jq 'keys' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+[
+  "alternative_panels",
+  "finding",
+  "paired_summary",
+  "panel",
+  "rows",
+  "seed",
+  "settings"
+]
+
+exec
+/bin/bash -lc "jq '{finding,n:(.rows|length),panel,alternative_panels,paired_summary,settings:(.settings|del(.compile,.router,.optimization,.workload,.parent)),roles:(.rows|group_by(.role)|map([.[0].role,length]))}' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+{
+  "finding": "At 938.9 modeled fresh fJ/MAC, the cyclic tree passed the 10% full-packet two-layer target and +/-1 dB gain test in 16/16 paired batch cases (eight independent W,V pairs, B=1 and 3). The full-aperture staircase passed 2/16 at matched expected energy. One width-128 stress failed the 20 dB gain cap.",
+  "n": 129,
+  "panel": [
+    {
+      "B": 1,
+      "family": "stair",
+      "count": 8,
+      "passes": 3,
+      "rms_min_median_max": [
+        0.08512672773144978,
+        0.10239725796063956,
+        0.11388559050001026
+      ],
+      "mean_fj_mac": 1029.5151479756157
+    },
+    {
+      "B": 1,
+      "family": "wrap",
+      "count": 8,
+      "passes": 8,
+      "rms_min_median_max": [
+        0.0670968928036336,
+        0.08204651693798222,
+        0.09085916622069912
+      ],
+      "mean_fj_mac": 1029.7122595289693
+    },
+    {
+      "B": 3,
+      "family": "stair",
+      "count": 8,
+      "passes": 5,
+      "rms_min_median_max": [
+        0.08762071913029039,
+        0.09695436081424536,
+        0.10846870203731804
+      ],
+      "mean_fj_mac": 1030.3215660748742
+    },
+    {
+      "B": 3,
+      "family": "wrap",
+      "count": 8,
+      "passes": 8,
+      "rms_min_median_max": [
+        0.05782678690344842,
+        0.07549163906019365,
+        0.08163770750251229
+      ],
+      "mean_fj_mac": 1030.3885295179966
+    }
+  ],
+  "alternative_panels": [
+    {
+      "role": "full-aperture staircase at matched budget",
+      "B": 1,
+      "family": "stair",
+      "count": 8,
+      "passes": 6,
+      "mean_fj_mac": 1029.5174098482375,
+      "median_full_rms": 0.09247735713425506
+    },
+    {
+      "role": "full-aperture staircase at matched budget",
+      "B": 3,
+      "family": "stair",
+      "count": 8,
+      "passes": 8,
+      "mean_fj_mac": 1030.319237158991,
+      "median_full_rms": 0.0932753262438597
+    },
+    {
+      "role": "lower-energy panel",
+      "B": 1,
+      "family": "stair",
+      "count": 8,
+      "passes": 0,
+      "mean_fj_mac": 938.3753780968789,
+      "median_full_rms": 0.11720164119576115
+    },
+    {
+      "role": "lower-energy panel",
+      "B": 3,
+      "family": "stair",
+      "count": 8,
+      "passes": 0,
+      "mean_fj_mac": 939.0994486507709,
+      "median_full_rms": 0.11329714374975872
+    },
+    {
+      "role": "lower-energy panel",
+      "B": 1,
+      "family": "wrap",
+      "count": 8,
+      "passes": 8,
+      "mean_fj_mac": 938.5599861673209,
+      "median_full_rms": 0.08257005433000902
+    },
+    {
+      "role": "lower-energy panel",
+      "B": 3,
+      "family": "wrap",
+      "count": 8,
+      "passes": 8,
+      "mean_fj_mac": 939.2351623431143,
+      "median_full_rms": 0.07647903221923147
+    },
+    {
+      "role": "lower-energy full-aperture staircase",
+      "B": 1,
+      "family": "stair",
+      "count": 8,
+      "passes": 2,
+      "mean_fj_mac": 938.3778213620666,
+      "median_full_rms": 0.11202102322683109
+    },
+    {
+      "role": "lower-energy full-aperture staircase",
+      "B": 3,
+      "family": "stair",
+      "count": 8,
+      "passes": 0,
+      "mean_fj_mac": 939.1004607833452,
+      "median_full_rms": 0.10733623638140899
+    }
+  ],
+  "paired_summary": [
+    {
+      "B": 1,
+      "paired_model_cost_delta_fj_mac_range": [
+        -0.0495532115255628,
+        0.3883391687384119
+      ],
+      "mean_paired_RMS_change": -0.02127917783673934,
+      "paired_mean_bootstrap_95pct": [
+        -0.026318053343561146,
+        -0.01736804305720441
+      ],
+      "peak_source_teeth": 63,
+      "projected_cascade_gain_db_range": [
+        -0.26323231350977483,
+        0.08518524236829433
+      ]
+    },
+    {
+      "B": 3,
+      "paired_model_cost_delta_fj_mac_range": [
+        -0.5887252589834588,
+        0.37305445332447107
+      ],
+      "mean_paired_RMS_change": -0.02386889582087008,
+      "paired_mean_bootstrap_95pct": [
+        -0.028736031467190972,
+        -0.019169461332687193
+      ],
+      "peak_source_teeth": 63,
+      "projected_cascade_gain_db_range": [
+        -0.19471273331295766,
+        0.1571997429871177
+      ]
+    }
+  ],
+  "settings": {
+    "seed": 631926,
+    "pitch_GHz": 25,
+    "frame_ps": 1000,
+    "active_period_ps": 40,
+    "photons_per_unit": 60000,
+    "primary_total_pi2_pj": 8.340036039306597,
+    "photon_pj": 1.289899907239564e-07,
+    "native_gain_target_db": 0,
+    "per_part_gain_cap_db": 20,
+    "cap_teeth": [
+      64,
+      128,
+      256,
+      516
+    ],
+    "source_span_limit_THz": 6.5,
+    "wall_efficiencies": {
+      "pumps": 0.25,
+      "loaded_signal_amplifier": 0.121
+    },
+    "evidence": "Simulated four-envelope Kerr exchange and conditional finite-frame photonic network. No measured device.",
+    "parts": "Per layer N parallel nonlinear guides, 2N shaper ports, N frequency-selective memories, N gain/phase channels, one programmable 1:N splitter. Wrap uses N-1 interferometers (2 couplers each), 2(N-1) timing switches, N-1 straight delays and 2(N-1) switched delay paths plus dump gates/ports. Stair uses 128 ports, 448 fixed butterflies, 128 delays and a 127-node serializer. Two complete layer banks; 1 Gvector/s conditional on programming/reset. Conditional .2 dB whole-tree-stage loss, .3 ps transition and 5 fJ/edge. Output window selection and idle reset assumed. No external receiver/LO or data rewrite.",
+    "accounting": "1 fJ per incoming real W, 2 fJ per programmed complex tooth per arm, no free reloads. At 8 bits/W, 16x16 fresh at 1 Gvector/s requires 2.048 Tbit/s/layer excluding framing; these are interface accounting assumptions, not quantization simulations. Optical input supplied. Conversion rail includes both physical fresh pumps, multiplier outputs remain optical. ASE nsp=1.58 per selected complex mode.",
+    "omissions": "Dispersion, mode crosstalk, gate pedestal, microwave delivery/static drive, filter and memory-control drive, phase/frequency stabilization, compiler/weight transport, distribution losses beyond lumped models, amplifier bias, wideband ASE, signal launch unless specified. Per extra mW/layer at N=16 add 3.90625 fJ/MAC. Synthetic pulse gating has no hard spectral cutoff; raw triplet count is first-order with native input, distinct from in-band outputs and useful MACs.",
+    "prior_archive": "archive/2026-11-25-mvm/README.md and notes/scattering_multipliers.md; design/hankel-systems.md; results/native-width-comparison/round-001/scaling.json",
+    "ideal_cyclic_tree_basis_max_abs_residual": 2.5823128856601332e-15,
+    "explicit_shift_relative_field_residual": 5.159827208374999e-16,
+    "largest_measured_power_transmission_of_row_to_waveform_operator": 0.828534308186384,
+    "completed_finding": "At 938.9 modeled fresh fJ/MAC, the cyclic tree passed the 10% full-packet two-layer target and +/-1 dB gain test in 16/16 paired batch cases (eight independent W,V pairs, B=1 and 3). The full-aperture staircase passed 2/16 at matched expected energy. One width-128 stress failed the 20 dB gain cap.",
+    "uncertainty": "The eight matrix pairs are independent across seeds and shared between B values and circuits. One common ASE realization per paired workload. Paired percentile bootstrap resamples the eight pairs within each B, 4000 times, seed 7355. These intervals describe the sampled model, excluding parameter and device uncertainty. Static phase stress applies signed opposite arm offsets to alternate residue classes after nominal calibration."
+  },
+  "roles": [
+    [
+      null,
+      16
+    ],
+    [
+      "full-aperture staircase at matched budget",
+      16
+    ],
+    [
+      "holdout",
+      32
+    ],
+    [
+      "initial falsifier",
+      3
+    ],
+    [
+      "lower-energy full-aperture staircase",
+      16
+    ],
+    [
+      "lower-energy panel",
+      32
+    ],
+    [
+      "one-factor sensitivity",
+      12
+    ],
+    [
+      "width-128 gain-cap falsifier",
+      2
+    ]
+  ]
+}
+
+exec
+/bin/bash -lc "jq -c '.rows[]|select(.role==null or .role==\"width-128 gain-cap falsifier\" or .role==\"initial falsifier\" or .role==\"one-factor sensitivity\")|[.family,.case,.B,.cascade_full.rms,.partial_fj_mac,.cascade_full.projected_gain_db,.first.required_gain_db, (keys|if (index(\"first\")|not) then . else null end)]' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+["linear","iq",1,0.6839517707686615,1000.5720841489042,-8.506543267013583,25.133876723539768,null]
+["stair","iq",1,0.1187359659850008,1001.8289545701757,-0.6385797586894664,20.535375775814813,null]
+["wrap","iq",1,0.07641739678476998,1002.1873802427274,-0.09251257567954917,19.66721060923732,null]
+["grouped circular SFG",null,1,null,736.8891975348939,null,null,["B","K","R","cascade_native","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","native_outputs_per_layer","partial_fj_mac","resources","scope","seed","stages","useful_real_MACs_per_layer"]]
+["grouped circular SFG",null,3,null,736.743399693772,null,null,["B","K","R","cascade_native","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","native_outputs_per_layer","partial_fj_mac","resources","scope","seed","stages","useful_real_MACs_per_layer"]]
+["stair","iq",3,0.09238270736650325,1004.0626956054389,0.008554038302153677,19.61451133319521,null]
+["wrap","iq",3,0.0644431577671015,1004.2338133023434,0.018028797623060044,18.74004383928632,null]
+["stair","null",3,0.0945376747682409,1003.8041565627589,0.0275655577186988,19.61451133319521,null]
+["wrap","null",3,0.06390412959927577,1004.0216553757245,0.035801257323954665,18.74004383928632,null]
+["stair","crest",3,0.09365738817355762,1004.3965876673801,-0.07912673700508768,19.61451133319521,null]
+["wrap","crest",3,0.06229098346959342,1004.5037265455114,-0.06442746734185657,18.74004383928632,null]
+["wrap","iq",1,0.07510908093411779,1002.1967345057884,-0.09930210863837208,19.64369714958732,null]
+["wrap","iq",1,0.08087243017370763,1002.20203174575,-0.07532603948245829,19.726797877111718,null]
+["wrap","iq",1,0.08716662558574355,1002.193197674211,-0.05155444636662606,19.811295403811812,null]
+["wrap","iq",1,0.18078478375580814,1001.3773110038228,-1.5958046598531481,21.26963982249837,null]
+["wrap","iq",1,0.19387380928284204,1002.0119292423783,-0.5646513260532403,19.66721060923732,null]
+["wrap","iq",1,0.13738462404859766,1002.1997866428148,-0.08979037869058944,19.66721060923732,null]
+["wrap","iq",1,0.1305959444490242,1002.1731648431412,-0.09884296577504356,19.66721060923732,null]
+["wrap","iq",1,0.07580044786607495,257.7873086103871,-0.06533346754057667,19.592975574303736,null]
+["wrap","iq",1,0.06267022886353711,1009.0926445132193,-0.050608251513522266,19.58165385954185,null]
+["wrap","iq",1,0.14130946388484658,811.0639062079567,-1.1193119012935568,21.010136340936484,null]
+["wrap","iq",1,0.07656393864992439,1002.0621013082191,-0.09162512942147878,19.668398335054064,null]
+["wrap","iq",1,0.07662808926084157,1002.0619528420024,-0.09151047035169704,19.668703529321196,null]
+["stair","signed",1,0.9616671322249359,91.76295884205429,-28.14232396535151,33.95756681074025,null]
+["wrap","signed",1,0.9302547232401747,91.76379643166982,-22.91181745780632,31.294316670393158,null]
+["serial repeated-Hankel FWM",null,1,1.3948824025803892,701.5718150246718,-13.710011477424475,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,3,1.1493851490341267,700.4958631687908,-23.175271398089166,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,1,9.81303780889967,1121.1043211620006,14.256389339907372,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,3,9.527794449170468,1217.3243958977191,-2.8047882169392957,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,1,1.2709375472095856,718.3170645020034,-11.320569404210305,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,3,1.2290904751659157,714.5111761976923,-13.575578855260815,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,1,7.764204021080282,1414.339227994706,10.015531990246586,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+["serial repeated-Hankel FWM",null,3,6.726128019099313,1258.2944879902586,3.3481520941784937,null,["B","GMAC_per_s_per_installed_guide","K","R","additional_stationary_reference_teeth","all_tooth_caps","cascade_full","charged_input_weights_per_layer","family","first_native","guide_visits_per_layer","installed_guides_per_layer","native_first_order_triplets_per_layer","native_outputs_per_layer","partial_fj_mac","pass_precision_and_gain","policy","programmed_span_THz","raw_idler_teeth","scalar_kerr","scope","seed","stages","unique_programmed_teeth","useful_MAC_per_visit","useful_real_MACs_per_layer"]]
+
+exec
+/bin/bash -lc "jq -c '(.rows[]|select(.family==\"grouped circular SFG\")|[.cascade_native.rms,.scope]),(.rows[]|select(.role==\"width-128 gain-cap falsifier\" and .family==\"wrap\")|[.second.required_gain_db]),(.rows[]|select(.role==\"lower-energy panel\" and .family==\"wrap\")|[.guide_visits_per_layer,.first.pump_source_union,.native_outputs_per_layer]|.)' measurements.json | head -5" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0006
+ succeeded in 0ms:
+[0.10306398210630537,"Ideal fold, frequency translation and weak flat conversion. Native fields plus ASE only; physical finite-frame output unverified. No collapse of quadratures. Pump slope 0.008 per delivered pJ independent SFG calibration. Omitted terminal hardware and switching rail."]
+[0.09310654665619618,"Ideal fold, frequency translation and weak flat conversion. Native fields plus ASE only; physical finite-frame output unverified. No collapse of quadratures. Pump slope 0.008 per delivered pJ independent SFG calibration. Omitted terminal hardware and switching rail."]
+[31.10094312680753]
+[16,63,16]
+[48,63,48]
+
+codex
+{
+  "name": "Carrier-shifted row multiplication with a cyclic-delay comb collector",
+  "family": "Row-parallel Bragg-scattering four-wave mixing with coherent optical readout.",
+  "parent": "Round 5 used crest-completed mirrored pumps, scalar Kerr phase precompensation and a staircase collector. Round 6 retained the row compiler and reran the staircase at the same inferred 8.340 pJ π/2 pump-energy calibration as the cyclic tree. Round 5 had assumed 2 pJ.",
+  "construction": "Each 16×16 layer uses 16 nonlinear guides. Shifting row r’s Q pump by −j_r teeth places its complex dot product on native comb tooth j_r at 25 GHz pitch. Sixteen selective memories capture and release 40 ps modes. Four stages of phase-trimmed interferometers combine rows separated by 8, 4, 2 and 1 teeth. Timed switches wrap delayed packet segments into the same 40 ps window, preserving interference at the boundaries. Each layer uses 15 interferometers and 30 timing switches. The full emitted field drives layer two. Each vector reloads 256 real weights per layer and produces 16 optical outputs in 16 guide visits, for 256 useful MACs per layer. The tree used 63 pump-source teeth.",
+  "falsifier": "A pass required ≤10% two-layer full-packet RMS error and projected gain within ±1 dB of unity, with each gain element capped at 20 dB. On the initial complex-input case at about 1,002 modeled fJ/MAC, ordinary delays gave 68.40% RMS, the staircase 11.87%, and cyclic delays 7.64%. The tree failed when stage loss rose from 0.2 to 0.6 dB (18.08% RMS) or alternating arm-phase offsets reached 0.06 rad (19.39%). On one width-128 case it required 31.29 and 31.10 dB in successive layers. With the cap enforced, cascade gain was −22.91 dB and RMS error was 93.03%.",
+  "finding": "Eight unseen signed matrix pairs were each tested at B=1 and B=3, with per-matrix expected wall energy matched using weights alone. At the lower-energy setting the tree passed 8/8 at each B, with median RMS of 8.26% and 7.65% at realized mean costs of 938.6 and 939.2 fresh fJ/useful MAC. The full-aperture staircase passed 2/8 and 0/8, with medians of 11.20% and 10.73% at 938.4 and 939.1 fJ/MAC. At about 1,030 fJ/MAC the tree again passed 8/8 for each B, versus 6/8 and 8/8 for the full-aperture staircase. Serial repeated-Hankel FWM passed 0/8 tested cases. Grouped SFG gave 10.31% and 9.31% native-mode RMS at about 737 fJ/MAC on one pair, with finite-packet output unverified. These are conditional simulations with a partial energy ledger. It charges fresh pumps, weight ingress and programming, but omits dispersion, memory-control drive, stabilization, amplifier bias and several transport and drive costs.",
+  "next_test": "Characterize the existing 40 ps collector’s complex transfer, stage loss, phase drift and switch and memory drive energy. Use those measurements for the same paired full-packet comparison against the full-aperture staircase, retaining the 20 dB gain ceiling."}
+tokens used
+15,862
+{
+  "name": "Carrier-shifted row multiplication with a cyclic-delay comb collector",
+  "family": "Row-parallel Bragg-scattering four-wave mixing with coherent optical readout.",
+  "parent": "Round 5 used crest-completed mirrored pumps, scalar Kerr phase precompensation and a staircase collector. Round 6 retained the row compiler and reran the staircase at the same inferred 8.340 pJ π/2 pump-energy calibration as the cyclic tree. Round 5 had assumed 2 pJ.",
+  "construction": "Each 16×16 layer uses 16 nonlinear guides. Shifting row r’s Q pump by −j_r teeth places its complex dot product on native comb tooth j_r at 25 GHz pitch. Sixteen selective memories capture and release 40 ps modes. Four stages of phase-trimmed interferometers combine rows separated by 8, 4, 2 and 1 teeth. Timed switches wrap delayed packet segments into the same 40 ps window, preserving interference at the boundaries. Each layer uses 15 interferometers and 30 timing switches. The full emitted field drives layer two. Each vector reloads 256 real weights per layer and produces 16 optical outputs in 16 guide visits, for 256 useful MACs per layer. The tree used 63 pump-source teeth.",
+  "falsifier": "A pass required ≤10% two-layer full-packet RMS error and projected gain within ±1 dB of unity, with each gain element capped at 20 dB. On the initial complex-input case at about 1,002 modeled fJ/MAC, ordinary delays gave 68.40% RMS, the staircase 11.87%, and cyclic delays 7.64%. The tree failed when stage loss rose from 0.2 to 0.6 dB (18.08% RMS) or alternating arm-phase offsets reached 0.06 rad (19.39%). On one width-128 case it required 31.29 and 31.10 dB in successive layers. With the cap enforced, cascade gain was −22.91 dB and RMS error was 93.03%.",
+  "finding": "Eight unseen signed matrix pairs were each tested at B=1 and B=3, with per-matrix expected wall energy matched using weights alone. At the lower-energy setting the tree passed 8/8 at each B, with median RMS of 8.26% and 7.65% at realized mean costs of 938.6 and 939.2 fresh fJ/useful MAC. The full-aperture staircase passed 2/8 and 0/8, with medians of 11.20% and 10.73% at 938.4 and 939.1 fJ/MAC. At about 1,030 fJ/MAC the tree again passed 8/8 for each B, versus 6/8 and 8/8 for the full-aperture staircase. Serial repeated-Hankel FWM passed 0/8 tested cases. Grouped SFG gave 10.31% and 9.31% native-mode RMS at about 737 fJ/MAC on one pair, with finite-packet output unverified. These are conditional simulations with a partial energy ledger. It charges fresh pumps, weight ingress and programming, but omits dispersion, memory-control drive, stabilization, amplifier bias and several transport and drive costs.",
+  "next_test": "Characterize the existing 40 ps collector’s complex transfer, stage loss, phase drift and switch and memory drive energy. Use those measurements for the same paired full-packet comparison against the full-aperture staircase, retaining the 20 dB gain ceiling."}

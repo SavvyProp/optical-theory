@@ -1,0 +1,588 @@
+2026-11-26T08:14:21.820261Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a216eb-7e51-7ec3-943d-d41644135063
+--------
+user
+A previous optical architecture session in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013 ran its numerical
+probe and timed out before writing its conclusion. Read its brief.txt, probe.py and
+measurements.json using small read-only summaries. Summarize the ACTUAL design and selected
+matched results with numbers, scope and failure conditions. Do not rerun code, develop new
+designs, or change files. Use at most two minutes. Return a single JSON object with string
+fields name, family, parent, construction, falsifier, finding, next_test. A later session
+will see your summary and the original numerical evidence.
+codex
+I’ll inspect the three files with bounded, read-only commands and check the reported comparisons against the probe’s selection logic.
+exec
+/bin/bash -lc "rg -n '"'^def |''^class |''^#|''^if __name__'"' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+19:def save(rows, **extra):
+30:def operands(seed,b,case):
+41:def operator(n,code):
+50:def lifted(w,code,iterations=120,slots=None):
+87:def pilot():
+101:def archived_six():
+114:def fft(x):return np.fft.fft(x,axis=-1,norm='forward')
+115:def wave(x):return np.fft.ifft(x,axis=-1,norm='forward')
+116:def launch(x,m):
+120:def weak(p,ref):
+128:def program(seed,stage,code):
+132:def shape(taps,m,power,correct,half):
+162:def fields(y,target):
+172:def phase_filter(f,m,mask,phase_sigma,stop,errors):
+178:def delay_mask(f, mask, phase_sigma, stop, errors, mode):
+203:def test(seed,b,case,code='coded',correct=True,power=1.,loaded=False,m=256,steps=24,
+284:def optical_pilot(rows):
+293:def import_references():
+317:def summary(rows):
+339:def main_panel():
+405:if __name__=='__main__':
+
+exec
+/bin/bash -lc 'cat brief.txt | head -c 6000' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+You are the live architecture proposer in a three-hour optical multiplier campaign.
+Start now and complete ONE new, testable architecture or substantive physics/compiler revision in this round.
+Your writable working directory is /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013. The shared repository is /home/cadmium/projects/optical-theory.
+Read /home/cadmium/projects/optical-theory/results/multiplier-3h/research-brief.md, the most relevant archived work and at least one relevant prior numerical result.
+Latest semantic artifacts: ["/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/inverse-fronts.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/search-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/loaded-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed-adaptive-summary.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/hankel/packed-status.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/dfg-fwm/035.json", "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/rate-adaptive-summary.json"].
+Recent verified-or-failed proposer rounds: [{"round": 8, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0008"}, {"round": 9, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0009"}, {"round": 10, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0010"}, {"round": 11, "name": "Reset-free electro-optic translation for a 16\u00d716 spatial mesh", "finding": "In conditional simulation, segmented ramps passed all ten complex-input matrix pairs at both B=1 and B=3. Median cascade RMS was 4.89% and 4.92%, respectively. Projected gain ranged from \u22120.12 to +0.09 dB with 9.30\u201311.25 dB recovery. Real-input trials passed 10/10 and 8/10. Median fresh energy was 4,566 fJ/useful MAC, about 98% from RF drive and terminations. On eight further matrix pairs with opposite 0.20 ps bank offsets, carrier-phase calibration reduced B=3 median cascade RMS from 34.6% to 5.00%. A further 0.05 ps drift left only 2/8 passing. The energy estimate excludes calibration, compilation, idle bias, clock distribution and external input launch.", "status": "proposal_with_numerical_evidence", "directory": "agent-rounds/round-0011"}, {"round": 12, "name": null, "finding": null, "status": "incomplete_attempt", "directory": "agent-rounds/round-0012"}].
+Live numerical examples (screening only): [{"worker": "archive128", "id": "9da59351195b6ad8", "width": 128, "family": "8x16 column-tiled iq SFG ring", "energy_fj_mac": 160.97503604545466, "rms": 0.15696496607240112, "guides": 32, "scope": "isolated", "spectral_caps": [516]}, {"worker": "controls128", "id": "57fa4cbfdf339b20", "width": 128, "family": "FWM full-output sum of two-Hankel products", "energy_fj_mac": 71.84149304436735, "rms": 0.6434686008504854, "guides": 2, "scope": "optical restoration and pump lower bound", "spectral_caps": [256, 516]}, {"worker": "hankel128", "id": "a9be84435551fd32", "width": 128, "family": "Coherently accumulated SFG Hankel sum", "energy_fj_mac": 48.330366959913285, "rms": 0.06862359957920897, "guides": 64, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "hankel256", "id": "de127c2abcd79e30", "width": 256, "family": "Single circular SFG with local charge accumulation", "energy_fj_mac": 13.285050295856674, "rms": 0.08586157584096296, "guides": 128, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "rows128", "id": "a607f1190af86193", "width": 128, "family": "4-row SFG real ring", "energy_fj_mac": 9.217535358766941, "rms": 0.10931157901155483, "guides": 16, "scope": "isolated", "spectral_caps": [516]}, {"worker": "rows256", "id": "9ecb0b6031e41aed", "width": 256, "family": "1-row SFG real ring", "energy_fj_mac": 584.3724479524775, "rms": 1.1264555446612863, "guides": 128, "scope": "isolated", "spectral_caps": [256, 516]}, {"worker": "stripes128", "id": "a396ec3fcb389a9d", "width": 128, "family": "1x64 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 31.269359198377334, "rms": 0.07258464079601848, "guides": 128, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}, {"worker": "stripes256", "id": "52b62fff0ef67925", "width": 256, "family": "2x32 row SFG, same-pump-grid signed strip sum", "energy_fj_mac": 25.366307990575596, "rms": 0.09969130574450512, "guides": 256, "scope": "isolated", "spectral_caps": [64, 128, 256, 516]}].
+Round 13 exploration focus: Full-output Hankel/Toeplitz products, sums or factorizations. Compare the serial Hankel multiplier.
+Use prior feedback, try to disprove an idea, then improve it. Test independent arbitrary signed dense
+W times X, including B=1 and multiple independent columns; count R*K*B useful MACs. Preserve both optical
+quadratures and the native comb at a usable link gain. Price fresh weights as the primary case;
+reuse of a shared W across columns is optional. Distinguish emitted frequency products from useful MACs.
+Keep the serial repeated-Hankel design and other credible controls comparable at the same size and pitch.
+TTT has no special role here. Above 10 fJ/MAC is a valid result. Report uncertainty, incoming weights,
+outputs, gain/precision, tooth budget, useful guide visits, installed parts and omitted energy rails.
+Use the local scientific Python /home/cadmium/miniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not l
+exec
+/bin/bash -lc 'wc -lc brief.txt probe.py measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+    21   6284 brief.txt
+   407  27984 probe.py
+ 19762 606645 measurements.json
+ 20190 640913 total
+
+exec
+/bin/bash -lc 'head -c 2800 measurements.json' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+{
+ "seed": 131126,
+ "settings": {
+  "width": 16,
+  "pitch_GHz": 25.0,
+  "period_ps": 40.0,
+  "frame_ps": 1000,
+  "photons_per_unit": 60000,
+  "seeds": [
+   12112773,
+   12112774,
+   131127,
+   131128,
+   131129,
+   131130,
+   131131,
+   131132,
+   131133,
+   131134,
+   131135,
+   131136
+  ],
+  "source_span_limit_THz": 6.5,
+  "pump_tooth_caps": [
+   64,
+   128,
+   256,
+   516
+  ],
+  "evidence": "Algebraic compiler and conditional optical model; no device measurements.",
+  "archive": "design/hankel-systems.md and archive/2026-11-25-mvm/notes/scattering_multipliers.md: flat intermediate filter produces a telescoping displacement, restricting gain. The width-64 archive reported -47.19 dB median useful gain and 61.82% one-stage noise at its own operating point.",
+  "numerical_parent": "models/search_pair_bounds.py and live controls128 trial 57fa4cbfdf339b20: a width-128 two-Hankel sum screened at 71.84 fJ/MAC and 64.35% RMS, only an optical restoration and pump lower bound.",
+  "compiler": "Each layer lifts Q[a,b] to W[i,j]=sum_k mask[k]*Q[i+k,j+k]. Minimize nuclear norm of the lift by affine projection and singular-value shrinkage. SVD gives pump pairs. Restore signs with the two conjugations. All programming uses only the current supplied W.",
+  "compare": "Same fresh W,V and X per seed as the archived controls when seeds match. IQ and signed cascades use the unprojected quadratures of the retained native comb.",
+  "fresh_W": "A new real dense W,V pair per seed. Normal entries with standard deviation 1/sqrt(16). Each B=3 batch is 3 independent optical vectors over 3 successive 1 ns frames. Charge reloading N\u00b2 ordinary real weights and both sets of cold pump pulses each frame. No pump sharing credited. Two independent physical banks for the two-layer pipeline; 256B useful real MACs per bank, including I/Q diagnostics.",
+  "phase_code": [
+   1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "spectral_plan": "All offsets relative to pump-tap zero in each guide. Program covers -48..78 at 25 GHz after predistortion, or 0..30 raw. Stationary one-tooth reference at +98. Source union 3.65 THz corrected and 2.45 THz raw; enclosed grid positions 147 and 99, actually occupied 128 and 32 including reference. Data teeth start at -160, intermediate idler at +258. p+q-d takes two conjugations to recover data band in original order. Wide optical phase-matching across separated carrier families is required. Raw 142 idlers for one corrected pass from the native input, 3.525 THz; cascaded inter-family SPM/XPM sidebands can exceed this. Source does not have to emit those idlers.",
+  "inventory_per_layer": {
+   "nonlinear_guides": 18,
+   "parallel_branches": 9,
+   "data_splitter_tunables": 8,
+   "collector_tunables
+exec
+/bin/bash -lc "sed -n '203,284p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+def test(seed,b,case,code='coded',correct=True,power=1.,loaded=False,m=256,steps=24,
+         stop=60.,phase_sigma=.01,noise=True,filter_impl="ideal"):
+    w,v,x=operands(seed,b,case)
+    allfield=launch(x,m); target=x
+    rng=np.random.default_rng(np.random.SeedSequence([seed,b,31]))
+    stages=[]
+    def cn(shape):
+        return (rng.normal(size=shape)+1j*rng.normal(size=shape))/np.sqrt(2)
+    for st,W in enumerate((w,v)):
+        (a,s,d,mask),diag=program(seed,st,code)
+        # Identical max shape gain at all branches, sqrt(s/sum s) field at each tree.
+        split=np.sqrt(s/sum(s))[:,None,None]
+        y=allfield[None,:,:]*split*UNIT*10**(-.6/20)
+        shpwall=0.; refs=0.; clip=0.; projected=[]; peak=0.; meanpump=0.
+        for k,taps in enumerate((d,a)):
+            half=(63 if correct else N-1)
+            p,ref,wt,cl=shape(taps,m,power,correct,half)
+            clip=max(clip,cl)
+            meanpump=max(meanpump,np.mean(abs(p)**2,axis=-1).max()*1000)
+            peak=max(peak,np.max(abs(p)**2)*1000)
+            shpwall+=T*np.mean(abs(p)**2,axis=-1).sum()/.25*b
+            refs+=len(s)*1.2*T*ref**2/.25*b
+            p=p[:,None,:];wt=wt[:,None,:]
+            if loaded:
+                f=R6.serial_propagate(p,ref,y,1.,steps=steps)
+            else:
+                f=wt*y.conj()
+            if noise:
+                # Added conjugator noise for a cold idler. One input vacuum unit per grid
+                # mode (normal ordering); propagation of this noise is small-signal.
+                vac=cn(f.shape)*np.sqrt(m*PHOTON_PJ/T)
+                f+=wt*vac.conj()
+            freq=fft(f)
+            if k==0:
+                projected.append(float(np.sum(abs(freq[:,:,:N])**2)/np.sum(abs(freq)**2)))
+                phase_errors=rng.normal(size=N)
+                if filter_impl=="ideal":
+                    freq=phase_filter(freq,m,mask,phase_sigma,stop,phase_errors)
+                else:
+                    freq=delay_mask(freq,mask,phase_sigma,stop,phase_errors,filter_impl)
+                y=wave(freq)*10**(-.5/20)
+            else:
+                pre=(freq*split).sum(axis=0)/UNIT*10**(-.6/20)
+        # Fixed native output projector and rejection port. Carry finite leakage at unity
+        # outside the active native amplifier, including full previous-stage leakage.
+        pre[:,N:]*=10**(-stop/20)
+        desired=(sum(s)/(.468*power**2*AMPLITUDE))**2
+        gain=min(100.,max(desired,1.))
+        stochastic=cn((b,N))*np.sqrt(1.58*(gain-1)/BRIGHT) if noise else 0.
+        # A 4 pJ dynamic output ceiling per column includes expected in-band ASE.
+        prepower=np.sum(abs(pre[:,:N])**2,axis=1)*BRIGHT*PHOTON_PJ
+        q=N*1.58*PHOTON_PJ
+        actual=np.minimum(gain,np.maximum(1.,(4.+q)/(prepower+q)))[:,None]
+        ampwall=float(np.sum((actual[:,0]-1)*(prepower+(q if noise else 0.)))/ETA_AMP)
+        pre[:,:N]=np.sqrt(actual)*pre[:,:N]+stochastic*np.sqrt((actual-1)/max(gain-1,1.e-20))
+        allfield=wave(pre)
+        target=target@W.T
+        stats=fields(pre, np.pad(target,((0,0),(0,m-N))))
+        count=2*half+1
+        rails=dict(shaped_pump=shpwall,reference_pump=refs,recovery=ampwall,incoming_W=b*N*N*.001,
+                   signed_IQ_pump_DAC=b*2*len(s)*count*.002,split_combine_angle_DAC=b*2*(len(s)-1)*.001)
+        stages.append(dict(**stats,compiler=diag,rms_outside_native_in_target_units=NORM(pre[:,N:])/NORM(target),
+              first_idler_in_native_power_fraction=projected[0],requested_recovery_db=10*np.log10(desired),
+              applied_recovery_db=(10*np.log10(actual[:,0])).tolist(),fresh_pJ_by_rail=rails,
+              fresh_fj_MAC=1000*sum(rails.values())/(b*N*N),maximum_mean_shaped_pump_mW=meanpump,
+              maximum_instantaneous_shaped_pump_mW=peak,inverse_response_clipped_fraction=clip,
+              out_native_energy_pJ=(np.sum(abs(pre[:,:N])**2,axis=1)*BRIGHT*PHOTON_PJ).tolist()))
+    gate=all(max(st['per_column_rms'])<=.10 and max(abs(np.array(st['projected_gain_db'])))<=1.
+             and st['requested_recovery_db']<=20. for st in stages)
+    return dict(role='paired field test',seed=seed,B=b,case=case,code=code,drive='inverse' if correct else 'raw',
+       filter_implementation=filter_impl,power_multiple=power,model='loaded' if loaded else 'small-signal',stop_dB=stop,phase_std_rad=phase_sigma,
+       time_samples=m,RK_steps=steps,noise=noise,stages=stages,passed=bool(gate),R=N,K=N,useful_MACs_per_layer=N*N*b,
+       incoming_unique_real_weights_per_layer=N*N,charged_real_weights_per_layer=N*N*b,output_native_complex_fields=N*b,
+       guide_visits_per_layer=2*len(s)*b,installed_nonlinear_guides_per_layer=2*len(s),MACs_per_visit=N*N/(2*len(s)),
+       GMAC_s_per_installed_guide=N*N/(2*len(s)),source_teeth_one_weight=count,stationary_reference_teeth=1,
+       aligned_offset_count_including_separate_reference=count+1,pump_span_THz=(count-1)*PITCH/1000,
+       source_ceiling_pass=[c for c in (64,128,256,516) if count+1<=c],native_span_THz=(N-1)*PITCH/1000,
+       raw_first_order_idler_bins_from_native=count+N-1,raw_first_order_span_THz=(count+N-2)*PITCH/1000,
+       first_order_triplets_for_native_incidence_per_layer=2*len(s)*count*N*b,
+       fresh_fj_MAC=np.mean([z['fresh_fj_MAC'] for z in stages]),cascade_rms=stages[-1]['rms'])
+
+def optical_pilot(rows):
+
+exec
+/bin/bash -lc "sed -n '317,407p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+def summary(rows):
+    groups={}
+    for r in rows:
+        key=r.get('panel')
+        if not key:continue
+        group=(key,r['B'],r['case'],r['code'],r['drive'],r['power_multiple'])
+        groups.setdefault(group,[]).append(r)
+    ans=[]
+    for key,rs in groups.items():
+        count=len(rs);p=sum(r['passed'] for r in rs)/count
+        z=1.96; den=1+z*z/count
+        mid=(p+z*z/(2*count))/den
+        width=z*np.sqrt(p*(1-p)/count+z*z/(4*count**2))/den
+        ans.append(dict(panel=key[0],B=key[1],case=key[2],code=key[3],drive=key[4],power=key[5],
+            n=count,passed=int(round(p*count)),wilson95_pass_fraction=[max(0.,mid-width),min(1.,mid+width)],
+            cascade_rms_p10_median_p90=np.quantile([r['cascade_rms'] for r in rs],[.1,.5,.9]).tolist(),
+            fresh_fj_MAC_p10_median_p90=np.quantile([r['fresh_fj_MAC'] for r in rs],[.1,.5,.9]).tolist(),
+            requested_gain_db_range=[f(s['requested_recovery_db'] for r in rs for s in r['stages']) for f in (min,max)],
+            measured_projection_db_range=[f(v for r in rs for s in r['stages'] for v in s['projected_gain_db']) for f in (min,max)],
+            maximum_basis_rms=max(s['compiler']['basis_relative_rms'] for r in rs for s in r['stages'])))
+    return ans
+
+def main_panel():
+    rows=json.loads((HERE/'measurements.json').read_text())['rows']
+    rows.extend(import_references())
+    SETTINGS.update(fresh_W='A new real dense W,V pair per seed. Normal entries with standard deviation 1/sqrt(16). Each B=3 batch is 3 independent optical vectors over 3 successive 1 ns frames. Charge reloading N² ordinary real weights and both sets of cold pump pulses each frame. No pump sharing credited. Two independent physical banks for the two-layer pipeline; 256B useful real MACs per bank, including I/Q diagnostics.',
+        phase_code=operator(N,'coded')[2].astype(int).tolist(),
+        spectral_plan='All offsets relative to pump-tap zero in each guide. Program covers -48..78 at 25 GHz after predistortion, or 0..30 raw. Stationary one-tooth reference at +98. Source union 3.65 THz corrected and 2.45 THz raw; enclosed grid positions 147 and 99, actually occupied 128 and 32 including reference. Data teeth start at -160, intermediate idler at +258. p+q-d takes two conjugations to recover data band in original order. Wide optical phase-matching across separated carrier families is required. Raw 142 idlers for one corrected pass from the native input, 3.525 THz; cascaded inter-family SPM/XPM sidebands can exceed this. Source does not have to emit those idlers.',
+        inventory_per_layer=dict(nonlinear_guides=18,parallel_branches=9,data_splitter_tunables=8,collector_tunables=8,
+             pump_shaper_ports=18,reference_injection_ports=18,intermediate_static_phase_masks_and_selectors=9,
+             output_native_filter=1,output_amplifier=1,intermediate_amplifiers=0,
+             phase_sensitive_data_receivers=0,comb_output_writers=0,
+             timing='Parallel spatial branches, each with two sequential nondegenerate FWM guides and a fixed interstage wavelength demux, phase plate and remux. Out-of-band light is dumped. Tree paths are phase referenced. Each stage has one broadband 9-way programmable input splitter and one reciprocal collector. 1 Gvector/s conditional on 1 ns fresh reprogramming. Unused tree ports are vacuum.'),
+        component_model='Period 40 ps, flat group delay and phase match; 0.6 dB excess per 9-way tree and 0.5 dB shaper insertion. 60 dB middle/out-of-band stop by default. Sixteen tracked native teeth with independent static 10 mrad RMS mask phase error common to the B columns. 9-bit symmetric real and imaginary spectral setting components. Two-pump four-envelope parametric FWM includes depletion, backconversion and scalar SPM/XPM via the same RK4 solver as archived serial. Constant effective interaction length asinh(sqrt(.468))/.05 in W^-1, W and photon-flux units at one representative wavelength. Packet has a single Fourier period with bandlimited multipliers. Ideal coherent steady-period Fourier filters model the mask; isolated-packet transients, drift, group delay and actual grating bandwidth are not qualified. Supercontinuum generation into other carriers and material dispersion omitted.',
+        source='Raw unit-norm first/second taps. The corrected pump inverts the complex continuous-time undepleted transfer -i*p*q*L*sinhc(L*r)*exp(-.75i*L*S), where S=|p|²+q² and r²=|p*q|²-(S/4)². Keep the first monotone amplitude branch, truncate to 127 spectral taps, quantize, then propagate the full loaded four fields. Both designs use stationary references. Worst peak and packet-average power are recorded. 25% cold source efficiency for both pumps, 48 ps reference plus 40 ps programmed envelope. No physical reuse.',
+        noise='Coherent input; circular spontaneous noise per conjugating visit using its small-signal transfer and one incident vacuum photon per temporal-Fourier mode (normal ordered coherent channel). Phase-insensitive terminal amp with nsp=1.58, 20 dB power gain cap, 4 pJ output cap and 12.1% net wall efficiency. Loaded quantum noise is a linearized surrogate; no detection is needed between layers. Interstage and final stopbands transmit finite fields which continue into stage 2.',
+        ledger='Includes delivered shaped and reference pump energies, 1 fJ/ordinary incoming weight, 1 fJ per signed real or imaginary pump DAC setting, 1 fJ/splitter or collector angle and conditional recovered signal plus ASE. 60000 photons/unit at 1540 nm; external input launch excluded and no interlayer relaunch. External input may be added once as ||X||²*60000*photon_pJ/0.4. Energy of upstream numerical lift/SVD and time-domain inverse, DAC analog drivers, real shaper rejection or laser unused comb lines, RF/clock, static bias, calibration and path locks, optical filter excess beyond stated losses, cooling and idle gain excluded. Conditional fresh energy, not a facility power claim.',
+        dual='A*lambda normalized by its spectral norm certifies <lambda,W>/||A*lambda||_2 <= optimum nuclear norm on EXACT W. Full-rank upper is affine feasible. Nine-slot singular truncation plus 90 alternating projections is approximate; report direct W basis residual. Flat and coded use identical nine branch slots, splitter shares s/sum(s), geometries and losses. Ideal full-rank exact lift always exists because each Toeplitz diagonal convolution has full row rank for nonzero mask endpoints. No nine-slot universality claim.',
+        pass_gate='Both layers, all columns: unfitted complex full-output RMS <= 10%, abs(coherent projected gain) within +/-1 dB and requested gain <=20 dB. Full-field power gain and projected phase retained. No post-fit phase or gain, counters charge all R*K*B once per layer.',
+        predeclared_panels='Candidate selected from 1 pilot matrix pair at B=3. Validation uses ten new pairs for each workload, one independent noisy realization per matrix-pair/workload. Shared matrices and seeds across workloads, not independent samples across columns, policies or cases. Additional first two archival seeds match signed W,V,X to the serial/grouped-SFG controls exactly. Wilson interval is descriptive under independent sampled pairs.')
+    SETTINGS['control_boundary']='Archived serial uses flat native filters, 4 interleaved cores, 10 visits. Archive-power row sets Kerr=0; second operating point enables Kerr. Grouped circular SFG uses an ideal fold with native-only error and a different budget. Matched N/pitch/brightness and signed operands, budgets and physical exposure are reported separately.'
+    for seed in SEEDS[:2]:
+        for case,b in [('signed',1),('signed',3)]:
+            for code in ('flat','coded'):
+                r=test(seed,b,case,code,True,1.3,True)
+                r['panel']='same operands as archived control'
+                rows.append(r)
+    save(rows,summary=summary(rows),finding='Matched controls complete. Ten new matrix pairs evaluated separately.')
+    for seed in SEEDS[2:]:
+        for case in ('signed','IQ','row_null'):
+            for b in (1,3):
+                r=test(seed,b,case,'coded',True,1.3,True)
+                r['panel']='holdout'; rows.append(r)
+        # Corrected flat phase uses almost identical pump expenditure; width and cap identical.
+        r=test(seed,3,'IQ','flat',True,1.3,True)
+        r['panel']='holdout'; rows.append(r)
+        r=test(seed,3,'IQ','coded',False,1.3,True)
+        r['panel']='holdout'; rows.append(r)
+        if seed%3==0:
+            save(rows,summary=summary(rows),finding='Independent loaded tests in progress.')
+    for seed in SEEDS[2:6]:
+        for stop,phase in [(25.,.01),(60.,.12)]:
+            r=test(seed,3,'IQ','coded',True,1.3,True,stop=stop,phase_sigma=phase)
+            r['panel']='stress stop %g dB phase %.2f rad'%(stop,phase)
+            rows.append(r)
+    for m,steps in [(256,24),(512,48),(1024,72)]:
+        r=test(SEEDS[2],3,'IQ','coded',True,1.3,True,m=m,steps=steps,noise=False,phase_sigma=0.)
+        r['panel']='deterministic grid convergence'; rows.append(r)
+    for seed in SEEDS[2:8]:
+        for mode in ('periodic','cold'):
+            r=test(seed,3,'IQ','coded',True,1.3,True,filter_impl=mode)
+            r['panel']='64-arm intermediate filter '+mode
+            rows.append(r)
+    SETTINGS['causal_filter_stress']='Replace ONLY the intermediate selector by a 64-arm equal-weight delay/star analyzer and reciprocal synthesizer with 0.625 ps delay increments. Pass ports 0..15 with the phase code, attenuate 48 unused ports by stated stop. The free spectral range is 1.60 THz. Each channel has a squared Dirichlet response up to a common 39.375 ps latency. Physical FIR duration 78.75 ps. One test sends an isolated 40 ps field with dark edges and feeds only the latency-aligned central 40 ps into the second guide. The other artificially repeats the input in time and isolates the effect of FSR aliases. Same energy ledger, no added component loss beyond 0.5 dB assumed for mask. Cold case needs no prefix; the periodic test is a diagnostic, and its performance does not price generating prefills. Hypothetical 2x64 delay arms, reciprocal star couplers and 16 phase paths per branch. Output mask and amplifier still use ideal finite-period mode selection. This is a stress on one implementation, not a universal bound.'
+    # Reproduce small-signal analytic inversion versus the archive's independent RK4 solver.
+    rng=np.random.default_rng(21); m=256
+    ps=(rng.normal(size=(3,m))+1j*rng.normal(size=(3,m)))*.15
+    sim=R6.serial_propagate(ps,.24,np.full(ps.shape,1.e-7+0j),1.,steps=80)/1.e-7
+    SETTINGS['weak_response_relative_check']=NORM(sim-weak(ps,.24))/NORM(sim)
+    for seed in SEEDS[:2]:
+        for b in (1,3):
+            for left,right in zip(operands(seed,b,'signed'),R6.old.operands(seed,N,b,'signed')):
+                np.testing.assert_array_equal(left,right)
+    report=summary(rows)
+    finding='Nine parallel pairs with a fixed binary phase on the intermediate comb reduced the pump-norm requirement relative to a flat selector. Two loaded nonlinear visits per branch require correcting both amplitude and Kerr phase of the delivered pump. Dark-start delay-mask and periodic-mask trials isolate the effects of finite filter filling and free spectral range. The dark-start failure changes the conclusion for isolated packets.'
+    save(rows,summary=report,finding=finding)
+    print(json.dumps([r for r in report if r['panel']=='holdout'],indent=1),flush=True)
+
+if __name__=='__main__':
+    optical_pilot(pilot())
+    main_panel()
+
+exec
+/bin/bash -lc "jq 'keys, (.settings|keys), (.rows|length), (.rows[0]|keys)' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+[
+  "finding",
+  "rows",
+  "seed",
+  "settings",
+  "summary"
+]
+[
+  "archive",
+  "causal_filter_stress",
+  "compare",
+  "compiler",
+  "component_model",
+  "control_boundary",
+  "dual",
+  "evidence",
+  "frame_ps",
+  "fresh_W",
+  "inventory_per_layer",
+  "ledger",
+  "noise",
+  "numerical_parent",
+  "pass_gate",
+  "period_ps",
+  "phase_code",
+  "photons_per_unit",
+  "pitch_GHz",
+  "predeclared_panels",
+  "pump_tooth_caps",
+  "seeds",
+  "source",
+  "source_span_limit_THz",
+  "spectral_plan",
+  "weak_response_relative_check",
+  "width"
+]
+136
+[
+  "basis_relative_rms",
+  "code",
+  "dual_bound",
+  "feasible_full_rank_upper",
+  "flat_displacement_nuclear_bound",
+  "ideal_collector_power_fraction",
+  "pump_norm_cost",
+  "role",
+  "seed",
+  "slots"
+]
+
+exec
+/bin/bash -lc "jq '.settings|del(.phase_code,.compiler,.archive,.fresh_W,.numerical_parent,.spectral_plan,.seeds,.compare)' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+{
+  "width": 16,
+  "pitch_GHz": 25,
+  "period_ps": 40,
+  "frame_ps": 1000,
+  "photons_per_unit": 60000,
+  "source_span_limit_THz": 6.5,
+  "pump_tooth_caps": [
+    64,
+    128,
+    256,
+    516
+  ],
+  "evidence": "Algebraic compiler and conditional optical model; no device measurements.",
+  "inventory_per_layer": {
+    "nonlinear_guides": 18,
+    "parallel_branches": 9,
+    "data_splitter_tunables": 8,
+    "collector_tunables": 8,
+    "pump_shaper_ports": 18,
+    "reference_injection_ports": 18,
+    "intermediate_static_phase_masks_and_selectors": 9,
+    "output_native_filter": 1,
+    "output_amplifier": 1,
+    "intermediate_amplifiers": 0,
+    "phase_sensitive_data_receivers": 0,
+    "comb_output_writers": 0,
+    "timing": "Parallel spatial branches, each with two sequential nondegenerate FWM guides and a fixed interstage wavelength demux, phase plate and remux. Out-of-band light is dumped. Tree paths are phase referenced. Each stage has one broadband 9-way programmable input splitter and one reciprocal collector. 1 Gvector/s conditional on 1 ns fresh reprogramming. Unused tree ports are vacuum."
+  },
+  "component_model": "Period 40 ps, flat group delay and phase match; 0.6 dB excess per 9-way tree and 0.5 dB shaper insertion. 60 dB middle/out-of-band stop by default. Sixteen tracked native teeth with independent static 10 mrad RMS mask phase error common to the B columns. 9-bit symmetric real and imaginary spectral setting components. Two-pump four-envelope parametric FWM includes depletion, backconversion and scalar SPM/XPM via the same RK4 solver as archived serial. Constant effective interaction length asinh(sqrt(.468))/.05 in W^-1, W and photon-flux units at one representative wavelength. Packet has a single Fourier period with bandlimited multipliers. Ideal coherent steady-period Fourier filters model the mask; isolated-packet transients, drift, group delay and actual grating bandwidth are not qualified. Supercontinuum generation into other carriers and material dispersion omitted.",
+  "source": "Raw unit-norm first/second taps. The corrected pump inverts the complex continuous-time undepleted transfer -i*p*q*L*sinhc(L*r)*exp(-.75i*L*S), where S=|p|²+q² and r²=|p*q|²-(S/4)². Keep the first monotone amplitude branch, truncate to 127 spectral taps, quantize, then propagate the full loaded four fields. Both designs use stationary references. Worst peak and packet-average power are recorded. 25% cold source efficiency for both pumps, 48 ps reference plus 40 ps programmed envelope. No physical reuse.",
+  "noise": "Coherent input; circular spontaneous noise per conjugating visit using its small-signal transfer and one incident vacuum photon per temporal-Fourier mode (normal ordered coherent channel). Phase-insensitive terminal amp with nsp=1.58, 20 dB power gain cap, 4 pJ output cap and 12.1% net wall efficiency. Loaded quantum noise is a linearized surrogate; no detection is needed between layers. Interstage and final stopbands transmit finite fields which continue into stage 2.",
+  "ledger": "Includes delivered shaped and reference pump energies, 1 fJ/ordinary incoming weight, 1 fJ per signed real or imaginary pump DAC setting, 1 fJ/splitter or collector angle and conditional recovered signal plus ASE. 60000 photons/unit at 1540 nm; external input launch excluded and no interlayer relaunch. External input may be added once as ||X||²*60000*photon_pJ/0.4. Energy of upstream numerical lift/SVD and time-domain inverse, DAC analog drivers, real shaper rejection or laser unused comb lines, RF/clock, static bias, calibration and path locks, optical filter excess beyond stated losses, cooling and idle gain excluded. Conditional fresh energy, not a facility power claim.",
+  "dual": "A*lambda normalized by its spectral norm certifies <lambda,W>/||A*lambda||_2 <= optimum nuclear norm on EXACT W. Full-rank upper is affine feasible. Nine-slot singular truncation plus 90 alternating projections is approximate; report direct W basis residual. Flat and coded use identical nine branch slots, splitter shares s/sum(s), geometries and losses. Ideal full-rank exact lift always exists because each Toeplitz diagonal convolution has full row rank for nonzero mask endpoints. No nine-slot universality claim.",
+  "pass_gate": "Both layers, all columns: unfitted complex full-output RMS <= 10%, abs(coherent projected gain) within +/-1 dB and requested gain <=20 dB. Full-field power gain and projected phase retained. No post-fit phase or gain, counters charge all R*K*B once per layer.",
+  "predeclared_panels": "Candidate selected from 1 pilot matrix pair at B=3. Validation uses ten new pairs for each workload, one independent noisy realization per matrix-pair/workload. Shared matrices and seeds across workloads, not independent samples across columns, policies or cases. Additional first two archival seeds match signed W,V,X to the serial/grouped-SFG controls exactly. Wilson interval is descriptive under independent sampled pairs.",
+  "control_boundary": "Archived serial uses flat native filters, 4 interleaved cores, 10 visits. Archive-power row sets Kerr=0; second operating point enables Kerr. Grouped circular SFG uses an ideal fold with native-only error and a different budget. Matched N/pitch/brightness and signed operands, budgets and physical exposure are reported separately.",
+  "causal_filter_stress": "Replace ONLY the intermediate selector by a 64-arm equal-weight delay/star analyzer and reciprocal synthesizer with 0.625 ps delay increments. Pass ports 0..15 with the phase code, attenuate 48 unused ports by stated stop. The free spectral range is 1.60 THz. Each channel has a squared Dirichlet response up to a common 39.375 ps latency. Physical FIR duration 78.75 ps. One test sends an isolated 40 ps field with dark edges and feeds only the latency-aligned central 40 ps into the second guide. The other artificially repeats the input in time and isolates the effect of FSR aliases. Same energy ledger, no added component loss beyond 0.5 dB assumed for mask. Cold case needs no prefix; the periodic test is a diagnostic, and its performance does not price generating prefills. Hypothetical 2x64 delay arms, reciprocal star couplers and 16 phase paths per branch. Output mask and amplifier still use ideal finite-period mode selection. This is a stress on one implementation, not a universal bound.",
+  "weak_response_relative_check": 1.558637259050418e-07
+}
+
+exec
+/bin/bash -lc "sed -n '29,52p;293,317p' probe.py" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+    compare='Same fresh W,V and X per seed as the archived controls when seeds match. IQ and signed cascades use the unprojected quadratures of the retained native comb.')
+def operands(seed,b,case):
+    rng=np.random.default_rng(np.random.SeedSequence([seed,N]))
+    w,v=rng.normal(size=(2,N,N))/np.sqrt(N)
+    x=rng.uniform(-np.sqrt(3),np.sqrt(3),(b,N))
+    if case!='signed':
+        x=(x+1j*rng.uniform(-np.sqrt(3),np.sqrt(3),(b,N)))/np.sqrt(2)
+    if case=='row_null':
+        x-=(x@w[0])[:,None]*w[0]/(w[0]@w[0])
+    return w,v,x
+
+@lru_cache(None)
+def operator(n,code):
+    # Golay-Rudin-Shapiro sequence, fixed for every W and for both layers.
+    k=np.arange(n)
+    mask=np.ones(n) if code=='flat' else np.array([(-1)**int(j & (j>>1)).bit_count() for j in k],float)
+    i,j,t=np.indices((n,n,n))
+    m=2*n-1
+    A=coo_matrix((mask[t].ravel(),((n*i+j).ravel(),((i+t)*m+j+t).ravel())),shape=(n*n,m*m)).tocsr()
+    return A,splu((A@A.T).tocsc()),mask
+
+def lifted(w,code,iterations=120,slots=None):
+    n=len(w); m=2*n-1
+    A,gram,mask=operator(n,code)
+def import_references():
+    path=ARCH/'round-0012/measurements.json'
+    data=json.loads(path.read_text())
+    out=[]
+    for r in data['rows']:
+        if r.get('seed') not in SEEDS[:2] or r.get('B') not in (1,3):
+            continue
+        if r.get('role')=='fresh paired serial reference':
+            out.append(dict(role='archived paired comparison',source='../round-0012/measurements.json',
+                family=r['family'],policy=r['policy'],seed=r['seed'],B=r['B'],case='signed',
+                R=N,K=N,useful_MACs_per_layer=N*N*r['B'],pitch_GHz=25,photons_per_unit=BRIGHT,
+                gain_db=r['cascade_full']['projected_gain_db'],first_rms=r['first_native']['rms'],
+                cascade_rms=r['cascade_full']['rms'],fresh_fj_MAC=r['partial_fj_mac'],
+                guide_visits_per_layer=r['guide_visits_per_layer'],installed_guides=r['installed_guides_per_layer'],
+                teeth=31,stage_max_gain_db=[s['max_applied_gain_db'] for s in r['stages']],
+                scope=r['scope']))
+        if r.get('role')=='matched wall grouped SFG':
+            out.append(dict(role='archived paired comparison',source='../round-0012/measurements.json',family=r['family'],
+                seed=r['seed'],B=r['B'],case='signed',pitch_GHz=25,R=N,K=N,photons_per_unit=BRIGHT,
+                useful_MACs_per_layer=N*N*r['B'],cascade_rms=r['cascade_rms'],fresh_fj_MAC=r['fresh_fj_MAC'],
+                stage_projected_gain_dB=[s['per_column_projected_gain_db'] for s in r['stages']],
+                resources=r['resources'],guide_visits_per_layer=r['guide_visits'],scope=r['scope']))
+    return out
+
+def summary(rows):
+
+exec
+/bin/bash -lc 'tail -c 600 brief.txt' in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+iniconda3/envs/decoherence/bin/python with OPENBLAS_NUM_THREADS=1 and -B.
+Implement probe.py in your round directory and RUN it inside your sandbox, writing measurements.json with
+a rows list of numerical results and settings/seed. For unimplemented optics explicitly label algebraic
+or conditional results. Do not launch agents, install packages, fetch remote data, touch other files or
+schedule jobs. Make the run finish promptly. End with just one JSON object (no code fences) with the string
+fields name, family, parent, construction, falsifier, finding, next_test. A concrete failure is useful.
+
+exec
+/bin/bash -lc "jq -r '.summary[]|[.panel,.B,.case,.code,.drive,.n,.passed,.cascade_rms_p10_median_p90[1],.fresh_fj_MAC_p10_median_p90[1],.requested_gain_db_range[1],.maximum_basis_rms]|@tsv' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+same operands as archived control	1	signed	flat	inverse	2	0	0.8658637939730167	1544.376919313337	29.313907895130534	0.01939136943239691
+same operands as archived control	1	signed	coded	inverse	2	2	0.05210437846004007	1548.769619836228	16.092241972860887	0.0005801706268464564
+same operands as archived control	3	signed	flat	inverse	2	0	0.8804216557442575	1544.3613332556922	29.313907895130534	0.01939136943239691
+same operands as archived control	3	signed	coded	inverse	2	2	0.06805813188283483	1548.5334688569014	16.092241972860887	0.0005801706268464564
+holdout	1	signed	coded	inverse	10	10	0.0556232853890055	1546.5745702747786	16.29194347594116	0.0012410699703977986
+holdout	3	signed	coded	inverse	10	10	0.059914837111635144	1545.6827531475765	16.29194347594116	0.0012410699703977986
+holdout	1	IQ	coded	inverse	10	10	0.06107014809000878	1546.0027107909407	16.29194347594116	0.0012410699703977986
+holdout	3	IQ	coded	inverse	10	10	0.0637236012877559	1544.9864084016315	16.29194347594116	0.0012410699703977986
+holdout	1	row_null	coded	inverse	10	10	0.06393375579855984	1545.8535143387476	16.29194347594116	0.0012410699703977986
+holdout	3	row_null	coded	inverse	10	10	0.0659353684724069	1544.7128550431253	16.29194347594116	0.0012410699703977986
+holdout	3	IQ	flat	inverse	10	0	0.8700496048198733	1540.0366236789132	29.76547731645345	0.022678598607247104
+holdout	3	IQ	coded	raw	10	0	0.8737890575990861	1609.9761996933057	16.29194347594116	0.0012410699703977986
+stress stop 25 dB phase 0.01 rad	3	IQ	coded	inverse	4	4	0.06559131967587292	1546.626283778312	16.29194347594116	0.0011577872860359358
+stress stop 60 dB phase 0.12 rad	3	IQ	coded	inverse	4	0	0.12706388816823427	1546.66753763938	16.29194347594116	0.0011577872860359358
+deterministic grid convergence	3	IQ	coded	inverse	3	3	0.01952300000329755	1543.847630501227	15.598677030885955	0.0007021768146917152
+64-arm intermediate filter periodic	3	IQ	coded	inverse	6	6	0.05974510466105794	1546.7003307652044	16.29194347594116	0.0012026468125209792
+64-arm intermediate filter cold	3	IQ	coded	inverse	6	0	0.5650263668716459	1543.8434332481797	16.29194347594116	0.0012026468125209792
+
+exec
+/bin/bash -lc "jq -r '.rows|group_by(.role)[]|[.[0].role,length,(.[0]|keys|join(\",\"))]|@tsv' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+archived paired comparison	12	B,K,R,cascade_rms,case,family,first_rms,fresh_fj_MAC,gain_db,guide_visits_per_layer,installed_guides,photons_per_unit,pitch_GHz,policy,role,scope,seed,source,stage_max_gain_db,teeth,useful_MACs_per_layer
+compiler pilot	8	basis_relative_rms,code,dual_bound,feasible_full_rank_upper,flat_displacement_nuclear_bound,ideal_collector_power_fraction,pump_norm_cost,role,seed,slots
+paired field test	116	B,GMAC_s_per_installed_guide,K,MACs_per_visit,R,RK_steps,aligned_offset_count_including_separate_reference,cascade_rms,case,charged_real_weights_per_layer,code,drive,filter_implementation,first_order_triplets_for_native_incidence_per_layer,fresh_fj_MAC,guide_visits_per_layer,incoming_unique_real_weights_per_layer,installed_nonlinear_guides_per_layer,model,native_span_THz,noise,output_native_complex_fields,passed,phase_std_rad,power_multiple,pump_span_THz,raw_first_order_idler_bins_from_native,raw_first_order_span_THz,role,seed,source_ceiling_pass,source_teeth_one_weight,stages,stationary_reference_teeth,stop_dB,time_samples,useful_MACs_per_layer
+
+exec
+/bin/bash -lc "jq -r '.rows[]|select(.role==\"archived paired comparison\" and .B==3)|[.seed,.family,.policy,.cascade_rms,.fresh_fj_MAC,.guide_visits_per_layer,.scope]|@tsv' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+12112773	serial repeated-Hankel FWM	archive_powers	1.4668434744701968	716.9111243985444	30	Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced.
+12112773	serial repeated-Hankel FWM	Kerr enabled, 260 pJ/vector design budget per layer	8.666538983649271	1146.0551019444101	30	Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced.
+12112774	serial repeated-Hankel FWM	archive_powers	1.6547794719030853	765.4391212273488	30	Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced.
+12112774	serial repeated-Hankel FWM	Kerr enabled, 260 pJ/vector design budget per layer	7.982758761055608	1275.179081473268	30	Same supplied W,V,X, N, pitch, brightness and gain cap. Bounded dense inverse fits, scalar-balanced ideal prefixes, actual depleted parametric four-envelope solver and W-only small-signal scalar per pass. Ideal finite-frame Fourier projector retains all selected I/Q modes and drops the rest. Subsequent gain emits only these modes. An ideal full finite-frame selector is favorable. Archive uses 320 ps per visit; ten visits need 4 interleaved cores for 1 Gvector/s. Reference is on its own optical band. Pump/conjugator spontaneous noise and control drive unpriced.
+12112773	grouped circular SFG		0.031508580076754195	4747.127992606002	48	conditional flat weak exchange and ideal native fold; no full continuous field, unpriced fold and translation hardware
+12112774	grouped circular SFG		0.02525045176277487	4747.461136598906	48	conditional flat weak exchange and ideal native fold; no full continuous field, unpriced fold and translation hardware
+
+exec
+/bin/bash -lc "jq '.summary[]|select(.panel==\"holdout\" and .B==3 and .case==\"IQ\" and .drive==\"inverse\" and .code==\"coded\")' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+{
+  "panel": "holdout",
+  "B": 3,
+  "case": "IQ",
+  "code": "coded",
+  "drive": "inverse",
+  "power": 1.3,
+  "n": 10,
+  "passed": 10,
+  "wilson95_pass_fraction": [
+    0.7224598312333834,
+    1
+  ],
+  "cascade_rms_p10_median_p90": [
+    0.04786568773691104,
+    0.0637236012877559,
+    0.06931997754688934
+  ],
+  "fresh_fj_MAC_p10_median_p90": [
+    1544.2674335027887,
+    1544.9864084016315,
+    1551.0163979226418
+  ],
+  "requested_gain_db_range": [
+    15.12403515396376,
+    16.29194347594116
+  ],
+  "measured_projection_db_range": [
+    -0.2960067299524881,
+    0.25394005456486796
+  ],
+  "maximum_basis_rms": 0.0012410699703977986
+}
+
+exec
+/bin/bash -lc "jq -r '.rows[]|select(.role==\"compiler pilot\")|[.code,.slots,.pump_norm_cost,.dual_bound,.basis_relative_rms]|@tsv' measurements.json" in /home/cadmium/projects/optical-theory/results/multiplier-3h/agent-rounds/round-0013
+ succeeded in 0ms:
+flat	9	17.22805966837961	16.72871233015756	0.0050783790576322835
+flat	31	16.7289069802751	16.72871233015756	2.8895413273177106e-15
+coded	9	3.861115139132263	3.759825026572458	0.00023286308209821197
+coded	31	3.7598459801948922	3.759825026572458	1.1200173319133986e-15
+flat	9	17.794689271563463	17.351229093221672	0.01939136943239691
+flat	31	17.351271688269545	17.351229093221672	2.873055717006838e-15
+coded	9	3.8117640453372035	3.716962757062089	0.00016513286087034706
+coded	31	3.717025696360531	3.716962757062089	1.3587278589834834e-15
+
+codex
+{
+  "name": "Nine parallel phase-coded Hankel pairs for a 16×16 optical multiplier",
+  "family": "Full-output coherent sum of two-Hankel products using nondegenerate four-wave mixing (FWM).",
+  "parent": "The archived flat-selector two-Hankel sum, compared with the serial repeated-Hankel FWM multiplier. The width-128 parent screened at 64.35% RMS and 71.84 fJ/MAC under a pump-and-restoration lower bound. Round 13 tested width 16.",
+  "construction": "Each layer splits a 16-tooth, 25 GHz-pitch input across nine branches. Each branch applies two programmable conjugating FWM Hankel transforms around a fixed 16-tooth Rudin–Shapiro ±1 phase mask. The second conjugation restores the native comb and both quadratures. A coherent collector and one output amplifier feed the next layer. For each fresh dense real matrix, a nuclear-norm lift and rank-nine SVD approximation set the pump pairs and splitter weights. The selected 1.3× drive corrects pump amplitude and Kerr phase using 127 shaped teeth plus one reference across 3.65 THz. Each layer installs 18 nonlinear guides. For B successive columns it charges 18B guide visits and 256B incoming real weights, delivers 16B complex outputs, and counts 256B useful MACs.",
+  "falsifier": "Every column at both layers must have unfitted complex full-output RMS ≤10%, coherent projected gain within ±1 dB, and requested recovery ≤20 dB. The tested 64-arm intermediate filter failed on isolated 40 ps packets from a dark start. On the same six B=3 I/Q matrix pairs, periodic illumination passed 6/6 at 5.97% median cascade RMS, while dark start passed 0/6 at 56.50%. The filter impulse response lasted 78.75 ps. Separately, 0.12 rad RMS mask phase error at 60 dB rejection failed 0/4 passes at 12.71% median RMS. Reducing rejection to 25 dB at 0.01 rad still passed 4/4.",
+  "finding": "In loaded simulation with the ideal periodic selector, the coded, corrected design passed all ten fresh matrix pairs in each workload. Median cascade RMS at B=1 and B=3 respectively was 5.56% and 5.99% for signed inputs, 6.11% and 6.37% for I/Q, and 6.39% and 6.59% for inputs nulling one first-layer row. The workloads shared matrix pairs. For B=3 I/Q, the descriptive 95% Wilson pass interval was 72–100%, projected gain ranged from −0.30 to +0.25 dB, recovery was 15.12–16.29 dB, and median fresh energy was 1,545 fJ/useful MAC. With the same operands, the corrected flat mask and the coded raw pump each passed 0/10, at 87.00% and 87.38% median RMS. On two archived signed B=3 pairs, the candidate passed 2/2 at 6.81% median RMS and 1,549 fJ/MAC. Ten-visit serial FWM gave 147–165% RMS at 717–765 partial fJ/MAC at archived powers with Kerr disabled. Grouped SFG gave 2.53–3.15% at about 4,747 fJ/MAC with an ideal native-only fold. These are conditional simulations with different control budgets. Candidate energy charges fresh pumps and weight reloads each frame and excludes external launch, compilation, analog drive, clocking, path locks, and idle power. Nine-branch accuracy was tested on sampled matrices only.",
+  "next_test": "Measure the intermediate filter’s complex impulse response and repeat the six matched dark-start and periodic B=3 trials with that response, retaining the same two-layer pass criteria. Account for any prefill energy and time before claiming isolated-packet throughput."
+}
+tokens used
+18,478
+{
+  "name": "Nine parallel phase-coded Hankel pairs for a 16×16 optical multiplier",
+  "family": "Full-output coherent sum of two-Hankel products using nondegenerate four-wave mixing (FWM).",
+  "parent": "The archived flat-selector two-Hankel sum, compared with the serial repeated-Hankel FWM multiplier. The width-128 parent screened at 64.35% RMS and 71.84 fJ/MAC under a pump-and-restoration lower bound. Round 13 tested width 16.",
+  "construction": "Each layer splits a 16-tooth, 25 GHz-pitch input across nine branches. Each branch applies two programmable conjugating FWM Hankel transforms around a fixed 16-tooth Rudin–Shapiro ±1 phase mask. The second conjugation restores the native comb and both quadratures. A coherent collector and one output amplifier feed the next layer. For each fresh dense real matrix, a nuclear-norm lift and rank-nine SVD approximation set the pump pairs and splitter weights. The selected 1.3× drive corrects pump amplitude and Kerr phase using 127 shaped teeth plus one reference across 3.65 THz. Each layer installs 18 nonlinear guides. For B successive columns it charges 18B guide visits and 256B incoming real weights, delivers 16B complex outputs, and counts 256B useful MACs.",
+  "falsifier": "Every column at both layers must have unfitted complex full-output RMS ≤10%, coherent projected gain within ±1 dB, and requested recovery ≤20 dB. The tested 64-arm intermediate filter failed on isolated 40 ps packets from a dark start. On the same six B=3 I/Q matrix pairs, periodic illumination passed 6/6 at 5.97% median cascade RMS, while dark start passed 0/6 at 56.50%. The filter impulse response lasted 78.75 ps. Separately, 0.12 rad RMS mask phase error at 60 dB rejection failed 0/4 passes at 12.71% median RMS. Reducing rejection to 25 dB at 0.01 rad still passed 4/4.",
+  "finding": "In loaded simulation with the ideal periodic selector, the coded, corrected design passed all ten fresh matrix pairs in each workload. Median cascade RMS at B=1 and B=3 respectively was 5.56% and 5.99% for signed inputs, 6.11% and 6.37% for I/Q, and 6.39% and 6.59% for inputs nulling one first-layer row. The workloads shared matrix pairs. For B=3 I/Q, the descriptive 95% Wilson pass interval was 72–100%, projected gain ranged from −0.30 to +0.25 dB, recovery was 15.12–16.29 dB, and median fresh energy was 1,545 fJ/useful MAC. With the same operands, the corrected flat mask and the coded raw pump each passed 0/10, at 87.00% and 87.38% median RMS. On two archived signed B=3 pairs, the candidate passed 2/2 at 6.81% median RMS and 1,549 fJ/MAC. Ten-visit serial FWM gave 147–165% RMS at 717–765 partial fJ/MAC at archived powers with Kerr disabled. Grouped SFG gave 2.53–3.15% at about 4,747 fJ/MAC with an ideal native-only fold. These are conditional simulations with different control budgets. Candidate energy charges fresh pumps and weight reloads each frame and excludes external launch, compilation, analog drive, clocking, path locks, and idle power. Nine-branch accuracy was tested on sampled matrices only.",
+  "next_test": "Measure the intermediate filter’s complex impulse response and repeat the six matched dark-start and periodic B=3 trials with that response, retaining the same two-layer pass criteria. Account for any prefill energy and time before claiming isolated-packet throughput."
+}

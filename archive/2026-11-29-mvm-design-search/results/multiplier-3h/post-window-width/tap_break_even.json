@@ -1,0 +1,653 @@
+{
+  "purpose": "Analytic electrical-energy screen; excludes signal-dependent mode dynamics, amplifier standby, controller/locking energy and external Fourier-mask programming.",
+  "assumptions": {
+    "tap_power": 0.25,
+    "seed_wall_efficiency": 0.25,
+    "bypass_amp_wall_efficiency": 0.2,
+    "reads_per_seed": 1000,
+    "common_loss": "after the recombiner; pass-specific work recovery specified separately",
+    "benchmark": "Same W held for 1,000 vectors; baseline pump amortization exact in its model; signal amplifier is the corresponding 17-vector stage mean. Both comparison circuits retain their archived 0.8 dB inter-vector loss. New loop evaluated at matched guide-facing mean pump field and scaling.",
+    "noise": "Illustration of undamped per-mode ASE diffusion only from a quantum-limited linear phase-insensitive amplifier; excludes phase lock, depletion, mode distortion, and amplitude servo. RMS pump error is not MVM field error."
+  },
+  "units": "fJ of wall energy per useful real MAC unless explicitly specified",
+  "cases": [
+    {
+      "seed": 101,
+      "samples": [
+        "n64-k8-same17-4x-gain28-photons200000-margin0.1-return0.78-seed101-sat30pj-dfg1.json",
+        "n64-k8-same17-4x-gain28-photons200000-margin0.1-return0.78-seed101-sat30pj-dfg5-eta0.756.json"
+      ],
+      "stages": [
+        {
+          "baseline_single_pass": 11.602504159436933,
+          "baseline_five_pass": 7.718362388864042,
+          "single_pass_without_dfg": 7.065381676566044,
+          "single_pass_dfg_cold": 26.836081810995896,
+          "single_pass_dfg_steady_refill": 4.514801202262154,
+          "remaining_dfg_budget_vs_five_pass": 0.6529807122979978,
+          "loss_ceiling_db_vs_incumbent_one_at_unity_recovery": 0.14082491057400093,
+          "loss_ceiling_db_vs_incumbent_five_at_unity_recovery": 0.01763615817038087,
+          "loss_ceiling_db_for_active_weights_only_in_five_at_unity_recovery": 0.18083739459782547,
+          "active_weight_loss_ceiling_db_by_matched_residency": {
+            "17": 0.02495998879197292,
+            "64": 0.1437348502185844,
+            "104": 0.15915816754711481,
+            "1000": 0.18083739459782547
+          },
+          "loss_ceiling_db_for_both_active_single_pass_vs_stock_five_at_unity_recovery": 0.0818939189862239,
+          "min_work_power_recovery_vs_five_at_lossless_common": 0.9838060930943375,
+          "unity_recovery_ase_sfg": {
+            "average_stored_photons_per_slot": 4725139.035277232,
+            "retained_modes": 127,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.06775791223547054,
+            "max_returns_at_five_percent_pump_rms": 544
+          },
+          "unity_recovery_ase_dfg": {
+            "average_stored_photons_per_slot": 475883639.13335913,
+            "retained_modes": 1,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.0005991217201524446,
+            "max_returns_at_five_percent_pump_rms": 6964819
+          },
+          "scenarios": [
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 34.70141331032541,
+              "dfg_mean": 27.636031633759362,
+              "dfg_steady_refill": 27.556243550065446,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 48.56093494173393,
+              "active_weights_in_five_pass_total": 20.24138560328517,
+              "matched_loss_ideal_one_pass_passive_dfg": 4.537122482870887,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 38.61267179047394,
+              "dfg_mean": 31.547290113907895,
+              "dfg_steady_refill": 31.47141720386778,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 54.95767363283695,
+              "active_weights_in_five_pass_total": 22.487234112846327,
+              "matched_loss_ideal_one_pass_passive_dfg": 6.767018415683387,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 10.30105491375011,
+              "dfg_mean": 3.2356732371840664,
+              "dfg_steady_refill": 3.131460370310393,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 8.654925808267933,
+              "active_weights_in_five_pass_total": 6.230675542612903,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.6370890186858083,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 13.822978496924048,
+              "dfg_mean": 6.757596820358004,
+              "dfg_steady_refill": 6.656909402516537,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 14.414919673654548,
+              "active_weights_in_five_pass_total": 8.2529675670866,
+              "matched_loss_ideal_one_pass_passive_dfg": 3.2569882979168154,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 8.726397352820982,
+              "dfg_mean": 1.661015676254938,
+              "dfg_steady_refill": 1.5552265755865409,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 6.0796235119976165,
+              "active_weights_in_five_pass_total": 5.326505604923795,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.33371897999184164,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 12.221693559756613,
+              "dfg_mean": 5.156311883190568,
+              "dfg_steady_refill": 5.054021577524109,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 11.796069151489512,
+              "active_weights_in_five_pass_total": 7.333508163477035,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.9839552630922466,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.79169272888027,
+              "dfg_mean": 0.7263110523142258,
+              "dfg_steady_refill": 0.6195863113816238,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 4.550943865009061,
+              "active_weights_in_five_pass_total": 4.789797280170618,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.15001337705695802,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 11.271085929134031,
+              "dfg_mean": 4.205704252567986,
+              "dfg_steady_refill": 4.102462387711714,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 10.241380643500566,
+              "active_weights_in_five_pass_total": 6.787668316469501,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.818620220450852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.172726003810028,
+              "dfg_mean": 0.10734432724398359,
+              "dfg_steady_refill": 0.0,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 3.5386434970180956,
+              "active_weights_in_five_pass_total": 4.434385970991644,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.026836081810995897,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 10.641547673677682,
+              "dfg_mean": 3.5761659971116377,
+              "dfg_steady_refill": 3.472293963831486,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 9.211790874211221,
+              "active_weights_in_five_pass_total": 6.426186824028051,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.7077606547294852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            }
+          ]
+        },
+        {
+          "baseline_single_pass": 11.776903170999905,
+          "baseline_five_pass": 7.877736837065871,
+          "single_pass_without_dfg": 7.2397806881290165,
+          "single_pass_dfg_cold": 26.836081810995896,
+          "single_pass_dfg_steady_refill": 4.514801202262154,
+          "remaining_dfg_budget_vs_five_pass": 0.6379561489368548,
+          "loss_ceiling_db_vs_incumbent_one_at_unity_recovery": 0.14082491057400093,
+          "loss_ceiling_db_vs_incumbent_five_at_unity_recovery": 0.017151648255564433,
+          "loss_ceiling_db_for_active_weights_only_in_five_at_unity_recovery": 0.18086725048021018,
+          "active_weight_loss_ceiling_db_by_matched_residency": {
+            "17": 0.024991118494414197,
+            "64": 0.14376500410922077,
+            "104": 0.15918819716917226,
+            "1000": 0.18086725048021018
+          },
+          "loss_ceiling_db_for_both_active_single_pass_vs_stock_five_at_unity_recovery": 0.0830172113920012,
+          "min_work_power_recovery_vs_five_at_lossless_common": 0.9842496524472505,
+          "unity_recovery_ase_sfg": {
+            "average_stored_photons_per_slot": 4897214.037463456,
+            "retained_modes": 127,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.06655685147733315,
+            "max_returns_at_five_percent_pump_rms": 564
+          },
+          "unity_recovery_ase_dfg": {
+            "average_stored_photons_per_slot": 475883639.13335913,
+            "retained_modes": 1,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.0005991217201524446,
+            "max_returns_at_five_percent_pump_rms": 6964819
+          },
+          "scenarios": [
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 34.875812321888375,
+              "dfg_mean": 27.636031633759362,
+              "dfg_steady_refill": 27.556243550065446,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 49.23943768935691,
+              "active_weights_in_five_pass_total": 20.850960679258733,
+              "matched_loss_ideal_one_pass_passive_dfg": 4.537122482870887,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 38.78707080203691,
+              "dfg_mean": 31.547290113907895,
+              "dfg_steady_refill": 31.47141720386778,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 55.726689910229275,
+              "active_weights_in_five_pass_total": 23.177650267173796,
+              "matched_loss_ideal_one_pass_passive_dfg": 6.767018415683387,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 10.475453925313083,
+              "dfg_mean": 3.2356732371840664,
+              "dfg_steady_refill": 3.131460370310393,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 8.768760539875009,
+              "active_weights_in_five_pass_total": 6.3359241223928375,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.6370890186858083,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 13.99737750848702,
+              "dfg_mean": 6.757596820358004,
+              "dfg_steady_refill": 6.656909402516537,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 14.61025802787028,
+              "active_weights_in_five_pass_total": 8.431010134220962,
+              "matched_loss_ideal_one_pass_passive_dfg": 3.2569882979168154,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 8.900796364383954,
+              "dfg_mean": 1.661015676254938,
+              "dfg_steady_refill": 1.5552265755865409,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 6.157017846034175,
+              "active_weights_in_five_pass_total": 5.399207878723255,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.33371897999184164,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 12.396092571319585,
+              "dfg_mean": 5.156311883190568,
+              "dfg_steady_refill": 5.054021577524109,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 11.954350902935287,
+              "active_weights_in_five_pass_total": 7.478454068314722,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.9839552630922466,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.966091740443242,
+              "dfg_mean": 0.7263110523142258,
+              "dfg_steady_refill": 0.6195863113816238,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 4.6067074591612585,
+              "active_weights_in_five_pass_total": 4.843180316920095,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.15001337705695802,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 11.445484940697003,
+              "dfg_mean": 4.205704252567986,
+              "dfg_steady_refill": 4.102462387711714,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 10.377663630990947,
+              "active_weights_in_five_pass_total": 6.912966287952486,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.818620220450852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.347125015373,
+              "dfg_mean": 0.10734432724398359,
+              "dfg_steady_refill": 0.0,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 3.5800830920328734,
+              "active_weights_in_five_pass_total": 4.47497569894452,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.026836081810995897,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 10.815946685240654,
+              "dfg_mean": 3.5761659971116377,
+              "dfg_steady_refill": 3.472293963831486,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 9.333505218408046,
+              "active_weights_in_five_pass_total": 6.538472985707507,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.7077606547294852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 159,
+      "samples": [
+        "n64-k8-same17-4x-gain28-photons200000-margin0.1-return0.78-seed159-sat30pj-dfg1.json",
+        "n64-k8-same17-4x-gain28-photons200000-margin0.1-return0.78-seed159-sat30pj-dfg5-eta0.756.json"
+      ],
+      "stages": [
+        {
+          "baseline_single_pass": 11.782856398634008,
+          "baseline_five_pass": 7.884716648551951,
+          "single_pass_without_dfg": 7.245733915763121,
+          "single_pass_dfg_cold": 26.836081810995896,
+          "single_pass_dfg_steady_refill": 4.514801202262154,
+          "remaining_dfg_budget_vs_five_pass": 0.63898273278883,
+          "loss_ceiling_db_vs_incumbent_one_at_unity_recovery": 0.14082491057400093,
+          "loss_ceiling_db_vs_incumbent_five_at_unity_recovery": 0.01718475538752867,
+          "loss_ceiling_db_for_active_weights_only_in_five_at_unity_recovery": 0.18084160058147336,
+          "active_weight_loss_ceiling_db_by_matched_residency": {
+            "17": 0.024964374227260826,
+            "64": 0.14373909818466013,
+            "104": 0.15916239800664048,
+            "1000": 0.18084160058147336
+          },
+          "loss_ceiling_db_for_both_active_single_pass_vs_stock_five_at_unity_recovery": 0.08295165158985565,
+          "min_work_power_recovery_vs_five_at_lossless_common": 0.9842193411208366,
+          "unity_recovery_ase_sfg": {
+            "average_stored_photons_per_slot": 4887949.177808415,
+            "retained_modes": 127,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.0666198991830061,
+            "max_returns_at_five_percent_pump_rms": 563
+          },
+          "unity_recovery_ase_dfg": {
+            "average_stored_photons_per_slot": 475883639.13335913,
+            "retained_modes": 1,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.0005991217201524446,
+            "max_returns_at_five_percent_pump_rms": 6964819
+          },
+          "scenarios": [
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 34.881765549522484,
+              "dfg_mean": 27.636031633759362,
+              "dfg_steady_refill": 27.556243550065446,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 49.21877453443869,
+              "active_weights_in_five_pass_total": 20.8306704286706,
+              "matched_loss_ideal_one_pass_passive_dfg": 4.537122482870887,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 38.79302402967102,
+              "dfg_mean": 31.547290113907895,
+              "dfg_steady_refill": 31.47141720386778,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 55.7011533272155,
+              "active_weights_in_five_pass_total": 23.15238078303814,
+              "matched_loss_ideal_one_pass_passive_dfg": 6.767018415683387,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 10.481407152947188,
+              "dfg_mean": 3.2356732371840664,
+              "dfg_steady_refill": 3.131460370310393,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 8.778500231701578,
+              "active_weights_in_five_pass_total": 6.346696785114219,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.6370890186858083,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 14.003330736121125,
+              "dfg_mean": 6.757596820358004,
+              "dfg_steady_refill": 6.656909402516537,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 14.615609402885852,
+              "active_weights_in_five_pass_total": 8.437299206776625,
+              "matched_loss_ideal_one_pass_passive_dfg": 3.2569882979168154,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 8.906749592018059,
+              "dfg_mean": 1.661015676254938,
+              "dfg_steady_refill": 1.5552265755865409,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 6.16871956119345,
+              "active_weights_in_five_pass_total": 5.411985161643746,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.33371897999184164,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 12.40204579895369,
+              "dfg_mean": 5.156311883190568,
+              "dfg_steady_refill": 5.054021577524109,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 11.961697478994555,
+              "active_weights_in_five_pass_total": 7.4867816590912515,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.9839552630922466,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.972044968077347,
+              "dfg_mean": 0.7263110523142258,
+              "dfg_steady_refill": 0.6195863113816238,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 4.619573816288962,
+              "active_weights_in_five_pass_total": 4.857147526981473,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.15001337705695802,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 11.451438168331107,
+              "dfg_mean": 4.205704252567986,
+              "dfg_steady_refill": 4.102462387711714,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 10.386194664165087,
+              "active_weights_in_five_pass_total": 6.922504051216707,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.818620220450852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.353078243007104,
+              "dfg_mean": 0.10734432724398359,
+              "dfg_steady_refill": 0.0,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 3.5937206817046476,
+              "active_weights_in_five_pass_total": 4.48973088553517,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.026836081810995897,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 10.821899912874759,
+              "dfg_mean": 3.5761659971116377,
+              "dfg_steady_refill": 3.472293963831486,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 9.342820656253197,
+              "active_weights_in_five_pass_total": 6.548812183603812,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.7077606547294852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            }
+          ]
+        },
+        {
+          "baseline_single_pass": 11.837643226301328,
+          "baseline_five_pass": 7.947774293882507,
+          "single_pass_without_dfg": 7.3005207434304396,
+          "single_pass_dfg_cold": 26.836081810995896,
+          "single_pass_dfg_steady_refill": 4.514801202262154,
+          "remaining_dfg_budget_vs_five_pass": 0.6472535504520671,
+          "loss_ceiling_db_vs_incumbent_one_at_unity_recovery": 0.14082491057400093,
+          "loss_ceiling_db_vs_incumbent_five_at_unity_recovery": 0.01745147693021049,
+          "loss_ceiling_db_for_active_weights_only_in_five_at_unity_recovery": 0.18086356558866779,
+          "active_weight_loss_ceiling_db_by_matched_residency": {
+            "17": 0.02498727638527016,
+            "64": 0.1437612824368547,
+            "104": 0.15918449083430397,
+            "1000": 0.18086356558866779
+          },
+          "loss_ceiling_db_for_both_active_single_pass_vs_stock_five_at_unity_recovery": 0.08251711143256266,
+          "min_work_power_recovery_vs_five_at_lossless_common": 0.9839751562861409,
+          "unity_recovery_ase_sfg": {
+            "average_stored_photons_per_slot": 4813471.128037857,
+            "retained_modes": 127,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.06713332017683438,
+            "max_returns_at_five_percent_pump_rms": 554
+          },
+          "unity_recovery_ase_dfg": {
+            "average_stored_photons_per_slot": 475883639.13335913,
+            "retained_modes": 1,
+            "added_photons_per_mode_per_return": 0.17081692636094634,
+            "pump_rms_after_1000_returns": 0.0005991217201524446,
+            "max_returns_at_five_percent_pump_rms": 6964819
+          },
+          "scenarios": [
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 34.9365523771898,
+              "dfg_mean": 27.636031633759362,
+              "dfg_steady_refill": 27.556243550065446,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 49.05461984783369,
+              "active_weights_in_five_pass_total": 20.703099106282618,
+              "matched_loss_ideal_one_pass_passive_dfg": 4.537122482870887,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.8,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 38.84781085733833,
+              "dfg_mean": 31.547290113907895,
+              "dfg_steady_refill": 31.47141720386778,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 55.49782228675654,
+              "active_weights_in_five_pass_total": 22.990696956195357,
+              "matched_loss_ideal_one_pass_passive_dfg": 6.767018415683387,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": null
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 10.536193980614506,
+              "dfg_mean": 3.2356732371840664,
+              "dfg_steady_refill": 3.131460370310393,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 8.858746951845724,
+              "active_weights_in_five_pass_total": 6.431936080773207,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.6370890186858083,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.1,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 14.058117563788443,
+              "dfg_mean": 6.757596820358004,
+              "dfg_steady_refill": 6.656909402516537,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 14.660579465851406,
+              "active_weights_in_five_pass_total": 8.491821628434508,
+              "matched_loss_ideal_one_pass_passive_dfg": 3.2569882979168154,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 8.961536419685377,
+              "dfg_mean": 1.661015676254938,
+              "dfg_steady_refill": 1.5552265755865409,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 6.264738530121173,
+              "active_weights_in_five_pass_total": 5.510958019872073,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.33371897999184164,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.05,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 12.456832626621008,
+              "dfg_mean": 5.156311883190568,
+              "dfg_steady_refill": 5.054021577524109,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 12.022706498638094,
+              "active_weights_in_five_pass_total": 7.555269877136605,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.9839552630922466,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 8.026831795744666,
+              "dfg_mean": 0.7263110523142258,
+              "dfg_steady_refill": 0.6195863113816238,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 4.7249550708550005,
+              "active_weights_in_five_pass_total": 4.964272522382512,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.15001337705695802,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.02,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 11.506224995998426,
+              "dfg_mean": 4.205704252567986,
+              "dfg_steady_refill": 4.102462387711714,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 10.456725258795952,
+              "active_weights_in_five_pass_total": 6.999283106392607,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.818620220450852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 1.0,
+              "active_readout_only_total": 7.407865070674423,
+              "dfg_mean": 0.10734432724398359,
+              "dfg_steady_refill": 0.0,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 3.705301695138134,
+              "active_weights_in_five_pass_total": 4.602254272597997,
+              "matched_loss_ideal_one_pass_passive_dfg": 0.026836081810995897,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            },
+            {
+              "common_loss_db": 0.0,
+              "work_power_recovery": 0.9,
+              "active_readout_only_total": 10.876686740542077,
+              "dfg_mean": 3.5761659971116377,
+              "dfg_steady_refill": 3.472293963831486,
+              "dfg_full_seed": 107.34432724398359,
+              "active_weight_and_readout_total": 9.419656897413315,
+              "active_weights_in_five_pass_total": 6.631081831296856,
+              "matched_loss_ideal_one_pass_passive_dfg": 2.7077606547294852,
+              "minimum_reads_to_beat_fresh_dfg_each_vector": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

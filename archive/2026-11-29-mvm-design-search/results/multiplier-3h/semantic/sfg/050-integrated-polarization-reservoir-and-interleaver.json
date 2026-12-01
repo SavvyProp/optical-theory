@@ -1,0 +1,203 @@
+{
+  "id": "sfg-050",
+  "date_utc": "2026-11-26T08:54:54.169807+00:00",
+  "name": "integrated-polarization-reservoir-and-interleaver",
+  "parent": "sfg-020, sfg-036, sfg-041, sfg-047",
+  "construction": "Use two distinct pump polarizations on each ordinary-diagonal carrier, including an unequal nonlinear-tensor response and parasitic conversion into the other data polarization. Propagate all six optical fields through SFG, retain both true returned W polarizations with coherent mean refill, sort and align their idlers before terminal DFG, and drive the loaded output amplifier. Fit two independent arbitrary matrices and interleave seventeen columns in the same traveling-wave hardware.",
+  "falsifier": "Can polarization reuse of the same optical frequencies survive realistic signal gates, pump memory, tensor asymmetry and a positive output gain margin at 1 Gvector/s?",
+  "parts": "N48 uses 95 distinct addressed optical frequencies or 190 independently programmable polarization-frequency values across 2.35 THz. Two SFG plus one DFG. Twenty-four SFG transits (96 independent MACs per transit), four terminal DFG transits, output polarization separation and coherent recombination. The native output returns to one optical polarization.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. Test the real returned pulse as the next matrix\u2019s input. Cases include optional 3 fs polarization delay, 0.01 rad polarization mixing and 0.04 dB secondary loss per hop. Every quoted complete pipeline includes serial optical DFG, 1 GHz increasing-column dates and a loaded amplifier.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Price both W polarizations once per seventeen columns, finite filter projection, actual true three-wave DFG pump return, the loaded external amplifier, 0.03 dB access gates and 0.03 dB/cm incremental delay in favorable rows. Precompiled W and equal-ratio dual-polarization tensors are assumptions.",
+  "outcome": "At equal tensor strengths, +0.18 dB bias and 4\u00d7 archive slope, N48 seed159 reached 9.30/9.50 fJ/MAC for stages one/two, 9.94% two-stage RMS and minimum projected gains +0.097/+0.023 dB. The identical geometry on seed101 gave 10.97% RMS and a \u22120.031 dB second-stage minimum. Reducing the weak tensor amplitude to 0.65 gave 12.47/12.81 fJ/MAC on seed159. A passing sample is not a cross-matrix hardware guarantee.",
+  "source": [
+    "integrated_polar.py",
+    "integrated-polar-panel.jsonl",
+    "weighted_ordinary_polar.py"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 1,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "polar_amplitude_ratio": 0.65,
+      "polarization_tensor_leakage": 0.15,
+      "polarization_hop": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_margin_db": 0.18,
+      "source_teeth": 95,
+      "polarization_frequency_pairs": 190,
+      "source_span_thz": 2.35,
+      "physical_compute_visits": 24,
+      "terminal_visits": 4,
+      "actual_each_stage_fj": [
+        12.685438043355907,
+        12.640474805188076
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        33.872768940170076,
+        33.49745808940096
+      ],
+      "native_two_stage_weighted_rms": 0.10774922718585352,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.2072861045112277,
+          0.24664558864081984,
+          0.3268906188921266,
+          0.3820824095008566,
+          0.3993984352374627
+        ],
+        [
+          -0.0192463910976789,
+          0.04647697680201579,
+          0.191491034066322,
+          0.2916880724739552,
+          0.3247478866220391
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 1,
+      "tm": 4,
+      "db": 25,
+      "seed": 101,
+      "polar_amplitude_ratio": 1.0,
+      "polarization_tensor_leakage": 0.15,
+      "polarization_hop": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_margin_db": 0.18,
+      "source_teeth": 95,
+      "polarization_frequency_pairs": 190,
+      "source_span_thz": 2.35,
+      "physical_compute_visits": 24,
+      "terminal_visits": 4,
+      "actual_each_stage_fj": [
+        9.370804045748443,
+        9.363692145302212
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        22.416597371455644,
+        22.18029695004553
+      ],
+      "native_two_stage_weighted_rms": 0.10966649789561521,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.1874491047927486,
+          0.25084391447455556,
+          0.3362616185458899,
+          0.4020237292770827,
+          0.4228731870896188
+        ],
+        [
+          -0.030557959353473163,
+          0.01918495678821236,
+          0.1889497362024068,
+          0.299654425704031,
+          0.3401481137205493
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 1,
+      "tm": 4,
+      "db": 25,
+      "seed": 159,
+      "polar_amplitude_ratio": 0.65,
+      "polarization_tensor_leakage": 0.15,
+      "polarization_hop": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_margin_db": 0.18,
+      "source_teeth": 95,
+      "polarization_frequency_pairs": 190,
+      "source_span_thz": 2.35,
+      "physical_compute_visits": 24,
+      "terminal_visits": 4,
+      "actual_each_stage_fj": [
+        12.471501064856783,
+        12.809672294819132
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        32.98903345025481,
+        34.051441454104406
+      ],
+      "native_two_stage_weighted_rms": 0.09730749289089483,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.09796406190754783,
+          0.13131333057284983,
+          0.18617653971324172,
+          0.2572300973388886,
+          0.2996403383520963
+        ],
+        [
+          0.04703435018911153,
+          0.07032211499421653,
+          0.17065618784514852,
+          0.2560864521065893,
+          0.3152095727267573
+        ]
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 1,
+      "tm": 4,
+      "db": 25,
+      "seed": 159,
+      "polar_amplitude_ratio": 1.0,
+      "polarization_tensor_leakage": 0.15,
+      "polarization_hop": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gain_margin_db": 0.18,
+      "source_teeth": 95,
+      "polarization_frequency_pairs": 190,
+      "source_span_thz": 2.35,
+      "physical_compute_visits": 24,
+      "terminal_visits": 4,
+      "actual_each_stage_fj": [
+        9.29863701882875,
+        9.498931495842621
+      ],
+      "fresh_weight_counterfactual_each_stage": [
+        22.023627458182244,
+        22.612542616002003
+      ],
+      "native_two_stage_weighted_rms": 0.09943340313269743,
+      "each_stage_heldout_gain_db_quantiles": [
+        [
+          0.09685408507529457,
+          0.1278101489196485,
+          0.19245929215352875,
+          0.27422261596936737,
+          0.3182681220923816
+        ],
+        [
+          0.023401481942986347,
+          0.04669728356623337,
+          0.17550922884249712,
+          0.2678949391749757,
+          0.33735825390255575
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "sfg-003",
+  "date_utc": "2026-11-26T06:24:05.676468+00:00",
+  "name": "two-band-singular-components",
+  "parent": "sfg-001 and archive rank-selective pulse gate; independently compare dfg-fwm/001-003",
+  "construction": "Truncate no singular directions. SFG extracts one signed complex mode from the circulating input into a bucket with programmable angle; DFG routes that bucket into one orthogonal program-selected native output mode. Apply independent settings to all N components. Use coupled three-wave equations preserving pump/data back-action and propagate the complete native output through a second independent program.",
+  "falsifier": "Does avoiding raw-band fold, receiver arrays and high-order backconversion improve wall energy at matched matrix width?",
+  "representative": {
+    "width": 48,
+    "branches": 2,
+    "gain_db": 24,
+    "slope": 4.0,
+    "hop_db": [
+      0.4,
+      0.5
+    ],
+    "seed": 261126,
+    "columns": 12,
+    "max_required_product": 0.6949338766152825,
+    "min_gain_db": 20.83886966339119,
+    "requires_worst_repeated_row": false,
+    "feasible": true,
+    "program_error_amplitude": 0,
+    "guide_visits": 96,
+    "mdim": 48,
+    "compute_guides_per_core": 4,
+    "unique_pump_teeth": 48,
+    "fresh_fj_mac": 2113.318568750484,
+    "same17_fj_mac": 476.5081250084283,
+    "deterministic_single": 0.00032745665899235803,
+    "deterministic_pair": 0.0005892209087301756,
+    "noisy_pair": 0.09536320604114111,
+    "expected_single": 0.06746377590791945,
+    "pump_delivered_pj": 1216.5070075005142,
+    "ideal_basis_error": 2.0613523097281414e-15
+  },
+  "native_port": "Modes reassemble directly on the original grid with IQ available at both endpoints. Gain is nominal until a physical pump-to-mode-selectivity and loaded amplifier test.",
+  "parts": "Two compute guides per parallel bank, 2N visits, N pump teeth per programmable mode, two independent N-mode factor trains, two scalar controls; practical arbitrary mode conditioner and delays unpriced.",
+  "conclusion": "Conditional ideal mode conversion works at N=48 and 24 dB, but returned and fresh pump costs are an order of magnitude above grouped circular SFG. Long delays and per-mode control remain substantial. Focus on coherent accumulation of all raw cross terms.",
+  "data": "singular-panel.jsonl",
+  "code": "singular_converter.py"
+}

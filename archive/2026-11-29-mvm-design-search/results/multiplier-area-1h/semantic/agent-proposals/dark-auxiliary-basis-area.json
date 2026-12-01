@@ -1,0 +1,1986 @@
+{
+  "seed": 261127,
+  "name": "Dark auxiliary FWM accumulator with native delay-coded Toeplitz visits",
+  "parent": "Folded QND archive 059, fixed-delay Fourier compiler 068\u2013070, area target from Fourier64",
+  "construction": "A holds native x, V and B start dark. Logical v_j is conjugate of physical V[N-1-j]. On matched Bragg and pair pathways with one complex pump P and two monochromatic references, dA/dz=-K\u2020B, dv/dz=K\u2020B, dB/dz=K(A+v). The invariant A+v=x preserves both quadratures without launching any reversed copy. K_ij is the mask coefficient at i-j. A common 1/N-period advance on A and V between visits plus a fixed rail phase makes logical A and v accumulate exp(2\u03c0ij/N) per lap, while B holds. The N DFTs of individual matrix diagonals supply masks. One global native-band filter and one amplifier hand off the output.",
+  "boundary": "Prepared optical ports, guard, all three signal add/drop/return circuits, mode mux/demux, final band selection and gain, 30% nominal routing; fixed reference return variant adds filters, delays, trims, gain and injection couplers. Sources, driver electronics, packaging external. 21.2 mm total interaction proxies the archived CW single-mode Bragg device; simultaneous selective multimode Bragg+pair and opposite Kerr tensors have no equivalent demonstrated area or gain. Conditional estimate only.",
+  "finite_window_scope": "Matched central-band projection of a 40 ps native packet, with unfiltered raw sidebands explicitly metered. A physical band filter with sharp edges and zero pulse distortion is not demonstrated. Full-guard replication costs area and optical power; no stationary infinite packet assumed.",
+  "checks": "Basis checks use undepleted balanced couplings and ideal group delay. The 0.5 dB round-trip restoration is optimistic; the 0.8 dB/cm reference guide alone loses 1.696 dB. Later loaded tests must include both conditions and mismatch.",
+  "rows": [
+    {
+      "width": 16,
+      "kind": "basis",
+      "basis_complex_rms": 2.3229558076563315e-15,
+      "nine_bit_basis_rms": 0.003977805358265937,
+      "independent_complex_columns_pair_rms": 4.017673888495169e-15,
+      "input_i_linearity": 0.0,
+      "zero_guard": {
+        "native_projection_rms": 0.6827850884916458,
+        "raw_outside_native_fraction": 0.08322175677077845
+      },
+      "full_guard": {
+        "native_projection_rms": 2.475588219683421e-15,
+        "raw_outside_native_fraction": 7.55197882002221e-30
+      },
+      "spectral_weight_sum": 1.0
+    },
+    {
+      "kind": "floorplan",
+      "width": 16,
+      "pitch_ghz": 25.0,
+      "mask_visits": 16,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 130208333.33333333,
+      "scheduled_mac_s": 33333333333.333332,
+      "scheduled_gmac_s_mm2": 2.334211727078852,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 32,
+      "shaped_teeth": 31,
+      "source_union_span_thz": 1.55,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 14.280338388603809,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9273962525289726,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.11312110730748443
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          39.86859031590908,
+          39.86859031590908
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 1.8626528332961476,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 16,
+      "pitch_ghz": 25.0,
+      "mask_visits": 16,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 130208333.33333333,
+      "scheduled_mac_s": 33333333333.333332,
+      "scheduled_gmac_s_mm2": 0.9017186503506185,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 32,
+      "shaped_teeth": 31,
+      "source_union_span_thz": 1.55,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 36.9664454875944,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8700792281236043,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.3541020762015333
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          35.86859031590908,
+          35.86859031590908
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 8.530718189444864,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 16,
+      "pitch_ghz": 25.0,
+      "mask_visits": 16,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 130208333.33333333,
+      "scheduled_mac_s": 33333333333.333332,
+      "scheduled_gmac_s_mm2": 0.4333483498052325,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 32,
+      "shaped_teeth": 31,
+      "source_union_span_thz": 1.55,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 76.92041136954813,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.156141425732491,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.1735034603358887
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          33.86859031590908,
+          33.86859031590908
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 23.87185180434252,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 16,
+      "pitch_ghz": 25.0,
+      "mask_visits": 16,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 130208333.33333333,
+      "scheduled_mac_s": 33333333333.333332,
+      "scheduled_gmac_s_mm2": 1.8470617584959137,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 32,
+      "shaped_teeth": 31,
+      "source_union_span_thz": 1.55,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 18.046680453433833,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6,
+        "reference_tone_filters": 0.5,
+        "reference_gain_dies": 1.0,
+        "reference_load_and_clear_selectors": 0.64,
+        "reference_injection_couplers": 0.02,
+        "reference_phase_trims": 0.14
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9273962525289726,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.11312110730748443,
+        "two_reference_returns": 0.9750800563739336
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          39.86859031590908,
+          39.86859031590908
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          42.209263563636355,
+          42.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 2.3539148417522373,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 16,
+      "pitch_ghz": 25.0,
+      "mask_visits": 16,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 130208333.33333333,
+      "scheduled_mac_s": 33333333333.333332,
+      "scheduled_gmac_s_mm2": 0.7142027069864504,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 32,
+      "shaped_teeth": 31,
+      "source_union_span_thz": 1.55,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 46.67209044051652,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5,
+        "reference_tone_filters": 1.5,
+        "reference_gain_dies": 1.5,
+        "reference_load_and_clear_selectors": 2.0,
+        "reference_injection_couplers": 0.07,
+        "reference_phase_trims": 0.36
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8700792281236043,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.3541020762015333,
+        "two_reference_returns": 2.0358807330170157
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          35.86859031590908,
+          35.86859031590908
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          40.209263563636355,
+          40.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 10.77048240934997,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 16,
+      "pitch_ghz": 25.0,
+      "mask_visits": 16,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 130208333.33333333,
+      "scheduled_mac_s": 33333333333.333332,
+      "scheduled_gmac_s_mm2": 0.33904000977362936,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 32,
+      "shaped_teeth": 31,
+      "source_union_span_thz": 1.55,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 98.31681327401262,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0,
+        "reference_tone_filters": 3.6,
+        "reference_gain_dies": 2.4,
+        "reference_load_and_clear_selectors": 3.2,
+        "reference_injection_couplers": 0.16,
+        "reference_phase_trims": 0.9
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.156141425732491,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.1735034603358887,
+        "two_reference_returns": 4.496139244458268
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          33.86859031590908,
+          33.86859031590908
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          39.209263563636355,
+          39.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 30.512114464348738,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "width": 32,
+      "kind": "basis",
+      "basis_complex_rms": 4.629705125884728e-15,
+      "nine_bit_basis_rms": 0.004077326064979987,
+      "independent_complex_columns_pair_rms": 7.349786878884903e-15,
+      "input_i_linearity": 0.0,
+      "zero_guard": {
+        "native_projection_rms": 0.6880845729917651,
+        "raw_outside_native_fraction": 0.05019965635011851
+      },
+      "full_guard": {
+        "native_projection_rms": 5.369644582086425e-15,
+        "raw_outside_native_fraction": 3.3489508893544607e-29
+      },
+      "spectral_weight_sum": 1.0
+    },
+    {
+      "kind": "floorplan",
+      "width": 32,
+      "pitch_ghz": 25.0,
+      "mask_visits": 32,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 65104166.666666664,
+      "scheduled_mac_s": 66666666666.666664,
+      "scheduled_gmac_s_mm2": 4.667119247611881,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 64,
+      "shaped_teeth": 63,
+      "source_union_span_thz": 3.15,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 14.284328968191534,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9308663217356905,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.11312110730748443
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.03892693977272,
+          40.03892693977272
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 1.8631733436771551,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 32,
+      "pitch_ghz": 25.0,
+      "mask_visits": 32,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 65104166.666666664,
+      "scheduled_mac_s": 66666666666.666664,
+      "scheduled_gmac_s_mm2": 1.803024750544689,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 64,
+      "shaped_teeth": 63,
+      "source_union_span_thz": 3.15,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 36.974903781285775,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8765856078862004,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.3541020762015333
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.03892693977272,
+          36.03892693977272
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 8.532670103373643,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 32,
+      "pitch_ghz": 25.0,
+      "mask_visits": 32,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 65104166.666666664,
+      "scheduled_mac_s": 66666666666.666664,
+      "scheduled_gmac_s_mm2": 0.8665195692781918,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 64,
+      "shaped_teeth": 63,
+      "source_union_span_thz": 3.15,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 76.93613512064107,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.166985392003484,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.1735034603358887
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.03892693977272,
+          34.03892693977272
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 23.87673158916446,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 32,
+      "pitch_ghz": 25.0,
+      "mask_visits": 32,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 65104166.666666664,
+      "scheduled_mac_s": 66666666666.666664,
+      "scheduled_gmac_s_mm2": 3.6933068330095824,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 64,
+      "shaped_teeth": 63,
+      "source_union_span_thz": 3.15,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 18.050671033021562,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6,
+        "reference_tone_filters": 0.5,
+        "reference_gain_dies": 1.0,
+        "reference_load_and_clear_selectors": 0.64,
+        "reference_injection_couplers": 0.02,
+        "reference_phase_trims": 0.14
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9308663217356905,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.11312110730748443,
+        "two_reference_returns": 0.9750800563739336
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.03892693977272,
+          40.03892693977272
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          42.209263563636355,
+          42.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 2.3544353521332484,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 32,
+      "pitch_ghz": 25.0,
+      "mask_visits": 32,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 65104166.666666664,
+      "scheduled_mac_s": 66666666666.666664,
+      "scheduled_gmac_s_mm2": 1.4281465936970186,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 64,
+      "shaped_teeth": 63,
+      "source_union_span_thz": 3.15,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 46.68054873420789,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5,
+        "reference_tone_filters": 1.5,
+        "reference_gain_dies": 1.5,
+        "reference_load_and_clear_selectors": 2.0,
+        "reference_injection_couplers": 0.07,
+        "reference_phase_trims": 0.36
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8765856078862004,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.3541020762015333,
+        "two_reference_returns": 2.0358807330170157
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.03892693977272,
+          36.03892693977272
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          40.209263563636355,
+          40.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 10.772434323278743,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 32,
+      "pitch_ghz": 25.0,
+      "mask_visits": 32,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 65104166.666666664,
+      "scheduled_mac_s": 66666666666.666664,
+      "scheduled_gmac_s_mm2": 0.6779715919426121,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 64,
+      "shaped_teeth": 63,
+      "source_union_span_thz": 3.15,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 98.33253702510557,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0,
+        "reference_tone_filters": 3.6,
+        "reference_gain_dies": 2.4,
+        "reference_load_and_clear_selectors": 3.2,
+        "reference_injection_couplers": 0.16,
+        "reference_phase_trims": 0.9
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.166985392003484,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.1735034603358887,
+        "two_reference_returns": 4.496139244458268
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.03892693977272,
+          34.03892693977272
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          39.209263563636355,
+          39.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 30.516994249170693,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "width": 64,
+      "kind": "basis",
+      "basis_complex_rms": 8.992676123759379e-15,
+      "nine_bit_basis_rms": 0.00362742077738952,
+      "independent_complex_columns_pair_rms": 1.408510150673287e-14,
+      "input_i_linearity": 0.0,
+      "zero_guard": {
+        "native_projection_rms": 0.6987152121530044,
+        "raw_outside_native_fraction": 0.029066603215522374
+      },
+      "full_guard": {
+        "native_projection_rms": 9.564963163517512e-15,
+        "raw_outside_native_fraction": 1.2815516283506437e-28
+      },
+      "spectral_weight_sum": 1.0
+    },
+    {
+      "kind": "floorplan",
+      "width": 64,
+      "pitch_ghz": 25.0,
+      "mask_visits": 64,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 32552083.333333332,
+      "scheduled_mac_s": 133333333333.33333,
+      "scheduled_gmac_s_mm2": 9.332934835131304,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 128,
+      "shaped_teeth": 127,
+      "source_union_span_thz": 6.35,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 14.286324257985399,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9326013563390494,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.11312110730748443
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.12409525170454,
+          40.12409525170454
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 1.8634335988676607,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 64,
+      "pitch_ghz": 25.0,
+      "mask_visits": 64,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 32552083.333333332,
+      "scheduled_mac_s": 133333333333.33333,
+      "scheduled_gmac_s_mm2": 3.6056370924776746,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 128,
+      "shaped_teeth": 127,
+      "source_union_span_thz": 6.35,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 36.979132928131456,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8798387977674982,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.3541020762015333
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.12409525170454,
+          36.12409525170454
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 8.533646060338027,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 64,
+      "pitch_ghz": 25.0,
+      "mask_visits": 64,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 32552083.333333332,
+      "scheduled_mac_s": 133333333333.33333,
+      "scheduled_gmac_s_mm2": 1.7328620625198323,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 128,
+      "shaped_teeth": 127,
+      "source_union_span_thz": 6.35,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 76.94399699618755,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.172407375138981,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.1735034603358887
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.12409525170454,
+          34.12409525170454
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ]
+      },
+      "interconnect_clearance_mm2": 23.879171481575447,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 64,
+      "pitch_ghz": 25.0,
+      "mask_visits": 64,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 32552083.333333332,
+      "scheduled_mac_s": 133333333333.33333,
+      "scheduled_gmac_s_mm2": 7.38579725283147,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 128,
+      "shaped_teeth": 127,
+      "source_union_span_thz": 6.35,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 18.052666322815423,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6,
+        "reference_tone_filters": 0.5,
+        "reference_gain_dies": 1.0,
+        "reference_load_and_clear_selectors": 0.64,
+        "reference_injection_couplers": 0.02,
+        "reference_phase_trims": 0.14
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9326013563390494,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.11312110730748443,
+        "two_reference_returns": 0.9750800563739336
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.12409525170454,
+          40.12409525170454
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          42.209263563636355,
+          42.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 2.3546956073237504,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 64,
+      "pitch_ghz": 25.0,
+      "mask_visits": 64,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 32552083.333333332,
+      "scheduled_mac_s": 133333333333.33333,
+      "scheduled_gmac_s_mm2": 2.856034437457289,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 128,
+      "shaped_teeth": 127,
+      "source_union_span_thz": 6.35,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 46.68477788105358,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5,
+        "reference_tone_filters": 1.5,
+        "reference_gain_dies": 1.5,
+        "reference_load_and_clear_selectors": 2.0,
+        "reference_injection_couplers": 0.07,
+        "reference_phase_trims": 0.36
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8798387977674982,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.3541020762015333,
+        "two_reference_returns": 2.0358807330170157
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.12409525170454,
+          36.12409525170454
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          40.209263563636355,
+          40.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 10.773410280243134,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 64,
+      "pitch_ghz": 25.0,
+      "mask_visits": 64,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 32552083.333333332,
+      "scheduled_mac_s": 133333333333.33333,
+      "scheduled_gmac_s_mm2": 1.3558347822854855,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 128,
+      "shaped_teeth": 127,
+      "source_union_span_thz": 6.35,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 98.34039890065202,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0,
+        "reference_tone_filters": 3.6,
+        "reference_gain_dies": 2.4,
+        "reference_load_and_clear_selectors": 3.2,
+        "reference_injection_couplers": 0.16,
+        "reference_phase_trims": 0.9
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.172407375138981,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.1735034603358887,
+        "two_reference_returns": 4.496139244458268
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.12409525170454,
+          34.12409525170454
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          5.450771963636363
+        ],
+        "two_reference_returns": [
+          39.209263563636355,
+          39.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 30.519434141581648,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "width": 96,
+      "kind": "basis",
+      "basis_complex_rms": 2.3962204881541984e-14,
+      "nine_bit_basis_rms": 0.0041913848683328035,
+      "independent_complex_columns_pair_rms": 3.760496210704088e-14,
+      "input_i_linearity": 0.0,
+      "zero_guard": {
+        "native_projection_rms": 0.6965893295914088,
+        "raw_outside_native_fraction": 0.02235095923725426
+      },
+      "full_guard": {
+        "native_projection_rms": 1.434337844328469e-14,
+        "raw_outside_native_fraction": 2.843792777418086e-28
+      },
+      "spectral_weight_sum": 0.9999999999999999
+    },
+    {
+      "kind": "floorplan",
+      "width": 96,
+      "pitch_ghz": 16.0,
+      "mask_visits": 96,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 21701388.888888888,
+      "scheduled_mac_s": 200000000000.0,
+      "scheduled_gmac_s_mm2": 13.964377660123889,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 192,
+      "shaped_teeth": 191,
+      "source_union_span_thz": 6.112,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 14.322156337200182,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.932529063230576,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.1443517301679444
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.12054657204071,
+          40.12054657204071
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          8.516831193181817
+        ]
+      },
+      "interconnect_clearance_mm2": 1.8681073483304573,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 96,
+      "pitch_ghz": 16.0,
+      "mask_visits": 96,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 21701388.888888888,
+      "scheduled_mac_s": 200000000000.0,
+      "scheduled_gmac_s_mm2": 5.397370419286577,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 192,
+      "shaped_teeth": 191,
+      "source_union_span_thz": 6.112,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 37.05508135690193,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8797032481891105,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.41265949406489577
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.12054657204071,
+          36.12054657204071
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          8.516831193181817
+        ]
+      },
+      "interconnect_clearance_mm2": 8.551172620823525,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 96,
+      "pitch_ghz": 16.0,
+      "mask_visits": 96,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 21701388.888888888,
+      "scheduled_mac_s": 200000000000.0,
+      "scheduled_gmac_s_mm2": 2.5945323310511483,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 192,
+      "shaped_teeth": 191,
+      "source_union_span_thz": 6.112,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 77.08518317787623,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.172181459175002,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.2710991567748262
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.12054657204071,
+          34.12054657204071
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          8.516831193181817
+        ]
+      },
+      "interconnect_clearance_mm2": 23.92298788278917,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 96,
+      "pitch_ghz": 16.0,
+      "mask_visits": 96,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 21701388.888888888,
+      "scheduled_mac_s": 200000000000.0,
+      "scheduled_gmac_s_mm2": 11.056749739798882,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 192,
+      "shaped_teeth": 191,
+      "source_union_span_thz": 6.112,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 18.088498402030208,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6,
+        "reference_tone_filters": 0.5,
+        "reference_gain_dies": 1.0,
+        "reference_load_and_clear_selectors": 0.64,
+        "reference_injection_couplers": 0.02,
+        "reference_phase_trims": 0.14
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.932529063230576,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.1443517301679444,
+        "two_reference_returns": 0.9750800563739336
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.12054657204071,
+          40.12054657204071
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          8.516831193181817
+        ],
+        "two_reference_returns": [
+          42.209263563636355,
+          42.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 2.359369356786549,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 96,
+      "pitch_ghz": 16.0,
+      "mask_visits": 96,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 21701388.888888888,
+      "scheduled_mac_s": 200000000000.0,
+      "scheduled_gmac_s_mm2": 4.277093530901415,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 192,
+      "shaped_teeth": 191,
+      "source_union_span_thz": 6.112,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 46.760726309824044,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5,
+        "reference_tone_filters": 1.5,
+        "reference_gain_dies": 1.5,
+        "reference_load_and_clear_selectors": 2.0,
+        "reference_injection_couplers": 0.07,
+        "reference_phase_trims": 0.36
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8797032481891105,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.41265949406489577,
+        "two_reference_returns": 2.0358807330170157
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.12054657204071,
+          36.12054657204071
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          8.516831193181817
+        ],
+        "two_reference_returns": [
+          40.209263563636355,
+          40.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 10.790936840728625,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 96,
+      "pitch_ghz": 16.0,
+      "mask_visits": 96,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 21701388.888888888,
+      "scheduled_mac_s": 200000000000.0,
+      "scheduled_gmac_s_mm2": 2.0308365247450015,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 192,
+      "shaped_teeth": 191,
+      "source_union_span_thz": 6.112,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 98.48158508234071,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0,
+        "reference_tone_filters": 3.6,
+        "reference_gain_dies": 2.4,
+        "reference_load_and_clear_selectors": 3.2,
+        "reference_injection_couplers": 0.16,
+        "reference_phase_trims": 0.9
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.172181459175002,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.2710991567748262,
+        "two_reference_returns": 4.496139244458268
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.12054657204071,
+          34.12054657204071
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          8.516831193181817
+        ],
+        "two_reference_returns": [
+          39.209263563636355,
+          39.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 30.563250542795387,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "width": 128,
+      "kind": "basis",
+      "basis_complex_rms": 1.8539206696231425e-14,
+      "nine_bit_basis_rms": 0.0044563954005219985,
+      "independent_complex_columns_pair_rms": 2.919025291438036e-14,
+      "input_i_linearity": 0.0,
+      "zero_guard": {
+        "native_projection_rms": 0.6966760163456939,
+        "raw_outside_native_fraction": 0.017094451764353157
+      },
+      "full_guard": {
+        "native_projection_rms": 1.9688982692489103e-14,
+        "raw_outside_native_fraction": 5.204609814661705e-28
+      },
+      "spectral_weight_sum": 1.0
+    },
+    {
+      "kind": "floorplan",
+      "width": 128,
+      "pitch_ghz": 12.5,
+      "mask_visits": 128,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 16276041.666666666,
+      "scheduled_mac_s": 266666666666.66666,
+      "scheduled_gmac_s_mm2": 18.582818255359104,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 256,
+      "shaped_teeth": 255,
+      "source_union_span_thz": 6.375,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 14.350173531389006,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9326013563390494,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.16864221461496884
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.12409525170454,
+          40.12409525170454
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          10.901543927272726
+        ]
+      },
+      "interconnect_clearance_mm2": 1.871761764963783,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 128,
+      "pitch_ghz": 12.5,
+      "mask_visits": 128,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 16276041.666666666,
+      "scheduled_mac_s": 266666666666.66666,
+      "scheduled_gmac_s_mm2": 7.184979283960976,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 256,
+      "shaped_teeth": 255,
+      "source_union_span_thz": 6.375,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 37.114465627193454,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8798387977674982,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.45820415240306656
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.12409525170454,
+          36.12409525170454
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          10.901543927272726
+        ]
+      },
+      "interconnect_clearance_mm2": 8.564876683198491,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 128,
+      "pitch_ghz": 12.5,
+      "mask_visits": 128,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 16276041.666666666,
+      "scheduled_mac_s": 266666666666.66666,
+      "scheduled_gmac_s_mm2": 3.454429346637681,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 256,
+      "shaped_teeth": 255,
+      "source_union_span_thz": 6.375,
+      "reference_loop": false,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 77.19557701367458,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.172407375138981,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.3470069206717776
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.12409525170454,
+          34.12409525170454
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          10.901543927272726
+        ]
+      },
+      "interconnect_clearance_mm2": 23.957248038726586,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 8,
+        "gain_dies": 4,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 128,
+      "pitch_ghz": 12.5,
+      "mask_visits": 128,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 16276041.666666666,
+      "scheduled_mac_s": 266666666666.66666,
+      "scheduled_gmac_s_mm2": 14.719533966140862,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 256,
+      "shaped_teeth": 255,
+      "source_union_span_thz": 6.375,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "compact",
+      "area_mm2": 18.116515596219028,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 3.1799999999999997,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 2.56,
+        "six_mode_input_mux_and_output_demux": 1.2,
+        "three_signal_gain_and_one_native_output_gain_die": 2.0,
+        "four_signal_and_output_band_filters": 1.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.35000000000000003,
+        "guard_tap_and_combiner": 0.02,
+        "monitor_dumps_guard_allowance": 0.6,
+        "reference_tone_filters": 0.5,
+        "reference_gain_dies": 1.0,
+        "reference_load_and_clear_selectors": 0.64,
+        "reference_injection_couplers": 0.02,
+        "reference_phase_trims": 0.14
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 0.9326013563390494,
+        "accumulator": 0.46716819547120414,
+        "guard_delay": 0.16864221461496884,
+        "two_reference_returns": 0.9750800563739336
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          40.12409525170454,
+          40.12409525170454
+        ],
+        "accumulator": [
+          40.209263563636355
+        ],
+        "guard_delay": [
+          10.901543927272726
+        ],
+        "two_reference_returns": [
+          42.209263563636355,
+          42.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 2.363023773419871,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 128,
+      "pitch_ghz": 12.5,
+      "mask_visits": 128,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 16276041.666666666,
+      "scheduled_mac_s": 266666666666.66666,
+      "scheduled_gmac_s_mm2": 5.695558241161428,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 256,
+      "shaped_teeth": 255,
+      "source_union_span_thz": 6.375,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "nominal",
+      "area_mm2": 46.820110580115575,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 5.3,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 8.0,
+        "six_mode_input_mux_and_output_demux": 3.5,
+        "three_signal_gain_and_one_native_output_gain_die": 3.0,
+        "four_signal_and_output_band_filters": 3.0,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 0.8999999999999999,
+        "guard_tap_and_combiner": 0.07,
+        "monitor_dumps_guard_allowance": 1.5,
+        "reference_tone_filters": 1.5,
+        "reference_gain_dies": 1.5,
+        "reference_load_and_clear_selectors": 2.0,
+        "reference_injection_couplers": 0.07,
+        "reference_phase_trims": 0.36
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 1.8798387977674982,
+        "accumulator": 0.9415459938243981,
+        "guard_delay": 0.45820415240306656,
+        "two_reference_returns": 2.0358807330170157
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          36.12409525170454,
+          36.12409525170454
+        ],
+        "accumulator": [
+          36.209263563636355
+        ],
+        "guard_delay": [
+          10.901543927272726
+        ],
+        "two_reference_returns": [
+          40.209263563636355,
+          40.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 10.804640903103596,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    },
+    {
+      "kind": "floorplan",
+      "width": 128,
+      "pitch_ghz": 12.5,
+      "mask_visits": 128,
+      "exclusive_lap_ps": 480.0,
+      "native_vector_rate_s": 16276041.666666666,
+      "scheduled_mac_s": 266666666666.66666,
+      "scheduled_gmac_s_mm2": 2.704750118547473,
+      "source_inside_516_and_6p5": true,
+      "source_temporal_carriers": 256,
+      "shaped_teeth": 255,
+      "source_union_span_thz": 6.375,
+      "reference_loop": true,
+      "area_kind": "conditional_assembly",
+      "geometry": "loose",
+      "area_mm2": 98.59197891813908,
+      "device_sites_mm2": {
+        "three_signed_FWM_sections_21p2mm_total": 7.419999999999999,
+        "three_signal_add_drop_pairs_and_two_guard_gates": 12.8,
+        "six_mode_input_mux_and_output_demux": 8.0,
+        "three_signal_gain_and_one_native_output_gain_die": 4.8,
+        "four_signal_and_output_band_filters": 7.2,
+        "three_signal_scalar_trims_and_two_material_interface_phase_rotators": 2.25,
+        "guard_tap_and_combiner": 0.16,
+        "monitor_dumps_guard_allowance": 3.0,
+        "reference_tone_filters": 3.6,
+        "reference_gain_dies": 2.4,
+        "reference_load_and_clear_selectors": 3.2,
+        "reference_injection_couplers": 0.16,
+        "reference_phase_trims": 0.9
+      },
+      "passive_delay_sites_mm2": {
+        "native_and_auxiliary": 4.172407375138981,
+        "accumulator": 2.088914679137239,
+        "guard_delay": 1.3470069206717776,
+        "two_reference_returns": 4.496139244458268
+      },
+      "lengths_mm": {
+        "native_and_auxiliary": [
+          34.12409525170454,
+          34.12409525170454
+        ],
+        "accumulator": [
+          34.209263563636355
+        ],
+        "guard_delay": [
+          10.901543927272726
+        ],
+        "two_reference_returns": [
+          39.209263563636355,
+          39.209263563636355
+        ]
+      },
+      "interconnect_clearance_mm2": 30.59751069873282,
+      "propagation_loss_db_over_active_guide_at_measured_0p8db_cm": 1.6960000000000002,
+      "loss_budget_db_per_signal_return": 0.5,
+      "device_counts": {
+        "fwm_sections": 3,
+        "physical_shared_compute_paths": 1,
+        "gates": 10,
+        "gain_dies": 6,
+        "broad_mode_ports": 6,
+        "optical_mask_stores": 0,
+        "wavelength_reversers": 0,
+        "per_tooth_gates": 0
+      }
+    }
+  ]
+}

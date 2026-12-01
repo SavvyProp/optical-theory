@@ -1,0 +1,2652 @@
+{
+  "sequence": 58,
+  "timestamp_utc": "2026-11-26T08:14:03.256077+00:00",
+  "parent": "024/025/055/056/057",
+  "name": "Native-carrier dual spatial-mode FWM QND accumulator with one shared reference for both Bragg and phase-conjugating channels",
+  "construction": "Use two distinct spatial/polarization registers q and a on EXACTLY the same native frequency grid. A single adjacent optical reference R above the carrier drives both processes. Programmable P_d around R drives Bragg scattering G_ij=\u03ba_B P_(i\u2212j) R* while a second independently shaped lower comb L_s around 2\u03bd_native\u2212\u03bd_R drives pair creation H_ij=\u03ba_S L_(i+j) R. Prewarp the archive-inspired Walsh-summed dense W as in 057. The computed output already occupies the native grid: one passive spatial switch can launch the next stage. All P,L,R pulses and both signal registers evolve simultaneously, including each physical pump derivative. Charge the fixed reference cold and its actual lossy scalar return between slots. Fresh P,L masks are always paid and no changing-matrix credit is inferred.",
+  "hypothesis": "Combining both operations in \u03c7\u00b3 can avoid the expensive final frequency translator of \u03c7\u00b2 and can place all source teeth in one practical spectral span. A common reference pays its energy once plus physical return loss and its Bragg vs pair-creation energy exchanges may partially offset, even when the two programmed pump combs are reshaped by data.",
+  "falsifier": "Explicitly test total source span, independent P,L,R field evolution and total photon invariant for dense signed W through 128, both registers including guard modes, 9-bit prewarped masks, variable internal power and finite return losses. Include all native-quadrature ASE under .5dB inline restoration, physical input attenuation and terminal amplitude gain, and use fresh independent W in two chained stages.",
+  "assumptions": "Selective rotating-wave model keeps only programmed Bragg and pair-creation manifolds; Kerr XPM/SPM and other intermodulation are separate falsifiers. Isolated q/a spatial modes, opposite polarization overlaps, correct signs and phase matching for both channels are unverified. Couplings use archive 46.8% telecom CW conversion with 50mW assigned to each reference duration 1/FSR, an extrapolation. Pump activation energies priced at 25% program/40% reference; equal native-frequency photon energy across \u00b13.25THz introduces up to ~2% energy translation uncertainty while photon-number invariance is retained. All four signal/gain paths assumed quantum-limited .5dB and 12.1% electrically; exact pump shot noise, filters, programmable sign masks, spatial switching and fixed bias are unpriced. Upper P and reference share central FREQUENCY but require distinguishable optical modes and independent amplitudes. No across-column recycling.",
+  "rows": [
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 1.0,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.2803803139217968,
+      "unloaded_gain_noise": 0.00936683773200038,
+      "combined_proxy": 0.2805367321474729,
+      "mean_fj_mac": 106.37796402835943,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 48.435269859969914,
+          "actual_fixed_reference_fj_mac": 48.478187684812184,
+          "signal_gain": 10.826866245215468,
+          "terminal": 0.0,
+          "total_fj_mac": 107.74032378999756,
+          "fixed_ref_pj": 1.3594717427503382,
+          "program_shape_excursion": 0.3436126682454501,
+          "conjugate_program_shape_excursion": 0.20369377759838306,
+          "common_reference_amplitude_excursion": 0.004737709830794242,
+          "maximum_reference_depletion_fraction": 0.00882961583049724,
+          "photon_invariant_residual": 3.9255090745688786e-09,
+          "native_input_X_error": 0.1321210453966116
+        },
+        {
+          "fresh_program_fj_mac": 49.06432074157875,
+          "actual_fixed_reference_fj_mac": 49.08999759489813,
+          "signal_gain": 6.86128593024443,
+          "terminal": 0.0,
+          "total_fj_mac": 105.01560426672131,
+          "fixed_ref_pj": 1.3771278206615747,
+          "program_shape_excursion": 0.19749264630541488,
+          "conjugate_program_shape_excursion": 0.1118325689327608,
+          "common_reference_amplitude_excursion": 0.0028021981167144277,
+          "maximum_reference_depletion_fraction": 0.005596543919143437,
+          "photon_invariant_residual": 7.838921287452608e-10,
+          "native_input_X_error": 0.18730344516914774
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.13745740541586654,
+      "unloaded_gain_noise": 0.015686500880331484,
+      "combined_proxy": 0.1383495739550019,
+      "mean_fj_mac": 103.4323454806477,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 48.435269859969914,
+          "actual_fixed_reference_fj_mac": 48.44516105101967,
+          "signal_gain": 4.48340285557822,
+          "terminal": 2.1560374279945447,
+          "total_fj_mac": 103.51987119456236,
+          "fixed_ref_pj": 1.3594717427503382,
+          "program_shape_excursion": 0.15108005048074588,
+          "conjugate_program_shape_excursion": 0.08954429092471189,
+          "common_reference_amplitude_excursion": 0.002196662057187362,
+          "maximum_reference_depletion_fraction": 0.0036630324059219177,
+          "photon_invariant_residual": 4.320870389601124e-10,
+          "native_input_X_error": 0.13927216844867968
+        },
+        {
+          "fresh_program_fj_mac": 49.06432074157875,
+          "actual_fixed_reference_fj_mac": 49.07605596971625,
+          "signal_gain": 3.495457797833385,
+          "terminal": 1.7089852576046536,
+          "total_fj_mac": 103.34481976673304,
+          "fixed_ref_pj": 1.3771278206615747,
+          "program_shape_excursion": 0.10723538820217655,
+          "conjugate_program_shape_excursion": 0.05642049024981944,
+          "common_reference_amplitude_excursion": 0.0014900348885508738,
+          "maximum_reference_depletion_fraction": 0.0029778495731325183,
+          "photon_invariant_residual": 4.612218923377937e-10,
+          "native_input_X_error": 0.1915934691099881
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.057391934523658227,
+      "unloaded_gain_noise": 0.02618908446936777,
+      "combined_proxy": 0.06308488165726836,
+      "mean_fj_mac": 102.19754045968388,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 48.435269859969914,
+          "actual_fixed_reference_fj_mac": 48.437573991124346,
+          "signal_gain": 1.7091577627816599,
+          "terminal": 3.366982937450691,
+          "total_fj_mac": 101.9489845513266,
+          "fixed_ref_pj": 1.3594717427503382,
+          "program_shape_excursion": 0.058948666069955996,
+          "conjugate_program_shape_excursion": 0.03493572022871943,
+          "common_reference_amplitude_excursion": 0.0008787524966748252,
+          "maximum_reference_depletion_fraction": 0.0013959113487254093,
+          "photon_invariant_residual": 1.6059477711777084e-10,
+          "native_input_X_error": 0.14291675513732827
+        },
+        {
+          "fresh_program_fj_mac": 49.06432074157875,
+          "actual_fixed_reference_fj_mac": 49.06861611742336,
+          "signal_gain": 1.4603002448617428,
+          "terminal": 2.8528592641772925,
+          "total_fj_mac": 102.44609636804115,
+          "fixed_ref_pj": 1.3771278206615747,
+          "program_shape_excursion": 0.046145388478051476,
+          "conjugate_program_shape_excursion": 0.02574368811811728,
+          "common_reference_amplitude_excursion": 0.0006328582519713979,
+          "maximum_reference_depletion_fraction": 0.0012653159943756265,
+          "photon_invariant_residual": 2.1452688827470551e-10,
+          "native_input_X_error": 0.19442192187250987
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.06,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.02462419127369629,
+      "unloaded_gain_noise": 0.04172999581217061,
+      "combined_proxy": 0.04845351737869354,
+      "mean_fj_mac": 101.75935098166568,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 48.435269859969914,
+          "actual_fixed_reference_fj_mac": 48.43597131352479,
+          "signal_gain": 0.6879419430929609,
+          "terminal": 3.8580695886671186,
+          "total_fj_mac": 101.41725270525478,
+          "fixed_ref_pj": 1.3594717427503382,
+          "program_shape_excursion": 0.023919142157049864,
+          "conjugate_program_shape_excursion": 0.01417517158299,
+          "common_reference_amplitude_excursion": 0.0003599351829989675,
+          "maximum_reference_depletion_fraction": 0.0005638779004855099,
+          "photon_invariant_residual": 6.819758204573789e-11,
+          "native_input_X_error": 0.14435779405694468
+        },
+        {
+          "fresh_program_fj_mac": 49.06432074157875,
+          "actual_fixed_reference_fj_mac": 49.06598402307318,
+          "signal_gain": 0.6080578264694931,
+          "terminal": 3.363086666955175,
+          "total_fj_mac": 102.10144925807658,
+          "fixed_ref_pj": 1.3771278206615747,
+          "program_shape_excursion": 0.019428071102781466,
+          "conjugate_program_shape_excursion": 0.011085834260869513,
+          "common_reference_amplitude_excursion": 0.0002649975784481816,
+          "maximum_reference_depletion_fraction": 0.0005299249331798261,
+          "photon_invariant_residual": 9.419968388917899e-11,
+          "native_input_X_error": 0.19565817372759148
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.5,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.048578016783566595,
+      "unloaded_gain_noise": 0.02010957410388531,
+      "combined_proxy": 0.05257583746612252,
+      "mean_fj_mac": 127.31700008609963,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 96.87053971993984,
+          "actual_fixed_reference_fj_mac": 24.221182621845767,
+          "signal_gain": 2.8531986068657678,
+          "terminal": 2.999683063987996,
+          "total_fj_mac": 126.94460401263939,
+          "fixed_ref_pj": 0.6797358713751691,
+          "program_shape_excursion": 0.04929843317733776,
+          "conjugate_program_shape_excursion": 0.029216315398159696,
+          "common_reference_amplitude_excursion": 0.002946901358040939,
+          "maximum_reference_depletion_fraction": 0.004660529471763986,
+          "photon_invariant_residual": 3.2327199130699907e-10,
+          "native_input_X_error": 0.1433059557115976
+        },
+        {
+          "fresh_program_fj_mac": 98.1286414831575,
+          "actual_fixed_reference_fj_mac": 24.539227573082222,
+          "signal_gain": 2.4603478082784314,
+          "terminal": 2.5611792950417187,
+          "total_fj_mac": 127.68939615955986,
+          "fixed_ref_pj": 0.6885639103307873,
+          "program_shape_excursion": 0.039017239968373106,
+          "conjugate_program_shape_excursion": 0.02187137117685402,
+          "common_reference_amplitude_excursion": 0.0021361552687205005,
+          "maximum_reference_depletion_fraction": 0.004267747378108866,
+          "photon_invariant_residual": 4.791732398119119e-10,
+          "native_input_X_error": 0.19475294976222857
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 2.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.16540749877982117,
+      "unloaded_gain_noise": 0.02010957410388531,
+      "combined_proxy": 0.16662543510291636,
+      "mean_fj_mac": 126.62402567859641,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 24.21763492998496,
+          "actual_fixed_reference_fj_mac": 96.87761829055215,
+          "signal_gain": 2.784976870087759,
+          "terminal": 2.5937721891332686,
+          "total_fj_mac": 126.47400227975814,
+          "fixed_ref_pj": 2.7189434855006764,
+          "program_shape_excursion": 0.18596289900765225,
+          "conjugate_program_shape_excursion": 0.11022256914692018,
+          "common_reference_amplitude_excursion": 0.0006696122806125143,
+          "maximum_reference_depletion_fraction": 0.001140026755781176,
+          "photon_invariant_residual": 1.8929819308028082e-10,
+          "native_input_X_error": 0.13795627343712344
+        },
+        {
+          "fresh_program_fj_mac": 24.532160370789374,
+          "actual_fixed_reference_fj_mac": 98.13594259374045,
+          "signal_gain": 2.09548261107996,
+          "terminal": 2.0104635018249186,
+          "total_fj_mac": 126.7740490774347,
+          "fixed_ref_pj": 2.7542556413231494,
+          "program_shape_excursion": 0.12705470744377467,
+          "conjugate_program_shape_excursion": 0.06546762675214284,
+          "common_reference_amplitude_excursion": 0.00044350277399539476,
+          "maximum_reference_depletion_fraction": 0.0008868088532801854,
+          "photon_invariant_residual": 1.5870532248314716e-10,
+          "native_input_X_error": 0.1906712092227958
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 2.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.04848969941634824,
+      "unloaded_gain_noise": 0.02010957410388531,
+      "combined_proxy": 0.052494246543097055,
+      "mean_fj_mac": 200.44267247212989,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 96.87053971993984,
+          "actual_fixed_reference_fj_mac": 96.87412920154316,
+          "signal_gain": 2.853488026813734,
+          "terminal": 3.000247157896646,
+          "total_fj_mac": 199.59840410619336,
+          "fixed_ref_pj": 2.7189434855006764,
+          "program_shape_excursion": 0.04931942506108267,
+          "conjugate_program_shape_excursion": 0.029228742701766786,
+          "common_reference_amplitude_excursion": 0.000737115855364066,
+          "maximum_reference_depletion_fraction": 0.0011664693238446766,
+          "photon_invariant_residual": 1.3564444843386072e-10,
+          "native_input_X_error": 0.14330956569661701
+        },
+        {
+          "fresh_program_fj_mac": 98.1286414831575,
+          "actual_fixed_reference_fj_mac": 98.13574778994138,
+          "signal_gain": 2.4609586798358727,
+          "terminal": 2.561592885131695,
+          "total_fj_mac": 201.2869408380664,
+          "fixed_ref_pj": 2.7542556413231494,
+          "program_shape_excursion": 0.03900185652991399,
+          "conjugate_program_shape_excursion": 0.021893283415052187,
+          "common_reference_amplitude_excursion": 0.0005341018802438996,
+          "maximum_reference_depletion_fraction": 0.001067918495669229,
+          "photon_invariant_residual": 1.8337247443849535e-10,
+          "native_input_X_error": 0.19475224695524138
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "grid": {
+        "source_union_span_thz": 1.925,
+        "program_band_centers_relative_native_thz": [
+          -0.5875,
+          0.5875
+        ],
+        "per_band_teeth": 31,
+        "source_union_addresses": 62,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 0.75
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.2,
+      "guard_each_side_both": 2,
+      "mask_packets": 16,
+      "two_stage_finite_field": 0.07886743935201457,
+      "unloaded_gain_noise": 0.02618908446936777,
+      "combined_proxy": 0.0831019923665334,
+      "mean_fj_mac": 73.40808953141456,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 34.19447359239972,
+          "actual_fixed_reference_fj_mac": 34.197549448587985,
+          "signal_gain": 1.7019913588781097,
+          "terminal": 3.285618290908437,
+          "total_fj_mac": 73.37963269077424,
+          "fixed_ref_pj": 1.9256439362690372,
+          "program_shape_excursion": 0.0826842219015235,
+          "conjugate_program_shape_excursion": 0.04900351285718894,
+          "common_reference_amplitude_excursion": 0.0006104313096896891,
+          "maximum_reference_depletion_fraction": 0.0009789600916360053,
+          "photon_invariant_residual": 1.2552155372744756e-10,
+          "native_input_X_error": 0.14196098063112744
+        },
+        {
+          "fresh_program_fj_mac": 34.63857277511586,
+          "actual_fixed_reference_fj_mac": 34.64358002440504,
+          "signal_gain": 1.420844222785517,
+          "terminal": 2.733549349748468,
+          "total_fj_mac": 73.43654637205489,
+          "fixed_ref_pj": 1.9506531499944233,
+          "program_shape_excursion": 0.06310761061701392,
+          "conjugate_program_shape_excursion": 0.03469003326243626,
+          "common_reference_amplitude_excursion": 0.00043295915952995295,
+          "maximum_reference_depletion_fraction": 0.0008657308654259621,
+          "photon_invariant_residual": 1.582627389514975e-10,
+          "native_input_X_error": 0.19363761345383346
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 1.0,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.47127107503759175,
+      "unloaded_gain_noise": 0.012226754389083242,
+      "combined_proxy": 0.47142965508119916,
+      "mean_fj_mac": 38.51932947834015,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 16.167631997286126,
+          "actual_fixed_reference_fj_mac": 16.211898155534765,
+          "signal_gain": 7.650516970242276,
+          "terminal": 0.0,
+          "total_fj_mac": 40.03004712306317,
+          "fixed_ref_pj": 1.0230323325885127,
+          "program_shape_excursion": 0.33797487825593236,
+          "conjugate_program_shape_excursion": 0.2500882018213464,
+          "common_reference_amplitude_excursion": 0.006157593486952221,
+          "maximum_reference_depletion_fraction": 0.012277271016354008,
+          "photon_invariant_residual": 3.922643175470459e-09,
+          "native_input_X_error": 0.14655360543814946
+        },
+        {
+          "fresh_program_fj_mac": 16.28886800050443,
+          "actual_fixed_reference_fj_mac": 16.31026893969738,
+          "signal_gain": 4.4094748934153145,
+          "terminal": 0.0,
+          "total_fj_mac": 37.008611833617124,
+          "fixed_ref_pj": 1.030703731293465,
+          "program_shape_excursion": 0.22845545953614343,
+          "conjugate_program_shape_excursion": 0.13245637616559175,
+          "common_reference_amplitude_excursion": 0.00366745680498586,
+          "maximum_reference_depletion_fraction": 0.006220246438591537,
+          "photon_invariant_residual": 1.0563013726916907e-09,
+          "native_input_X_error": 0.15284011455050145
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.26791086057350333,
+      "unloaded_gain_noise": 0.0199833098126159,
+      "combined_proxy": 0.268655098377645,
+      "mean_fj_mac": 36.26567821208805,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 16.167631997286126,
+          "actual_fixed_reference_fj_mac": 16.182915274774587,
+          "signal_gain": 3.2710554505311067,
+          "terminal": 0.8669926372296065,
+          "total_fj_mac": 36.488595359821424,
+          "fixed_ref_pj": 1.0230323325885127,
+          "program_shape_excursion": 0.17133081300500821,
+          "conjugate_program_shape_excursion": 0.12040098264923368,
+          "common_reference_amplitude_excursion": 0.0026545552275637845,
+          "maximum_reference_depletion_fraction": 0.00530206379167153,
+          "photon_invariant_residual": 2.897796922600268e-10,
+          "native_input_X_error": 0.16461295087787053
+        },
+        {
+          "fresh_program_fj_mac": 16.28886800050443,
+          "actual_fixed_reference_fj_mac": 16.300438013974958,
+          "signal_gain": 2.8147871432592,
+          "terminal": 0.6386679066160793,
+          "total_fj_mac": 36.04276106435467,
+          "fixed_ref_pj": 1.030703731293465,
+          "program_shape_excursion": 0.15610926230987887,
+          "conjugate_program_shape_excursion": 0.09267817642105645,
+          "common_reference_amplitude_excursion": 0.00261501855759161,
+          "maximum_reference_depletion_fraction": 0.004199721096600384,
+          "photon_invariant_residual": 5.892759731075836e-10,
+          "native_input_X_error": 0.15839486084939838
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.12180173779027685,
+      "unloaded_gain_noise": 0.03306554558584028,
+      "combined_proxy": 0.1262101170018499,
+      "mean_fj_mac": 35.144318647339425,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 16.167631997286126,
+          "actual_fixed_reference_fj_mac": 16.17266285898954,
+          "signal_gain": 1.2703397521158626,
+          "terminal": 1.4914999733048355,
+          "total_fj_mac": 35.102134581696355,
+          "fixed_ref_pj": 1.0230323325885127,
+          "program_shape_excursion": 0.07111951928718221,
+          "conjugate_program_shape_excursion": 0.04953802797600301,
+          "common_reference_amplitude_excursion": 0.0010276238569654603,
+          "maximum_reference_depletion_fraction": 0.002054191703139807,
+          "photon_invariant_residual": 8.825350048651234e-11,
+          "native_input_X_error": 0.17472583847531598
+        },
+        {
+          "fresh_program_fj_mac": 16.28886800050443,
+          "actual_fixed_reference_fj_mac": 16.293236164690857,
+          "signal_gain": 1.3151926738530646,
+          "terminal": 1.289205873934141,
+          "total_fj_mac": 35.186502712982495,
+          "fixed_ref_pj": 1.030703731293465,
+          "program_shape_excursion": 0.07654903023734698,
+          "conjugate_program_shape_excursion": 0.04583756332092675,
+          "common_reference_amplitude_excursion": 0.0013017833118738797,
+          "maximum_reference_depletion_fraction": 0.002024058968771003,
+          "photon_invariant_residual": 2.711134278381214e-10,
+          "native_input_X_error": 0.16408191861159246
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.06,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.052982604673174456,
+      "unloaded_gain_noise": 0.05252546645259591,
+      "combined_proxy": 0.0746061728278342,
+      "mean_fj_mac": 34.71364833225611,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 16.167631997286126,
+          "actual_fixed_reference_fj_mac": 16.169518122440607,
+          "signal_gain": 0.5152083397597712,
+          "terminal": 1.7711660636290978,
+          "total_fj_mac": 34.6235245231156,
+          "fixed_ref_pj": 1.0230323325885127,
+          "program_shape_excursion": 0.029511726095352846,
+          "conjugate_program_shape_excursion": 0.020556272066279416,
+          "common_reference_amplitude_excursion": 0.0004217957045396454,
+          "maximum_reference_depletion_fraction": 0.0008434134974631968,
+          "photon_invariant_residual": 4.038985975179033e-11,
+          "native_input_X_error": 0.17889408206176483
+        },
+        {
+          "fresh_program_fj_mac": 16.28886800050443,
+          "actual_fixed_reference_fj_mac": 16.290531464782514,
+          "signal_gain": 0.5723634450840339,
+          "terminal": 1.652009231025641,
+          "total_fj_mac": 34.80377214139662,
+          "fixed_ref_pj": 1.030703731293465,
+          "program_shape_excursion": 0.03402164512471288,
+          "conjugate_program_shape_excursion": 0.020396599386001867,
+          "common_reference_amplitude_excursion": 0.0005814172203188536,
+          "maximum_reference_depletion_fraction": 0.000891055266792673,
+          "photon_invariant_residual": 1.1590281307032203e-10,
+          "native_input_X_error": 0.16717568161754323
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.5,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.1038468639151549,
+      "unloaded_gain_noise": 0.025478850430170813,
+      "combined_proxy": 0.10692681125076028,
+      "mean_fj_mac": 44.02501363548066,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 32.335263994572244,
+          "actual_fixed_reference_fj_mac": 8.092028093347693,
+          "signal_gain": 2.1250454874771996,
+          "terminal": 1.3421496678850382,
+          "total_fj_mac": 43.89448724328218,
+          "fixed_ref_pj": 0.5115161662942563,
+          "program_shape_excursion": 0.05980412592333924,
+          "conjugate_program_shape_excursion": 0.04165636288597414,
+          "common_reference_amplitude_excursion": 0.0034498938556083224,
+          "maximum_reference_depletion_fraction": 0.00688788594360179,
+          "photon_invariant_residual": 2.0247092452139326e-10,
+          "native_input_X_error": 0.17581584022351937
+        },
+        {
+          "fresh_program_fj_mac": 32.57773600100886,
+          "actual_fixed_reference_fj_mac": 8.151610687620723,
+          "signal_gain": 2.2428315409145214,
+          "terminal": 1.1833617981350395,
+          "total_fj_mac": 44.155540027679145,
+          "fixed_ref_pj": 0.5153518656467325,
+          "program_shape_excursion": 0.06563835296833778,
+          "conjugate_program_shape_excursion": 0.039317658510431605,
+          "common_reference_amplitude_excursion": 0.004470003397527995,
+          "maximum_reference_depletion_fraction": 0.006916204489032407,
+          "photon_invariant_residual": 5.880872335554052e-10,
+          "native_input_X_error": 0.16485972342881275
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 2.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.3128422353135483,
+      "unloaded_gain_noise": 0.025478850430170813,
+      "combined_proxy": 0.3138780591491233,
+      "mean_fj_mac": 43.25327227349447,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 8.083815998643061,
+          "actual_fixed_reference_fj_mac": 32.345207097331254,
+          "signal_gain": 2.018760498255714,
+          "terminal": 1.0044470821794829,
+          "total_fj_mac": 43.45223067640951,
+          "fixed_ref_pj": 2.0460646651770253,
+          "program_shape_excursion": 0.205912822762837,
+          "conjugate_program_shape_excursion": 0.14572868283684984,
+          "common_reference_amplitude_excursion": 0.0008197738492609008,
+          "maximum_reference_depletion_fraction": 0.001638875669357942,
+          "photon_invariant_residual": 1.5178305628721019e-10,
+          "native_input_X_error": 0.1611249344342836
+        },
+        {
+          "fresh_program_fj_mac": 8.144434000252215,
+          "actual_fixed_reference_fj_mac": 32.58474513315643,
+          "signal_gain": 1.6190555775517166,
+          "terminal": 0.706079159619054,
+          "total_fj_mac": 43.05431387057942,
+          "fixed_ref_pj": 2.06140746258693,
+          "program_shape_excursion": 0.1768443414630924,
+          "conjugate_program_shape_excursion": 0.10442636602003978,
+          "common_reference_amplitude_excursion": 0.0007358966436518406,
+          "maximum_reference_depletion_fraction": 0.0011954975528225553,
+          "photon_invariant_residual": 2.097263509399355e-10,
+          "native_input_X_error": 0.1569208345703674
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 2.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.10372843058597182,
+      "unloaded_gain_noise": 0.025478850430170813,
+      "combined_proxy": 0.10681179303368983,
+      "mean_fj_mac": 68.3679044512152,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 32.335263994572244,
+          "actual_fixed_reference_fj_mac": 32.343508809902254,
+          "signal_gain": 2.1252338469571783,
+          "terminal": 1.3422362234843725,
+          "total_fj_mac": 68.14624287491606,
+          "fixed_ref_pj": 2.0460646651770253,
+          "program_shape_excursion": 0.05987368217616826,
+          "conjugate_program_shape_excursion": 0.04170477805989679,
+          "common_reference_amplitude_excursion": 0.0008625243788933658,
+          "maximum_reference_depletion_fraction": 0.001724304809482713,
+          "photon_invariant_residual": 7.628058808753785e-11,
+          "native_input_X_error": 0.17585255742669503
+        },
+        {
+          "fresh_program_fj_mac": 32.57773600100886,
+          "actual_fixed_reference_fj_mac": 32.58494702154655,
+          "signal_gain": 2.243234527644299,
+          "terminal": 1.1836484773146392,
+          "total_fj_mac": 68.58956602751434,
+          "fixed_ref_pj": 2.06140746258693,
+          "program_shape_excursion": 0.0656518198581107,
+          "conjugate_program_shape_excursion": 0.039329590909307086,
+          "common_reference_amplitude_excursion": 0.00111802777340747,
+          "maximum_reference_depletion_fraction": 0.001731717132470112,
+          "photon_invariant_residual": 2.3031461628942295e-10,
+          "native_input_X_error": 0.1648687909391566
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "grid": {
+        "source_union_span_thz": 3.925,
+        "program_band_centers_relative_native_thz": [
+          -1.1875,
+          1.1875
+        ],
+        "per_band_teeth": 63,
+        "source_union_addresses": 126,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 1.55
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.2,
+      "guard_each_side_both": 4,
+      "mask_packets": 32,
+      "two_stage_finite_field": 0.17647102622693045,
+      "unloaded_gain_noise": 0.03306554558584028,
+      "combined_proxy": 0.1795420658299198,
+      "mean_fj_mac": 23.43878589289873,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 10.424786193941939,
+          "actual_fixed_reference_fj_mac": 10.430867056427681,
+          "signal_gain": 1.255092186156225,
+          "terminal": 1.3979359351561602,
+          "total_fj_mac": 23.508681371682005,
+          "fixed_ref_pj": 1.5866042686062989,
+          "program_shape_excursion": 0.10668938659632574,
+          "conjugate_program_shape_excursion": 0.07431410234633193,
+          "common_reference_amplitude_excursion": 0.0006544957060034023,
+          "maximum_reference_depletion_fraction": 0.0013085630473776977,
+          "photon_invariant_residual": 6.084868838971513e-11,
+          "native_input_X_error": 0.17117600202657254
+        },
+        {
+          "fresh_program_fj_mac": 10.502958397067978,
+          "actual_fixed_reference_fj_mac": 10.508056463904753,
+          "signal_gain": 1.2204484168603975,
+          "terminal": 1.137427136282324,
+          "total_fj_mac": 23.368890414115448,
+          "fixed_ref_pj": 1.5985017165595439,
+          "program_shape_excursion": 0.10824817265696389,
+          "conjugate_program_shape_excursion": 0.06469001807199441,
+          "common_reference_amplitude_excursion": 0.0007617664424582676,
+          "maximum_reference_depletion_fraction": 0.0011988530118820506,
+          "photon_invariant_residual": 1.8636236763037973e-10,
+          "native_input_X_error": 0.16181604664590996
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 1.0,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.6510241569114018,
+      "unloaded_gain_noise": 0.01621764048051418,
+      "combined_proxy": 0.6512261241266022,
+      "mean_fj_mac": 23.76879478871068,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 8.511183415630704,
+          "actual_fixed_reference_fj_mac": 8.538591738850664,
+          "signal_gain": 11.297384673703464,
+          "terminal": 0.0,
+          "total_fj_mac": 28.34715982818483,
+          "fixed_ref_pj": 0.6470325400053158,
+          "program_shape_excursion": 0.38217568897173265,
+          "conjugate_program_shape_excursion": 0.2554955190500231,
+          "common_reference_amplitude_excursion": 0.007266381247533161,
+          "maximum_reference_depletion_fraction": 0.014479962198631902,
+          "photon_invariant_residual": 4.916518241394441e-09,
+          "native_input_X_error": 0.07846342221508736
+        },
+        {
+          "fresh_program_fj_mac": 8.52205878574041,
+          "actual_fixed_reference_fj_mac": 8.526411270657434,
+          "signal_gain": 2.141959692838684,
+          "terminal": 0.0,
+          "total_fj_mac": 19.19042974923653,
+          "fixed_ref_pj": 0.6478593014557459,
+          "program_shape_excursion": 0.147577819561739,
+          "conjugate_program_shape_excursion": 0.10093704654061263,
+          "common_reference_amplitude_excursion": 0.0019971731309206334,
+          "maximum_reference_depletion_fraction": 0.003975576021595262,
+          "photon_invariant_residual": 5.7635189987634034e-11,
+          "native_input_X_error": 0.1122789315569579
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.42343780144925147,
+      "unloaded_gain_noise": 0.026114101708158973,
+      "combined_proxy": 0.42424228691185395,
+      "mean_fj_mac": 20.847245298356363,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 8.511183415630704,
+          "actual_fixed_reference_fj_mac": 8.521218060182639,
+          "signal_gain": 4.857105208490694,
+          "terminal": 0.3393491329260215,
+          "total_fj_mac": 22.22885581723006,
+          "fixed_ref_pj": 0.6470325400053158,
+          "program_shape_excursion": 0.23135035822558941,
+          "conjugate_program_shape_excursion": 0.16255805871841084,
+          "common_reference_amplitude_excursion": 0.00395246358656644,
+          "maximum_reference_depletion_fraction": 0.007889305204729746,
+          "photon_invariant_residual": 3.6571043058388164e-10,
+          "native_input_X_error": 0.09338867977224942
+        },
+        {
+          "fresh_program_fj_mac": 8.52205878574041,
+          "actual_fixed_reference_fj_mac": 8.52596152898451,
+          "signal_gain": 2.1357360058675603,
+          "terminal": 0.28187845889018515,
+          "total_fj_mac": 19.465634779482667,
+          "fixed_ref_pj": 0.6478593014557459,
+          "program_shape_excursion": 0.142449546234087,
+          "conjugate_program_shape_excursion": 0.09575089399297883,
+          "common_reference_amplitude_excursion": 0.0017789467097812097,
+          "maximum_reference_depletion_fraction": 0.0034518734631948655,
+          "photon_invariant_residual": 5.423563819361778e-11,
+          "native_input_X_error": 0.11079578116874822
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.21823848861882494,
+      "unloaded_gain_noise": 0.04296106493602747,
+      "combined_proxy": 0.22242682170787442,
+      "mean_fj_mac": 19.385520189360683,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 8.511183415630704,
+          "actual_fixed_reference_fj_mac": 8.514130968423109,
+          "signal_gain": 1.9220891807133924,
+          "terminal": 0.7629286600214094,
+          "total_fj_mac": 19.710332224788615,
+          "fixed_ref_pj": 0.6470325400053158,
+          "program_shape_excursion": 0.11261611105048816,
+          "conjugate_program_shape_excursion": 0.07699663659914158,
+          "common_reference_amplitude_excursion": 0.0018834136259237117,
+          "maximum_reference_depletion_fraction": 0.003763280004961289,
+          "photon_invariant_residual": 2.373985156601465e-11,
+          "native_input_X_error": 0.10488389054312695
+        },
+        {
+          "fresh_program_fj_mac": 8.52205878574041,
+          "actual_fixed_reference_fj_mac": 8.523998120271365,
+          "signal_gain": 1.297235324535055,
+          "terminal": 0.7174159233859204,
+          "total_fj_mac": 19.060708153932755,
+          "fixed_ref_pj": 0.6478593014557459,
+          "program_shape_excursion": 0.0876416002679733,
+          "conjugate_program_shape_excursion": 0.0590970617342624,
+          "common_reference_amplitude_excursion": 0.0013483321561104948,
+          "maximum_reference_depletion_fraction": 0.002116884555997456,
+          "photon_invariant_residual": 3.289673302429406e-11,
+          "native_input_X_error": 0.11503934953040353
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.06,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.10098167894616498,
+      "unloaded_gain_noise": 0.0681068968771149,
+      "combined_proxy": 0.12180249950233495,
+      "mean_fj_mac": 18.76753889670796,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 8.511183415630704,
+          "actual_fixed_reference_fj_mac": 8.512158087742842,
+          "signal_gain": 0.7881418611616817,
+          "terminal": 1.0068078982670214,
+          "total_fj_mac": 18.818291262802244,
+          "fixed_ref_pj": 0.6470325400053158,
+          "program_shape_excursion": 0.04965324977385265,
+          "conjugate_program_shape_excursion": 0.033622392958234326,
+          "common_reference_amplitude_excursion": 0.0008151251494428655,
+          "maximum_reference_depletion_fraction": 0.0016295858698767152,
+          "photon_invariant_residual": 8.454196830859713e-12,
+          "native_input_X_error": 0.11065545915667824
+        },
+        {
+          "fresh_program_fj_mac": 8.52205878574041,
+          "actual_fixed_reference_fj_mac": 8.522841410664443,
+          "signal_gain": 0.6298508668747521,
+          "terminal": 1.042035467334078,
+          "total_fj_mac": 18.716786530613682,
+          "fixed_ref_pj": 0.6478593014557459,
+          "program_shape_excursion": 0.04321746299545268,
+          "conjugate_program_shape_excursion": 0.02925295003739226,
+          "common_reference_amplitude_excursion": 0.0007208942552326205,
+          "maximum_reference_depletion_fraction": 0.001037468199901026,
+          "photon_invariant_residual": 1.6357174788991357e-11,
+          "native_input_X_error": 0.11920038462462036
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.5,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.1890521187872055,
+      "unloaded_gain_noise": 0.03317952310225285,
+      "combined_proxy": 0.19194161709026156,
+      "mean_fj_mac": 24.740127153808785,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 17.022366831261404,
+          "actual_fixed_reference_fj_mac": 4.260263107503244,
+          "signal_gain": 3.224304238871707,
+          "terminal": 0.706647143672123,
+          "total_fj_mac": 25.213581321308478,
+          "fixed_ref_pj": 0.3235162700026579,
+          "program_shape_excursion": 0.0961676418146949,
+          "conjugate_program_shape_excursion": 0.06573532296382183,
+          "common_reference_amplitude_excursion": 0.006418582914903968,
+          "maximum_reference_depletion_fraction": 0.012795967623172588,
+          "photon_invariant_residual": 4.554763110008434e-11,
+          "native_input_X_error": 0.10636771362577377
+        },
+        {
+          "fresh_program_fj_mac": 17.044117571480818,
+          "actual_fixed_reference_fj_mac": 4.264284131639536,
+          "signal_gain": 2.2784555020347153,
+          "terminal": 0.6798157811540179,
+          "total_fj_mac": 24.26667298630909,
+          "fixed_ref_pj": 0.32392965072787294,
+          "program_shape_excursion": 0.07714078048031892,
+          "conjugate_program_shape_excursion": 0.05214106476478872,
+          "common_reference_amplitude_excursion": 0.004856675171836867,
+          "maximum_reference_depletion_fraction": 0.007441701407011614,
+          "photon_invariant_residual": 7.647042542838037e-11,
+          "native_input_X_error": 0.11595582517295178
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 2.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.4781784904989294,
+      "unloaded_gain_noise": 0.03317952310225285,
+      "combined_proxy": 0.47932822734440295,
+      "mean_fj_mac": 23.67426730226085,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 4.255591707815351,
+          "actual_fixed_reference_fj_mac": 17.028927815861877,
+          "signal_gain": 2.9859794801187074,
+          "terminal": 0.35726957160804307,
+          "total_fj_mac": 24.62776857540398,
+          "fixed_ref_pj": 1.2940650800106317,
+          "program_shape_excursion": 0.2625278992686773,
+          "conjugate_program_shape_excursion": 0.18617504630228676,
+          "common_reference_amplitude_excursion": 0.0011411497831641758,
+          "maximum_reference_depletion_fraction": 0.0022809973435007347,
+          "photon_invariant_residual": 2.357451867803656e-10,
+          "native_input_X_error": 0.09003002297631361
+        },
+        {
+          "fresh_program_fj_mac": 4.2610293928702045,
+          "actual_fixed_reference_fj_mac": 17.046241443002234,
+          "signal_gain": 1.1215768881501598,
+          "terminal": 0.2919183050951312,
+          "total_fj_mac": 22.720766029117726,
+          "fixed_ref_pj": 1.2957186029114918,
+          "program_shape_excursion": 0.15010514168546435,
+          "conjugate_program_shape_excursion": 0.10087094381960264,
+          "common_reference_amplitude_excursion": 0.0004621576819159984,
+          "maximum_reference_depletion_fraction": 0.0009241017741090651,
+          "photon_invariant_residual": 1.8402695974022074e-11,
+          "native_input_X_error": 0.11047875223215595
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 2.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.18899869115087992,
+      "unloaded_gain_noise": 0.03317952310225285,
+      "combined_proxy": 0.19188899397839007,
+      "mean_fj_mac": 37.515422981328825,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 17.022366831261404,
+          "actual_fixed_reference_fj_mac": 17.02706724928661,
+          "signal_gain": 3.224566449477444,
+          "terminal": 0.7066863364342212,
+          "total_fj_mac": 37.98068686645968,
+          "fixed_ref_pj": 1.2940650800106317,
+          "program_shape_excursion": 0.09640998340974925,
+          "conjugate_program_shape_excursion": 0.06573846920591318,
+          "common_reference_amplitude_excursion": 0.0016051723924506726,
+          "maximum_reference_depletion_fraction": 0.0032077682064919344,
+          "photon_invariant_residual": 1.825548402970298e-11,
+          "native_input_X_error": 0.10637379678421306
+        },
+        {
+          "fresh_program_fj_mac": 17.044117571480818,
+          "actual_fixed_reference_fj_mac": 17.047389561635786,
+          "signal_gain": 2.278743148623955,
+          "terminal": 0.6799088144574224,
+          "total_fj_mac": 37.05015909619798,
+          "fixed_ref_pj": 1.2957186029114918,
+          "program_shape_excursion": 0.07725299075899376,
+          "conjugate_program_shape_excursion": 0.052137508894575565,
+          "common_reference_amplitude_excursion": 0.0012148076391699672,
+          "maximum_reference_depletion_fraction": 0.0018634991555281921,
+          "photon_invariant_residual": 2.9101681930779184e-11,
+          "native_input_X_error": 0.11597019346800369
+        }
+      ]
+    },
+    {
+      "width": 48,
+      "grid": {
+        "source_union_span_thz": 5.925000000000001,
+        "program_band_centers_relative_native_thz": [
+          -1.7875,
+          1.7875
+        ],
+        "per_band_teeth": 95,
+        "source_union_addresses": 190,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 25.0,
+        "per_band_span_thz": 2.35
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.2,
+      "guard_each_side_both": 6,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.3143140810746997,
+      "unloaded_gain_noise": 0.04296106493602747,
+      "combined_proxy": 0.3172364964222598,
+      "mean_fj_mac": 12.373784259111005,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 5.149167490032643,
+          "actual_fixed_reference_fj_mac": 5.153026726350801,
+          "signal_gain": 1.8775512456576116,
+          "terminal": 0.6332604156437798,
+          "total_fj_mac": 12.813005877684837,
+          "fixed_ref_pj": 1.0694957261589757,
+          "program_shape_excursion": 0.16785556794581383,
+          "conjugate_program_shape_excursion": 0.11589260714497622,
+          "common_reference_amplitude_excursion": 0.0010401446929119466,
+          "maximum_reference_depletion_fraction": 0.002079207484841694,
+          "photon_invariant_residual": 3.909544902795106e-11,
+          "native_input_X_error": 0.09974109403284522
+        },
+        {
+          "fresh_program_fj_mac": 5.155746963118391,
+          "actual_fixed_reference_fj_mac": 5.15779023937647,
+          "signal_gain": 1.0645414278199636,
+          "terminal": 0.5564840102223467,
+          "total_fj_mac": 11.934562640537171,
+          "fixed_ref_pj": 1.070862300145781,
+          "program_shape_excursion": 0.11781898717407896,
+          "conjugate_program_shape_excursion": 0.07922320675213754,
+          "common_reference_amplitude_excursion": 0.0006102940567023374,
+          "maximum_reference_depletion_fraction": 0.0010448404096342623,
+          "photon_invariant_residual": 1.8170543555229096e-11,
+          "native_input_X_error": 0.11252821392250272
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 1.0,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.6965810166018827,
+      "unloaded_gain_noise": 0.016375011001969746,
+      "combined_proxy": 0.6967734593649696,
+      "mean_fj_mac": 18.446128496967678,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 6.928393617255302,
+          "actual_fixed_reference_fj_mac": 6.952002875328442,
+          "signal_gain": 7.674486597613167,
+          "terminal": 0.0,
+          "total_fj_mac": 21.55488309019691,
+          "fixed_ref_pj": 0.9363672140082889,
+          "program_shape_excursion": 0.416556469841445,
+          "conjugate_program_shape_excursion": 0.2726620974983524,
+          "common_reference_amplitude_excursion": 0.006123631350228371,
+          "maximum_reference_depletion_fraction": 0.012209763839543197,
+          "photon_invariant_residual": 1.139900748216736e-08,
+          "native_input_X_error": 0.11928991952368781
+        },
+        {
+          "fresh_program_fj_mac": 6.930299755057913,
+          "actual_fixed_reference_fj_mac": 6.934327452569979,
+          "signal_gain": 1.4727466961105555,
+          "terminal": 0.0,
+          "total_fj_mac": 15.337373903738447,
+          "fixed_ref_pj": 0.9366248271062659,
+          "program_shape_excursion": 0.11293894619796029,
+          "conjugate_program_shape_excursion": 0.09006432020418384,
+          "common_reference_amplitude_excursion": 0.002516983422576968,
+          "maximum_reference_depletion_fraction": 0.005027631639604513,
+          "photon_invariant_residual": 8.8627966693701e-11,
+          "native_input_X_error": 0.1662806072604172
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.4747831624209582,
+      "unloaded_gain_noise": 0.026359686620038444,
+      "combined_proxy": 0.47551433668939214,
+      "mean_fj_mac": 16.533991082869328,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 6.928393617255302,
+          "actual_fixed_reference_fj_mac": 6.936913362900324,
+          "signal_gain": 3.343445644136656,
+          "terminal": 0.24980155609533544,
+          "total_fj_mac": 17.458554180387615,
+          "fixed_ref_pj": 0.9363672140082889,
+          "program_shape_excursion": 0.24502131485011794,
+          "conjugate_program_shape_excursion": 0.16278750268238804,
+          "common_reference_amplitude_excursion": 0.003498890427904348,
+          "maximum_reference_depletion_fraction": 0.0069855386215822435,
+          "photon_invariant_residual": 8.507816641454338e-10,
+          "native_input_X_error": 0.14031830992873526
+        },
+        {
+          "fresh_program_fj_mac": 6.930299755057913,
+          "actual_fixed_reference_fj_mac": 6.9345244401124395,
+          "signal_gain": 1.5666878822263424,
+          "terminal": 0.17791590795434487,
+          "total_fj_mac": 15.60942798535104,
+          "fixed_ref_pj": 0.9366248271062659,
+          "program_shape_excursion": 0.11964418040981196,
+          "conjugate_program_shape_excursion": 0.10016513023188386,
+          "common_reference_amplitude_excursion": 0.00241831916601797,
+          "maximum_reference_depletion_fraction": 0.004830790064447199,
+          "photon_invariant_residual": 1.0455487548827315e-10,
+          "native_input_X_error": 0.1654861456321435
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.2572317648446459,
+      "unloaded_gain_noise": 0.04335999185521628,
+      "combined_proxy": 0.26086063278842136,
+      "mean_fj_mac": 15.567915242356694,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 6.928393617255302,
+          "actual_fixed_reference_fj_mac": 6.930887391518734,
+          "signal_gain": 1.3397976604274062,
+          "terminal": 0.5866351725247109,
+          "total_fj_mac": 15.785713841726153,
+          "fixed_ref_pj": 0.9363672140082889,
+          "program_shape_excursion": 0.11002879390417773,
+          "conjugate_program_shape_excursion": 0.07425664454793404,
+          "common_reference_amplitude_excursion": 0.0015241731741489496,
+          "maximum_reference_depletion_fraction": 0.003046023244433149,
+          "photon_invariant_residual": 7.955363528657295e-11,
+          "native_input_X_error": 0.15659565275992557
+        },
+        {
+          "fresh_program_fj_mac": 6.930299755057913,
+          "actual_fixed_reference_fj_mac": 6.9327249409827685,
+          "signal_gain": 0.9992140171584722,
+          "terminal": 0.48787792978807865,
+          "total_fj_mac": 15.350116642987233,
+          "fixed_ref_pj": 0.9366248271062659,
+          "program_shape_excursion": 0.07909900220896117,
+          "conjugate_program_shape_excursion": 0.06762950753416086,
+          "common_reference_amplitude_excursion": 0.0014424502519957627,
+          "maximum_reference_depletion_fraction": 0.002882819841262041,
+          "photon_invariant_residual": 5.659340770840559e-11,
+          "native_input_X_error": 0.17023085156901285
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.06,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.12249119752160172,
+      "unloaded_gain_noise": 0.06873647393946765,
+      "combined_proxy": 0.14045923365840768,
+      "mean_fj_mac": 15.15063311958024,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 6.928393617255302,
+          "actual_fixed_reference_fj_mac": 6.929214905304077,
+          "signal_gain": 0.5528410248790441,
+          "terminal": 0.7877051879167531,
+          "total_fj_mac": 15.198154735355175,
+          "fixed_ref_pj": 0.9363672140082889,
+          "program_shape_excursion": 0.04701497787021553,
+          "conjugate_program_shape_excursion": 0.03215442580646823,
+          "common_reference_amplitude_excursion": 0.0006411499759046949,
+          "maximum_reference_depletion_fraction": 0.0012818888785177673,
+          "photon_invariant_residual": 4.418766101331433e-11,
+          "native_input_X_error": 0.16480214078396516
+        },
+        {
+          "fresh_program_fj_mac": 6.930299755057913,
+          "actual_fixed_reference_fj_mac": 6.9313786503895445,
+          "signal_gain": 0.4963789844476663,
+          "terminal": 0.745054113910182,
+          "total_fj_mac": 15.103111503805305,
+          "fixed_ref_pj": 0.9366248271062659,
+          "program_shape_excursion": 0.04059794292498471,
+          "conjugate_program_shape_excursion": 0.03498725322656979,
+          "common_reference_amplitude_excursion": 0.0006977398924948326,
+          "maximum_reference_depletion_fraction": 0.001394992944032114,
+          "photon_invariant_residual": 2.16113300053706e-11,
+          "native_input_X_error": 0.17472173886735756
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.5,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.2244135057850157,
+      "unloaded_gain_noise": 0.033489179925740756,
+      "combined_proxy": 0.22689853845016258,
+      "mean_fj_mac": 19.842759698186626,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 13.856787234510607,
+          "actual_fixed_reference_fj_mac": 3.4681496489634287,
+          "signal_gain": 2.2511929069254473,
+          "terminal": 0.5459749805941659,
+          "total_fj_mac": 20.122104770993648,
+          "fixed_ref_pj": 0.46818360700414446,
+          "program_shape_excursion": 0.09336336300054773,
+          "conjugate_program_shape_excursion": 0.0630978897936282,
+          "common_reference_amplitude_excursion": 0.00515353677808667,
+          "maximum_reference_depletion_fraction": 0.010280514614850134,
+          "photon_invariant_residual": 1.7731475758890126e-10,
+          "native_input_X_error": 0.15867503634166463
+        },
+        {
+          "fresh_program_fj_mac": 13.860599510115826,
+          "actual_fixed_reference_fj_mac": 3.4693200952782655,
+          "signal_gain": 1.7655461287649932,
+          "terminal": 0.4679488912205142,
+          "total_fj_mac": 19.5634146253796,
+          "fixed_ref_pj": 0.46831241355313297,
+          "program_shape_excursion": 0.07027849293659147,
+          "conjugate_program_shape_excursion": 0.06027557171571107,
+          "common_reference_amplitude_excursion": 0.005060714020008784,
+          "maximum_reference_depletion_fraction": 0.010095817213625291,
+          "photon_invariant_residual": 1.0483141119690398e-10,
+          "native_input_X_error": 0.17115973558306208
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 2.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.529562929703228,
+      "unloaded_gain_noise": 0.033489179925740756,
+      "combined_proxy": 0.5306207889707721,
+      "mean_fj_mac": 18.97670200204366,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 3.464196808627652,
+          "actual_fixed_reference_fj_mac": 13.862361953305149,
+          "signal_gain": 2.0483390899370315,
+          "terminal": 0.25914288110968153,
+          "total_fj_mac": 19.634040732979514,
+          "fixed_ref_pj": 1.8727344280165779,
+          "program_shape_excursion": 0.2857294657426903,
+          "conjugate_program_shape_excursion": 0.1888314353912551,
+          "common_reference_amplitude_excursion": 0.0010282150508501902,
+          "maximum_reference_depletion_fraction": 0.002055372875509387,
+          "photon_invariant_residual": 5.497833226662885e-10,
+          "native_input_X_error": 0.13560502116328305
+        },
+        {
+          "fresh_program_fj_mac": 3.4651498775289564,
+          "actual_fixed_reference_fj_mac": 13.862814381709162,
+          "signal_gain": 0.8101587924958674,
+          "terminal": 0.18124021937381773,
+          "total_fj_mac": 18.319363271107804,
+          "fixed_ref_pj": 1.8732496542125319,
+          "program_shape_excursion": 0.12362709671072242,
+          "conjugate_program_shape_excursion": 0.10256962371249274,
+          "common_reference_amplitude_excursion": 0.0006409371347545304,
+          "maximum_reference_depletion_fraction": 0.0012814634690982984,
+          "photon_invariant_residual": 3.585144926611022e-11,
+          "native_input_X_error": 0.16512746541067524
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 2.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.2243882744572852,
+      "unloaded_gain_noise": 0.033489179925740756,
+      "combined_proxy": 0.22687358349093134,
+      "mean_fj_mac": 30.23701121451422,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 13.856787234510607,
+          "actual_fixed_reference_fj_mac": 13.86076084724666,
+          "signal_gain": 2.2513781642755544,
+          "terminal": 0.5459840555829912,
+          "total_fj_mac": 30.51491030161581,
+          "fixed_ref_pj": 1.8727344280165779,
+          "program_shape_excursion": 0.09338620143420824,
+          "conjugate_program_shape_excursion": 0.06312817389856895,
+          "common_reference_amplitude_excursion": 0.001288395805269908,
+          "maximum_reference_depletion_fraction": 0.0025751316467885754,
+          "photon_invariant_residual": 7.29756787907174e-11,
+          "native_input_X_error": 0.15871331185376825
+        },
+        {
+          "fresh_program_fj_mac": 13.860599510115826,
+          "actual_fixed_reference_fj_mac": 13.864785204507607,
+          "signal_gain": 1.7657299738141512,
+          "terminal": 0.4679974389750438,
+          "total_fj_mac": 29.959112127412624,
+          "fixed_ref_pj": 1.8732496542125319,
+          "program_shape_excursion": 0.07042940085422353,
+          "conjugate_program_shape_excursion": 0.06034704655844169,
+          "common_reference_amplitude_excursion": 0.0012655603403285839,
+          "maximum_reference_depletion_fraction": 0.0025295190376820598,
+          "photon_invariant_residual": 4.763195159102027e-11,
+          "native_input_X_error": 0.17124906477624785
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "grid": {
+        "source_union_span_thz": 6.34,
+        "program_band_centers_relative_native_thz": [
+          -1.9100000000000001,
+          1.9100000000000001
+        ],
+        "per_band_teeth": 127,
+        "source_union_addresses": 254,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 20.0,
+        "per_band_span_thz": 2.52
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.2,
+      "guard_each_side_both": 8,
+      "mask_packets": 64,
+      "two_stage_finite_field": 0.36178159252096215,
+      "unloaded_gain_noise": 0.04335999185521628,
+      "combined_proxy": 0.364370703515922,
+      "mean_fj_mac": 9.860613070346139,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 4.191597975271341,
+          "actual_fixed_reference_fj_mac": 4.19486835928238,
+          "signal_gain": 1.3013312457865163,
+          "terminal": 0.4782030299144779,
+          "total_fj_mac": 10.166000610254715,
+          "fixed_ref_pj": 1.547744002935346,
+          "program_shape_excursion": 0.16934726317091722,
+          "conjugate_program_shape_excursion": 0.11357594771148705,
+          "common_reference_amplitude_excursion": 0.0008705973419727181,
+          "maximum_reference_depletion_fraction": 0.001740436744213536,
+          "photon_invariant_residual": 8.483126829260076e-11,
+          "native_input_X_error": 0.14930632693316767
+        },
+        {
+          "fresh_program_fj_mac": 4.1927511665874535,
+          "actual_fixed_reference_fj_mac": 4.195132932093654,
+          "signal_gain": 0.802792490005764,
+          "terminal": 0.364548941750691,
+          "total_fj_mac": 9.555225530437562,
+          "fixed_ref_pj": 1.5481698178523,
+          "program_shape_excursion": 0.10286293869193443,
+          "conjugate_program_shape_excursion": 0.08719161028509954,
+          "common_reference_amplitude_excursion": 0.0007201689729034468,
+          "maximum_reference_depletion_fraction": 0.0014398193024575123,
+          "photon_invariant_residual": 3.732291684093822e-11,
+          "native_input_X_error": 0.16746540443103675
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 1.0,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.7211449803040243,
+      "unloaded_gain_noise": 0.022410968193680395,
+      "combined_proxy": 0.7214931282507615,
+      "mean_fj_mac": 17.767974303917732,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 5.915344851676595,
+          "actual_fixed_reference_fj_mac": 5.931947402928646,
+          "signal_gain": 10.40869442251909,
+          "terminal": 0.0,
+          "total_fj_mac": 22.255986677124334,
+          "fixed_ref_pj": 0.9310054535559925,
+          "program_shape_excursion": 0.30916332643650507,
+          "conjugate_program_shape_excursion": 0.21818817485107703,
+          "common_reference_amplitude_excursion": 0.003647530390588896,
+          "maximum_reference_depletion_fraction": 0.007281756303227471,
+          "photon_invariant_residual": 5.969826688580983e-09,
+          "native_input_X_error": 0.08441973264754382
+        },
+        {
+          "fresh_program_fj_mac": 5.9034460785782965,
+          "actual_fixed_reference_fj_mac": 5.904590938878502,
+          "signal_gain": 1.4719249132543335,
+          "terminal": 0.0,
+          "total_fj_mac": 13.279961930711131,
+          "fixed_ref_pj": 0.9291327271261879,
+          "program_shape_excursion": 0.09438716607558505,
+          "conjugate_program_shape_excursion": 0.07488703636154245,
+          "common_reference_amplitude_excursion": 0.0012553529517527796,
+          "maximum_reference_depletion_fraction": 0.0025091299924721033,
+          "photon_invariant_residual": 6.180624879740861e-12,
+          "native_input_X_error": 0.1172982808287401
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.5030908800071823,
+      "unloaded_gain_noise": 0.035775156753733495,
+      "combined_proxy": 0.5043612746704046,
+      "mean_fj_mac": 15.079997590881103,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 5.915344851676595,
+          "actual_fixed_reference_fj_mac": 5.9221071987995755,
+          "signal_gain": 4.509774700157599,
+          "terminal": 0.14290956456073955,
+          "total_fj_mac": 16.49013631519451,
+          "fixed_ref_pj": 0.9310054535559925,
+          "program_shape_excursion": 0.20270468534444183,
+          "conjugate_program_shape_excursion": 0.1412740556304573,
+          "common_reference_amplitude_excursion": 0.0023076160066512206,
+          "maximum_reference_depletion_fraction": 0.004609906921668294,
+          "photon_invariant_residual": 4.057846743303047e-10,
+          "native_input_X_error": 0.10105394016389976
+        },
+        {
+          "fresh_program_fj_mac": 5.9034460785782965,
+          "actual_fixed_reference_fj_mac": 5.904843105744376,
+          "signal_gain": 1.7558711855287246,
+          "terminal": 0.10569849671630147,
+          "total_fj_mac": 13.669858866567699,
+          "fixed_ref_pj": 0.9291327271261879,
+          "program_shape_excursion": 0.10248574231905432,
+          "conjugate_program_shape_excursion": 0.0813141823355278,
+          "common_reference_amplitude_excursion": 0.001372793352204277,
+          "maximum_reference_depletion_fraction": 0.0027437021428207142,
+          "photon_invariant_residual": 9.304517468409967e-12,
+          "native_input_X_error": 0.11569817861271432
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.2802695497436216,
+      "unloaded_gain_noise": 0.058650580371466865,
+      "combined_proxy": 0.2863405509029454,
+      "mean_fj_mac": 13.673259534348471,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 5.915344851676595,
+          "actual_fixed_reference_fj_mac": 5.917465707477703,
+          "signal_gain": 1.811493225490965,
+          "terminal": 0.36843589236954294,
+          "total_fj_mac": 14.012739677014807,
+          "fixed_ref_pj": 0.9310054535559925,
+          "program_shape_excursion": 0.09782372623987842,
+          "conjugate_program_shape_excursion": 0.06831403940930487,
+          "common_reference_amplitude_excursion": 0.0011155216387860258,
+          "maximum_reference_depletion_fraction": 0.002229798889045398,
+          "photon_invariant_residual": 1.630733408631641e-11,
+          "native_input_X_error": 0.11389142211921738
+        },
+        {
+          "fresh_program_fj_mac": 5.9034460785782965,
+          "actual_fixed_reference_fj_mac": 5.90424770486522,
+          "signal_gain": 1.2198311937022244,
+          "terminal": 0.30625441453639407,
+          "total_fj_mac": 13.333779391682135,
+          "fixed_ref_pj": 0.9291327271261879,
+          "program_shape_excursion": 0.07255830572662958,
+          "conjugate_program_shape_excursion": 0.056120725163495415,
+          "common_reference_amplitude_excursion": 0.0009059500963382269,
+          "maximum_reference_depletion_fraction": 0.0018110794470994618,
+          "photon_invariant_residual": 4.4458903047111005e-12,
+          "native_input_X_error": 0.11966299511382991
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.06,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.1361317279801515,
+      "unloaded_gain_noise": 0.0928652763258881,
+      "combined_proxy": 0.16479019057560895,
+      "mean_fj_mac": 13.008357820884735,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 5.915344851676595,
+          "actual_fixed_reference_fj_mac": 5.916062507722818,
+          "signal_gain": 0.7496427057776105,
+          "terminal": 0.514828988763606,
+          "total_fj_mac": 13.09587905394063,
+          "fixed_ref_pj": 0.9310054535559925,
+          "program_shape_excursion": 0.0430731220415573,
+          "conjugate_program_shape_excursion": 0.030079779077962977,
+          "common_reference_amplitude_excursion": 0.0004952716865353076,
+          "maximum_reference_depletion_fraction": 0.0009760794610026435,
+          "photon_invariant_residual": 3.464508538813572e-12,
+          "native_input_X_error": 0.12073494696762554
+        },
+        {
+          "fresh_program_fj_mac": 5.9034460785782965,
+          "actual_fixed_reference_fj_mac": 5.903762031005963,
+          "signal_gain": 0.6291456787217817,
+          "terminal": 0.48448279952279877,
+          "total_fj_mac": 12.92083658782884,
+          "fixed_ref_pj": 0.9291327271261879,
+          "program_shape_excursion": 0.03894280805343186,
+          "conjugate_program_shape_excursion": 0.02975786865485103,
+          "common_reference_amplitude_excursion": 0.0004587401366639203,
+          "maximum_reference_depletion_fraction": 0.0009172698308148597,
+          "photon_invariant_residual": 1.90326151990643e-12,
+          "native_input_X_error": 0.1244095424055206
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.5,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.24567587658241388,
+      "unloaded_gain_noise": 0.04535936712665039,
+      "combined_proxy": 0.2498281579819771,
+      "mean_fj_mac": 17.7086372256253,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 11.83068970335319,
+          "actual_fixed_reference_fj_mac": 2.9610660772051807,
+          "signal_gain": 3.045807129753176,
+          "terminal": 0.34657952572678646,
+          "total_fj_mac": 18.184142436038332,
+          "fixed_ref_pj": 0.46550272677799626,
+          "program_shape_excursion": 0.08364593741154558,
+          "conjugate_program_shape_excursion": 0.05841325018754185,
+          "common_reference_amplitude_excursion": 0.0038123733030752316,
+          "maximum_reference_depletion_fraction": 0.007610212415948503,
+          "photon_invariant_residual": 2.4468877997571836e-11,
+          "native_input_X_error": 0.11556460528788921
+        },
+        {
+          "fresh_program_fj_mac": 11.80689215715659,
+          "actual_fixed_reference_fj_mac": 2.9530756130891667,
+          "signal_gain": 2.1769478284276507,
+          "terminal": 0.2962164165388568,
+          "total_fj_mac": 17.233132015212266,
+          "fixed_ref_pj": 0.46456636356309394,
+          "program_shape_excursion": 0.06535495235796343,
+          "conjugate_program_shape_excursion": 0.05029241810106091,
+          "common_reference_amplitude_excursion": 0.0032171725782338192,
+          "maximum_reference_depletion_fraction": 0.006423994957069468,
+          "photon_invariant_residual": 9.580272066539174e-12,
+          "native_input_X_error": 0.12066147708013636
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 2.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.557786813318778,
+      "unloaded_gain_noise": 0.04535936712665039,
+      "combined_proxy": 0.5596280919489725,
+      "mean_fj_mac": 16.72466289267586,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 2.9576724258382976,
+          "actual_fixed_reference_fj_mac": 11.83500413705249,
+          "signal_gain": 2.7638910888561092,
+          "terminal": 0.14389151599210873,
+          "total_fj_mac": 17.700459167739005,
+          "fixed_ref_pj": 1.862010907111985,
+          "program_shape_excursion": 0.2311307704099141,
+          "conjugate_program_shape_excursion": 0.16072740286503306,
+          "common_reference_amplitude_excursion": 0.0006524564822470085,
+          "maximum_reference_depletion_fraction": 0.0013044872650328498,
+          "photon_invariant_residual": 2.907777596006715e-10,
+          "native_input_X_error": 0.09739611221015361
+        },
+        {
+          "fresh_program_fj_mac": 2.9517230392891474,
+          "actual_fixed_reference_fj_mac": 11.807604211658928,
+          "signal_gain": 0.8834877029984888,
+          "terminal": 0.10605166366615126,
+          "total_fj_mac": 15.748866617612716,
+          "fixed_ref_pj": 1.8582654542523758,
+          "program_shape_excursion": 0.10464542382380956,
+          "conjugate_program_shape_excursion": 0.08302790334618446,
+          "common_reference_amplitude_excursion": 0.00035230501857913093,
+          "maximum_reference_depletion_fraction": 0.000704485918332165,
+          "photon_invariant_residual": 2.9172086661723736e-12,
+          "native_input_X_error": 0.11555918821345462
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 2.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.24562960748331802,
+      "unloaded_gain_noise": 0.04535936712665039,
+      "combined_proxy": 0.24978265804202487,
+      "mean_fj_mac": 26.57304265759597,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 11.83068970335319,
+          "actual_fixed_reference_fj_mac": 11.834094425828939,
+          "signal_gain": 3.046018378850771,
+          "terminal": 0.34661518005373815,
+          "total_fj_mac": 27.05741768808664,
+          "fixed_ref_pj": 1.862010907111985,
+          "program_shape_excursion": 0.08371001278881668,
+          "conjugate_program_shape_excursion": 0.058457985479132876,
+          "common_reference_amplitude_excursion": 0.0009532866547446867,
+          "maximum_reference_depletion_fraction": 0.0019056645540432848,
+          "photon_invariant_residual": 1.2013817471540168e-11,
+          "native_input_X_error": 0.11562352190540157
+        },
+        {
+          "fresh_program_fj_mac": 11.80689215715659,
+          "actual_fixed_reference_fj_mac": 11.80825013225467,
+          "signal_gain": 2.1772695221089897,
+          "terminal": 0.2962558155850537,
+          "total_fj_mac": 26.088667627105302,
+          "fixed_ref_pj": 1.8582654542523758,
+          "program_shape_excursion": 0.06537652035132409,
+          "conjugate_program_shape_excursion": 0.050271174975451145,
+          "common_reference_amplitude_excursion": 0.0008044762460873301,
+          "maximum_reference_depletion_fraction": 0.0016083053101442202,
+          "photon_invariant_residual": 3.852876360805786e-12,
+          "native_input_X_error": 0.12067169452646585
+        }
+      ]
+    },
+    {
+      "width": 96,
+      "grid": {
+        "source_union_span_thz": 5.9625,
+        "program_band_centers_relative_native_thz": [
+          -1.79375,
+          1.79375
+        ],
+        "per_band_teeth": 191,
+        "source_union_addresses": 382,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 12.5,
+        "per_band_span_thz": 2.375
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.2,
+      "guard_each_side_both": 12,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.3976850418948935,
+      "unloaded_gain_noise": 0.058650580371466865,
+      "combined_proxy": 0.4019866703323048,
+      "mean_fj_mac": 8.46405330790509,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 3.4416615567373467,
+          "actual_fixed_reference_fj_mac": 3.4443836644662085,
+          "signal_gain": 1.751542013415949,
+          "terminal": 0.281818142601987,
+          "total_fj_mac": 8.91940537722149,
+          "fixed_ref_pj": 1.6001626614895998,
+          "program_shape_excursion": 0.1503145620717772,
+          "conjugate_program_shape_excursion": 0.10496978701410639,
+          "common_reference_amplitude_excursion": 0.0005817992662752033,
+          "maximum_reference_depletion_fraction": 0.0011632600421642714,
+          "photon_invariant_residual": 3.86465617727538e-11,
+          "native_input_X_error": 0.10755779103824602
+        },
+        {
+          "fresh_program_fj_mac": 3.434738621393491,
+          "actual_fixed_reference_fj_mac": 3.4355317492154214,
+          "signal_gain": 0.9218548631121133,
+          "terminal": 0.2165760048676631,
+          "total_fj_mac": 8.008701238588689,
+          "fixed_ref_pj": 1.5969439188960821,
+          "program_shape_excursion": 0.09140891408370234,
+          "conjugate_program_shape_excursion": 0.07251292273876138,
+          "common_reference_amplitude_excursion": 0.0004071755267879687,
+          "maximum_reference_depletion_fraction": 0.0008141852616663225,
+          "photon_invariant_residual": 2.7987532998118785e-12,
+          "native_input_X_error": 0.1169741419686553
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 1.0,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.7704665228823685,
+      "unloaded_gain_noise": 0.023901113499785253,
+      "combined_proxy": 0.7708371592684001,
+      "mean_fj_mac": 14.020781979448984,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 4.813593448386723,
+          "actual_fixed_reference_fj_mac": 4.825793261398927,
+          "signal_gain": 7.8608771813597516,
+          "terminal": 0.0,
+          "total_fj_mac": 17.5002638911454,
+          "fixed_ref_pj": 1.34684940090025,
+          "program_shape_excursion": 0.26606476765019793,
+          "conjugate_program_shape_excursion": 0.1953115139596987,
+          "common_reference_amplitude_excursion": 0.0031729856156169013,
+          "maximum_reference_depletion_fraction": 0.006335903393516751,
+          "photon_invariant_residual": 2.1621865153921442e-09,
+          "native_input_X_error": 0.09933382067680371
+        },
+        {
+          "fresh_program_fj_mac": 4.831434992591239,
+          "actual_fixed_reference_fj_mac": 4.832395467920314,
+          "signal_gain": 0.8774696072410126,
+          "terminal": 0.0,
+          "total_fj_mac": 10.541300067752566,
+          "fixed_ref_pj": 1.3518414870372792,
+          "program_shape_excursion": 0.07492280824481862,
+          "conjugate_program_shape_excursion": 0.05054021456320074,
+          "common_reference_amplitude_excursion": 0.0007603609026001614,
+          "maximum_reference_depletion_fraction": 0.0015201436564981075,
+          "photon_invariant_residual": 6.528384379268663e-12,
+          "native_input_X_error": 0.16214921677706148
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.4,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.5603585486040715,
+      "unloaded_gain_noise": 0.03814244885694393,
+      "combined_proxy": 0.5616551872799415,
+      "mean_fj_mac": 11.950883505423946,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 4.813593448386723,
+          "actual_fixed_reference_fj_mac": 4.818594466502978,
+          "signal_gain": 3.3935610649647376,
+          "terminal": 0.08513307531196844,
+          "total_fj_mac": 13.110882055166408,
+          "fixed_ref_pj": 1.34684940090025,
+          "program_shape_excursion": 0.17499252241027588,
+          "conjugate_program_shape_excursion": 0.12798269153916683,
+          "common_reference_amplitude_excursion": 0.0019252993937016313,
+          "maximum_reference_depletion_fraction": 0.0038468920096478287,
+          "photon_invariant_residual": 2.3055063949420902e-10,
+          "native_input_X_error": 0.12265183742068658
+        },
+        {
+          "fresh_program_fj_mac": 4.831434992591239,
+          "actual_fixed_reference_fj_mac": 4.832745488512889,
+          "signal_gain": 1.0665219084820048,
+          "terminal": 0.06018256609534703,
+          "total_fj_mac": 10.79088495568148,
+          "fixed_ref_pj": 1.3518414870372792,
+          "program_shape_excursion": 0.08219611814061757,
+          "conjugate_program_shape_excursion": 0.056538196760889704,
+          "common_reference_amplitude_excursion": 0.0009576287633252938,
+          "maximum_reference_depletion_fraction": 0.001914340473802234,
+          "photon_invariant_residual": 8.785245444347883e-12,
+          "native_input_X_error": 0.1566057764534526
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.3283142886412057,
+      "unloaded_gain_noise": 0.06252394838967743,
+      "combined_proxy": 0.33421477562821184,
+      "mean_fj_mac": 10.94992610500507,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 4.813593448386723,
+          "actual_fixed_reference_fj_mac": 4.815130633734651,
+          "signal_gain": 1.370859998746144,
+          "terminal": 0.24101581733004263,
+          "total_fj_mac": 11.240599898197562,
+          "fixed_ref_pj": 1.34684940090025,
+          "program_shape_excursion": 0.09367740378998721,
+          "conjugate_program_shape_excursion": 0.06932085708243464,
+          "common_reference_amplitude_excursion": 0.0009198780629895109,
+          "maximum_reference_depletion_fraction": 0.0018389099503282047,
+          "photon_invariant_residual": 9.812529981760767e-12,
+          "native_input_X_error": 0.14355650940013362
+        },
+        {
+          "fresh_program_fj_mac": 4.831434992591239,
+          "actual_fixed_reference_fj_mac": 4.832371508546221,
+          "signal_gain": 0.8098772627587079,
+          "terminal": 0.18556854791640529,
+          "total_fj_mac": 10.659252311812574,
+          "fixed_ref_pj": 1.3518414870372792,
+          "program_shape_excursion": 0.0677987622203391,
+          "conjugate_program_shape_excursion": 0.04711076446595358,
+          "common_reference_amplitude_excursion": 0.0006973693255907761,
+          "maximum_reference_depletion_fraction": 0.0013942523272052476,
+          "photon_invariant_residual": 6.862057692560226e-12,
+          "native_input_X_error": 0.15901223104269302
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.06,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.16611931542179773,
+      "unloaded_gain_noise": 0.09899393235985808,
+      "combined_proxy": 0.19337896886754485,
+      "mean_fj_mac": 10.483117693137867,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 4.813593448386723,
+          "actual_fixed_reference_fj_mac": 4.814088944947312,
+          "signal_gain": 0.5706730374049216,
+          "terminal": 0.3545502551440012,
+          "total_fj_mac": 10.552905685882958,
+          "fixed_ref_pj": 1.34684940090025,
+          "program_shape_excursion": 0.04342072312393884,
+          "conjugate_program_shape_excursion": 0.032183612032313826,
+          "common_reference_amplitude_excursion": 0.00040533037403961826,
+          "maximum_reference_depletion_fraction": 0.0008104964553671268,
+          "photon_invariant_residual": 3.1805017427093894e-12,
+          "native_input_X_error": 0.1556868246938708
+        },
+        {
+          "fresh_program_fj_mac": 4.831434992591239,
+          "actual_fixed_reference_fj_mac": 4.831881132922046,
+          "signal_gain": 0.4397754389668955,
+          "terminal": 0.3102381359125955,
+          "total_fj_mac": 10.413329700392776,
+          "fixed_ref_pj": 1.3518414870372792,
+          "program_shape_excursion": 0.03973507773071525,
+          "conjugate_program_shape_excursion": 0.027659178392666163,
+          "common_reference_amplitude_excursion": 0.00037480252502576574,
+          "maximum_reference_depletion_fraction": 0.0007494645731187521,
+          "photon_invariant_residual": 3.335978206577376e-12,
+          "native_input_X_error": 0.16439166364876245
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 0.5,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.2904450361740265,
+      "unloaded_gain_noise": 0.04835731157828721,
+      "combined_proxy": 0.2944431161043014,
+      "mean_fj_mac": 14.150261893546705,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 9.627186896773448,
+          "actual_fixed_reference_fj_mac": 2.409236856061696,
+          "signal_gain": 2.3080451778547513,
+          "terminal": 0.22976595840232664,
+          "total_fj_mac": 14.574234889092223,
+          "fixed_ref_pj": 0.673424700450125,
+          "program_shape_excursion": 0.08128080237167075,
+          "conjugate_program_shape_excursion": 0.06018920620829646,
+          "common_reference_amplitude_excursion": 0.003142691942902892,
+          "maximum_reference_depletion_fraction": 0.0062755073731578515,
+          "photon_invariant_residual": 1.756043846320924e-11,
+          "native_input_X_error": 0.14655144092416053
+        },
+        {
+          "fresh_program_fj_mac": 9.662869985182478,
+          "actual_fixed_reference_fj_mac": 2.417366480118397,
+          "signal_gain": 1.4643492837435432,
+          "terminal": 0.18170314895676964,
+          "total_fj_mac": 13.726288898001187,
+          "fixed_ref_pj": 0.6759207435186396,
+          "program_shape_excursion": 0.06230313464789742,
+          "conjugate_program_shape_excursion": 0.04336971955889516,
+          "common_reference_amplitude_excursion": 0.0025125171221224833,
+          "maximum_reference_depletion_fraction": 0.005018721501956036,
+          "photon_invariant_residual": 1.5405252229671228e-11,
+          "native_input_X_error": 0.16003684620955433
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 2.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.6149057269363427,
+      "unloaded_gain_noise": 0.04835731157828721,
+      "combined_proxy": 0.6168042498250086,
+      "mean_fj_mac": 13.433461237506538,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 2.406796724193362,
+          "actual_fixed_reference_fj_mac": 9.630370111034527,
+          "signal_gain": 2.0796706470187014,
+          "terminal": 0.08408665919223314,
+          "total_fj_mac": 14.200924141438824,
+          "fixed_ref_pj": 2.6936988018005,
+          "program_shape_excursion": 0.19610688819798197,
+          "conjugate_program_shape_excursion": 0.14159198983072366,
+          "common_reference_amplitude_excursion": 0.000549113428179492,
+          "maximum_reference_depletion_fraction": 0.0010979253308019965,
+          "photon_invariant_residual": 1.452147718148153e-10,
+          "native_input_X_error": 0.11713533717919812
+        },
+        {
+          "fresh_program_fj_mac": 2.4157174962956196,
+          "actual_fixed_reference_fj_mac": 9.663510130140885,
+          "signal_gain": 0.5269642046812514,
+          "terminal": 0.05980650245649645,
+          "total_fj_mac": 12.665998333574253,
+          "fixed_ref_pj": 2.7036829740745585,
+          "program_shape_excursion": 0.0810967534721035,
+          "conjugate_program_shape_excursion": 0.05556252152038079,
+          "common_reference_amplitude_excursion": 0.00023910348335322586,
+          "maximum_reference_depletion_fraction": 0.00047814979623062026,
+          "photon_invariant_residual": 2.574103126209039e-12,
+          "native_input_X_error": 0.15733634086269635
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.25,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 2.0,
+      "reference_return_db": 0.8,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.2904015891707556,
+      "unloaded_gain_noise": 0.04835731157828721,
+      "combined_proxy": 0.29440025913028656,
+      "mean_fj_mac": 21.384229728555106,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 9.627186896773448,
+          "actual_fixed_reference_fj_mac": 9.629633291122092,
+          "signal_gain": 2.30820888607139,
+          "terminal": 0.22978413061771646,
+          "total_fj_mac": 21.79481320458465,
+          "fixed_ref_pj": 2.6936988018005,
+          "program_shape_excursion": 0.08126735001495106,
+          "conjugate_program_shape_excursion": 0.060164301543272736,
+          "common_reference_amplitude_excursion": 0.0007859052268987071,
+          "maximum_reference_depletion_fraction": 0.0015711928067718706,
+          "photon_invariant_residual": 6.889288015400199e-12,
+          "native_input_X_error": 0.14656869494280136
+        },
+        {
+          "fresh_program_fj_mac": 9.662869985182478,
+          "actual_fixed_reference_fj_mac": 9.664522545289898,
+          "signal_gain": 1.4645286617078384,
+          "terminal": 0.18172506034534613,
+          "total_fj_mac": 20.973646252525562,
+          "fixed_ref_pj": 2.7036829740745585,
+          "program_shape_excursion": 0.06230677012031684,
+          "conjugate_program_shape_excursion": 0.04337226689692625,
+          "common_reference_amplitude_excursion": 0.0006283064768143546,
+          "maximum_reference_depletion_fraction": 0.0012562181845999776,
+          "photon_invariant_residual": 5.983140751724977e-12,
+          "native_input_X_error": 0.16006118430849156
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "grid": {
+        "source_union_span_thz": 6.37,
+        "program_band_centers_relative_native_thz": [
+          -1.915,
+          1.915
+        ],
+        "per_band_teeth": 255,
+        "source_union_addresses": 510,
+        "includes_reference_in_upper_grid": true,
+        "spacing_ghz": 10.0,
+        "per_band_span_thz": 2.54
+      },
+      "internal_power": 0.15,
+      "reference_scaling": 1.0,
+      "coupling_stiffness": 1.0,
+      "reference_return_db": 0.2,
+      "guard_each_side_both": 16,
+      "mask_packets": 128,
+      "two_stage_finite_field": 0.4527651110515671,
+      "unloaded_gain_noise": 0.06252394838967743,
+      "combined_proxy": 0.4570618009720052,
+      "mean_fj_mac": 6.716295816652645,
+      "stages": [
+        {
+          "fresh_program_fj_mac": 2.8006413719700225,
+          "actual_fixed_reference_fj_mac": 2.8026486564217747,
+          "signal_gain": 1.3204106298933822,
+          "terminal": 0.1755359549630479,
+          "total_fj_mac": 7.099236613248228,
+          "fixed_ref_pj": 2.314893123062249,
+          "program_shape_excursion": 0.136452088269744,
+          "conjugate_program_shape_excursion": 0.10073678567475246,
+          "common_reference_amplitude_excursion": 0.0004812536555834591,
+          "maximum_reference_depletion_fraction": 0.0009622757060856468,
+          "photon_invariant_residual": 2.488328036619924e-11,
+          "native_input_X_error": 0.13288452164347447
+        },
+        {
+          "fresh_program_fj_mac": 2.8110219259936993,
+          "actual_fixed_reference_fj_mac": 2.8118399486447996,
+          "signal_gain": 0.5839750744554186,
+          "terminal": 0.1265180709631447,
+          "total_fj_mac": 6.333355020057062,
+          "fixed_ref_pj": 2.323473255228933,
+          "program_shape_excursion": 0.0801368525587794,
+          "conjugate_program_shape_excursion": 0.05524419634644871,
+          "common_reference_amplitude_excursion": 0.00029805079589802853,
+          "maximum_reference_depletion_fraction": 0.0005960127575189711,
+          "photon_invariant_residual": 3.5265652699880574e-12,
+          "native_input_X_error": 0.15674184872391156
+        }
+      ]
+    }
+  ]
+}

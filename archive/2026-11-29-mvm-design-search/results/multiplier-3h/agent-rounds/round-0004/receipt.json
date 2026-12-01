@@ -1,0 +1,17 @@
+{
+  "round": 4,
+  "directory": "agent-rounds/round-0004",
+  "started_utc": "2026-11-26T06:34:59+00:00",
+  "finished_utc": "2026-11-26T06:44:54+00:00",
+  "client_exit": 0,
+  "deadline_or_round_timeout": false,
+  "name": "Spectral phase echoes for finite-packet Bragg-scattering multiplication",
+  "family": "Nonconjugating intermodal four-wave mixing",
+  "parent": "The phase-resolved Bragg-scattering model in semantic/dfg-fwm/007.json used detuning to suppress unwanted idlers. This revision tests idler phase flips between guide sections.",
+  "construction": "Each output row programs K signed pump teeth against a separately powered monochromatic reference. Two frequency-selective phase flips suppress unwanted idlers across three guide sections. Both pumps and both data quadratures propagate through every section. A row calibration and one common terminal amplifier restore the native comb. At 16\u00d716, one column uses 256 fresh weights, 48 section visits, 32 phase elements and 31 distinct pump frequencies spanning 0.75 THz. Of 4,096 first-order mixing paths, 256 contribute to the 16 desired outputs. Each additional column pays for fresh pump and reference light.",
+  "falsifier": "Four flips gave 1.1% two-layer field RMS on a periodic comb. With one isolated 40 ps packet, only 3.3% of the first layer\u2019s idler energy occupied the selected output modes, and cascade error reached 99.8%. The resonator transient invalidated the periodic prediction.",
+  "finding": "The 41-row probe tested a 480 ps packet, two flips and calibration derived from W alone. On one complex 16\u00d716 case, cascade error fell from 35.0% with the flips disabled to 6.7% with them enabled. The first layer required 16.34 dB terminal gain and no intermediate gain. Across three fresh signed matrix pairs with sampled amplifier noise, median cascade RMS was 12.5% for B=1 and 8.1% for B=3. Partial fresh costs averaged 621 and 623 fJ/useful MAC. The matched balanced serial Hankel control estimated 716 fJ/MAC with a narrower ledger. Full scalar Kerr phase modulation raised the refined cascade error to 54.9%. The 10% precision target therefore remains unmet across conditions. Switching, filter stabilization, compiler energy and amplifier bias remain unpriced.",
+  "next_test": "Measure the complex impulse response and pump-induced phase shift of one mode-selective phase element at the assumed 0.30 pJ two-pump \u03c0/2 energy. Replay those measurements on consecutive independent 480 ps packets and test whether the calibrated cascade stays below 10% RMS within the 20 dB gain cap.",
+  "status": "proposal_with_numerical_evidence",
+  "measurement_rows": 41
+}

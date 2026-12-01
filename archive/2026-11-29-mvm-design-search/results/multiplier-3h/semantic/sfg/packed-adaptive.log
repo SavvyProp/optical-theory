@@ -1,0 +1,70 @@
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:47: RuntimeWarning: overflow encountered in multiply
+  return COUPLING * np.stack((-p.conj()*c, -a.conj()*c, a*p))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:47: RuntimeWarning: invalid value encountered in multiply
+  return COUPLING * np.stack((-p.conj()*c, -a.conj()*c, a*p))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:57: RuntimeWarning: overflow encountered in square
+  np.testing.assert_allclose(np.mean(abs(a)**2 + abs(c)**2, axis=1),
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:52: RuntimeWarning: invalid value encountered in divide
+  k3 = derivative(state + k2/(2*steps))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:54: RuntimeWarning: invalid value encountered in multiply
+  state += (k1 + 2*k2 + 2*k3 + k4)/(6*steps)
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:51: RuntimeWarning: invalid value encountered in divide
+  k2 = derivative(state + k1/(2*steps))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:54: RuntimeWarning: invalid value encountered in divide
+  state += (k1 + 2*k2 + 2*k3 + k4)/(6*steps)
+Traceback (most recent call last):
+  File "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/live_packed_search.py", line 72, in <module>
+    if __name__=='__main__':sys.exit(main())
+                                     ^^^^^^
+  File "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/live_packed_search.py", line 50, in main
+    res=example(w,k,l,g,seed,up=up,cols=12,edge=edge,steps=10,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed_lanes.py", line 106, in example
+    qz=work(q,y,slope,g,up,loss,edge,'depleted',filter_data,jitter,guard=guard,taploss=taploss)[0]
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cadmium/projects/optical-theory/results/multiplier-3h/semantic/sfg/packed_lanes.py", line 62, in work
+    dat,idl=depleted(dat,q,idl,slope,12)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cadmium/projects/optical-theory/models/grouped_circular_stress.py", line 41, in depleted
+    transmitted, generated = mix(data*active, pump*active, idler*active, steps)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py", line 57, in mix
+    np.testing.assert_allclose(np.mean(abs(a)**2 + abs(c)**2, axis=1),
+  File "/home/cadmium/miniconda3/envs/decoherence/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/home/cadmium/miniconda3/envs/decoherence/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-08, atol=2e-08
+
+Mismatched elements: 12 / 12 (100%)
+First 5 mismatches are at indices:
+ [0]: 18405.303883423945 (ACTUAL), 18405.30574900362 (DESIRED)
+ [1]: 18731.265324807475 (ACTUAL), 18731.26707312709 (DESIRED)
+ [2]: 23823.811942074306 (ACTUAL), 23823.81485299682 (DESIRED)
+ [3]: 15141.627521042616 (ACTUAL), 15141.628659331787 (DESIRED)
+ [4]: 20371.016246685595 (ACTUAL), 20371.017450991127 (DESIRED)
+Max absolute difference among violations: 0.00291092
+Max relative difference among violations: 1.22185407e-07
+ ACTUAL: array([18405.303883, 18731.265325, 23823.811942, 15141.627521,
+       20371.016247, 17614.922731, 26544.609577, 20916.912519,
+       21280.717556, 18589.201278, 15167.497093, 16326.750982])
+ DESIRED: array([18405.305749, 18731.267073, 23823.814853, 15141.628659,
+       20371.017451, 17614.924716, 26544.611761, 20916.913965,
+       21280.719304, 18589.202792, 15167.497755, 16326.75222 ])
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:47: RuntimeWarning: overflow encountered in multiply
+  return COUPLING * np.stack((-p.conj()*c, -a.conj()*c, a*p))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:47: RuntimeWarning: invalid value encountered in multiply
+  return COUPLING * np.stack((-p.conj()*c, -a.conj()*c, a*p))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:52: RuntimeWarning: invalid value encountered in divide
+  k3 = derivative(state + k2/(2*steps))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:54: RuntimeWarning: invalid value encountered in multiply
+  state += (k1 + 2*k2 + 2*k3 + k4)/(6*steps)
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:57: RuntimeWarning: overflow encountered in square
+  np.testing.assert_allclose(np.mean(abs(a)**2 + abs(c)**2, axis=1),
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:54: RuntimeWarning: invalid value encountered in divide
+  state += (k1 + 2*k2 + 2*k3 + k4)/(6*steps)
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:51: RuntimeWarning: invalid value encountered in divide
+  k2 = derivative(state + k1/(2*steps))
+/home/cadmium/projects/optical-theory/archive/2026-11-25-mvm/notes/paired_hankel_stress.py:53: RuntimeWarning: invalid value encountered in divide
+  k4 = derivative(state + k3/steps)

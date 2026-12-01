@@ -1,0 +1,145 @@
+{
+  "scope": "Retiming of calibrated nominal forward optical packets at fixed branch phase reference. Each branch routes and shifts one 40 ps periodic field, corrects its visit gain, and reconstructs its guard. The nonlinear forward calibration is performed once per matrix. The separate transpose calibration is a comparison only. Optical sorter loss, dispersion, guard reconstruction error, phase errors in the new routes, and routing a live post-update field are unpriced.",
+  "basis": "Pooled field error over 64 real basis inputs in the noiseless fixed-pump compiler operator, with fixed linear gain.",
+  "loaded_scope": "One stage, 24 vector periods at three streams, unit-RMS-distribution native inputs, StaticInput 29 dB/180000 photons, 1.08 dB return. Each backward run fills and locally recirculates the retimed masks; no alternating forward/backward mode changes. Four seeds. Depleted pump and persistent loop, vacuum, phase drift and jitter, saturated SOA, ASE and finite filter. Both transpose reads reuse forward SOA bias with the nominal first-stage +0.42 dB trim. The retimed top-up uses the nominal returned mask without data-based compensation. Fixed-gain cold control uses the first three dense inputs with no noise and no output SOA saturation. No cascaded or hardware-Jacobian claim.",
+  "alternating_scope": "32 alternating forward/error-vector pairs at fixed W, one stream per seed. Tap the restored next launch field including the forward read residual and its mean-compensated replenishment. Assume an ideal working copy, retention of the parked master, coherent routing, cyclic shifts and regenerated guards. Discard the gradient-read pump after each use. Both paths use identical gradient noise draws, finite filter, forward-only calibrated gain and SOA state updated on both slots. No optical tap/restore energy or router loss is charged.",
+  "rows": [
+    {
+      "seed": 101,
+      "remapped_basis_relative_error": 0.042823026403661535,
+      "independent_basis_relative_error": 8.061514532913801e-07,
+      "linear_encoding_identity_error": 2.599393583760042e-14,
+      "loaded": {
+        "retimed": {
+          "native_relative_rms": 0.09645991494719292,
+          "full_packet_relative_rms": 0.10700638283839735,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.05377499998620815
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09525040006205551,
+          "full_packet_relative_rms": 0.10433783662122045,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.018463577802153127
+        }
+      },
+      "alternating_slots": {
+        "retimed_live_bank": {
+          "native_relative_rms": 0.09657155649375297,
+          "full_packet_relative_rms": 0.10907031106020255
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09232121506279484,
+          "full_packet_relative_rms": 0.10300574899924198
+        }
+      }
+    },
+    {
+      "seed": 36117,
+      "remapped_basis_relative_error": 0.0457219889448396,
+      "independent_basis_relative_error": 8.930703188896636e-07,
+      "linear_encoding_identity_error": 2.6137885840422853e-14,
+      "loaded": {
+        "retimed": {
+          "native_relative_rms": 0.09451671022962037,
+          "full_packet_relative_rms": 0.10819929178760458,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.045740998170280475
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09319893046356673,
+          "full_packet_relative_rms": 0.1048070204580426,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.01757446672291534
+        }
+      },
+      "alternating_slots": {
+        "retimed_live_bank": {
+          "native_relative_rms": 0.0972468334807214,
+          "full_packet_relative_rms": 0.11677992129810821
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09653404793757568,
+          "full_packet_relative_rms": 0.11274433434779131
+        }
+      }
+    },
+    {
+      "seed": 9026,
+      "remapped_basis_relative_error": 0.041161560754304355,
+      "independent_basis_relative_error": 8.297060339838738e-07,
+      "linear_encoding_identity_error": 2.679701753842922e-14,
+      "loaded": {
+        "retimed": {
+          "native_relative_rms": 0.09553609538442082,
+          "full_packet_relative_rms": 0.10810832027055371,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.037883537237013154
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09390907537151837,
+          "full_packet_relative_rms": 0.10476418920825453,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.016066969768201246
+        }
+      },
+      "alternating_slots": {
+        "retimed_live_bank": {
+          "native_relative_rms": 0.09909634272119913,
+          "full_packet_relative_rms": 0.11030295523723431
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09351720148418557,
+          "full_packet_relative_rms": 0.10373093907569604
+        }
+      }
+    },
+    {
+      "seed": 9283,
+      "remapped_basis_relative_error": 0.04654217416159533,
+      "independent_basis_relative_error": 9.034883574614315e-07,
+      "linear_encoding_identity_error": 2.611198254463545e-14,
+      "loaded": {
+        "retimed": {
+          "native_relative_rms": 0.09397204304007661,
+          "full_packet_relative_rms": 0.10751079478366932,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.04761694078420129
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.09287404603903249,
+          "full_packet_relative_rms": 0.10429058120353546,
+          "cold_dense_relative_error_before_soa_at_fixed_gain": 0.016666257872250505
+        }
+      },
+      "alternating_slots": {
+        "retimed_live_bank": {
+          "native_relative_rms": 0.09778237372707246,
+          "full_packet_relative_rms": 0.1131089713488333
+        },
+        "separately_compiled": {
+          "native_relative_rms": 0.0937872092924716,
+          "full_packet_relative_rms": 0.10685320327254305
+        }
+      }
+    },
+    {
+      "seed": 314,
+      "remapped_basis_relative_error": 0.040815989971908995,
+      "independent_basis_relative_error": 9.12532173552104e-07,
+      "linear_encoding_identity_error": 2.6576987742973487e-14
+    },
+    {
+      "seed": 928,
+      "remapped_basis_relative_error": 0.040929342908001695,
+      "independent_basis_relative_error": 8.99349796207663e-07,
+      "linear_encoding_identity_error": 2.6914574115824236e-14
+    }
+  ],
+  "after_writes_scope": "32 sequential synthetic delta-rule writes, each using the signed forward residual. Deterministic fixed-pump reads and ideal coherent incremental writing and retention as in ttt_replay. Only the initial forward W is calibrated. The final error includes both quadratures.",
+  "after_writes": [
+    {
+      "seed": 1189,
+      "vs_transpose_of_realized_signed_matrix": 0.04303243342723337,
+      "vs_transpose_of_digital_updated_matrix": 0.0439994283080017
+    },
+    {
+      "seed": 1531,
+      "vs_transpose_of_realized_signed_matrix": 0.04057484536380356,
+      "vs_transpose_of_digital_updated_matrix": 0.041326157122962975
+    }
+  ]
+}

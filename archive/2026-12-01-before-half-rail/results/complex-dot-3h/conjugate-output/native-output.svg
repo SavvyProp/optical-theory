@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="433" viewBox="0 0 1280 433" role="img" aria-labelledby="title desc">
+  <title id="title">One row of the native-frequency conjugated multiplier</title>
+  <desc id="desc">Eight input rails enter eight poled difference-frequency guides. The partial result travels horizontally in the orthogonal polarization at the final native frequency. Input light continues to other rows. Each weight pump recirculates through its own external fiber loop. A passive mode coupler and row filters collect the 128 distinct row teeth. The shared amplifier serves one complete 128-tooth comb per step. The timed switch sends each comb to its assigned output rail. Fixed delays synchronize the eight rail packets.</desc>
+  <defs>
+    <pattern id="poling" width="8" height="20" patternUnits="userSpaceOnUse"><rect width="8" height="20" fill="#edf6f1"/><rect width="3" height="20" fill="#9bc5ad"/></pattern>
+    <marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#185a86"/></marker>
+    <marker id="partial" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#0a6957"/></marker>
+    <marker id="pump" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#793d82"/></marker>
+    <g id="guide">
+      <path class="s" d="M0 -58v43" marker-end="url(#signal)"/>
+      <path class="s" d="M0 10v29" marker-end="url(#signal)"/>
+      <rect x="-21" y="-8" width="42" height="16" rx="2" stroke="#27624e" stroke-width="1.8" fill="url(#poling)"/>
+    </g>
+    <g id="loop"><path class="p" d="M15 9q16 4 12 14-5 10-13 2-4-5-4-14" marker-end="url(#pump)"/></g>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,sans-serif;fill:#152f39}.title{font-size:32px;font-weight:700}.lead{font-size:18px}
+    .head{font-size:17px;font-weight:700}.label{font-size:16px}.small{font-size:14px}.mute{fill:#465f67}
+    .s,.g,.p,.rule{fill:none;stroke-linejoin:round;stroke-linecap:round}.s{stroke:#185a86;stroke-width:2.7}
+    .g{stroke:#0a6957;stroke-width:2.7}.p{stroke:#793d82;stroke-width:2.3}.rule{stroke:#cedbdc;stroke-width:1}
+    .blue{fill:#185a86}.green{fill:#0a6957}.violet{fill:#793d82}
+  </style>
+  <rect width="1280" height="433" fill="white"/>
+  <text class="title" x="28" y="42">Generating the conjugated row on its final tooth</text>
+  <text class="lead" x="28" y="73">1024 × 1024 · Eight 128-term dot products make one row. The circuit runs 128 independent rows at once.</text>
+  <path class="rule" d="M28 94H1250"/>
+  <text class="head blue" x="28" y="124">Input rail</text>
+  <g class="head blue" text-anchor="middle">
+    <text x="130" y="124">1</text><text x="213" y="124">2</text><text x="296" y="124">3</text><text x="379" y="124">4</text>
+    <text x="462" y="124">5</text><text x="545" y="124">6</text><text x="628" y="124">7</text><text x="711" y="124">8</text>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="130" y="148">1–128</text><text x="213" y="148">129–256</text><text x="296" y="148">257–384</text><text x="379" y="148">385–512</text>
+    <text x="462" y="148">513–640</text><text x="545" y="148">641–768</text><text x="628" y="148">769–896</text><text x="711" y="148">897–1024</text>
+  </g>
+  <rect x="24" y="199" width="730" height="36" rx="6" fill="#edf5f0"/>
+  <text class="head green" x="31" y="223">Row i</text><path class="g" d="M89 217H775" marker-end="url(#partial)"/>
+  <g transform="translate(0 217)">
+    <use xlink:href="#guide" x="130"/><use xlink:href="#guide" x="213"/><use xlink:href="#guide" x="296"/><use xlink:href="#guide" x="379"/>
+    <use xlink:href="#guide" x="462"/><use xlink:href="#guide" x="545"/><use xlink:href="#guide" x="628"/><use xlink:href="#guide" x="711"/>
+    <use xlink:href="#loop" x="213"/><use xlink:href="#loop" x="296"/><use xlink:href="#loop" x="379"/>
+    <use xlink:href="#loop" x="462"/><use xlink:href="#loop" x="545"/><use xlink:href="#loop" x="628"/><use xlink:href="#loop" x="711"/>
+  </g>
+  <path class="g" d="M158 217h27m140 0h26m140 0h26m140 0h26" marker-end="url(#partial)"/>
+  <g id="private-weight-loop">
+    <path class="p" d="M145 227Q169 236 169 271V280Q169 293 155 293H80Q66 293 66 280V263Q66 245 88 245H107Q125 245 139 228" marker-end="url(#pump)"/>
+    <path class="p" d="M149 293h-23" marker-end="url(#pump)"/>
+    <path class="p" d="M31 260H53Q62 260 68 250Q72 243 82 241H98" style="stroke-width:1.6"/>
+    <text class="small violet" x="28" y="322">Off-chip fiber and refill coupler</text>
+    <text class="small mute" x="28" y="345">One loop per striped guide.</text>
+  </g>
+  <text x="262" y="286" class="head green">The partial stays on tooth i across the whole row.</text>
+  <text x="262" y="313" class="label">The input and partial travel in different polarizations.</text>
+  <text x="262" y="337" class="label">The blue inputs continue down to the next row.</text>
+  <g id="output-optics">
+    <path class="g" d="M775 217q8 0 13-9h16q5 0 5-7v-2q0-3 3-3h5q3 0 3 3v7q0 11 11 11H864M775 217q8 0 13 6h29q8 0 14-6"/>
+    <path class="g" d="M795 275h25q15 0 21-33 6-25 23-25" stroke-dasharray="4 4"/>
+    <text class="small green" x="791" y="298">127 other row teeth</text>
+    <text class="small" x="799" y="179">Row filters</text>
+    <path class="s" d="M865 217h81m36 0h43m39 0h27"/>
+    <path class="s" d="M877 225q6 0 9-4h12q6 0 11 5" style="stroke-width:1.7"/>
+    <path d="M945 203v28l37-14Z" stroke="#185a86" stroke-width="2" fill="#e0edf5"/>
+    <path class="p" d="M959 164v33" marker-end="url(#pump)"/>
+    <text x="959" y="149" text-anchor="middle" class="small violet">Gain pump</text>
+    <text x="959" y="254" text-anchor="middle" class="head">Through gain</text>
+    <text x="959" y="277" text-anchor="middle" class="small mute">Same frequency and phase</text>
+    <path class="s" d="M1025 217q8 0 14-8h11q7 0 14 8m-39 0q8 0 14 8h11q7 0 14-8"/>
+    <path d="M1040 204h10" stroke="#435b65" stroke-width="2"/>
+    <path class="s" d="M1091 217c15 0 14-9 24-9h6q3 0 3-5v-5q0-3 3-3h5q3 0 3 3v6q0 4 4 4h34m-82 9c14 0 14 12 28 12h54"/>
+    <path class="s" d="M1160 208h15m-15 21h15" marker-end="url(#signal)"/>
+    <text class="small" x="1101" y="179">Timed routing</text>
+    <text class="head blue" x="1183" y="214">Output</text><text class="small" x="1183" y="236">8 rails</text>
+    <text x="1037" y="320" class="small mute">Each step sends one 128-tooth</text>
+    <text x="1037" y="341" class="small mute">comb to its assigned rail.</text>
+  </g>
+  <path class="rule" d="M28 365H1250"/>
+  <text class="lead" x="28" y="398">A weight at fⱼ + fᵢ mixes with input fⱼ. The pump carries the conjugated weight, so tooth fᵢ carries the conjugate of (Ax)ᵢ.</text>
+</svg>

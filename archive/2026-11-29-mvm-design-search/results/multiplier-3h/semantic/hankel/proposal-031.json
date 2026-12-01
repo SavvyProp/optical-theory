@@ -1,0 +1,1212 @@
+{
+  "sequence": 31,
+  "timestamp_utc": "2026-11-26T07:03:27.048497+00:00",
+  "parent": "030",
+  "name": "One detuning-selected SFG guide per neighbor parity, with exact nonlinear propagation and virtual phase correction",
+  "construction": "Each parallel QR layer has adjacent edges of only one parity. In the populated data-even/idler-odd register it needs only difference m=+1 or m=\u22121, not both. Use separate optimally quasi-phase-matched static sections for +1,\u22121 and for singular modes m=0; no synthesis-by-averaging penalty for the one selected grating harmonic. For each layer set H_ij(z)=h[i+j] exp(2\u03c0iB(i\u2212j\u2212m)z). Transform to a rotating frequency-bin frame to propagate the resulting constant 2N-mode Hermitian generator exactly at strong rotation. Test virtual frequency-phase frames: program the known discrepancy in an ideal next edge as a pump phase difference and trim the remaining per-tooth phase at extraction.",
+  "hypothesis": "A longitudinal difference-index phase match could physically realize the otherwise abstract mask of the exact universal Givens/Hankel compiler. Nonresonant couplings induce coherent phase errors; calibration might cancel their diagonal component with existing complex pump phases.",
+  "falsifier": "Compare the rotating-frame propagator to 4096 direct physical-z slices. Test two fresh dense matrices up to width 48, for up to 32 integer phase slips, with and without fitted local virtual frames and adjacent parasitic bins. Count pulse walkoff as an independent limit.",
+  "assumptions": "CW flat-guide dynamics with pump group delay midway between the two color rails and linear dispersion. B cycles of phase slip per neighboring difference require B/\u0394f pump-to-rail group-delay mismatch and 2B/\u0394f extreme rail walkoff. A finite packet must hold the same comb symbols for at least 2B extra periods to reach one central complete-overlap period in the uncompensated one-section mapping; the train estimate counts the extra pump energy at fixed 40ps brightness and original guide slope. Multiple quasi-phase sections for sign, singular and boundary increase fabricated guides; high-Q alternative, inter-pass gain/noise, pump depletion, higher-order dispersion and practical group-delay lengths are still unqualified. Virtual phase update assumes full calibrated active computational block and only terminal per-tooth trim. Partial pump only here, strong propagator end-to-end includes coherent out-of-band loading.",
+  "rows": [
+    {
+      "width": 8,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 545176.8720708275,
+      "tests": {
+        "guard_0": {
+          "single": 0.8825828388964998,
+          "pair": 1.2992228109663717,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.167451268506875,
+          "pair": 1.5591731726246894,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 545176.8720708275,
+      "tests": {
+        "guard_0": {
+          "single": 0.30302002380216586,
+          "pair": 0.35632918391236923,
+          "largest_virtual_layer_phase": 2.676921914490761
+        },
+        "guard_3": {
+          "single": 0.35343486523888423,
+          "pair": 0.38935412805060354,
+          "largest_virtual_layer_phase": 2.503444916314986
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 908628.120118046,
+      "tests": {
+        "guard_0": {
+          "single": 0.45841770670610316,
+          "pair": 0.7485733950869748,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.6431746482592984,
+          "pair": 0.9997348259166727,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 908628.120118046,
+      "tests": {
+        "guard_0": {
+          "single": 0.1195602427612836,
+          "pair": 0.15732007590229993,
+          "largest_virtual_layer_phase": 2.9102084589983055
+        },
+        "guard_3": {
+          "single": 0.1275828456604497,
+          "pair": 0.15863292054763864,
+          "largest_virtual_layer_phase": 2.8144528106363227
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1635530.6162124826,
+      "tests": {
+        "guard_0": {
+          "single": 0.23131623742590848,
+          "pair": 0.38788503910098876,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.32912131090389957,
+          "pair": 0.5309806636976212,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1635530.6162124826,
+      "tests": {
+        "guard_0": {
+          "single": 0.0630132767572509,
+          "pair": 0.08559926351149211,
+          "largest_virtual_layer_phase": 0.16372150248101242
+        },
+        "guard_3": {
+          "single": 0.0629288029096982,
+          "pair": 0.0835587707353869,
+          "largest_virtual_layer_phase": 0.17885838545902322
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3089335.6084013563,
+      "tests": {
+        "guard_0": {
+          "single": 0.11592043100690237,
+          "pair": 0.1956807261261179,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.1655038113162403,
+          "pair": 0.2694866776180136,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3089335.6084013563,
+      "tests": {
+        "guard_0": {
+          "single": 0.031015896782089943,
+          "pair": 0.04211857236843465,
+          "largest_virtual_layer_phase": 0.0817024119029491
+        },
+        "guard_3": {
+          "single": 0.030335477382514884,
+          "pair": 0.04053680657318545,
+          "largest_virtual_layer_phase": 0.08940729233726498
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 5996945.592779103,
+      "tests": {
+        "guard_0": {
+          "single": 0.05799297032053707,
+          "pair": 0.0980588341072239,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.08286982978695158,
+          "pair": 0.13524615641502094,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 5996945.592779103,
+      "tests": {
+        "guard_0": {
+          "single": 0.015444338420052845,
+          "pair": 0.02096516888218574,
+          "largest_virtual_layer_phase": 0.04083106539117715
+        },
+        "guard_3": {
+          "single": 0.015017478855166355,
+          "pair": 0.020091521474268074,
+          "largest_virtual_layer_phase": 0.04470021765772145
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 11812165.561534597,
+      "tests": {
+        "guard_0": {
+          "single": 0.029000578445842966,
+          "pair": 0.04905676322239605,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.041449656224828775,
+          "pair": 0.06768603205377946,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 15,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 29,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 181725.62402360918,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 11812165.561534597,
+      "tests": {
+        "guard_0": {
+          "single": 0.00771414168286866,
+          "pair": 0.010470518243476043,
+          "largest_virtual_layer_phase": 0.020413004435704575
+        },
+        "guard_3": {
+          "single": 0.007489634525003656,
+          "pair": 0.010022890796313435,
+          "largest_virtual_layer_phase": 0.022349658926725875
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 541703.55449361,
+      "tests": {
+        "guard_0": {
+          "single": 1.3626370693340641,
+          "pair": 1.2991384639610284,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.3559278146488027,
+          "pair": 1.1966016594445839,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 541703.55449361,
+      "tests": {
+        "guard_0": {
+          "single": 0.4394706743827719,
+          "pair": 0.6114108269581737,
+          "largest_virtual_layer_phase": 2.6631299279852962
+        },
+        "guard_3": {
+          "single": 0.4410898931851011,
+          "pair": 0.5888761990217303,
+          "largest_virtual_layer_phase": 2.603769759527673
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 902839.2574893502,
+      "tests": {
+        "guard_0": {
+          "single": 1.0457894387013023,
+          "pair": 1.4141510075122332,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.140301692200678,
+          "pair": 1.5277461181946592,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 902839.2574893502,
+      "tests": {
+        "guard_0": {
+          "single": 0.21863956444383592,
+          "pair": 0.28951009949939477,
+          "largest_virtual_layer_phase": 2.898772282168774
+        },
+        "guard_3": {
+          "single": 0.21640477643606756,
+          "pair": 0.28054827403928795,
+          "largest_virtual_layer_phase": 2.859550680297577
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1625110.6634808301,
+      "tests": {
+        "guard_0": {
+          "single": 0.58321773791057,
+          "pair": 0.8894854397228622,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.6542275986075793,
+          "pair": 1.0283725482369779,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1625110.6634808301,
+      "tests": {
+        "guard_0": {
+          "single": 0.11122415923834035,
+          "pair": 0.1476059078442802,
+          "largest_virtual_layer_phase": 3.0200305820787845
+        },
+        "guard_3": {
+          "single": 0.11159560383956284,
+          "pair": 0.14761467649732796,
+          "largest_virtual_layer_phase": 2.997850004135657
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3069653.4754637904,
+      "tests": {
+        "guard_0": {
+          "single": 0.29960685053332337,
+          "pair": 0.47129958838152425,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.33849834905629234,
+          "pair": 0.5543854304215193,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3069653.4754637904,
+      "tests": {
+        "guard_0": {
+          "single": 0.05637775128381828,
+          "pair": 0.07804987825553009,
+          "largest_virtual_layer_phase": 0.13605116209587154
+        },
+        "guard_3": {
+          "single": 0.05638692116039994,
+          "pair": 0.07802641594569343,
+          "largest_virtual_layer_phase": 0.1428323522580672
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 5958739.099429711,
+      "tests": {
+        "guard_0": {
+          "single": 0.15081721893799463,
+          "pair": 0.23909634122265727,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.17069953984510822,
+          "pair": 0.2824663496643289,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 5958739.099429711,
+      "tests": {
+        "guard_0": {
+          "single": 0.028309473462646357,
+          "pair": 0.039547337393212756,
+          "largest_virtual_layer_phase": 0.06793703526045922
+        },
+        "guard_3": {
+          "single": 0.028285034458910438,
+          "pair": 0.039516757830170154,
+          "largest_virtual_layer_phase": 0.07133386573071976
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 11736910.347361552,
+      "tests": {
+        "guard_0": {
+          "single": 0.07553577012376593,
+          "pair": 0.11998303376400483,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.08553191714062718,
+          "pair": 0.14190036912805787,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 16,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 31,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 61,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 180567.85149787003,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 11736910.347361552,
+      "tests": {
+        "guard_0": {
+          "single": 0.014170662108897693,
+          "pair": 0.01984341232865918,
+          "largest_virtual_layer_phase": 0.033957405711639826
+        },
+        "guard_3": {
+          "single": 0.014154604957010725,
+          "pair": 0.019826613446110378,
+          "largest_virtual_layer_phase": 0.035656578252325356
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 651002.1032077994,
+      "tests": {
+        "guard_0": {
+          "single": 1.3297381984982242,
+          "pair": 1.3036873157892015,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.2869893193067705,
+          "pair": 1.276559491284669,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 651002.1032077994,
+      "tests": {
+        "guard_0": {
+          "single": 0.7568415991418643,
+          "pair": 0.9819757535038427,
+          "largest_virtual_layer_phase": 2.4430946934377253
+        },
+        "guard_3": {
+          "single": 0.7515202537727708,
+          "pair": 0.9714528953827235,
+          "largest_virtual_layer_phase": 2.9465173258255537
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1085003.5053463324,
+      "tests": {
+        "guard_0": {
+          "single": 1.5273019102175784,
+          "pair": 1.3333572376265135,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.5457206985948542,
+          "pair": 1.3192111578153574,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1085003.5053463324,
+      "tests": {
+        "guard_0": {
+          "single": 0.39333514923152474,
+          "pair": 0.5328701533106079,
+          "largest_virtual_layer_phase": 2.8143847854362383
+        },
+        "guard_3": {
+          "single": 0.39173979471902687,
+          "pair": 0.5317296973317623,
+          "largest_virtual_layer_phase": 2.808896471580157
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1953006.3096233984,
+      "tests": {
+        "guard_0": {
+          "single": 1.1851878815492334,
+          "pair": 1.5128377323814481,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.2213816978291643,
+          "pair": 1.5736715934407068,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1953006.3096233984,
+      "tests": {
+        "guard_0": {
+          "single": 0.1962287585561817,
+          "pair": 0.27676704720301043,
+          "largest_virtual_layer_phase": 2.979906118735952
+        },
+        "guard_3": {
+          "single": 0.1974197101571337,
+          "pair": 0.28066915570635986,
+          "largest_virtual_layer_phase": 2.977163925029247
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3689011.91817753,
+      "tests": {
+        "guard_0": {
+          "single": 0.6648457753291651,
+          "pair": 0.9899560511968319,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.6912190931174691,
+          "pair": 1.0562161316681766,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3689011.91817753,
+      "tests": {
+        "guard_0": {
+          "single": 0.09934023233431087,
+          "pair": 0.14026906789624993,
+          "largest_virtual_layer_phase": 3.0609978946486867
+        },
+        "guard_3": {
+          "single": 0.09916206488618416,
+          "pair": 0.14199713994749527,
+          "largest_virtual_layer_phase": 3.066977516894392
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 7161023.135285794,
+      "tests": {
+        "guard_0": {
+          "single": 0.34216857855021177,
+          "pair": 0.5295886955686799,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.3566064463427854,
+          "pair": 0.5686377017817806,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 7161023.135285794,
+      "tests": {
+        "guard_0": {
+          "single": 0.049771977673821695,
+          "pair": 0.07074283738425177,
+          "largest_virtual_layer_phase": 0.07309443993568696
+        },
+        "guard_3": {
+          "single": 0.0498175643135524,
+          "pair": 0.07075013373856304,
+          "largest_virtual_layer_phase": 0.06155840744009719
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 14105045.56950232,
+      "tests": {
+        "guard_0": {
+          "single": 0.17232572120342082,
+          "pair": 0.2693030236267182,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.1797083748791677,
+          "pair": 0.28961811125795867,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 32,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 63,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 125,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 217000.70106926648,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 14105045.56950232,
+      "tests": {
+        "guard_0": {
+          "single": 0.024899555628538225,
+          "pair": 0.03552623153827222,
+          "largest_virtual_layer_phase": 0.03653979008164389
+        },
+        "guard_3": {
+          "single": 0.02492255961468929,
+          "pair": 0.03547823591027487,
+          "largest_virtual_layer_phase": 0.030777862145117588
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 668939.4214843089,
+      "tests": {
+        "guard_0": {
+          "single": 1.3651570060140064,
+          "pair": 1.2939569138446645,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.3468219132850408,
+          "pair": 1.2714686853127426,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 1,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 40,
+      "extreme_rail_walkoff_ps_at_25ghz": 80,
+      "finite_packet_repeated_symbol_lower_bound": 3,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 668939.4214843089,
+      "tests": {
+        "guard_0": {
+          "single": 0.9069861171238657,
+          "pair": 1.0888683430654813,
+          "largest_virtual_layer_phase": 2.5213254543623496
+        },
+        "guard_3": {
+          "single": 0.8806132521418477,
+          "pair": 1.0718185948416137,
+          "largest_virtual_layer_phase": 2.4744199086494696
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1114899.0358071816,
+      "tests": {
+        "guard_0": {
+          "single": 1.3872365805109572,
+          "pair": 1.4203842138211926,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.3748490791867198,
+          "pair": 1.400180902232179,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 2,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 80,
+      "extreme_rail_walkoff_ps_at_25ghz": 160,
+      "finite_packet_repeated_symbol_lower_bound": 5,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 1114899.0358071816,
+      "tests": {
+        "guard_0": {
+          "single": 0.5041772188291034,
+          "pair": 0.677022258891278,
+          "largest_virtual_layer_phase": 2.748728487441535
+        },
+        "guard_3": {
+          "single": 0.5076910447249134,
+          "pair": 0.6767992300907837,
+          "largest_virtual_layer_phase": 2.6315949511790766
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 2006818.2644529268,
+      "tests": {
+        "guard_0": {
+          "single": 1.5093287431455336,
+          "pair": 1.460085136623004,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.531403575339732,
+          "pair": 1.4487638671385927,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 4,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 160,
+      "extreme_rail_walkoff_ps_at_25ghz": 320,
+      "finite_packet_repeated_symbol_lower_bound": 9,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 2006818.2644529268,
+      "tests": {
+        "guard_0": {
+          "single": 0.262409291791618,
+          "pair": 0.3624248742663624,
+          "largest_virtual_layer_phase": 2.9509430359758957
+        },
+        "guard_3": {
+          "single": 0.26293220582531507,
+          "pair": 0.36253700166838804,
+          "largest_virtual_layer_phase": 0.37350804095994916
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3790656.721744417,
+      "tests": {
+        "guard_0": {
+          "single": 1.006720566275098,
+          "pair": 1.456015663717366,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 1.0386730299798093,
+          "pair": 1.511248621410277,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 8,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 320,
+      "extreme_rail_walkoff_ps_at_25ghz": 640,
+      "finite_packet_repeated_symbol_lower_bound": 17,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 3790656.721744417,
+      "tests": {
+        "guard_0": {
+          "single": 0.13447927371992327,
+          "pair": 0.184310175494272,
+          "largest_virtual_layer_phase": 0.1823585912865301
+        },
+        "guard_3": {
+          "single": 0.13470857499771424,
+          "pair": 0.18418331530761264,
+          "largest_virtual_layer_phase": 0.1854481316569463
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 7358333.636327398,
+      "tests": {
+        "guard_0": {
+          "single": 0.5436987122121721,
+          "pair": 0.8869594492590016,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.5639087918054684,
+          "pair": 0.9365323416343432,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 16,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 640,
+      "extreme_rail_walkoff_ps_at_25ghz": 1280,
+      "finite_packet_repeated_symbol_lower_bound": 33,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 7358333.636327398,
+      "tests": {
+        "guard_0": {
+          "single": 0.06743931815131568,
+          "pair": 0.0932695509454441,
+          "largest_virtual_layer_phase": 0.09098138540990941
+        },
+        "guard_3": {
+          "single": 0.06746747288996216,
+          "pair": 0.09316027585533475,
+          "largest_virtual_layer_phase": 0.09255747003671005
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": false,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 14493687.465493359,
+      "tests": {
+        "guard_0": {
+          "single": 0.27721097835226804,
+          "pair": 0.4660623291953327,
+          "largest_virtual_layer_phase": 0.0
+        },
+        "guard_3": {
+          "single": 0.2879097371910501,
+          "pair": 0.4942503129231209,
+          "largest_virtual_layer_phase": 0.0
+        }
+      }
+    },
+    {
+      "width": 48,
+      "phase_slip_periods": 32,
+      "virtual_phase_tracking": true,
+      "source_pump_teeth": 95,
+      "three_core_guides_plus_boundary": 4,
+      "native_cw_guide_visits": 189,
+      "pump_relative_group_delay_ps_at_25ghz": 1280,
+      "extreme_rail_walkoff_ps_at_25ghz": 2560,
+      "finite_packet_repeated_symbol_lower_bound": 65,
+      "fresh_flat_pump_fj_mac": 222979.8071614363,
+      "flat_symbol_with_walkoff_guard_pump_fj_mac": 14493687.465493359,
+      "tests": {
+        "guard_0": {
+          "single": 0.033707421350569845,
+          "pair": 0.04692916950798339,
+          "largest_virtual_layer_phase": 0.045465913411234626
+        },
+        "guard_3": {
+          "single": 0.03369741226582848,
+          "pair": 0.046845836175163504,
+          "largest_virtual_layer_phase": 0.046257808727023286
+        }
+      }
+    }
+  ]
+}

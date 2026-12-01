@@ -1,0 +1,111 @@
+{
+  "id": "sfg-043",
+  "date_utc": "2026-11-26T08:39:15.231067+00:00",
+  "name": "joint-depleted-weight-and-native-terminal-returns",
+  "parent": "sfg-015, sfg-026, sfg-029",
+  "construction": "Propagate raw high-frequency idler bands into a real three-field DFG native accumulator. Its coherent control acquires photons during downconversion. Feed its actual exited pulse back through local subpasses and across columns, using either a single-mode filter or the full returned waveform. Simultaneously propagate actual replenished SFG W pulses, with a calibrated mean refill, through two independent matrix MVMs.",
+  "falsifier": "Is the price or accuracy of stored terminal control materially different from its linear beam-splitter estimate when the pump is influenced by the full arbitrary matrix output?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. This test carries both optical reservoirs for 17 contiguous columns and prices the actual coherent drives. It uses a flat phase-insensitive output amplifier; sfg-047 adds the loaded amplifier and 1 GHz gates.",
+  "outcome": "N48 seed101: restoring both pumps in their physical calculation yields 9.30% pair RMS at 8.94 same17 and 18.25 fresh-W, with maximum raw-terminal deviation from the linear DFG estimate below 0.09%. Over the 17 inputs the DFG conversion delivers about 0.067 pJ back into its control, a small fraction of its fixed-control source. First-stage projected field gain is slightly negative without margin.",
+  "source": [
+    "physical_terminal.py",
+    "physical-terminal-panel.jsonl",
+    "calibrated_return.py"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "DFG_model": "linear",
+      "DFG_monochrome_filter": true,
+      "actual_SFG_return": false,
+      "same17_or_freshW_fj": 18.249935670351576,
+      "independent_freshW_fixed_end_fj": 18.249935670351576,
+      "same17_complete_DFG_charge_optical_pj": 27.939501958543715,
+      "pump_energy_delivered_by_DFG_optical_pj": 0.0,
+      "peak_DFG_return_power_change_vs_nominal": 2.220446049250313e-16,
+      "terminal_field_error_vs_ideal_linear": 3.6378977374056757e-16,
+      "noisy_pair": 0.0908081245412549,
+      "projected_stage1_gain_db_quantiles": [
+        -0.2669046517043173,
+        -0.24460575432088177,
+        -0.17461504219044527,
+        -0.12979700877902245,
+        -0.12508051574632123
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "DFG_model": "three",
+      "DFG_monochrome_filter": true,
+      "actual_SFG_return": false,
+      "same17_or_freshW_fj": 18.249935670351576,
+      "independent_freshW_fixed_end_fj": 18.249935670351576,
+      "same17_complete_DFG_charge_optical_pj": 27.939501958543715,
+      "pump_energy_delivered_by_DFG_optical_pj": 0.06698415062045306,
+      "peak_DFG_return_power_change_vs_nominal": 0.003426677940293832,
+      "terminal_field_error_vs_ideal_linear": 0.0008530969859660126,
+      "noisy_pair": 0.09030686251498392,
+      "projected_stage1_gain_db_quantiles": [
+        -0.26222728316395827,
+        -0.23771841248894077,
+        -0.16789854333533707,
+        -0.12461869563092992,
+        -0.11986146428649944
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "DFG_model": "three",
+      "DFG_monochrome_filter": true,
+      "actual_SFG_return": true,
+      "same17_or_freshW_fj": 8.943675766402439,
+      "independent_freshW_fixed_end_fj": 18.249935670351576,
+      "same17_complete_DFG_charge_optical_pj": 27.939501958543715,
+      "pump_energy_delivered_by_DFG_optical_pj": 0.06700732014295076,
+      "peak_DFG_return_power_change_vs_nominal": 0.0034265731016549505,
+      "terminal_field_error_vs_ideal_linear": 0.0008527639035485042,
+      "noisy_pair": 0.09296310251440544,
+      "projected_stage1_gain_db_quantiles": [
+        -0.26789027813944466,
+        -0.24556367515193778,
+        -0.17371740743792202,
+        -0.11311439729602144,
+        -0.09990652073965538
+      ]
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "seed": 101,
+      "DFG_model": "three",
+      "DFG_monochrome_filter": false,
+      "actual_SFG_return": true,
+      "same17_or_freshW_fj": 8.943675766402439,
+      "independent_freshW_fixed_end_fj": 18.249935670351576,
+      "same17_complete_DFG_charge_optical_pj": 27.939501958543715,
+      "pump_energy_delivered_by_DFG_optical_pj": 0.06704071760833817,
+      "peak_DFG_return_power_change_vs_nominal": 0.0034272806195216887,
+      "terminal_field_error_vs_ideal_linear": 0.0015388709481400469,
+      "noisy_pair": 0.09268591081418025,
+      "projected_stage1_gain_db_quantiles": [
+        -0.26494353262721515,
+        -0.24211124013266758,
+        -0.17047117009040774,
+        -0.11079711735240602,
+        -0.0973652085991298
+      ]
+    }
+  ]
+}

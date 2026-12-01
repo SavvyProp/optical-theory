@@ -1,0 +1,71 @@
+{
+  "id": "sfg-035",
+  "date_utc": "2026-11-26T07:57:59.184398+00:00",
+  "name": "midplane-time-reference-and-dispersive-sfg",
+  "parent": "sfg-010, sfg-026",
+  "construction": "Remove half of each band\u2019s measured linear propagation phase before its nonlinear interaction and half afterwards, referencing all three optical waveforms to the guide midpoint. This makes the flat weak-coupling amplitude real sinc rather than carrying phase-mismatch phase. Measure an optional complex chirped longitudinal grating with paid conversion loss, and compile actual W against the dispersive device.",
+  "falsifier": "Can a symmetric pump/data/idler phase reference improve midband fidelity when the broadband phase match varies across occupied channels?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. Phase and delay compensation are additional dispersive optical parts whose insertion loss and control energy are unpriced.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates.",
+  "outcome": "For a simulated 0.2 ps per-guide spread, no chirp, ordinary N48, device-aware fitting improves from end-referenced 10.2% at 9.02 same17 to mid-referenced 9.4% at 8.64. Without device-aware fitting it improves 83.5% to 19.0%. Chirped grating requires higher pump energy in this parameter range. Delay, GDD and nonlinear model are illustrative and require transfer data.",
+  "source": [
+    "spectral_dispersion.py",
+    "midplane_sfg.py",
+    "midplane-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "delay_spread_ps": 0.2,
+      "phase_reference": "end",
+      "qpm_total_quadratic_phase": 0.0,
+      "device_aware_inverse": false,
+      "basis": [
+        0.0001052619759339491,
+        0.00010925317193570842
+      ],
+      "pair_noisy": 0.8352652925438552,
+      "fresh_W_shared_terminal_fj": 18.68690714741301,
+      "same17_fj": 8.131506193865093
+    },
+    {
+      "delay_spread_ps": 0.2,
+      "phase_reference": "end",
+      "qpm_total_quadratic_phase": 0.0,
+      "device_aware_inverse": true,
+      "basis": [
+        0.0274473173156525,
+        0.026187063756496296
+      ],
+      "pair_noisy": 0.10151773991195809,
+      "fresh_W_shared_terminal_fj": 22.643929807922692,
+      "same17_fj": 9.021804139513774
+    },
+    {
+      "delay_spread_ps": 0.2,
+      "phase_reference": "mid",
+      "qpm_total_quadratic_phase": 0.0,
+      "device_aware_inverse": false,
+      "basis": [
+        0.0001052619759339491,
+        0.00010925317193570842
+      ],
+      "pair_noisy": 0.18977073713714887,
+      "fresh_W_shared_terminal_fj": 18.68690714741301,
+      "same17_fj": 8.131506193865093
+    },
+    {
+      "delay_spread_ps": 0.2,
+      "phase_reference": "mid",
+      "qpm_total_quadratic_phase": 0.0,
+      "device_aware_inverse": true,
+      "basis": [
+        0.0001619678561944733,
+        0.00017420480839091312
+      ],
+      "pair_noisy": 0.09382548156397133,
+      "fresh_W_shared_terminal_fj": 20.93494475981058,
+      "same17_fj": 8.637296390123591
+    }
+  ]
+}

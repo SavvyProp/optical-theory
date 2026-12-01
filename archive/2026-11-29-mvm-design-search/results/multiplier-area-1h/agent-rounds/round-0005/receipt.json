@@ -1,0 +1,17 @@
+{
+  "round": 5,
+  "directory": "agent-rounds/round-0005",
+  "started_utc": "2026-11-27T14:57:21+00:00",
+  "finished_utc": "2026-11-27T15:07:21+00:00",
+  "client_exit": null,
+  "deadline_or_round_timeout": true,
+  "name": "Counter-slipping two-branch Fourier multiplier",
+  "family": "Coherently summed ordinary-diagonal SFG with single-pass native DFG",
+  "parent": "Two-branch width-64 Fourier multiplier, round 4 reversed walk-off and round 1 direct DFG terminal",
+  "construction": "Give the two raw-idler loops opposite 0.625 ps slips on a 400 ps lap. Duplicate the input packet once, crop the middle 40 ps and encode the crop phase in the weight comb. Split repeated Fourier coefficients between branches.",
+  "falsifier": "At 32 visits per branch the two branches duplicate the zero phase and omit the Nyquist phase. Compare dense two-stage fields before and after adding one visit per branch.",
+  "finding": "At width 64 the missing phase produced 12.90% and 13.14% two-stage complex RMS for one and four columns. With 33 visits the weak transfer recovered both cases within 5e-14 RMS. The nominal area lower bound is 33.24 mm\u00b2. Loaded gain and precision require a separate propagation test.",
+  "next_test": "Propagate isolated doubled packets with loaded SFG and DFG, return losses, finite output gating and a capped native amplifier across independent matrix pairs.",
+  "status": "proposal_with_numerical_evidence",
+  "measurement_rows": 25
+}

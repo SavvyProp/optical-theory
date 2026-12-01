@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="557" viewBox="0 0 1100 557" role="img" aria-labelledby="title desc">
+<title id="title">A 64-row bank computes one half of an output rail per step</title>
+<desc id="desc">One row has eight DFG sections. Each sees a different 128-tooth input rail and a distinct circulating 128-weight packet. Only the partial result travels horizontally through all eight. Sixty-four copies of this path produce even output teeth in one step and odd teeth in the next. The two packets make one 128-tooth output comb.</desc>
+<defs>
+ <pattern id="pole" width="8" height="20" patternUnits="userSpaceOnUse"><rect width="8" height="20" fill="#b6d3cc"/><rect width="4" height="20" fill="#326c63"/></pattern>
+ <marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#246b60" stroke-width="1.5"/></marker>
+ <marker id="b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#2b5e91" stroke-width="1.5"/></marker>
+ <marker id="p" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#a04e24" stroke-width="1.5"/></marker>
+ <g id="section">
+   <path d="M9 -78V-27Q9 -16 20 -10" class="input" marker-end="url(#b)"/>
+   <path d="M106 -10Q116 -16 116 -28V-38Q116 -47 106 -47H42Q30 -47 30 -34V-16" class="pump" marker-end="url(#p)"/>
+   <rect x="20" y="-7" width="88" height="14" rx="3" fill="url(#pole)" stroke="#285a51"/>
+   <path d="M98 8Q106 16 115 16H125" class="input" marker-end="url(#b)"/>
+ </g>
+ <style>text{font-family:'DejaVu Sans',sans-serif;fill:#172e40} .t{font-weight:700} .body{font-size:15px}.small{font-size:13px}.input,.pump,.out{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.input{stroke:#2b5e91}.pump{stroke:#a04e24}.out{stroke:#246b60}.rule{stroke:#c2cdd1;stroke-width:1}</style>
+</defs>
+<rect width="1100" height="557" fill="#fafcfb"/>
+<text x="34" y="45" class="t" font-size="30">One half of an output rail per step</text>
+<text x="35" y="75" font-size="17">1024 × 1024 complex MVM   ·   8 input rails   ·   128 occupied teeth on each rail</text>
+<rect x="30" y="101" width="1040" height="245" rx="12" fill="white" stroke="#becbc9"/>
+<text x="51" y="131" class="t" font-size="19">Inside one of the 64 row paths</text>
+<text x="51" y="156" class="small">Each blue input enters its own guide. The green partial field adds one 128-term dot product at each guide.</text>
+<path d="M65 265H173 M261 265H446 M535 265H609 M701 265H788 M875 265H1024" class="out" marker-end="url(#a)"/>
+<path d="M610 265H699" class="out" stroke-dasharray="3 7"/>
+<use href="#section" x="153" y="265"/><use href="#section" x="427" y="265"/><use href="#section" x="768" y="265"/>
+<g class="body" text-anchor="middle">
+ <text x="163" y="182">Input rail 0</text><text x="437" y="182">Input rail 1</text><text x="778" y="182">Input rail 7</text>
+ <text x="214" y="299">DFG 0</text><text x="487" y="299">DFG 1</text><text x="827" y="299">DFG 7</text>
+ <text x="652" y="253" class="small">guides 2–6</text>
+</g>
+<text x="64" y="252" class="small">zero</text><text x="914" y="251" class="small">row i, tooth fᵢ</text>
+<path class="pump" d="M55 323H82"/><text x="91" y="328" class="small">Each orange path returns residual pump to its own external 16-packet store with coherent refill.</text>
+<rect x="30" y="359" width="1040" height="172" rx="12" fill="#edf4f2" stroke="#c4d3d0"/>
+<text x="51" y="389" class="t" font-size="19">How two packets become one output comb</text>
+<text x="53" y="425" class="body">Step 2r</text><text x="148" y="425" class="body">64 even teeth on rail r</text>
+<text x="53" y="461" class="body">Step 2r + 1</text><text x="148" y="461" class="body">64 odd teeth on rail r</text>
+<path d="M337 420H365Q375 420 380 431L388 439H404 M337 455H365Q376 455 383 444L388 439" class="out"/>
+<rect x="404" y="410" width="174" height="59" rx="8" fill="white" stroke="#88aaa1"/>
+<text x="491" y="435" text-anchor="middle" class="body">Delays + interleaver</text><text x="491" y="455" text-anchor="middle" class="small">one 128-tooth comb</text>
+<path d="M579 439H606" class="out" marker-end="url(#a)"/>
+<rect x="614" y="410" width="232" height="59" rx="8" fill="white" stroke="#88aaa1"/>
+<text x="730" y="435" text-anchor="middle" class="body">Shared optical gain</text><text x="730" y="455" text-anchor="middle" class="small">switch and align output rails</text>
+<path d="M846 439H880" class="out" marker-end="url(#a)"/>
+<text x="894" y="434" class="body t">Output rail r</text><text x="894" y="456" class="small">128 complex values</text>
+<text x="52" y="505" class="body">Repeat for r = 0 through 7. The same 512 matrix guides produce all 1,024 output coordinates in 16 steps.</text>
+</svg>

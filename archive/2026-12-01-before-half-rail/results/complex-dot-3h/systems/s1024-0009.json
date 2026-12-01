@@ -1,0 +1,27 @@
+{
+ "design": {
+  "size": 1024,
+  "rows": 128,
+  "input_replay": "butterfly",
+  "matrix_length": 10.5,
+  "gap": 24,
+  "front_db": 8.0,
+  "front_length": 0.7,
+  "out_length": 4.0,
+  "output_db": 37.0,
+  "mask_trim_db": 1.2,
+  "gain_guard": 2.0,
+  "gate_width": 41.0,
+  "slot_words": 4,
+  "width": 256
+ },
+ "simulation": {
+  "stages": 1,
+  "calls": 3,
+  "workers": 6,
+  "nodes": 9,
+  "iterations": 3,
+  "seed": 493711
+ },
+ "error": "                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFloatingPointError: Unstable loaded mask inversion.\n\"\"\"\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/cadmium/projects/optical-theory/results/complex-dot-3h/system_run.py\", line 295, in <module>\n    res=run(Design(**json.loads(a.design)),Simulation(**json.loads(a.simulation)))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/results/complex-dot-3h/system_run.py\", line 279, in run\n    raw,metrics0=stage(port,d,sim,sim.seed+7027*st,weight,raw)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/projects/optical-theory/results/complex-dot-3h/system_run.py\", line 218, in stage\n    for r,o,k,traces,meter in pool.map(solve,jobs):\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/process.py\", line 620, in _chain_from_iterable_of_lists\n    for element in iterable:\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 619, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/cadmium/miniconda3/envs/dynk/lib/python3.11/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\nFloatingPointError: Unstable loaded mask inversion.\n"
+}

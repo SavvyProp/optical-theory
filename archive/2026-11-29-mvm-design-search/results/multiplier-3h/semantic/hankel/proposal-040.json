@@ -1,0 +1,708 @@
+{
+  "sequence": 40,
+  "timestamp_utc": "2026-11-26T07:32:42.530234+00:00",
+  "parent": "005/006/inverse-trials",
+  "name": "Compile the physically filtered and phase-shifted native Hankel operator under several measured operating conditions",
+  "construction": "Treat both color registers and six exterior modes in the actual Hamiltonian, then crop at the physically placed filter after each strong traversal and apply the color-phase drift. Differentiate the full complex native block wrt all real pump taps, including matrix exponentials, finite register projection and phase. Optimize two separately supplied matrices from independent ordinary-dilation seeds against ideal-only, single instrument perturbation, or a range of perturbations with mild energy regularization.",
+  "hypothesis": "At width 32 the earlier nominal inverse search rarely passes when exterior participation and drift are measured together. Compiling the actual imperfect guide may absorb deterministic errors rather than adding post-hoc phase margins.",
+  "falsifier": "Finite-difference gradient and independent native propagation checks; test held-out 8-bit tap quantization, intermediate and upper phase/outer-coupling combinations, and opposite drift sign on a true two-stage product.",
+  "assumptions": "Loaded strong mode rotation still extrapolates .032/pJ; pump-only costs. This isolates linear known physical leakage and intercolor phase effects. Finite pump depletion, native gain, temporal bandwidth and independent matrix/phase variation are separate. Optical ports are collected original band on arbitrary complex input; familiar nominal precision improvements are insufficient by themselves for energy or cascadability qualification.",
+  "rows": [
+    {
+      "width": 8,
+      "visits": 6,
+      "pump_teeth": 15,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.002996780549450704,
+          "pair": 0.0034259292891994334
+        },
+        "measured": {
+          "one": 0.06490835875017183,
+          "pair": 0.09942378948515805
+        },
+        "heldout": {
+          "one": 0.09213274675418136,
+          "pair": 0.14153958199756514
+        },
+        "range_top": {
+          "one": 0.1287518642551192,
+          "pair": 0.1975119377474021
+        },
+        "unexpected_sign": {
+          "one": 0.09213274675418136,
+          "pair": 0.14153958199756514
+        }
+      },
+      "pump_only_fj_mac": 49016.205614737875
+    },
+    {
+      "width": 8,
+      "visits": 6,
+      "pump_teeth": 15,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.03944783061093558,
+          "pair": 0.05527093625952401
+        },
+        "measured": {
+          "one": 0.03868746357707202,
+          "pair": 0.06132452384013768
+        },
+        "heldout": {
+          "one": 0.05649202717660761,
+          "pair": 0.08799750931229955
+        },
+        "range_top": {
+          "one": 0.0831241637222092,
+          "pair": 0.129370557916853
+        },
+        "unexpected_sign": {
+          "one": 0.05649202717660761,
+          "pair": 0.08799750931229955
+        }
+      },
+      "pump_only_fj_mac": 52411.48465653643
+    },
+    {
+      "width": 8,
+      "visits": 6,
+      "pump_teeth": 15,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.05972067546716544,
+          "pair": 0.0857050966733543
+        },
+        "measured": {
+          "one": 0.035879708671305646,
+          "pair": 0.055630642222785014
+        },
+        "heldout": {
+          "one": 0.04293024547997802,
+          "pair": 0.0744561555152523
+        },
+        "range_top": {
+          "one": 0.06334276303368766,
+          "pair": 0.10609288507441836
+        },
+        "unexpected_sign": {
+          "one": 0.04293024547997802,
+          "pair": 0.0744561555152523
+        }
+      },
+      "pump_only_fj_mac": 58303.84242585421
+    },
+    {
+      "width": 8,
+      "visits": 8,
+      "pump_teeth": 15,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.001265820461996105,
+          "pair": 0.0035234280297569325
+        },
+        "measured": {
+          "one": 0.0578154641396517,
+          "pair": 0.10609383660841898
+        },
+        "heldout": {
+          "one": 0.07908058457930178,
+          "pair": 0.14624447422157721
+        },
+        "range_top": {
+          "one": 0.10806499115265358,
+          "pair": 0.1965502436762711
+        },
+        "unexpected_sign": {
+          "one": 0.07908058457930178,
+          "pair": 0.14624447422157721
+        }
+      },
+      "pump_only_fj_mac": 32924.847089188486
+    },
+    {
+      "width": 8,
+      "visits": 8,
+      "pump_teeth": 15,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.027572285221882223,
+          "pair": 0.05064234873385858
+        },
+        "measured": {
+          "one": 0.043791397960093965,
+          "pair": 0.06668861791991393
+        },
+        "heldout": {
+          "one": 0.05675772353022674,
+          "pair": 0.09474124122187519
+        },
+        "range_top": {
+          "one": 0.07285867054194846,
+          "pair": 0.12843555484588304
+        },
+        "unexpected_sign": {
+          "one": 0.05675772353022674,
+          "pair": 0.09474124122187519
+        }
+      },
+      "pump_only_fj_mac": 40747.137967892355
+    },
+    {
+      "width": 8,
+      "visits": 8,
+      "pump_teeth": 15,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.04395646146918675,
+          "pair": 0.08167644227402295
+        },
+        "measured": {
+          "one": 0.045689711002231924,
+          "pair": 0.0648944295692174
+        },
+        "heldout": {
+          "one": 0.04819068657122186,
+          "pair": 0.07141973879752035
+        },
+        "range_top": {
+          "one": 0.05741700576306682,
+          "pair": 0.09923065826375589
+        },
+        "unexpected_sign": {
+          "one": 0.04819068657122186,
+          "pair": 0.07141973879752035
+        }
+      },
+      "pump_only_fj_mac": 47265.17566148356
+    },
+    {
+      "width": 16,
+      "visits": 11,
+      "pump_teeth": 31,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.0034735502025655504,
+          "pair": 0.005344367150696354
+        },
+        "measured": {
+          "one": 0.080388102673936,
+          "pair": 0.1386295111326425
+        },
+        "heldout": {
+          "one": 0.10760233382151191,
+          "pair": 0.1935665747996115
+        },
+        "range_top": {
+          "one": 0.14415453067624676,
+          "pair": 0.267893298477674
+        },
+        "unexpected_sign": {
+          "one": 0.10760233382151191,
+          "pair": 0.1935665747996115
+        }
+      },
+      "pump_only_fj_mac": 27054.775957761383
+    },
+    {
+      "width": 16,
+      "visits": 11,
+      "pump_teeth": 31,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.03901193203419097,
+          "pair": 0.07798029932061551
+        },
+        "measured": {
+          "one": 0.06330026818847542,
+          "pair": 0.10745972357763868
+        },
+        "heldout": {
+          "one": 0.08380607296050717,
+          "pair": 0.1498724676199217
+        },
+        "range_top": {
+          "one": 0.11042372668250264,
+          "pair": 0.20491052534242388
+        },
+        "unexpected_sign": {
+          "one": 0.08380607296050717,
+          "pair": 0.1498724676199217
+        }
+      },
+      "pump_only_fj_mac": 30597.751785556844
+    },
+    {
+      "width": 16,
+      "visits": 11,
+      "pump_teeth": 31,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.06601468608612163,
+          "pair": 0.13265709278298768
+        },
+        "measured": {
+          "one": 0.06899945237626093,
+          "pair": 0.1097765601252953
+        },
+        "heldout": {
+          "one": 0.07702370003765525,
+          "pair": 0.1252047018353027
+        },
+        "range_top": {
+          "one": 0.09182014657612127,
+          "pair": 0.16634195987306533
+        },
+        "unexpected_sign": {
+          "one": 0.07702370003765525,
+          "pair": 0.1252047018353027
+        }
+      },
+      "pump_only_fj_mac": 33048.27350109871
+    },
+    {
+      "width": 16,
+      "visits": 16,
+      "pump_teeth": 31,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.00268812401397047,
+          "pair": 0.0056334795088793695
+        },
+        "measured": {
+          "one": 0.09397759839011362,
+          "pair": 0.16852143447364165
+        },
+        "heldout": {
+          "one": 0.1266622310619206,
+          "pair": 0.2305020345693067
+        },
+        "range_top": {
+          "one": 0.17249392629168864,
+          "pair": 0.31550267255187064
+        },
+        "unexpected_sign": {
+          "one": 0.1266622310619206,
+          "pair": 0.2305020345693067
+        }
+      },
+      "pump_only_fj_mac": 18634.735399614045
+    },
+    {
+      "width": 16,
+      "visits": 16,
+      "pump_teeth": 31,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.037250877634528945,
+          "pair": 0.06951192443109752
+        },
+        "measured": {
+          "one": 0.07577400729026194,
+          "pair": 0.11702747518059596
+        },
+        "heldout": {
+          "one": 0.09494826605725837,
+          "pair": 0.1597474743723734
+        },
+        "range_top": {
+          "one": 0.11789094026846707,
+          "pair": 0.22364990777945554
+        },
+        "unexpected_sign": {
+          "one": 0.09494826605725837,
+          "pair": 0.1597474743723734
+        }
+      },
+      "pump_only_fj_mac": 26988.57578115831
+    },
+    {
+      "width": 16,
+      "visits": 16,
+      "pump_teeth": 31,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.06491647948807794,
+          "pair": 0.12414419629647934
+        },
+        "measured": {
+          "one": 0.07346060286471597,
+          "pair": 0.11369517595341877
+        },
+        "heldout": {
+          "one": 0.08169956622894524,
+          "pair": 0.1376321549157511
+        },
+        "range_top": {
+          "one": 0.09573511426655239,
+          "pair": 0.18464666184385528
+        },
+        "unexpected_sign": {
+          "one": 0.08169956622894524,
+          "pair": 0.1376321549157511
+        }
+      },
+      "pump_only_fj_mac": 31792.653672408676
+    },
+    {
+      "width": 24,
+      "visits": 17,
+      "pump_teeth": 47,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.0037038896485786037,
+          "pair": 0.0062369722171633475
+        },
+        "measured": {
+          "one": 0.10636280538009103,
+          "pair": 0.20666409391718177
+        },
+        "heldout": {
+          "one": 0.14321216064161352,
+          "pair": 0.27541927955160295
+        },
+        "range_top": {
+          "one": 0.19356495740572385,
+          "pair": 0.36370996296329566
+        },
+        "unexpected_sign": {
+          "one": 0.14321216064161352,
+          "pair": 0.27541927955160295
+        }
+      },
+      "pump_only_fj_mac": 17981.73862613213
+    },
+    {
+      "width": 24,
+      "visits": 17,
+      "pump_teeth": 47,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.04655965577255581,
+          "pair": 0.08828717111905758
+        },
+        "measured": {
+          "one": 0.08556817521894704,
+          "pair": 0.16394687558385268
+        },
+        "heldout": {
+          "one": 0.11328943281541755,
+          "pair": 0.21486699182660085
+        },
+        "range_top": {
+          "one": 0.15082441042614497,
+          "pair": 0.2849022737445396
+        },
+        "unexpected_sign": {
+          "one": 0.11328943281541755,
+          "pair": 0.21486699182660085
+        }
+      },
+      "pump_only_fj_mac": 21502.062021865022
+    },
+    {
+      "width": 24,
+      "visits": 17,
+      "pump_teeth": 47,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.07464953801731616,
+          "pair": 0.14098930688967512
+        },
+        "measured": {
+          "one": 0.0847820603223979,
+          "pair": 0.162819909639581
+        },
+        "heldout": {
+          "one": 0.10305724720555391,
+          "pair": 0.20120694021460817
+        },
+        "range_top": {
+          "one": 0.13154800940693281,
+          "pair": 0.25265415495240423
+        },
+        "unexpected_sign": {
+          "one": 0.10305724720555391,
+          "pair": 0.20120694021460817
+        }
+      },
+      "pump_only_fj_mac": 22974.01655319178
+    },
+    {
+      "width": 24,
+      "visits": 24,
+      "pump_teeth": 47,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.0028687517752637717,
+          "pair": 0.004748519079259055
+        },
+        "measured": {
+          "one": 0.13020252012111355,
+          "pair": 0.24970725222561585
+        },
+        "heldout": {
+          "one": 0.17645120108789467,
+          "pair": 0.33775197887224784
+        },
+        "range_top": {
+          "one": 0.24185110494377618,
+          "pair": 0.4614532059101213
+        },
+        "unexpected_sign": {
+          "one": 0.17645120108789467,
+          "pair": 0.33775197887224784
+        }
+      },
+      "pump_only_fj_mac": 11793.351550648655
+    },
+    {
+      "width": 24,
+      "visits": 24,
+      "pump_teeth": 47,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.03996462252669099,
+          "pair": 0.07452785981594806
+        },
+        "measured": {
+          "one": 0.09851214309275413,
+          "pair": 0.17682594710394836
+        },
+        "heldout": {
+          "one": 0.12830226840002917,
+          "pair": 0.23484129765531103
+        },
+        "range_top": {
+          "one": 0.17007766086180764,
+          "pair": 0.3143507941588651
+        },
+        "unexpected_sign": {
+          "one": 0.12830226840002917,
+          "pair": 0.23484129765531103
+        }
+      },
+      "pump_only_fj_mac": 19879.946647987566
+    },
+    {
+      "width": 24,
+      "visits": 24,
+      "pump_teeth": 47,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.0681827409345323,
+          "pair": 0.1264501896172487
+        },
+        "measured": {
+          "one": 0.09520091983759638,
+          "pair": 0.16848951052878333
+        },
+        "heldout": {
+          "one": 0.11682540610537183,
+          "pair": 0.20852351938123612
+        },
+        "range_top": {
+          "one": 0.1461403263711955,
+          "pair": 0.26488554462216085
+        },
+        "unexpected_sign": {
+          "one": 0.11682540610537183,
+          "pair": 0.20852351938123612
+        }
+      },
+      "pump_only_fj_mac": 22719.1770797782
+    },
+    {
+      "width": 32,
+      "visits": 22,
+      "pump_teeth": 63,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.005520714533160959,
+          "pair": 0.008601447585943106
+        },
+        "measured": {
+          "one": 0.1317761038069532,
+          "pair": 0.24047252654960963
+        },
+        "heldout": {
+          "one": 0.1755537664509809,
+          "pair": 0.32280946112296593
+        },
+        "range_top": {
+          "one": 0.234805711297863,
+          "pair": 0.43366364105070254
+        },
+        "unexpected_sign": {
+          "one": 0.1755537664509809,
+          "pair": 0.32280946112296593
+        }
+      },
+      "pump_only_fj_mac": 13800.438023427498
+    },
+    {
+      "width": 32,
+      "visits": 22,
+      "pump_teeth": 63,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.04941057977049492,
+          "pair": 0.09211691594145335
+        },
+        "measured": {
+          "one": 0.11142634649113242,
+          "pair": 0.19606077775731218
+        },
+        "heldout": {
+          "one": 0.14441613003743467,
+          "pair": 0.2607465496470254
+        },
+        "range_top": {
+          "one": 0.19131847835725632,
+          "pair": 0.35111569450848934
+        },
+        "unexpected_sign": {
+          "one": 0.14441613003743467,
+          "pair": 0.2607465496470254
+        }
+      },
+      "pump_only_fj_mac": 17187.420020975776
+    },
+    {
+      "width": 32,
+      "visits": 22,
+      "pump_teeth": 63,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.08261153044169689,
+          "pair": 0.1550982660733666
+        },
+        "measured": {
+          "one": 0.11244898590810892,
+          "pair": 0.18819513344556127
+        },
+        "heldout": {
+          "one": 0.13565037240268488,
+          "pair": 0.2351791767808288
+        },
+        "range_top": {
+          "one": 0.16921246379950214,
+          "pair": 0.309976793698517
+        },
+        "unexpected_sign": {
+          "one": 0.13565037240268488,
+          "pair": 0.2351791767808288
+        }
+      },
+      "pump_only_fj_mac": 18886.147949576578
+    },
+    {
+      "width": 32,
+      "visits": 32,
+      "pump_teeth": 63,
+      "training_strategy": "nominal",
+      "stress": {
+        "ideal": {
+          "one": 0.0036921065837799503,
+          "pair": 0.005080890759764272
+        },
+        "measured": {
+          "one": 0.16906893381666324,
+          "pair": 0.32020045850280837
+        },
+        "heldout": {
+          "one": 0.22850121672163776,
+          "pair": 0.4333901933890881
+        },
+        "range_top": {
+          "one": 0.3126583374395818,
+          "pair": 0.5918369961338795
+        },
+        "unexpected_sign": {
+          "one": 0.22850121672163776,
+          "pair": 0.4333901933890881
+        }
+      },
+      "pump_only_fj_mac": 9235.214252413949
+    },
+    {
+      "width": 32,
+      "visits": 32,
+      "pump_teeth": 63,
+      "training_strategy": "instrument",
+      "stress": {
+        "ideal": {
+          "one": 0.04235105032803124,
+          "pair": 0.07995157678843862
+        },
+        "measured": {
+          "one": 0.1330428276139736,
+          "pair": 0.2326447179765281
+        },
+        "heldout": {
+          "one": 0.17179109854735644,
+          "pair": 0.3068317853388892
+        },
+        "range_top": {
+          "one": 0.22424035114141574,
+          "pair": 0.4100446769191365
+        },
+        "unexpected_sign": {
+          "one": 0.17179109854735644,
+          "pair": 0.3068317853388892
+        }
+      },
+      "pump_only_fj_mac": 16073.272912819226
+    },
+    {
+      "width": 32,
+      "visits": 32,
+      "pump_teeth": 63,
+      "training_strategy": "interval",
+      "stress": {
+        "ideal": {
+          "one": 0.07231861192826226,
+          "pair": 0.13714659325393364
+        },
+        "measured": {
+          "one": 0.12362934478833262,
+          "pair": 0.21362894484459616
+        },
+        "heldout": {
+          "one": 0.15220567195679005,
+          "pair": 0.26897726028953056
+        },
+        "range_top": {
+          "one": 0.1913311699384783,
+          "pair": 0.34702706859985893
+        },
+        "unexpected_sign": {
+          "one": 0.15220567195679005,
+          "pair": 0.26897726028953056
+        }
+      },
+      "pump_only_fj_mac": 19029.581924255443
+    }
+  ]
+}

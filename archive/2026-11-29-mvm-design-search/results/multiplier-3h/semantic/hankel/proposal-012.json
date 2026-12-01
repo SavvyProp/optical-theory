@@ -1,0 +1,684 @@
+{
+  "sequence": 12,
+  "timestamp_utc": "2026-11-26T06:25:47.358238+00:00",
+  "parent": "009",
+  "name": "Co-circulate all mixed-band SFG teeth and test loaded power-only pump replenishment",
+  "construction": "Solve finite-pump coupled equations on the original N data, N auxiliary and 2N\u22121 loaded pump pulses concurrently. Full mode propagation uses dQj/dt=\u2212sum_i P[i+j]* Ai, dAi/dt=sum_j P[i+j] Qj, dPk/dt=\u2212sum_(i+j=k) Qj* Ai, a fixed signal/idler phase gauge, and no free waveform correction except the specified return choice. Program each normalized dense matrix with the Hankel Lie compiler and use the terminal data register at native gain. Return mode scalar.",
+  "hypothesis": "Pump shape distortion may exceed its net energy depletion. Sorting the surviving pump into its programmed waveform and restoring only that mode could recover linearity and conditional reuse at a nonzero optical loss.",
+  "falsifier": "Propagate two independently supplied dense maps on six bounded complex x. Measure both Manley\u2013Rowe photon invariants per visit, two-stage transfer, and doubled RK4 steps for the first independent probe.",
+  "assumptions": "Both band paths restored to unity per visit with ideal 0.5 dB equal loss and 12.1% efficient noiseless gain on both colors. Data 60k photons/RMS unit per tooth. Pump .032/pJ weak amplitude\u00b2 slope, 25% wall source, .8 dB pump return, guaranteed ideal idler/pump spectral confinement. Loaded ledger counts positive shortfall after path loss, clamps overshoot, and includes local waveform projection loss in project mode; fresh matrices pay each first fill. Mode-selective coherent projection plus scalar referenced gain requires extra programmable waveform routing and a coherent source, unpriced. No cross-column pump credit earned.",
+  "rows": [
+    {
+      "width": 4,
+      "pump_teeth": 7,
+      "depth": 4,
+      "scheme": "one",
+      "visits": 4,
+      "visits_per_mask": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "single": 0.000956112693844721,
+      "pair": 0.0028744910170187244,
+      "first_vector_refinement_error": 4.844762100547315e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 85100.91579970272,
+        "loaded_inline_signal_fj_mac": 18.806873155802457,
+        "max_local_two_invariant_drift": 4.6617051546500376e-08,
+        "worst_returned_mode_fidelity": 0.9999972609056564,
+        "max_relative_pump_energy_excursion": 0.0006237361224683546
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 220795.73582301103,
+        "loaded_inline_signal_fj_mac": 21.365530733800984,
+        "max_local_two_invariant_drift": 7.822575037606245e-08,
+        "worst_returned_mode_fidelity": 0.9999960552802837,
+        "max_relative_pump_energy_excursion": 0.0008846715031082253
+      },
+      "weak_undepleted_ledger": {
+        "pump": 85100.91579970272,
+        "inline_signal": 13.447656610747492,
+        "terminal": 7.326967894180284,
+        "total": 85121.69042420766
+      }
+    },
+    {
+      "width": 4,
+      "pump_teeth": 7,
+      "depth": 4,
+      "scheme": "quarter",
+      "visits": 37,
+      "visits_per_mask": [
+        11,
+        7,
+        10,
+        9
+      ],
+      "single": 0.09245500864387095,
+      "pair": 0.513352391782454,
+      "first_vector_refinement_error": 2.459304879604018e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 2287.5093025900906,
+        "loaded_inline_signal_fj_mac": 163.3378971961451,
+        "max_local_two_invariant_drift": 8.995812326503616e-09,
+        "worst_returned_mode_fidelity": 0.9923329410117805,
+        "max_relative_pump_energy_excursion": 0.010379462498241843
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 3103.3729421942417,
+        "loaded_inline_signal_fj_mac": 241.4646246604165,
+        "max_local_two_invariant_drift": 4.624491915485426e-09,
+        "worst_returned_mode_fidelity": 0.9701983515239517,
+        "max_relative_pump_energy_excursion": 0.009555008713145297
+      },
+      "weak_undepleted_ledger": {
+        "pump": 2345.64810449558,
+        "inline_signal": 117.24355440758853,
+        "terminal": 7.326967894180284,
+        "total": 2470.2186267973484
+      }
+    },
+    {
+      "width": 4,
+      "pump_teeth": 7,
+      "depth": 4,
+      "scheme": "half",
+      "visits": 75,
+      "visits_per_mask": [
+        22,
+        14,
+        21,
+        18
+      ],
+      "single": 0.4713524151201293,
+      "pair": 1.5103268345534817,
+      "first_vector_refinement_error": 3.699114712098976e-08,
+      "stage_a": {
+        "loaded_pump_fj_mac": 935.767812451097,
+        "loaded_inline_signal_fj_mac": 322.3280498685299,
+        "max_local_two_invariant_drift": 9.257092471535865e-10,
+        "worst_returned_mode_fidelity": 0.8527817107613287,
+        "max_relative_pump_energy_excursion": 0.019977504779063904
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 1382.8383462977433,
+        "loaded_inline_signal_fj_mac": 369.75503458375766,
+        "max_local_two_invariant_drift": 4.624177922670131e-09,
+        "worst_returned_mode_fidelity": 0.6462998116413302,
+        "max_relative_pump_energy_excursion": 0.025793430019472985
+      },
+      "weak_undepleted_ledger": {
+        "pump": 961.4813200704705,
+        "inline_signal": 237.22791641531512,
+        "terminal": 7.326967894180284,
+        "total": 1206.036204379966
+      }
+    },
+    {
+      "width": 4,
+      "pump_teeth": 7,
+      "depth": 4,
+      "scheme": "nominal",
+      "visits": 149,
+      "visits_per_mask": [
+        44,
+        27,
+        42,
+        36
+      ],
+      "single": 1.7430940460901938,
+      "pair": 1.764424731227832,
+      "first_vector_refinement_error": 1.8398341987815223e-08,
+      "stage_a": {
+        "loaded_pump_fj_mac": 423.41382933386944,
+        "loaded_inline_signal_fj_mac": 538.9510813634039,
+        "max_local_two_invariant_drift": 5.843866298481631e-10,
+        "worst_returned_mode_fidelity": 0.14348479905975844,
+        "max_relative_pump_energy_excursion": 0.03749466322921624
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 639.9323755549267,
+        "loaded_inline_signal_fj_mac": 934.4815149873181,
+        "max_local_two_invariant_drift": 2.174244434010759e-09,
+        "worst_returned_mode_fidelity": 0.04122259747169136,
+        "max_relative_pump_energy_excursion": 0.062217396795319235
+      },
+      "weak_undepleted_ledger": {
+        "pump": 436.40325011252025,
+        "inline_signal": 470.3777627797926,
+        "terminal": 7.326967894180284,
+        "total": 914.1079807864932
+      }
+    },
+    {
+      "width": 8,
+      "pump_teeth": 15,
+      "depth": 8,
+      "scheme": "one",
+      "visits": 8,
+      "visits_per_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "single": 0.0035664683588182682,
+      "pair": 0.007392230709408626,
+      "first_vector_refinement_error": 1.1535023738563927e-06,
+      "stage_a": {
+        "loaded_pump_fj_mac": 53178.70778001705,
+        "loaded_inline_signal_fj_mac": 10.851529599820948,
+        "max_local_two_invariant_drift": 6.236211582841542e-08,
+        "worst_returned_mode_fidelity": 0.9999984421381234,
+        "max_relative_pump_energy_excursion": 0.0007070403122394486
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 45494.339072054405,
+        "loaded_inline_signal_fj_mac": 13.85485384159528,
+        "max_local_two_invariant_drift": 6.074902266793556e-08,
+        "worst_returned_mode_fidelity": 0.9999932212308114,
+        "max_relative_pump_energy_excursion": 0.0017432236344000485
+      },
+      "weak_undepleted_ledger": {
+        "pump": 53178.70778001705,
+        "inline_signal": 13.725567960220024,
+        "terminal": 5.753869756719379,
+        "total": 53198.18721773399
+      }
+    },
+    {
+      "width": 8,
+      "pump_teeth": 15,
+      "depth": 8,
+      "scheme": "quarter",
+      "visits": 60,
+      "visits_per_mask": [
+        8,
+        7,
+        6,
+        10,
+        7,
+        8,
+        7,
+        7
+      ],
+      "single": 0.19505182321404999,
+      "pair": 0.330892817868837,
+      "first_vector_refinement_error": 7.119558926769157e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 1936.6132611669093,
+        "loaded_inline_signal_fj_mac": 78.03217795146122,
+        "max_local_two_invariant_drift": 5.386125380497534e-09,
+        "worst_returned_mode_fidelity": 0.9956768028287841,
+        "max_relative_pump_energy_excursion": 0.011001014798106001
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 1814.6498396504787,
+        "loaded_inline_signal_fj_mac": 85.79020929697556,
+        "max_local_two_invariant_drift": 5.442807224472276e-09,
+        "worst_returned_mode_fidelity": 0.9937426776504434,
+        "max_relative_pump_energy_excursion": 0.01047855724261093
+      },
+      "weak_undepleted_ledger": {
+        "pump": 1983.6698502901938,
+        "inline_signal": 100.34903701431844,
+        "terminal": 5.753869756719379,
+        "total": 2089.7727570612315
+      }
+    },
+    {
+      "width": 8,
+      "pump_teeth": 15,
+      "depth": 8,
+      "scheme": "half",
+      "visits": 121,
+      "visits_per_mask": [
+        16,
+        14,
+        13,
+        20,
+        14,
+        16,
+        14,
+        14
+      ],
+      "single": 0.7985073621999241,
+      "pair": 1.1188162630439173,
+      "first_vector_refinement_error": 7.643335152089608e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 768.8685539792382,
+        "loaded_inline_signal_fj_mac": 147.9605469330795,
+        "max_local_two_invariant_drift": 9.133433223456189e-09,
+        "worst_returned_mode_fidelity": 0.9409839555105624,
+        "max_relative_pump_energy_excursion": 0.022156445743606423
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 719.3923156144025,
+        "loaded_inline_signal_fj_mac": 178.33558076269492,
+        "max_local_two_invariant_drift": 9.60286083817099e-09,
+        "worst_returned_mode_fidelity": 0.887219097312903,
+        "max_relative_pump_energy_excursion": 0.027006316088042714
+      },
+      "weak_undepleted_ledger": {
+        "pump": 792.6954517417277,
+        "inline_signal": 201.77239190827487,
+        "terminal": 5.753869756719379,
+        "total": 1000.221713406722
+      }
+    },
+    {
+      "width": 8,
+      "pump_teeth": 15,
+      "depth": 8,
+      "scheme": "nominal",
+      "visits": 241,
+      "visits_per_mask": [
+        31,
+        29,
+        26,
+        40,
+        28,
+        33,
+        27,
+        27
+      ],
+      "single": 1.4348093244266111,
+      "pair": 2.3324749674356116,
+      "first_vector_refinement_error": 8.691733007484611e-08,
+      "stage_a": {
+        "loaded_pump_fj_mac": 338.9456644150999,
+        "loaded_inline_signal_fj_mac": 265.0866254689906,
+        "max_local_two_invariant_drift": 9.728890000866826e-10,
+        "worst_returned_mode_fidelity": 0.4945515535281133,
+        "max_relative_pump_energy_excursion": 0.03932570683751202
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 313.5985813840134,
+        "loaded_inline_signal_fj_mac": 498.1729165658744,
+        "max_local_two_invariant_drift": 8.452054508750234e-09,
+        "worst_returned_mode_fidelity": 0.01375472703810404,
+        "max_relative_pump_energy_excursion": 0.06100359231114971
+      },
+      "weak_undepleted_ledger": {
+        "pump": 351.1548466990323,
+        "inline_signal": 401.56905512907036,
+        "terminal": 5.753869756719379,
+        "total": 758.4777715848221
+      }
+    },
+    {
+      "width": 12,
+      "pump_teeth": 23,
+      "depth": 12,
+      "scheme": "one",
+      "visits": 12,
+      "visits_per_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "single": 0.00634843784763827,
+      "pair": 0.00824948899852867,
+      "first_vector_refinement_error": 1.4080085162049562e-06,
+      "stage_a": {
+        "loaded_pump_fj_mac": 36830.41862854233,
+        "loaded_inline_signal_fj_mac": 11.610351748535278,
+        "max_local_two_invariant_drift": 5.977544422487253e-08,
+        "worst_returned_mode_fidelity": 0.9999961958870531,
+        "max_relative_pump_energy_excursion": 0.0009899272895232958
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 30729.029504215156,
+        "loaded_inline_signal_fj_mac": 11.148410479871616,
+        "max_local_two_invariant_drift": 3.468293753292721e-08,
+        "worst_returned_mode_fidelity": 0.99999582755866,
+        "max_relative_pump_energy_excursion": 0.001295168370276878
+      },
+      "weak_undepleted_ledger": {
+        "pump": 36830.41862854232,
+        "inline_signal": 13.434237875542888,
+        "terminal": 3.58803764757091,
+        "total": 36847.440904065435
+      }
+    },
+    {
+      "width": 12,
+      "pump_teeth": 23,
+      "depth": 12,
+      "scheme": "quarter",
+      "visits": 77,
+      "visits_per_mask": [
+        6,
+        6,
+        6,
+        7,
+        7,
+        8,
+        6,
+        5,
+        7,
+        6,
+        6,
+        7
+      ],
+      "single": 0.2852811734619276,
+      "pair": 0.3511684071546021,
+      "first_vector_refinement_error": 9.628188138442562e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 1681.5913699811401,
+        "loaded_inline_signal_fj_mac": 73.05647920719662,
+        "max_local_two_invariant_drift": 5.379000894190972e-09,
+        "worst_returned_mode_fidelity": 0.9939959504473637,
+        "max_relative_pump_energy_excursion": 0.011574430335710817
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 1533.4210424032465,
+        "loaded_inline_signal_fj_mac": 71.80768792644753,
+        "max_local_two_invariant_drift": 5.478034438050069e-09,
+        "worst_returned_mode_fidelity": 0.9943594568796938,
+        "max_relative_pump_energy_excursion": 0.010848763898994807
+      },
+      "weak_undepleted_ledger": {
+        "pump": 1718.585405909868,
+        "inline_signal": 84.72460412993424,
+        "terminal": 3.58803764757091,
+        "total": 1806.8980476873733
+      }
+    },
+    {
+      "width": 12,
+      "pump_teeth": 23,
+      "depth": 12,
+      "scheme": "half",
+      "visits": 153,
+      "visits_per_mask": [
+        12,
+        11,
+        12,
+        14,
+        14,
+        16,
+        12,
+        10,
+        14,
+        13,
+        11,
+        14
+      ],
+      "single": 0.9893539855744826,
+      "pair": 1.5915660724243317,
+      "first_vector_refinement_error": 1.1844093640205043e-06,
+      "stage_a": {
+        "loaded_pump_fj_mac": 662.9288280834346,
+        "loaded_inline_signal_fj_mac": 138.8119957259992,
+        "max_local_two_invariant_drift": 1.1066873023655625e-08,
+        "worst_returned_mode_fidelity": 0.9267502137087427,
+        "max_relative_pump_energy_excursion": 0.02288692267246928
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 599.7660809321687,
+        "loaded_inline_signal_fj_mac": 195.83805384088825,
+        "max_local_two_invariant_drift": 2.0133819142141994e-08,
+        "worst_returned_mode_fidelity": 0.7736721367331719,
+        "max_relative_pump_energy_excursion": 0.03752132390334961
+      },
+      "weak_undepleted_ledger": {
+        "pump": 682.7361134965854,
+        "inline_signal": 168.0657116322231,
+        "terminal": 3.58803764757091,
+        "total": 854.3898627763795
+      }
+    },
+    {
+      "width": 12,
+      "pump_teeth": 23,
+      "depth": 12,
+      "scheme": "nominal",
+      "visits": 308,
+      "visits_per_mask": [
+        25,
+        22,
+        25,
+        27,
+        29,
+        31,
+        23,
+        21,
+        29,
+        26,
+        22,
+        28
+      ],
+      "single": 1.800966792263532,
+      "pair": 2.429607133766481,
+      "first_vector_refinement_error": 1.5054484856403726e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 282.94458447683724,
+        "loaded_inline_signal_fj_mac": 236.75550691862546,
+        "max_local_two_invariant_drift": 7.932961951357985e-09,
+        "worst_returned_mode_fidelity": 0.24763008698816058,
+        "max_relative_pump_energy_excursion": 0.040472016687814416
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 259.7798878996509,
+        "loaded_inline_signal_fj_mac": 445.8286491214535,
+        "max_local_two_invariant_drift": 2.0102720217223867e-08,
+        "worst_returned_mode_fidelity": 0.01582417116105818,
+        "max_relative_pump_energy_excursion": 0.06741836347035701
+      },
+      "weak_undepleted_ledger": {
+        "pump": 293.2287629269601,
+        "inline_signal": 337.696776653829,
+        "terminal": 3.58803764757091,
+        "total": 634.51357722836
+      }
+    },
+    {
+      "width": 16,
+      "pump_teeth": 31,
+      "depth": 16,
+      "scheme": "one",
+      "visits": 16,
+      "visits_per_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "single": 0.013997628387353009,
+      "pair": 0.020499198169539153,
+      "first_vector_refinement_error": 1.5688642880966265e-06,
+      "stage_a": {
+        "loaded_pump_fj_mac": 27141.560798478964,
+        "loaded_inline_signal_fj_mac": 17.24161581576566,
+        "max_local_two_invariant_drift": 3.31374333964329e-08,
+        "worst_returned_mode_fidelity": 0.9999863889982912,
+        "max_relative_pump_energy_excursion": 0.0023545717697434076
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 25690.08773363269,
+        "loaded_inline_signal_fj_mac": 17.947237062847368,
+        "max_local_two_invariant_drift": 4.5167126647798043e-08,
+        "worst_returned_mode_fidelity": 0.9999865207481502,
+        "max_relative_pump_energy_excursion": 0.0027651650171239828
+      },
+      "weak_undepleted_ledger": {
+        "pump": 27141.560798478957,
+        "inline_signal": 13.404848655947333,
+        "terminal": 2.7333244266350265,
+        "total": 27157.69897156154
+      }
+    },
+    {
+      "width": 16,
+      "pump_teeth": 31,
+      "depth": 16,
+      "scheme": "quarter",
+      "visits": 90,
+      "visits_per_mask": [
+        6,
+        6,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        6,
+        5,
+        6,
+        6,
+        6,
+        4
+      ],
+      "single": 0.41372781544759457,
+      "pair": 0.6975879974353794,
+      "first_vector_refinement_error": 9.974309396544533e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 1515.5781474570128,
+        "loaded_inline_signal_fj_mac": 92.51850042546526,
+        "max_local_two_invariant_drift": 7.2870464953394e-09,
+        "worst_returned_mode_fidelity": 0.9895486673834349,
+        "max_relative_pump_energy_excursion": 0.01698778902561593
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 1504.8228627773462,
+        "loaded_inline_signal_fj_mac": 110.52040787862114,
+        "max_local_two_invariant_drift": 1.2645797070106564e-08,
+        "worst_returned_mode_fidelity": 0.9859591591180967,
+        "max_relative_pump_energy_excursion": 0.023931287968132042
+      },
+      "weak_undepleted_ledger": {
+        "pump": 1546.562806908397,
+        "inline_signal": 73.95764415689077,
+        "terminal": 2.7333244266350265,
+        "total": 1623.253775491923
+      }
+    },
+    {
+      "width": 16,
+      "pump_teeth": 31,
+      "depth": 16,
+      "scheme": "half",
+      "visits": 179,
+      "visits_per_mask": [
+        12,
+        12,
+        10,
+        12,
+        12,
+        12,
+        12,
+        11,
+        10,
+        10,
+        13,
+        10,
+        11,
+        12,
+        12,
+        8
+      ],
+      "single": 1.305330520762349,
+      "pair": 1.931841076382651,
+      "first_vector_refinement_error": 7.82172313900809e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 584.1376109844081,
+        "loaded_inline_signal_fj_mac": 170.48270720950444,
+        "max_local_two_invariant_drift": 9.564486772196228e-09,
+        "worst_returned_mode_fidelity": 0.8402851026105993,
+        "max_relative_pump_energy_excursion": 0.030255179131750132
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 575.7039974689203,
+        "loaded_inline_signal_fj_mac": 306.7075131739211,
+        "max_local_two_invariant_drift": 4.10500825572354e-08,
+        "worst_returned_mode_fidelity": 0.5304300855533608,
+        "max_relative_pump_energy_excursion": 0.06438292398979473
+      },
+      "weak_undepleted_ledger": {
+        "pump": 600.9531204342444,
+        "inline_signal": 146.8382256314229,
+        "terminal": 2.7333244266350265,
+        "total": 750.5246704923023
+      }
+    },
+    {
+      "width": 16,
+      "pump_teeth": 31,
+      "depth": 16,
+      "scheme": "nominal",
+      "visits": 361,
+      "visits_per_mask": [
+        25,
+        23,
+        21,
+        24,
+        24,
+        23,
+        23,
+        22,
+        21,
+        21,
+        26,
+        21,
+        22,
+        24,
+        24,
+        17
+      ],
+      "single": 1.6986723159506663,
+      "pair": 2.575004530867675,
+      "first_vector_refinement_error": 9.56486575252003e-07,
+      "stage_a": {
+        "loaded_pump_fj_mac": 244.96651365848845,
+        "loaded_inline_signal_fj_mac": 282.09336274794254,
+        "max_local_two_invariant_drift": 2.42130298319109e-08,
+        "worst_returned_mode_fidelity": 0.17136337146638725,
+        "max_relative_pump_energy_excursion": 0.04313350371951097
+      },
+      "stage_b": {
+        "loaded_pump_fj_mac": 239.78460482512637,
+        "loaded_inline_signal_fj_mac": 565.9956994005141,
+        "max_local_two_invariant_drift": 1.3491386703277555e-07,
+        "worst_returned_mode_fidelity": 0.006827301489551115,
+        "max_relative_pump_energy_excursion": 0.0907056949553825
+      },
+      "weak_undepleted_ledger": {
+        "pump": 253.32658662471073,
+        "inline_signal": 295.87234357925223,
+        "terminal": 2.7333244266350265,
+        "total": 551.932254630598
+      }
+    }
+  ]
+}

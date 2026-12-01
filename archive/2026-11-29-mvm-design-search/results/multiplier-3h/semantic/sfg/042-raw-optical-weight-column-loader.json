@@ -1,0 +1,134 @@
+{
+  "id": "sfg-042",
+  "date_utc": "2026-11-26T08:39:15.222959+00:00",
+  "name": "raw-optical-weight-column-loader",
+  "parent": "sfg-024, sfg-026, sfg-032",
+  "construction": "Load each raw W column as N native optical teeth. Translate column i by N\u22121\u2212i tooth spacings using a single control tone and one traveling SFG guide, then apply a unitary mixed-radix temporal Fourier network to all ordinary-diagonal lines simultaneously. Output chronological phase ramps and fixed loss pre-emphasis shape the masks. An alternate supply directly places each raw W column on the prescribed staggered pump-band carrier, eliminating translation. One buffered higher-energy program supplies a cold W load and 16 refill packets.",
+  "falsifier": "Can raw external optical W, with no per-matrix nonlinear inverse, afford the passive transform, actual translation pulses, long seed storage and target precision?",
+  "parts": "Single-bank N48/K2/L2 prototype has 2 SFG and 1 serial monochromatic native DFG, 24 compute and 6 terminal visits, 96 useful independent MACs per compute visit, 190 active weight teeth, 5.95 THz at 25 GHz. Replication for sustained 1 Gvector/s is separately itemized in sfg-031. The common-grid W interface adds N full nonlinear translation visits per new W and a fixed N-tone sequence. N48 has radix [2,2,2,2,3] across temporal slots. One 25 GHz raw W input port cannot deliver 48 whole 40 ps columns every ns. Fresh 1 Gmatrix/s needs two or more input ports, whereas 17 calls/W needs one.",
+  "native_port": "Both physical quadratures at the original carrier, 25 GHz grid and 40 ps frame with a nominal +25 dB final gain. Core tests pass actual sampled complex output into independent W. Loaded gain and ASE affect precision across many stages. The data input and output remain native. Common-grid W uses the native data wavelength, a separate approximately 1.95 \u03bcm converter control and the pump-band result. The staggered option changes the raw W source interface and uses the same native data ports.",
+  "energy": "First-W optical pump wall efficiency 25%, signal amplifier efficiency 12.1%. Fresh W relaunches at each independent version, fixed end pump retains independently. Same17 includes first load and 16 nominal complete 0.8 dB replenishments, fixed terminal recurrence adds internal loss. Nonlinear slope 4 times the archive weak-coupling anchor unless explicitly separated. W\u00d7X with 17 columns issues 17 physical traversals of every logical mask. Program generation, control power, packaging and active locking are outside these optical estimates. Charge raw W light, fixed translation source when used, temporal network insertion and a 0.05 dB/ns buffer for one seed applied across 17 vectors. The transfer slope for the extra wavelength combination is a sensitivity assumption. Clocked temporal-interferometer electrical work is unpriced.",
+  "outcome": "For N48 at selected +25 dB the raw staggered option gives about 19.3% pair RMS, and costs 27.16 fresh /10.42 same17 fJ/MAC on the lower-loss FFT scenario. From unshifted native W columns, the additional frequency conversion takes 738.69 fresh /196.58 same17. Precompiled nonlinear coefficients have materially different optical-source requirements.",
+  "source": [
+    "optical_weight_loader.py",
+    "optical-weight-loader-panel.jsonl"
+  ],
+  "representatives": [
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "brightness": 100000,
+      "seed": 101,
+      "loader_type": "common_native_input",
+      "matrix_call_count": 1,
+      "fft_radices": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "assumed_loss_per_radix_layer_db": 0.4,
+      "first_weight_input_optical_pj": 8.883946168394145,
+      "fixed_translation_train_optical_pj_cold": 1838.6674249696473,
+      "translation_input_relative_distortion": [
+        0.0007654137779864626,
+        0.0007582069816526142
+      ],
+      "stored_replenishment_supply_multiple_of_one_load": 1,
+      "noisy_pair": 0.19340883735347728,
+      "charged_complete_fj": 738.6942204746874,
+      "extra_nonlinear_loader_guides": 1,
+      "input_weight_width_40ps_frames_min_ports_at_1g": 2
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "brightness": 100000,
+      "seed": 101,
+      "loader_type": "common_native_input",
+      "matrix_call_count": 17,
+      "fft_radices": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "assumed_loss_per_radix_layer_db": 0.4,
+      "first_weight_input_optical_pj": 36.59892714598666,
+      "fixed_translation_train_optical_pj_cold": 1838.6674249696473,
+      "translation_input_relative_distortion": [
+        0.003174629647834215,
+        0.0031457530873446504
+      ],
+      "stored_replenishment_supply_multiple_of_one_load": 4.119670071414026,
+      "noisy_pair": 0.19373186408158188,
+      "charged_complete_fj": 196.57722187580748,
+      "extra_nonlinear_loader_guides": 1,
+      "input_weight_width_40ps_frames_min_ports_at_1g": 1
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "brightness": 100000,
+      "seed": 101,
+      "loader_type": "staggered_pump_band",
+      "matrix_call_count": 1,
+      "fft_radices": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "assumed_loss_per_radix_layer_db": 0.4,
+      "first_weight_input_optical_pj": 12.726769394722776,
+      "fixed_translation_train_optical_pj_cold": 0.0,
+      "translation_input_relative_distortion": [
+        0.0,
+        0.0
+      ],
+      "stored_replenishment_supply_multiple_of_one_load": 1,
+      "noisy_pair": 0.1933220852764502,
+      "charged_complete_fj": 27.16226350107846,
+      "extra_nonlinear_loader_guides": 0,
+      "input_weight_width_40ps_frames_min_ports_at_1g": 2
+    },
+    {
+      "n": 48,
+      "k": 2,
+      "l": 2,
+      "db": 25,
+      "brightness": 100000,
+      "seed": 101,
+      "loader_type": "staggered_pump_band",
+      "matrix_call_count": 17,
+      "fft_radices": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "assumed_loss_per_radix_layer_db": 0.4,
+      "first_weight_input_optical_pj": 52.430090981227416,
+      "fixed_translation_train_optical_pj_cold": 0.0,
+      "translation_input_relative_distortion": [
+        0.0,
+        0.0
+      ],
+      "stored_replenishment_supply_multiple_of_one_load": 4.119670071414026,
+      "noisy_pair": 0.1933220852764502,
+      "charged_complete_fj": 10.421557952767618,
+      "extra_nonlinear_loader_guides": 0,
+      "input_weight_width_40ps_frames_min_ports_at_1g": 1
+    }
+  ]
+}

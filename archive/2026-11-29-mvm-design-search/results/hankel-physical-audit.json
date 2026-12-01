@@ -1,0 +1,2048 @@
+{
+  "title": "Physical audit of repeated SFG Hankel MVMs and serial controls",
+  "method": "All optical entries are conditional simulations or power estimates. No complete device was measured. The algebra reaches arbitrary real 128 by 128 matrices. Precision and energy refer to the supplied matrix ensemble and input range.",
+  "replay": "From the repository root run python models/search_hankel.py --validate --seed 1837429 --config JSON, with JSON replaced by a quoted config object from this file. NumPy and SciPy are required. For pump powers call search_hankel.pump_power_envelope(config, W).",
+  "model_sha256_at_core_validation": "de79d18e0c2a258d74aec90d385f16b2d45e75fab9d5faeb42691e6c767eeac8",
+  "validation": {
+    "matrix_seed": 1837429,
+    "matrix_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bounded_iid_vectors_per_matrix": 12,
+    "real_row_norm": 1,
+    "input_coordinate_limit": 1.7320508075688772,
+    "matrix_calibration_seed": 14028,
+    "matrix_calibration_index": 0,
+    "receiver_monte_carlo_replicates": 48,
+    "precision": "Normalized RMS over a single noisy, regenerated 128-component vector. The 48 noise realizations estimate its mean-square error. The output clips at the config clip value, default 3.",
+    "energy": "Maximum delivered pump requirement over the eight dense matrices, plus all enumerated fixed rails, per 16384 useful real MACs. The universal energy upper bound uses ideal continuous pump coefficients and the same fixed source allocation. It does not bound error."
+  },
+  "architecture": "The half-Fourier compiler synthesizes every real tile with n/2 full-output SFG Hankel maps. An internally generated third occupied band carries the idler between grouped encounters. A T/n relative delay changes the stored idler phase ramp. A full guard of (n/2-1)T/n pays for both successive advances and deskew of the emitted partials. Each final optical sum includes its normalized bright-port projection. The signed writer regenerates the source comb phase convention, timing and field scale.",
+  "assumptions": [
+    "50 GHz tooth pitch and a 20 ps Fourier read window. The input and output envelopes have the same additional guard.",
+    "Native complex pump generation has assumed 25% rail-to-shaped efficiency before 0.2 dB injection loss. Per-vector digital loading of all matrix weights is outside this optical-input boundary. Its separately reported multiplier scales as 1 / vectors per rewrite.",
+    "Each hop costs 0.2 dB on the data path and each return costs an additional 0.2 dB and 0.10 dB/ns waiting loss. The returning idler adds 0.10 dB per hop. Time routers have 0.2 dB loss per binary level, excess passive coherent-combiner loss is 0.05 dB per level, and a 160 ps switch-settling allowance is imposed.",
+    "The finite-passband, pump-depleted wave simulation includes full generated frequency families, finite reference photons, reset and electronic charge noise, clipping and 2% RMS output setting error. The nominal nonlinear calibration is extrapolated from a single selected SFG mode.",
+    "Passive carry assumes 1 degree carrier phase and 0.5 fs differential timing RMS per physical idler station, correlated across visits to that station. The optional two-tone pilot assumes 0.20 degree and 0.10 fs. It pays for two phase monitors per guide, a 1% tap per hop, pilot photons, electronics, and a 10 MHz dark calibration duty.",
+    "Peak pump powers apply to the commanded pump at the guide entrance. Each matrix repeats at the reported payload rate. Peak values are the maximum instantaneous single-guide powers over the eight matrices and all pulse positions at 64 temporal samples per tooth. Packet-on means include the illuminated guard. Frame means include idle time and exclude separate calibration probes. Carrier photon energy is evaluated at the nominal pump wavelength."
+  ],
+  "sources": [
+    {
+      "title": "De et al., supplement",
+      "url": "https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.6.L022040/Frequency_bin_unitaries_supplement.pdf",
+      "scope": "64 pump bins over 4 THz, 125 fJ shaped pump, 35 mm PPLN, 0.1% conversion and a 50 GHz output filter."
+    },
+    {
+      "title": "Kumar et al., Group-index-matched frequency conversion",
+      "url": "https://doi.org/10.3389/fphot.2022.951949",
+      "scope": "Measured two-dimensional type-II SFG response in 4 mm LNOI near 1542 and 771 nm. The two-input spectral response and its phase need characterization at the design wavelengths."
+    }
+  ],
+  "representatives": [
+    {
+      "id": "one_x_working_span",
+      "config": {
+        "width": 64,
+        "carry": 32,
+        "reuse": 32,
+        "stages": 16,
+        "rate": 1.0,
+        "slope": 1.0,
+        "read_rms": 0.083,
+        "pump_scale": 0.9,
+        "lock": "pilot",
+        "block_calibration": true,
+        "kind": "masked",
+        "signs": "golay",
+        "output_signs": "golay",
+        "input_headroom": 1.7320508075688772
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "1x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, two-pilot idler lock, bounded isolated input",
+        "energy_fj_mac": 12.559387306355356,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 17.338827238242878,
+        "rms": 0.09305154774601797,
+        "rms_worst": 0.09576625382164983,
+        "pre_read_deterministic_rms": 0.028490175325995445,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 32,
+        "parts": {
+          "nonlinear_guides": 32,
+          "pump_injection_ports": 32,
+          "idler_band_filters": 32,
+          "data_switches": 2,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 32,
+          "active_pump_controls": 8128,
+          "input_data_modulators": 128,
+          "input_splitters": 2,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 2,
+          "registered_partial_paths": 4,
+          "fixed_partial_deskew_delays": 4,
+          "time_demux_binary_switches": 2,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 32,
+          "idler_recirculation_switches": 32,
+          "partial_route_outputs": 4,
+          "matched_receiver_demux_banks": 2,
+          "read_bank_binary_switches": 0,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 0,
+          "balanced_receivers": 128,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1,
+          "balanced_phase_monitors": 64,
+          "pilot_tone_sources": 2,
+          "idler_phase_servos": 32,
+          "idler_delay_servos": 32
+        },
+        "rails_pj": {
+          "pump": 69.64693872547866,
+          "input_comb": 21.255004584459062,
+          "regenerated_comb": 63.76501375337719,
+          "phase_reference": 3.347206419869738,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 5.36,
+          "routed_partial_packets": 2.08,
+          "dual_band_gate": 2.56,
+          "pilot_probes_and_reference": 5.322537311988802,
+          "pilot_receivers_and_servos": 1.6768,
+          "receiver_calibration": 0.039500832152673304
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.9720230349375217,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.16932824652556663,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 247.4777072081347,
+        "actual_sections_per_bank": 16,
+        "actual_laps": 2,
+        "partials_per_output": 2,
+        "weak_basis_max_abs_error": 5.365152766501069e-14,
+        "grid_refinement": 0.0005084125097473217,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.09173896707902136,
+            "in_range_abs_rms": 0.0917144963352976,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 12.517500062334083
+          },
+          "orthogonal": {
+            "rms": 0.09218953333719819,
+            "in_range_abs_rms": 0.09216494240799832,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 12.504221914314574
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.1495207589480521,
+            "in_range_abs_rms": 0.1309961833513858,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 12.486317013165221,
+            "zero_row_abs_rms": 0.09018676752292003
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348767535614644,
+            "in_range_abs_rms": 0.087982856671951,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 12.486317013165221
+          },
+          "in_range_alignment": {
+            "rms": 0.1036760420341234,
+            "in_range_abs_rms": 0.18255775887068293,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 12.486317013165221,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.272658558279099
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.011103898364907584,
+        "cancel_full_chain_abs_rms": 0.08814491430170164,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 57099.49167802265,
+        "max_data_depleted": 0.002219791954957251,
+        "calibrated_gain": 1.0252026943031631
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 86.3440785496004,
+        "mean_while_packets_on_mw": 4.375782392387346,
+        "busiest_guide_frame_average_mw": 0.7127529133003809,
+        "all_compute_guides_frame_average_mw": 16.627973091071915,
+        "relative_peak_grid_change_32_to_64": 3.3306690738754696e-16,
+        "relative_pulse_power_vs_priced_pump_check": -6.280906991951163e-06
+      }
+    },
+    {
+      "id": "two_x_working_span",
+      "config": {
+        "width": 64,
+        "carry": 32,
+        "reuse": 32,
+        "stages": 16,
+        "rate": 1.0,
+        "slope": 2.0,
+        "read_rms": 0.083,
+        "pump_scale": 0.9,
+        "lock": "pilot",
+        "block_calibration": true,
+        "kind": "masked",
+        "signs": "golay",
+        "output_signs": "golay",
+        "input_headroom": 1.7320508075688772
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "2x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, two-pilot idler lock, bounded isolated input",
+        "energy_fj_mac": 9.788840262107838,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 13.18241877398309,
+        "rms": 0.09512005278489861,
+        "rms_worst": 0.09791169505615144,
+        "pre_read_deterministic_rms": 0.032055194427993774,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 32,
+        "parts": {
+          "nonlinear_guides": 32,
+          "pump_injection_ports": 32,
+          "idler_band_filters": 32,
+          "data_switches": 2,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 32,
+          "active_pump_controls": 8128,
+          "input_data_modulators": 128,
+          "input_splitters": 2,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 2,
+          "registered_partial_paths": 4,
+          "fixed_partial_deskew_delays": 4,
+          "time_demux_binary_switches": 2,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 32,
+          "idler_recirculation_switches": 32,
+          "partial_route_outputs": 4,
+          "matched_receiver_demux_banks": 2,
+          "read_bank_binary_switches": 0,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 0,
+          "balanced_receivers": 128,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1,
+          "balanced_phase_monitors": 64,
+          "pilot_tone_sources": 2,
+          "idler_phase_servos": 32,
+          "idler_delay_servos": 32
+        },
+        "rails_pj": {
+          "pump": 49.45189353668374,
+          "input_comb": 15.09183667031549,
+          "regenerated_comb": 45.27551001094647,
+          "phase_reference": 2.8109942066668507,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 5.36,
+          "routed_partial_packets": 2.08,
+          "dual_band_gate": 2.56,
+          "pilot_probes_and_reference": 5.322537311988802,
+          "pilot_receivers_and_servos": 1.6768,
+          "receiver_calibration": 0.030787117773427464
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.972044235661147,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.16909173354535534,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 247.4777072081347,
+        "actual_sections_per_bank": 16,
+        "actual_laps": 2,
+        "partials_per_output": 2,
+        "weak_basis_max_abs_error": 5.365152766501069e-14,
+        "grid_refinement": 0.0005070400718399119,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.09305165560174791,
+            "in_range_abs_rms": 0.09302683470731445,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 9.759098774975866
+          },
+          "orthogonal": {
+            "rms": 0.09362927824358072,
+            "in_range_abs_rms": 0.09360430327224747,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 9.74967080047704
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.18193405265582344,
+            "in_range_abs_rms": 0.15939369681666135,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 9.736957660723508,
+            "zero_row_abs_rms": 0.10296451057995705
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348779811176209,
+            "in_range_abs_rms": 0.08926556478270228,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 9.736957660723508
+          },
+          "in_range_alignment": {
+            "rms": 0.13672703722163929,
+            "in_range_abs_rms": 0.24075554006966735,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 9.736957660723508,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.1821984244678347
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.01198597140606865,
+        "cancel_full_chain_abs_rms": 0.08924705439761027,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 57099.49167802265,
+        "max_data_depleted": 0.003127781962774856,
+        "calibrated_gain": 1.0357675722445459
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 61.30747823372549,
+        "mean_while_packets_on_mw": 3.1069667808511015,
+        "busiest_guide_frame_average_mw": 0.5060808390361794,
+        "all_compute_guides_frame_average_mw": 11.806473767234186,
+        "relative_peak_grid_change_32_to_64": 4.440892098500626e-16,
+        "relative_pulse_power_vs_priced_pump_check": -6.2809069918401406e-06
+      }
+    },
+    {
+      "id": "four_x_equal_fullscale",
+      "config": {
+        "kind": "masked",
+        "width": 64,
+        "carry": 32,
+        "reuse": 32,
+        "stages": 8,
+        "rate": 1.0,
+        "slope": 4.0,
+        "read_rms": 0.075,
+        "pump_scale": 0.75,
+        "signs": "golay",
+        "lock": "pilot",
+        "output_signs": "golay",
+        "input_headroom": 3.0
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "4x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, two-pilot idler lock, equal headroom",
+        "energy_fj_mac": 9.805950935221096,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 12.544936310614617,
+        "rms": 0.09209267306559306,
+        "rms_worst": 0.09511899772805614,
+        "pre_read_deterministic_rms": 0.0398177584308421,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 32,
+        "parts": {
+          "nonlinear_guides": 32,
+          "pump_injection_ports": 32,
+          "idler_band_filters": 32,
+          "data_switches": 4,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 32,
+          "active_pump_controls": 8128,
+          "input_data_modulators": 128,
+          "input_splitters": 2,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 2,
+          "registered_partial_paths": 4,
+          "fixed_partial_deskew_delays": 4,
+          "time_demux_binary_switches": 0,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 32,
+          "idler_recirculation_switches": 32,
+          "partial_route_outputs": 4,
+          "matched_receiver_demux_banks": 2,
+          "read_bank_binary_switches": 0,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 0,
+          "balanced_receivers": 128,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1,
+          "balanced_phase_monitors": 64,
+          "pilot_tone_sources": 2,
+          "idler_phase_servos": 32,
+          "idler_delay_servos": 32
+        },
+        "rails_pj": {
+          "pump": 39.92069690651235,
+          "input_comb": 35.08728567997575,
+          "regenerated_comb": 35.08728567997575,
+          "phase_reference": 2.8460945442097576,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 5.36,
+          "routed_partial_packets": 2.08,
+          "dual_band_gate": 2.56,
+          "pilot_probes_and_reference": 5.322537311988802,
+          "pilot_receivers_and_servos": 1.6768
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.9720393325524291,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.16871912480262924,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 247.5247524752475,
+        "actual_sections_per_bank": 8,
+        "actual_laps": 4,
+        "partials_per_output": 2,
+        "weak_basis_max_abs_error": 5.365152766501069e-14,
+        "grid_refinement": 0.0005098100337024476,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.09089643726593834,
+            "in_range_abs_rms": 0.09087219126129538,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 9.781946334174776
+          },
+          "orthogonal": {
+            "rms": 0.09069297649995578,
+            "in_range_abs_rms": 0.09066878476708436,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 9.774336937727485
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.2528112033894917,
+            "in_range_abs_rms": 0.22148966461573583,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 9.76407605714423,
+            "zero_row_abs_rms": 0.09077881765927846
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348719732660209,
+            "in_range_abs_rms": 0.08279866644227701,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 9.76407605714423
+          },
+          "in_range_alignment": {
+            "rms": 0.20745899284980446,
+            "in_range_abs_rms": 0.36530376786339835,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 9.76407605714423,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 1.9946429185772516
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.013970340710510223,
+        "cancel_full_chain_abs_rms": 0.0828329217761565,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 57099.49167802265,
+        "max_data_depleted": 0.004973926498820669,
+        "calibrated_gain": 1.0577564356648417
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 49.49127488628184,
+        "mean_while_packets_on_mw": 2.508140139567178,
+        "busiest_guide_frame_average_mw": 0.368863861224361,
+        "all_compute_guides_frame_average_mw": 9.530932530355276,
+        "relative_peak_grid_change_32_to_64": 3.3306690738754696e-16,
+        "relative_pulse_power_vs_priced_pump_check": -6.280906991951163e-06
+      }
+    },
+    {
+      "id": "four_x_passive_lock",
+      "config": {
+        "kind": "masked",
+        "width": 64,
+        "carry": 32,
+        "reuse": 32,
+        "stages": 8,
+        "rate": 1.0,
+        "slope": 4.0,
+        "read_rms": 0.075,
+        "pump_scale": 0.75,
+        "signs": "golay",
+        "lock": "passive",
+        "output_signs": "golay",
+        "input_headroom": 3.0
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "4x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, baseline idler stability, equal headroom",
+        "energy_fj_mac": 8.80412686154793,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 10.72866549471222,
+        "rms": 0.13087086512323334,
+        "rms_worst": 0.1356486114110071,
+        "pre_read_deterministic_rms": 0.10177906351064431,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 32,
+        "parts": {
+          "nonlinear_guides": 32,
+          "pump_injection_ports": 32,
+          "idler_band_filters": 32,
+          "data_switches": 4,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 32,
+          "active_pump_controls": 8128,
+          "input_data_modulators": 128,
+          "input_splitters": 2,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 2,
+          "registered_partial_paths": 4,
+          "fixed_partial_deskew_delays": 4,
+          "time_demux_binary_switches": 0,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 32,
+          "idler_recirculation_switches": 32,
+          "partial_route_outputs": 4,
+          "matched_receiver_demux_banks": 2,
+          "read_bank_binary_switches": 0,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 0,
+          "balanced_receivers": 128,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1
+        },
+        "rails_pj": {
+          "pump": 36.528548254292474,
+          "input_comb": 32.1384528055984,
+          "regenerated_comb": 32.1384528055984,
+          "phase_reference": 2.721360634111973,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 5.36,
+          "routed_partial_packets": 2.08,
+          "dual_band_gate": 2.56
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.972047468460468,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.16878043621455058,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 250.0,
+        "actual_sections_per_bank": 8,
+        "actual_laps": 4,
+        "partials_per_output": 2,
+        "weak_basis_max_abs_error": 5.365152766501069e-14,
+        "grid_refinement": 0.0005144656062824491,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.13143811243990336,
+            "in_range_abs_rms": 0.13140305221993945,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 8.78494779931949
+          },
+          "orthogonal": {
+            "rms": 0.12407663045137524,
+            "in_range_abs_rms": 0.12404353385651963,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 8.779305647054972
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.26449456121583875,
+            "in_range_abs_rms": 0.23172553617462577,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 8.768135522950274,
+            "zero_row_abs_rms": 0.14597451858954488
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.734874593712775,
+            "in_range_abs_rms": 0.0856793694324093,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 8.768135522950274
+          },
+          "in_range_alignment": {
+            "rms": 0.19983791567673673,
+            "in_range_abs_rms": 0.35188420880617804,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 8.768135522950274,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.0139936027724037
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.028545698423142536,
+        "cancel_full_chain_abs_rms": 0.08576500593626454,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 0.0,
+        "max_data_depleted": 0.004571959872265552,
+        "calibrated_gain": 1.050593915927102
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 41.77046014057275,
+        "mean_while_packets_on_mw": 2.295018942808134,
+        "busiest_guide_frame_average_mw": 0.3259280833439062,
+        "all_compute_guides_frame_average_mw": 8.72107198267091,
+        "relative_peak_grid_change_32_to_64": 0.0,
+        "relative_pulse_power_vs_priced_pump_check": -5.8716717867834944e-06
+      }
+    },
+    {
+      "id": "four_x_empty_idler",
+      "config": {
+        "kind": "masked",
+        "width": 64,
+        "carry": 1,
+        "reuse": 32,
+        "stages": 8,
+        "rate": 1.0,
+        "slope": 4.0,
+        "read_rms": 0.075,
+        "pump_scale": 0.75,
+        "signs": "golay",
+        "lock": "passive",
+        "output_signs": "golay",
+        "input_headroom": 3.0
+      },
+      "result": {
+        "architecture": "Phase-masked full-output SFG Hankel sum",
+        "regime": "4x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, baseline idler stability, equal headroom",
+        "energy_fj_mac": 26.92529704920845,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 41.11670908595579,
+        "rms": 0.08808696545549773,
+        "rms_worst": 0.09109713139210443,
+        "pre_read_deterministic_rms": 0.032797794630705895,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 32,
+        "parts": {
+          "nonlinear_guides": 32,
+          "pump_injection_ports": 32,
+          "idler_band_filters": 32,
+          "data_switches": 4,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 32,
+          "active_pump_controls": 8128,
+          "input_data_modulators": 128,
+          "input_splitters": 2,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 126,
+          "registered_partial_paths": 128,
+          "fixed_partial_deskew_delays": 128,
+          "time_demux_binary_switches": 96,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 0,
+          "idler_recirculation_switches": 0,
+          "partial_route_outputs": 128,
+          "matched_receiver_demux_banks": 2,
+          "read_bank_binary_switches": 0,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 0,
+          "balanced_receivers": 128,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1
+        },
+        "rails_pj": {
+          "pump": 142.53399322978876,
+          "input_comb": 125.80407522662098,
+          "regenerated_comb": 125.80407522662098,
+          "phase_reference": 5.441923171200547,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 6.28,
+          "routed_partial_packets": 4.5600000000000005,
+          "dual_band_gate": 0.0
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.6675926146397608,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.005301414091109632,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 250.0,
+        "actual_sections_per_bank": 8,
+        "actual_laps": 4,
+        "partials_per_output": 64,
+        "weak_basis_max_abs_error": 5.4012350148013866e-14,
+        "grid_refinement": 0.0005149447028318362,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.08627219271767239,
+            "in_range_abs_rms": 0.08624918019872108,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 26.854559923897856
+          },
+          "orthogonal": {
+            "rms": 0.08651335786904527,
+            "in_range_abs_rms": 0.08649028102093476,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 26.93944950346833
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.11165502404190475,
+            "in_range_abs_rms": 0.09782174799272106,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 26.812547602094803,
+            "zero_row_abs_rms": 0.09313763118265253
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348696343078317,
+            "in_range_abs_rms": 0.08014000363248992,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 26.812547602094803
+          },
+          "in_range_alignment": {
+            "rms": 0.04596956963636791,
+            "in_range_abs_rms": 0.08094542812796603,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 26.812547602094803,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.4865496077323077
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.01056099744874457,
+        "cancel_full_chain_abs_rms": 0.08015819603906113,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 0.0,
+        "max_data_depleted": 0.016592199926201645,
+        "calibrated_gain": 1.0383786435655002
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 192.4724319043165,
+        "mean_while_packets_on_mw": 8.955131399858102,
+        "busiest_guide_frame_average_mw": 1.3784996358134656,
+        "all_compute_guides_frame_average_mw": 34.02949931946079,
+        "relative_peak_grid_change_32_to_64": 1.1102230246251565e-16,
+        "relative_pulse_power_vs_priced_pump_check": -6.681750949200094e-06
+      }
+    },
+    {
+      "id": "eight_guides_shared_readout",
+      "config": {
+        "width": 64,
+        "carry": 16,
+        "reuse": 16,
+        "stages": 4,
+        "rate": 0.25,
+        "slope": 8.0,
+        "read_rms": 0.075,
+        "pump_scale": 0.8,
+        "lock": "passive",
+        "block_calibration": true,
+        "kind": "masked",
+        "signs": "golay",
+        "output_signs": "golay",
+        "input_headroom": 1.7320508075688772,
+        "receiver_share": 8
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "8x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, baseline idler stability, bounded isolated input",
+        "energy_fj_mac": 9.23738735539001,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 10.477680483456677,
+        "rms": 0.0893628945933003,
+        "rms_worst": 0.09242431191881847,
+        "pre_read_deterministic_rms": 0.03485207578861067,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 8,
+        "parts": {
+          "nonlinear_guides": 8,
+          "pump_injection_ports": 8,
+          "idler_band_filters": 8,
+          "data_switches": 2,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 8,
+          "active_pump_controls": 2032,
+          "input_data_modulators": 128,
+          "input_splitters": 6,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 6,
+          "registered_partial_paths": 8,
+          "fixed_partial_deskew_delays": 8,
+          "time_demux_binary_switches": 6,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 8,
+          "idler_recirculation_switches": 8,
+          "partial_route_outputs": 8,
+          "matched_receiver_demux_banks": 1,
+          "read_bank_binary_switches": 1,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 128,
+          "balanced_receivers": 64,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1
+        },
+        "rails_pj": {
+          "pump": 35.37812237462659,
+          "input_comb": 13.662653015942004,
+          "regenerated_comb": 40.98795904782601,
+          "phase_reference": 2.5675672623888177,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 20.64,
+          "routed_partial_packets": 2.16,
+          "dual_band_gate": 2.56,
+          "read_bank_steering": 2.64,
+          "receiver_calibration": 0.029052729926550412
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.9471666261413679,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.08475204262994258,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 249.95200921423088,
+        "actual_sections_per_bank": 4,
+        "actual_laps": 4,
+        "partials_per_output": 4,
+        "weak_basis_max_abs_error": 5.384581669432009e-14,
+        "grid_refinement": 0.0004770552806372624,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.08954640025167522,
+            "in_range_abs_rms": 0.08952251436019733,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 9.216234914293386
+          },
+          "orthogonal": {
+            "rms": 0.08777387116049634,
+            "in_range_abs_rms": 0.08775045807906322,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 9.21502456316812
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.14697364974676908,
+            "in_range_abs_rms": 0.12876464315392602,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 9.200219550427628,
+            "zero_row_abs_rms": 0.0847024765114202
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348703287348428,
+            "in_range_abs_rms": 0.08093846442956197,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 9.200219550427628
+          },
+          "in_range_alignment": {
+            "rms": 0.08935020087979209,
+            "in_range_abs_rms": 0.15733212907463676,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 9.200219550427628,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.3087855429786748
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.010625777763998711,
+        "cancel_full_chain_abs_rms": 0.08086703935658189,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 0.0,
+        "max_data_depleted": 0.007081212604335141,
+        "calibrated_gain": 1.0459923386706147
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 34.18170731682356,
+        "mean_while_packets_on_mw": 2.2227407660811735,
+        "busiest_guide_frame_average_mw": 0.28238323292761675,
+        "all_compute_guides_frame_average_mw": 2.1116037277771147,
+        "relative_peak_grid_change_32_to_64": 2.220446049250313e-16,
+        "relative_pulse_power_vs_priced_pump_check": -5.473614644424529e-06
+      }
+    },
+    {
+      "id": "all_local_bands_under_6_5_thz",
+      "config": {
+        "kind": "masked",
+        "width": 32,
+        "reuse": 32,
+        "stages": 16,
+        "carry": 16,
+        "rate": 1.0,
+        "slope": 8.0,
+        "read_rms": 0.068,
+        "pump_scale": 0.9,
+        "signs": "golay",
+        "output_signs": "golay",
+        "lock": "passive",
+        "input_headroom": 1.7320508075688772,
+        "receiver_share": 8
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "8x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, baseline idler stability, bounded isolated input",
+        "energy_fj_mac": 9.116862586612202,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 12.384521167206776,
+        "rms": 0.09384463142540815,
+        "rms_worst": 0.09782291026023664,
+        "pre_read_deterministic_rms": 0.05662125235728732,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 64,
+        "parts": {
+          "nonlinear_guides": 64,
+          "pump_injection_ports": 64,
+          "idler_band_filters": 64,
+          "data_switches": 4,
+          "pump_comb_sources": 4,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 64,
+          "active_pump_controls": 8064,
+          "input_data_modulators": 128,
+          "input_splitters": 4,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 12,
+          "registered_partial_paths": 16,
+          "fixed_partial_deskew_delays": 16,
+          "time_demux_binary_switches": 12,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 64,
+          "idler_recirculation_switches": 64,
+          "partial_route_outputs": 16,
+          "matched_receiver_demux_banks": 1,
+          "read_bank_binary_switches": 3,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 128,
+          "balanced_receivers": 32,
+          "held_samples": 384,
+          "extra_hold_selectors": 256,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1
+        },
+        "rails_pj": {
+          "pump": 44.812138253818276,
+          "input_comb": 13.732900572080979,
+          "regenerated_comb": 41.19870171624294,
+          "phase_reference": 2.7409360769121256,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 6.056,
+          "routed_partial_packets": 2.32,
+          "dual_band_gate": 5.12,
+          "read_bank_steering": 2.67
+        },
+        "visits": 256,
+        "independent_mac_per_transit": 64.0,
+        "spectral_teeth": 63,
+        "spectral_span_thz": 3.1,
+        "raw_idler_bins": 94,
+        "raw_idler_span_thz": 4.65,
+        "pump_source_union_span_thz": 7.9,
+        "idler_family_in_band": 0.9516776016165521,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.08509408728829168,
+        "comb_envelope_ps": 29.375,
+        "slot_spacing_ps": 250.0,
+        "actual_sections_per_bank": 16,
+        "actual_laps": 2,
+        "partials_per_output": 4,
+        "weak_basis_max_abs_error": 3.3306690738754696e-14,
+        "grid_refinement": 0.0008143221566893302,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.09166770672131452,
+            "in_range_abs_rms": 0.09164325498580511,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 9.096447959611638
+          },
+          "orthogonal": {
+            "rms": 0.09366201011253043,
+            "in_range_abs_rms": 0.0936370264101944,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 9.09695254214673
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.20031477912970724,
+            "in_range_abs_rms": 0.17549717991990793,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 9.111242923051488,
+            "zero_row_abs_rms": 0.10205458318916252
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348666446467159,
+            "in_range_abs_rms": 0.07660748246164004,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 9.111242923051488
+          },
+          "in_range_alignment": {
+            "rms": 0.13876433865425988,
+            "in_range_abs_rms": 0.24434291837217662,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 9.111242923051488,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.2492119227680116
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.01613086512838657,
+        "cancel_full_chain_abs_rms": 0.07657785377704011,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.96875,
+        "pilot_photons_per_tone": 0.0,
+        "max_data_depleted": 0.00978316744769081,
+        "calibrated_gain": 1.0389482650405468
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 33.33931075346816,
+        "mean_while_packets_on_mw": 1.422615782908178,
+        "busiest_guide_frame_average_mw": 0.25986204026988435,
+        "all_compute_guides_frame_average_mw": 10.6980706874695,
+        "relative_peak_grid_change_32_to_64": 0.0,
+        "relative_pulse_power_vs_priced_pump_check": -6.956486069287227e-05
+      }
+    },
+    {
+      "id": "one_x_wide_pump",
+      "config": {
+        "kind": "masked",
+        "width": 128,
+        "carry": 32,
+        "reuse": 32,
+        "stages": 16,
+        "rate": 1.0,
+        "slope": 1.0,
+        "read_rms": 0.08,
+        "pump_scale": 0.9,
+        "signs": "golay",
+        "lock": "pilot",
+        "output_signs": "golay",
+        "input_headroom": 1.7320508075688772
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "1x SFG at 20 ps, native complex pump, 12.7 THz pump stretch, two-pilot idler lock, bounded isolated input",
+        "energy_fj_mac": 9.779885894762137,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 13.287577409030549,
+        "rms": 0.09079768427956,
+        "rms_worst": 0.09414775409003934,
+        "pre_read_deterministic_rms": 0.026758740752361013,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 16,
+        "parts": {
+          "nonlinear_guides": 16,
+          "pump_injection_ports": 16,
+          "idler_band_filters": 16,
+          "data_switches": 1,
+          "pump_comb_sources": 1,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 16,
+          "active_pump_controls": 8160,
+          "input_data_modulators": 128,
+          "input_splitters": 1,
+          "wdm_input_demux": 0,
+          "output_accumulator_couplers": 1,
+          "registered_partial_paths": 2,
+          "fixed_partial_deskew_delays": 2,
+          "time_demux_binary_switches": 1,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 16,
+          "idler_recirculation_switches": 16,
+          "partial_route_outputs": 2,
+          "matched_receiver_demux_banks": 1,
+          "read_bank_binary_switches": 0,
+          "read_bank_deskew_delays": 0,
+          "read_bank_hold_selectors": 0,
+          "balanced_receivers": 128,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1,
+          "balanced_phase_monitors": 32,
+          "pilot_tone_sources": 2,
+          "idler_phase_servos": 16,
+          "idler_delay_servos": 16
+        },
+        "rails_pj": {
+          "pump": 52.07099004047544,
+          "input_comb": 15.821119928972495,
+          "regenerated_comb": 47.46335978691749,
+          "phase_reference": 2.8900191578359533,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 5.18,
+          "routed_partial_packets": 2.04,
+          "dual_band_gate": 1.28,
+          "pilot_probes_and_reference": 1.9297615855814414,
+          "pilot_receivers_and_servos": 0.8384
+        },
+        "visits": 64,
+        "independent_mac_per_transit": 256.0,
+        "spectral_teeth": 255,
+        "spectral_span_thz": 12.700000000000001,
+        "raw_idler_bins": 382,
+        "raw_idler_span_thz": 19.05,
+        "pump_source_union_span_thz": 12.700000000000001,
+        "idler_family_in_band": 0.9693816472275092,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.1687792325416031,
+        "comb_envelope_ps": 29.84375,
+        "slot_spacing_ps": 247.5247524752475,
+        "actual_sections_per_bank": 16,
+        "actual_laps": 2,
+        "partials_per_output": 2,
+        "weak_basis_max_abs_error": 9.903189379656396e-14,
+        "grid_refinement": 0.00013726818748684128,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.08960697331335618,
+            "in_range_abs_rms": 0.08958307126442724,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 9.735086751563086
+          },
+          "orthogonal": {
+            "rms": 0.08837587192743077,
+            "in_range_abs_rms": 0.08835229826639926,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 9.734489074403154
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.198995435684205,
+            "in_range_abs_rms": 0.1743412938937374,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 9.705193582477841,
+            "zero_row_abs_rms": 0.09782236883539747
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.734876036446053,
+            "in_range_abs_rms": 0.08722479548781063,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 9.705193582477841
+          },
+          "in_range_alignment": {
+            "rms": 0.140633503453833,
+            "in_range_abs_rms": 0.2476342336083208,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 9.705193582477841,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.170609842172858
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.010771224461554466,
+        "cancel_full_chain_abs_rms": 0.08701757644300462,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.9921875,
+        "pilot_photons_per_tone": 41404.46525317176,
+        "max_data_depleted": 0.0024311786703735683,
+        "calibrated_gain": 1.0387714463933462
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 93.35484182183704,
+        "mean_while_packets_on_mw": 6.508653902841959,
+        "busiest_guide_frame_average_mw": 1.0058264208224796,
+        "all_compute_guides_frame_average_mw": 12.431528954428142,
+        "relative_peak_grid_change_32_to_64": 0.0004759432918508555,
+        "relative_pulse_power_vs_priced_pump_check": -2.6014179145938954e-05
+      }
+    },
+    {
+      "id": "structured_precision_candidate",
+      "config": {
+        "kind": "masked",
+        "width": 64,
+        "carry": 8,
+        "reuse": 16,
+        "stages": 4,
+        "rate": 1.0,
+        "slope": 8.0,
+        "read_rms": 0.07,
+        "pump_scale": 0.6,
+        "signs": "golay",
+        "output_signs": "random",
+        "input_headroom": 1.7320508075688772,
+        "lock": "passive",
+        "receiver_share": 2
+      },
+      "result": {
+        "architecture": "Coherently accumulated SFG Hankel sum",
+        "regime": "8x SFG at 20 ps, native complex pump, 6.5 THz pump envelope, baseline idler stability, bounded isolated input",
+        "energy_fj_mac": 9.727986700811881,
+        "ideal_unit_rownorm_energy_upper_fj_mac": 11.168787680666732,
+        "rms": 0.08752966534031989,
+        "rms_worst": 0.09064095922572676,
+        "pre_read_deterministic_rms": 0.04221168800737165,
+        "ideal_clipping_rms": 0.014843198976676568,
+        "guides": 32,
+        "parts": {
+          "nonlinear_guides": 32,
+          "pump_injection_ports": 32,
+          "idler_band_filters": 32,
+          "data_switches": 8,
+          "pump_comb_sources": 2,
+          "input_comb_sources": 1,
+          "output_comb_sources": 1,
+          "lo_sources": 1,
+          "simultaneous_pump_programmers": 32,
+          "active_pump_controls": 8128,
+          "input_data_modulators": 128,
+          "input_splitters": 6,
+          "wdm_input_demux": 1,
+          "output_accumulator_couplers": 14,
+          "registered_partial_paths": 16,
+          "fixed_partial_deskew_delays": 16,
+          "time_demux_binary_switches": 8,
+          "common_output_quadrature_settings": 128,
+          "incremental_idler_delays": 32,
+          "idler_recirculation_switches": 32,
+          "partial_route_outputs": 16,
+          "matched_receiver_demux_banks": 1,
+          "read_bank_binary_switches": 1,
+          "read_bank_deskew_delays": 1,
+          "read_bank_hold_selectors": 128,
+          "balanced_receivers": 64,
+          "held_samples": 128,
+          "extra_hold_selectors": 0,
+          "native_output_modulators": 128,
+          "wdm_output_mux": 1
+        },
+        "rails_pj": {
+          "pump": 29.93015740763589,
+          "input_comb": 20.71075187844889,
+          "regenerated_comb": 62.13225563534667,
+          "phase_reference": 2.9101691846704494,
+          "input_drivers": 7.68,
+          "signed_receiver_and_output_driver": 23.04,
+          "timing_and_controls": 5.48,
+          "routed_partial_packets": 2.32,
+          "dual_band_gate": 2.56,
+          "read_bank_steering": 2.62
+        },
+        "visits": 128,
+        "independent_mac_per_transit": 128.0,
+        "spectral_teeth": 127,
+        "spectral_span_thz": 6.300000000000001,
+        "raw_idler_bins": 190,
+        "raw_idler_span_thz": 9.450000000000001,
+        "pump_source_union_span_thz": 9.5,
+        "idler_family_in_band": 0.9086657214792596,
+        "measured_quadrature_fraction_of_all_extracted_idler": 0.04242217463914671,
+        "comb_envelope_ps": 29.6875,
+        "slot_spacing_ps": 250.0,
+        "actual_sections_per_bank": 4,
+        "actual_laps": 4,
+        "partials_per_output": 8,
+        "weak_basis_max_abs_error": 5.412337245047638e-14,
+        "grid_refinement": 0.0005992637496147477,
+        "challenge_cases": {
+          "signed_permutation": {
+            "rms": 0.08636316302691426,
+            "in_range_abs_rms": 0.08634012624225344,
+            "max_target": 1.730058963476195,
+            "energy_fj_mac": 9.7116108659982
+          },
+          "orthogonal": {
+            "rms": 0.08830035107811514,
+            "in_range_abs_rms": 0.08827679756175508,
+            "max_target": 2.786201108011918,
+            "energy_fj_mac": 9.718098444575515
+          },
+          "singular_repeated_and_zero_rows": {
+            "rms": 0.11101440660516385,
+            "in_range_abs_rms": 0.09726049857296282,
+            "max_target": 1.2687239053232455,
+            "energy_fj_mac": 9.650744478047882,
+            "zero_row_abs_rms": 0.09202708702538126
+          },
+          "aligned_and_cancelling": {
+            "rms": 0.7348679062990944,
+            "in_range_abs_rms": 0.07811770716957184,
+            "max_target": 11.313708498984763,
+            "energy_fj_mac": 9.650744478047882
+          },
+          "in_range_alignment": {
+            "rms": 0.050987367356033986,
+            "in_range_abs_rms": 0.08978100757521347,
+            "max_target": 2.4999999999999996,
+            "energy_fj_mac": 9.650744478047882,
+            "aligned_target": 2.5,
+            "aligned_mean_abs_emitted": 2.437130601228819
+          }
+        },
+        "aligned_expected": 11.313708498984761,
+        "aligned_mean_emitted": 3.0,
+        "cancel_abs_rms": 0.014883755214718275,
+        "cancel_full_chain_abs_rms": 0.07686791798730615,
+        "weight_load_fj_mac_per_fj_per_real_setting": 1.984375,
+        "pilot_photons_per_tone": 0.0,
+        "max_data_depleted": 0.00804651386536892,
+        "calibrated_gain": 1.0356374973580382
+      },
+      "maxima_across_eight_programs": {
+        "max_instantaneous_single_guide_mw": 28.343463274998697,
+        "mean_while_packets_on_mw": 1.8804712981587284,
+        "busiest_guide_frame_average_mw": 0.2577709032448865,
+        "all_compute_guides_frame_average_mw": 7.145790933003168,
+        "relative_peak_grid_change_32_to_64": 0.0012854621572003788,
+        "relative_pulse_power_vs_priced_pump_check": 2.98460734615702e-06
+      }
+    }
+  ],
+  "energy_bound": "For n-wide tiles, the exact Fourier pumps have total squared coefficient norm 2*128/n for unit-norm rows. The guarded period consumes at most twice the complete-period optical energy. Multiplying by the largest inverse product of stage data transmission and remaining idler transmission bounds the required pump energy. Rank-deficient and adversarial transfer errors can exceed the dense ensemble errors.",
+  "finite_pump_setting": {
+    "scope": "The same numerical source and receiver calibration are used. Quantize each programmed complex pump coefficient with the indicated real I/Q precision and a per-packet range. Add independent 1% relative amplitude and 0.5 degree phase errors per tone. This prices the resulting optical pump and excludes upstream digital setting work.",
+    "cases": [
+      {
+        "representative": "two_x_working_span",
+        "weight_bits": 6,
+        "quantizer": "packet",
+        "pump_amplitude_rms": 0.01,
+        "pump_tooth_phase_deg": 0.5,
+        "result": {
+          "energy_fj_mac": 9.793745204840008,
+          "rms": 0.09822513882709959,
+          "rms_worst": 0.1011512446266152,
+          "pre_read_deterministic_rms": 0.04068481803738761,
+          "grid_refinement": 0.0005198927973884149,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.09371885984877472,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.18604503949196347,
+            "in_range_alignment": 0.13695536177043235
+          }
+        }
+      },
+      {
+        "representative": "two_x_working_span",
+        "weight_bits": 8,
+        "quantizer": "packet",
+        "pump_amplitude_rms": 0.01,
+        "pump_tooth_phase_deg": 0.5,
+        "result": {
+          "energy_fj_mac": 9.79014201450123,
+          "rms": 0.09589650917849322,
+          "rms_worst": 0.09864469805434313,
+          "pre_read_deterministic_rms": 0.03413662253523668,
+          "grid_refinement": 0.0005115118618106661,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.0913441764449511,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.18119476384461228,
+            "in_range_alignment": 0.13547966609026693
+          }
+        }
+      },
+      {
+        "representative": "two_x_working_span",
+        "weight_bits": 10,
+        "quantizer": "packet",
+        "pump_amplitude_rms": 0.01,
+        "pump_tooth_phase_deg": 0.5,
+        "result": {
+          "energy_fj_mac": 9.79046407017927,
+          "rms": 0.09572692450527456,
+          "rms_worst": 0.09853674383247583,
+          "pre_read_deterministic_rms": 0.0336248420387242,
+          "grid_refinement": 0.0005087406605570744,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.08934141928060922,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.18098959121560915,
+            "in_range_alignment": 0.13592092764764316
+          }
+        }
+      },
+      {
+        "representative": "eight_guides_shared_readout",
+        "weight_bits": 6,
+        "quantizer": "packet",
+        "pump_amplitude_rms": 0.01,
+        "pump_tooth_phase_deg": 0.5,
+        "result": {
+          "energy_fj_mac": 9.240258257763509,
+          "rms": 0.09294741157289901,
+          "rms_worst": 0.09678265823964508,
+          "pre_read_deterministic_rms": 0.043623869879013795,
+          "grid_refinement": 0.0004872042412868123,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.08628667814877825,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.15189186734924554,
+            "in_range_alignment": 0.09065908370060594
+          }
+        }
+      },
+      {
+        "representative": "eight_guides_shared_readout",
+        "weight_bits": 8,
+        "quantizer": "packet",
+        "pump_amplitude_rms": 0.01,
+        "pump_tooth_phase_deg": 0.5,
+        "result": {
+          "energy_fj_mac": 9.237235383339497,
+          "rms": 0.0898474347320731,
+          "rms_worst": 0.09295619293391064,
+          "pre_read_deterministic_rms": 0.03637449401943178,
+          "grid_refinement": 0.0004788119930287372,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.08242383119199705,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.14823231614543245,
+            "in_range_alignment": 0.0896485252801959
+          }
+        }
+      },
+      {
+        "representative": "eight_guides_shared_readout",
+        "weight_bits": 10,
+        "quantizer": "packet",
+        "pump_amplitude_rms": 0.01,
+        "pump_tooth_phase_deg": 0.5,
+        "result": {
+          "energy_fj_mac": 9.237575614050984,
+          "rms": 0.0898789044631908,
+          "rms_worst": 0.09344315873682203,
+          "pre_read_deterministic_rms": 0.03621415228781939,
+          "grid_refinement": 0.0004762534085192844,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.0822226882545721,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.14740267683703873,
+            "in_range_alignment": 0.08993696392102418
+          }
+        }
+      }
+    ]
+  },
+  "alternate_matrix_and_physical_phase_seeds": [
+    {
+      "representative": "two_x_working_span",
+      "seed": 744018,
+      "result": {
+        "energy_fj_mac": 9.778188235744457,
+        "rms": 0.09683087143118342,
+        "rms_worst": 0.10267957534340615,
+        "pre_read_deterministic_rms": 0.03159866757073338,
+        "grid_refinement": 0.0005258489708418687,
+        "min_weak_triplet_field": 1.0,
+        "cancel_full_chain_abs_rms": 0.08919276092436514,
+        "range_test_rms": {
+          "singular_repeated_and_zero_rows": 0.17379106644352366,
+          "in_range_alignment": 0.13578527957361133
+        }
+      }
+    },
+    {
+      "representative": "two_x_working_span",
+      "seed": 11341,
+      "result": {
+        "energy_fj_mac": 9.770128919718212,
+        "rms": 0.09708603829794617,
+        "rms_worst": 0.0988951044795147,
+        "pre_read_deterministic_rms": 0.033776881591098276,
+        "grid_refinement": 0.0001948181566586112,
+        "min_weak_triplet_field": 1.0,
+        "cancel_full_chain_abs_rms": 0.0898725715548436,
+        "range_test_rms": {
+          "singular_repeated_and_zero_rows": 0.22375612374916026,
+          "in_range_alignment": 0.1364596254737169
+        }
+      }
+    },
+    {
+      "representative": "eight_guides_shared_readout",
+      "seed": 744018,
+      "result": {
+        "energy_fj_mac": 9.224528438906674,
+        "rms": 0.09323731729930218,
+        "rms_worst": 0.09929688726048673,
+        "pre_read_deterministic_rms": 0.03893695139848824,
+        "grid_refinement": 0.0005285672029688246,
+        "min_weak_triplet_field": 1.0,
+        "cancel_full_chain_abs_rms": 0.08265891366162864,
+        "range_test_rms": {
+          "singular_repeated_and_zero_rows": 0.1328400562669611,
+          "in_range_alignment": 0.08741616127065653
+        }
+      }
+    },
+    {
+      "representative": "eight_guides_shared_readout",
+      "seed": 11341,
+      "result": {
+        "energy_fj_mac": 9.218153842252091,
+        "rms": 0.094648752585873,
+        "rms_worst": 0.09674941590034052,
+        "pre_read_deterministic_rms": 0.04349705607142937,
+        "grid_refinement": 0.0002050979797685508,
+        "min_weak_triplet_field": 1.0,
+        "cancel_full_chain_abs_rms": 0.08197657799185683,
+        "range_test_rms": {
+          "singular_repeated_and_zero_rows": 0.16961932847179967,
+          "in_range_alignment": 0.0913278717340765
+        }
+      }
+    }
+  ],
+  "basis_probes_at_physical_brightness": {
+    "method": "On held-out dense matrix 0 at seed 1837429, propagate all 128 unit basis vectors in batches of eight. Freeze the independent block receiver calibration and apply the same single-vector readout. Typical ideal basis-output RMS is 1/sqrt(128), whereas the dense-input benchmark output RMS is about 1. Averaging 48 basis reads costs 48 exposures.",
+    "cases": [
+      {
+        "representative": "two_x_working_span",
+        "basis_single_relative_rms": 0.9984746368162016,
+        "basis_single_absolute_rms": 0.08825352331693892,
+        "average_of_48_relative_rms": 0.14822634388048136,
+        "deterministic_relative_rms": 0.03372513037720459,
+        "max_deterministic_coefficient_abs_error": 0.016764437493665352
+      },
+      {
+        "representative": "eight_guides_shared_readout",
+        "basis_single_relative_rms": 0.9137037888601283,
+        "basis_single_absolute_rms": 0.08076076813735478,
+        "average_of_48_relative_rms": 0.1377272332626637,
+        "deterministic_relative_rms": 0.03728331672093717,
+        "max_deterministic_coefficient_abs_error": 0.014047625512641784
+      }
+    ]
+  },
+  "in_guide_group_velocity_mismatch": {
+    "base_config": {
+      "kind": "masked",
+      "width": 64,
+      "carry": 32,
+      "reuse": 32,
+      "stages": 8,
+      "rate": 1.0,
+      "slope": 4.0,
+      "read_rms": 0.075,
+      "pump_scale": 0.75,
+      "signs": "golay",
+      "lock": "pilot",
+      "output_signs": "golay",
+      "input_headroom": 1.7320508075688772
+    },
+    "method": "Pump and idler group delays are relative to data over the entire guide. A centered launch and collection remove known exterior linear phase slopes. Split-step integration transports the pump and idler between coupled three-wave RK4 steps. Optional equalization divides each target coefficient by its measured or known weak sinc field transfer before programming. It cannot compensate a zero. Higher dispersion, longitudinal poling errors, unrelated nonlinear processes and guard switching transients are outside this sensitivity test.",
+    "cases": [
+      {
+        "overrides": {
+          "pump_walkoff_fs": 0,
+          "idler_walkoff_fs": 0,
+          "walkoff_equalization": false
+        },
+        "result": {
+          "energy_fj_mac": 8.571302691473052,
+          "rms": 0.09302101104939288,
+          "rms_worst": 0.09586989941544283,
+          "pre_read_deterministic_rms": 0.04160147227548679,
+          "grid_refinement": 0.0005129285268946059,
+          "min_weak_triplet_field": 1.0,
+          "cancel_full_chain_abs_rms": 0.08396424612824176,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.21680277186532124,
+            "in_range_alignment": 0.1639494108461367
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 50,
+          "idler_walkoff_fs": -50,
+          "walkoff_equalization": false
+        },
+        "result": {
+          "energy_fj_mac": 8.571302691473052,
+          "rms": 0.0960898964629962,
+          "rms_worst": 0.09947503872793291,
+          "pre_read_deterministic_rms": 0.04579934409583934,
+          "grid_refinement": 0.0005104343247179948,
+          "min_weak_triplet_field": 0.910685380947839,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08459828616879304,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.2117981667217543,
+            "in_range_alignment": 0.15932192604673892
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 100,
+          "idler_walkoff_fs": -100,
+          "walkoff_equalization": false
+        },
+        "result": {
+          "energy_fj_mac": 8.571302691473052,
+          "rms": 0.12195750738058453,
+          "rms_worst": 0.125357331104341,
+          "pre_read_deterministic_rms": 0.08467830449426417,
+          "grid_refinement": 0.0005747151777332389,
+          "min_weak_triplet_field": 0.6711591749201067,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08980470122204076,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.21238589907353495,
+            "in_range_alignment": 0.15271667865298505
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 100,
+          "idler_walkoff_fs": 100,
+          "walkoff_equalization": false
+        },
+        "result": {
+          "energy_fj_mac": 8.571302691473052,
+          "rms": 0.09424213676996064,
+          "rms_worst": 0.09706106605739354,
+          "pre_read_deterministic_rms": 0.04251734593455677,
+          "grid_refinement": 0.0004856641241580926,
+          "min_weak_triplet_field": 0.9596919581800297,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08506020183604301,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.21013557333403216,
+            "in_range_alignment": 0.1595612168755987
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 50,
+          "idler_walkoff_fs": -50,
+          "walkoff_equalization": true
+        },
+        "result": {
+          "energy_fj_mac": 8.643867587486657,
+          "rms": 0.09328072842572283,
+          "rms_worst": 0.0964690887103019,
+          "pre_read_deterministic_rms": 0.04197382010656506,
+          "grid_refinement": 0.0005218134305189031,
+          "min_weak_triplet_field": 0.910685380947839,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08257096270782341,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.21719299168891867,
+            "in_range_alignment": 0.16467694183140166
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 100,
+          "idler_walkoff_fs": -100,
+          "walkoff_equalization": true
+        },
+        "result": {
+          "energy_fj_mac": 8.910776897674596,
+          "rms": 0.09315965658796929,
+          "rms_worst": 0.09592697797056866,
+          "pre_read_deterministic_rms": 0.04275543136001907,
+          "grid_refinement": 0.0006193119419761973,
+          "min_weak_triplet_field": 0.6711591749201067,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08318190957002167,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.2174762484567914,
+            "in_range_alignment": 0.1677338425243236
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 150,
+          "idler_walkoff_fs": -150,
+          "walkoff_equalization": true
+        },
+        "result": {
+          "energy_fj_mac": 9.65082123875221,
+          "rms": 0.0933421991339817,
+          "rms_worst": 0.09665486966456731,
+          "pre_read_deterministic_rms": 0.04336641870060224,
+          "grid_refinement": 0.0007146376159568055,
+          "min_weak_triplet_field": 0.3559482815874706,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08334992520593416,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.21842278005543045,
+            "in_range_alignment": 0.17071038503768654
+          }
+        }
+      },
+      {
+        "overrides": {
+          "pump_walkoff_fs": 250,
+          "idler_walkoff_fs": 100,
+          "walkoff_equalization": true
+        },
+        "result": {
+          "energy_fj_mac": 9.274352665876842,
+          "rms": 0.09118852808899294,
+          "rms_worst": 0.09427757030838008,
+          "pre_read_deterministic_rms": 0.03842027451475101,
+          "grid_refinement": 0.0006764175948729637,
+          "min_weak_triplet_field": 0.46369900070811987,
+          "weak_triplet_sinc_relative_error": 8.818390994536074e-06,
+          "cancel_full_chain_abs_rms": 0.08181543738790095,
+          "range_test_rms": {
+            "singular_repeated_and_zero_rows": 0.21584647199721518,
+            "in_range_alignment": 0.1699365329361864
+          }
+        }
+      }
+    ]
+  },
+  "expanded_output_headroom": {
+    "method": "Deterministic aligned input screening on the shared-reader eight-guide architecture. Use one short independent dense calibration, frozen operating point, and repeated-row all-ones input. Ideal absolute output per nonzero row equals sqrt(128). Frame energy uses the single held-out dense program.",
+    "cases": [
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.8,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 3.0
+        },
+        "energy_fj_mac": 9.607944690234216,
+        "screen_dense_rms": 0.08646750771257794,
+        "deterministic_mean_abs_aligned": 3.0,
+        "deterministic_cancel_abs_rms": 0.01087034225539796
+      },
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.8,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 6.0
+        },
+        "energy_fj_mac": 14.293058529679563,
+        "screen_dense_rms": 0.08930524107317221,
+        "deterministic_mean_abs_aligned": 6.0,
+        "deterministic_cancel_abs_rms": 0.015000099846727283
+      },
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.15,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 12.0
+        },
+        "energy_fj_mac": 70.95522061349946,
+        "screen_dense_rms": 0.08746096298367087,
+        "deterministic_mean_abs_aligned": 10.675881293298172,
+        "deterministic_cancel_abs_rms": 0.0098163429684135
+      },
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.3,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 12.0
+        },
+        "energy_fj_mac": 39.717647438446726,
+        "screen_dense_rms": 0.08613941939822174,
+        "deterministic_mean_abs_aligned": 9.922391661238953,
+        "deterministic_cancel_abs_rms": 0.01222669768588864
+      },
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.8,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 12.0
+        },
+        "energy_fj_mac": 24.13356964293109,
+        "screen_dense_rms": 0.1032519504813855,
+        "deterministic_mean_abs_aligned": 7.574692717995716,
+        "deterministic_cancel_abs_rms": 0.025092810556963507
+      },
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.15,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 20.0
+        },
+        "energy_fj_mac": 114.71946562149871,
+        "screen_dense_rms": 0.08547415156773094,
+        "deterministic_mean_abs_aligned": 10.18323310505414,
+        "deterministic_cancel_abs_rms": 0.011149631859248655
+      },
+      {
+        "config": {
+          "width": 64,
+          "carry": 16,
+          "reuse": 16,
+          "stages": 4,
+          "rate": 0.25,
+          "slope": 8.0,
+          "read_rms": 0.07,
+          "pump_scale": 0.8,
+          "lock": "passive",
+          "block_calibration": false,
+          "kind": "masked",
+          "signs": "golay",
+          "output_signs": "golay",
+          "input_headroom": 1.7320508075688772,
+          "receiver_share": 8,
+          "clip": 20.0
+        },
+        "energy_fj_mac": 37.38203250691756,
+        "screen_dense_rms": 0.130331810317567,
+        "deterministic_mean_abs_aligned": 5.388785286415214,
+        "deterministic_cancel_abs_rms": 0.037547876897413936
+      }
+    ]
+  },
+  "serial_product_controls": {
+    "scope": "66 programmed factors reach a generic class with unrestricted complex taps. These run a planted 128-mode factor program at real finite power. A calibrated deterministic test and the separate balanced-amplifier noise screen are different populations. No arbitrary-dense numerical compiler or physical broadband reference restoration was demonstrated.",
+    "cases": [
+      {
+        "config": {
+          "kind": "fwm",
+          "sections": 11,
+          "rate": 1.0,
+          "pump_mw": 50.0,
+          "ref_mw": 50.0,
+          "packet_pj": 1.024
+        },
+        "result": {
+          "energy_fj_mac": 88.43798956878827,
+          "planted_deterministic_rms": 0.42209454971497345,
+          "balanced_factor_noise_rms": 0.08948140204258768,
+          "grid_refinement": 1.185023731201192e-08,
+          "guides": 11,
+          "visits": 66,
+          "parts": {
+            "nonlinear_guides": 11,
+            "pump_injection_ports": 11,
+            "pump_comb_sources": 1,
+            "reference_sources": 1,
+            "input_comb_sources": 1,
+            "simultaneous_pump_programmers": 11,
+            "active_pump_controls": 5610,
+            "idler_band_filters": 11,
+            "optical_restoring_amplifiers": 11,
+            "input_and_dump_switches": 1,
+            "input_data_modulators": 128,
+            "native_output_modulators": 0,
+            "coherent_native_output_mux": 1
+          },
+          "rails_pj": {
+            "weight_source": 731.3019390581718,
+            "optical_reference": 208.42105263157896,
+            "stage_restoration": 456.49057248027015,
+            "extraction": 4.192103983829287,
+            "initial_comb": 33.88235294117647,
+            "input_drivers": 7.68,
+            "routing_and_control": 7.0
+          },
+          "regime": "archived 0.468 family FWM at 50/50 mW"
+        }
+      },
+      {
+        "config": {
+          "kind": "fwm",
+          "sections": 11,
+          "rate": 1.0,
+          "pump_mw": 33.33,
+          "ref_mw": 75.0,
+          "packet_pj": 1.024
+        },
+        "result": {
+          "energy_fj_mac": 79.9179459307829,
+          "planted_deterministic_rms": 0.42035305667546313,
+          "balanced_factor_noise_rms": 0.08948558103592551,
+          "grid_refinement": 1.2155672317813566e-08,
+          "guides": 11,
+          "visits": 66,
+          "parts": {
+            "nonlinear_guides": 11,
+            "pump_injection_ports": 11,
+            "pump_comb_sources": 1,
+            "reference_sources": 1,
+            "input_comb_sources": 1,
+            "simultaneous_pump_programmers": 11,
+            "active_pump_controls": 5610,
+            "idler_band_filters": 11,
+            "optical_restoring_amplifiers": 11,
+            "input_and_dump_switches": 1,
+            "input_data_modulators": 128,
+            "native_output_modulators": 0,
+            "coherent_native_output_mux": 1
+          },
+          "rails_pj": {
+            "weight_source": 487.4858725761773,
+            "optical_reference": 312.63157894736844,
+            "stage_restoration": 456.50371768139536,
+            "extraction": 4.192103983829287,
+            "initial_comb": 33.88235294117647,
+            "input_drivers": 7.68,
+            "routing_and_control": 7.0
+          },
+          "regime": "archived 0.468 family FWM at 50/50 mW"
+        }
+      },
+      {
+        "config": {
+          "kind": "dfg",
+          "sections": 11,
+          "rate": 1.0,
+          "pump_mw": 33.33,
+          "ref_mw": 75.0,
+          "packet_pj": 1.024
+        },
+        "result": {
+          "energy_fj_mac": 67.71602954350824,
+          "planted_deterministic_rms": 0.2440208166728473,
+          "balanced_factor_noise_rms": 0.2302853868090171,
+          "grid_refinement": 1.7570297245690954e-09,
+          "guides": 11,
+          "visits": 66,
+          "parts": {
+            "nonlinear_guides": 11,
+            "pump_injection_ports": 11,
+            "pump_comb_sources": 1,
+            "reference_sources": 0,
+            "input_comb_sources": 1,
+            "simultaneous_pump_programmers": 11,
+            "active_pump_controls": 5610,
+            "idler_band_filters": 11,
+            "optical_restoring_amplifiers": 11,
+            "input_and_dump_switches": 1,
+            "input_data_modulators": 128,
+            "native_output_modulators": 0,
+            "coherent_native_output_mux": 1
+          },
+          "rails_pj": {
+            "weight_source": 487.4858725761773,
+            "optical_reference": 0.0,
+            "stage_restoration": 569.2190985396555,
+            "extraction": 4.192103983829287,
+            "initial_comb": 33.88235294117647,
+            "input_drivers": 7.68,
+            "routing_and_control": 7.0
+          },
+          "regime": "archived DFG 2 W^-1 single-triplet slope"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,737 @@
+[
+ {
+  "card": "locked-real128",
+  "matrix_n": 128,
+  "external_rails": 2,
+  "native_teeth": 64,
+  "read_shutter_ps": 0.0,
+  "assumed_guard_edge_ps": 1.5,
+  "site_prices_or_assumptions": {
+   "ppln": 1.25,
+   "eo_gate_including_guard_and_register_selectors": 1.0,
+   "gain_die": 0.75,
+   "bypass_complex_trim": 1.0,
+   "triplexer": 0.35,
+   "mode_and_band_filter": 0.75,
+   "carrier_trim": 0.06,
+   "one_to_eight_tree": 0.6,
+   "local_couplers": 0.035,
+   "shared_guard_auxiliaries_monitor_taps_and_dumps": 1.5
+  },
+  "per_bank_components": [
+   {
+    "ppln": 8,
+    "triplexer": 16,
+    "eo_gate_including_guard_and_register_selectors": 12,
+    "carrier_trim": 16,
+    "local_couplers": 26,
+    "mode_and_band_filter": 2,
+    "gain_die": 2
+   }
+  ],
+  "per_bank_area_ledger": [
+   {
+    "device_sites": 26.169999999999998,
+    "pump_fiber_landings": 0.64,
+    "separate_dichroic_and_low_mode_routers": 5.6,
+    "native_output_mode_transition": 0.7,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.3904393873863634,
+    "signal_alternate_route_delay": 0.3299999999999996,
+    "idler_flight": 2.7858143057259754,
+    "neighbor_access": 0.33,
+    "local_access": 0.8,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "signal_arm_alignment": 0.20440394863636363,
+    "alternate_native_input_offsets": 1.334950048953343
+   }
+  ],
+  "per_bank_physical_loads": [
+   {
+    "device_pulses": 14,
+    "voltage_edges": 28,
+    "flat_top_device_ps": 880.0,
+    "equivalent_device_ps_linear_ramps": 894.0,
+    "nominal_mask_packets_supplied_or_returned": 256,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4440.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4340.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2200.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "deskew": {
+     "first_load_signal_skews_ps": [
+      [
+       0.0
+      ],
+      [
+       37.5
+      ]
+     ],
+     "last_encounter_signal_skews_ps": [
+      [
+       37.5
+      ],
+      [
+       0.0
+      ]
+     ],
+     "exchange_arrival_skews_ps": [
+      {
+       "after_visit": 16,
+       "skews_ps": [
+        [
+         0.0
+        ],
+        [
+         37.5
+        ]
+       ]
+      }
+     ],
+     "aperture_reference": "Group clock offsets reference the aligned idler. Add the fixed site/arm signal skew where applicable. Address a common signal register before branch fanout."
+    },
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   }
+  ],
+  "per_bank_calendar": {
+   "min_signal_start_separation_ps": 102.5,
+   "min_signal_with_postcompute_clear_ps": 102.5,
+   "min_pump_or_idler_separation_ps": 140.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 10.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "per_bank_shortest_signal_free_mm": 1.9521969369318168,
+  "per_bank_shortest_idler_free_mm": 7.657701872727271,
+  "nonlinear_guides_programmed": 8,
+  "fixed_single_tone_conjugators": 0,
+  "final_output_amplifiers": 2,
+  "realizable_source_modes_per_guide": 3,
+  "each_bank_pump_spectra": 8,
+  "high_teeth_per_programmable_guide": 127,
+  "area_floor_mm2": 29.076827136715906,
+  "nominal_occupied_optical_mm2": 45.19477462207418,
+  "added_front_module_and_edge_mm2": 0.0,
+  "deduplicated_final_gain_filter_mm2": 0.0,
+  "rate_Gvec_s": 0.20408163265306123,
+  "dense_real_MACs_per_vector": 16384,
+  "area_scope": {
+   "PPLN_length_mm": 5.0,
+   "EO_path_per_gate_mm": 1.9,
+   "triplexer_pair_path_mm": 1.8,
+   "shared_tree_layer_mm": 0.18,
+   "local_access_mm": 2.0,
+   "each_neighbor_link_mm": 1.65,
+   "SOA_sites_included": true,
+   "pump_fiber_and_electrical_driver_area_excluded": true,
+   "mask_routing_complete": false
+  },
+  "additional_note": "Two-bank physical lists share both terminal SOAs and one filter per native output. The separate fixed-tone front, mode separation, route and fiber accesses enter once. Fixed 2x2 splitters have no per-tooth electrical events."
+ },
+ {
+  "card": "locked-iq256",
+  "matrix_n": 256,
+  "external_rails": 2,
+  "native_teeth": 64,
+  "read_shutter_ps": 0.0,
+  "assumed_guard_edge_ps": 1.5,
+  "site_prices_or_assumptions": {
+   "ppln": 1.25,
+   "eo_gate_including_guard_and_register_selectors": 1.0,
+   "gain_die": 0.75,
+   "bypass_complex_trim": 1.0,
+   "triplexer": 0.35,
+   "mode_and_band_filter": 0.75,
+   "carrier_trim": 0.06,
+   "one_to_eight_tree": 0.6,
+   "local_couplers": 0.035,
+   "shared_guard_auxiliaries_monitor_taps_and_dumps": 1.5
+  },
+  "per_bank_components": [
+   {
+    "ppln": 8,
+    "triplexer": 16,
+    "eo_gate_including_guard_and_register_selectors": 12,
+    "carrier_trim": 16,
+    "local_couplers": 26,
+    "mode_and_band_filter": 2,
+    "gain_die": 2
+   },
+   {
+    "ppln": 8,
+    "triplexer": 16,
+    "eo_gate_including_guard_and_register_selectors": 12,
+    "carrier_trim": 16,
+    "local_couplers": 26,
+    "mode_and_band_filter": 2,
+    "gain_die": 2
+   }
+  ],
+  "per_bank_area_ledger": [
+   {
+    "device_sites": 26.169999999999998,
+    "pump_fiber_landings": 0.64,
+    "separate_dichroic_and_low_mode_routers": 5.6,
+    "native_output_mode_transition": 0.7,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.2541700882954538,
+    "signal_alternate_route_delay": 0.33000000000000035,
+    "idler_flight": 2.7548409049261813,
+    "neighbor_access": 0.33,
+    "local_access": 0.8,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "signal_arm_alignment": 0.20440394863636363,
+    "alternate_native_input_offsets": 1.334950048953343
+   },
+   {
+    "device_sites": 26.169999999999998,
+    "pump_fiber_landings": 0.64,
+    "separate_dichroic_and_low_mode_routers": 5.6,
+    "native_output_mode_transition": 0.7,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.2541700882954538,
+    "signal_alternate_route_delay": 0.33000000000000035,
+    "idler_flight": 2.7548409049261813,
+    "neighbor_access": 0.33,
+    "local_access": 0.8,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "signal_arm_alignment": 0.20440394863636363,
+    "alternate_native_input_offsets": 1.334950048953343
+   }
+  ],
+  "per_bank_physical_loads": [
+   {
+    "device_pulses": 14,
+    "voltage_edges": 28,
+    "flat_top_device_ps": 880.0,
+    "equivalent_device_ps_linear_ramps": 894.0,
+    "nominal_mask_packets_supplied_or_returned": 256,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4280.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4185.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2120.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "deskew": {
+     "first_load_signal_skews_ps": [
+      [
+       0.0
+      ],
+      [
+       37.5
+      ]
+     ],
+     "last_encounter_signal_skews_ps": [
+      [
+       37.5
+      ],
+      [
+       0.0
+      ]
+     ],
+     "exchange_arrival_skews_ps": [
+      {
+       "after_visit": 16,
+       "skews_ps": [
+        [
+         0.0
+        ],
+        [
+         37.5
+        ]
+       ]
+      }
+     ],
+     "aperture_reference": "Group clock offsets reference the aligned idler. Add the fixed site/arm signal skew where applicable. Address a common signal register before branch fanout."
+    },
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   },
+   {
+    "device_pulses": 14,
+    "voltage_edges": 28,
+    "flat_top_device_ps": 880.0,
+    "equivalent_device_ps_linear_ramps": 894.0,
+    "nominal_mask_packets_supplied_or_returned": 256,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4280.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       4185.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2120.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "deskew": {
+     "first_load_signal_skews_ps": [
+      [
+       0.0
+      ],
+      [
+       37.5
+      ]
+     ],
+     "last_encounter_signal_skews_ps": [
+      [
+       37.5
+      ],
+      [
+       0.0
+      ]
+     ],
+     "exchange_arrival_skews_ps": [
+      {
+       "after_visit": 16,
+       "skews_ps": [
+        [
+         0.0
+        ],
+        [
+         37.5
+        ]
+       ]
+      }
+     ],
+     "aperture_reference": "Group clock offsets reference the aligned idler. Add the fixed site/arm signal skew where applicable. Address a common signal register before branch fanout."
+    },
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   }
+  ],
+  "per_bank_calendar": {
+   "min_signal_start_separation_ps": 97.5,
+   "min_signal_with_postcompute_clear_ps": 97.5,
+   "min_pump_or_idler_separation_ps": 135.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 5.5,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "per_bank_shortest_signal_free_mm": 1.2708504414772688,
+  "per_bank_shortest_idler_free_mm": 6.976355377272723,
+  "nonlinear_guides_programmed": 16,
+  "fixed_single_tone_conjugators": 2,
+  "final_output_amplifiers": 2,
+  "realizable_source_modes_per_guide": 3,
+  "each_bank_pump_spectra": 8,
+  "high_teeth_per_programmable_guide": 127,
+  "area_floor_mm2": 59.40287725470454,
+  "nominal_occupied_optical_mm2": 94.08781384436693,
+  "added_front_module_and_edge_mm2": 7.03275,
+  "deduplicated_final_gain_filter_mm2": 3.0,
+  "rate_Gvec_s": 0.21164021164021163,
+  "dense_real_MACs_per_vector": 65536,
+  "area_scope": {
+   "PPLN_length_mm": 5.0,
+   "EO_path_per_gate_mm": 1.9,
+   "triplexer_pair_path_mm": 1.8,
+   "shared_tree_layer_mm": 0.18,
+   "local_access_mm": 2.0,
+   "each_neighbor_link_mm": 1.65,
+   "SOA_sites_included": true,
+   "pump_fiber_and_electrical_driver_area_excluded": true,
+   "mask_routing_complete": false
+  },
+  "additional_note": "Two-bank physical lists share both terminal SOAs and one filter per native output. The separate fixed-tone front, mode separation, route and fiber accesses enter once. Fixed 2x2 splitters have no per-tooth electrical events."
+ },
+ {
+  "card": "locked-real160",
+  "matrix_n": 160,
+  "external_rails": 2,
+  "native_teeth": 80,
+  "read_shutter_ps": 0.0,
+  "assumed_guard_edge_ps": 1.5,
+  "site_prices_or_assumptions": {
+   "ppln": 1.25,
+   "eo_gate_including_guard_and_register_selectors": 1.0,
+   "gain_die": 0.75,
+   "bypass_complex_trim": 1.0,
+   "triplexer": 0.35,
+   "mode_and_band_filter": 0.75,
+   "carrier_trim": 0.06,
+   "one_to_eight_tree": 0.6,
+   "local_couplers": 0.035,
+   "shared_guard_auxiliaries_monitor_taps_and_dumps": 1.5
+  },
+  "per_bank_components": [
+   {
+    "ppln": 8,
+    "triplexer": 16,
+    "eo_gate_including_guard_and_register_selectors": 12,
+    "carrier_trim": 16,
+    "local_couplers": 26,
+    "mode_and_band_filter": 2,
+    "gain_die": 2
+   }
+  ],
+  "per_bank_area_ledger": [
+   {
+    "device_sites": 26.169999999999998,
+    "pump_fiber_landings": 0.64,
+    "separate_dichroic_and_low_mode_routers": 5.6,
+    "native_output_mode_transition": 0.7,
+    "one_period_input_guard": 2.685416931372137,
+    "signal_common_flight": 0.26439028572727186,
+    "signal_alternate_route_delay": 0.32999999999999996,
+    "idler_flight": 2.7548409049261813,
+    "neighbor_access": 0.33,
+    "local_access": 0.8,
+    "native_chip_access": 0.22,
+    "monitor_dump_and_alignment": 1.5,
+    "pump_edge_fanout": 1.50375,
+    "signal_arm_alignment": 0.1635231589090909,
+    "alternate_native_input_offsets": 1.3365019399805913
+   }
+  ],
+  "per_bank_physical_loads": [
+   {
+    "device_pulses": 14,
+    "voltage_edges": 28,
+    "flat_top_device_ps": 880.0,
+    "equivalent_device_ps_linear_ramps": 894.0,
+    "nominal_mask_packets_supplied_or_returned": 320,
+    "requires_per_tooth_electrical_controls_on_chip": false,
+    "groups": [
+     {
+      "purpose": "native input aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "guard splice",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       0.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common across native ports"
+     },
+     {
+      "purpose": "signal register load",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       -40.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "shared across modes, branch deskew can need separate clock taps"
+     },
+     {
+      "purpose": "signal register clear",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       5360.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "same hardware as load, second high pulse"
+     },
+     {
+      "purpose": "idler register extraction and output aperture",
+      "physical_sites_fired_per_event": 2,
+      "clock_offsets_ps": [
+       5265.0
+      ],
+      "flat_top_ps": 40.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 2,
+      "clock_fanout": "common idler timing across all branches"
+     },
+     {
+      "purpose": "outgoing and incoming neighbor selectors",
+      "physical_sites_fired_per_event": 4,
+      "clock_offsets_ps": [
+       2660.0
+      ],
+      "flat_top_ps": 80.0,
+      "rise_and_fall_each_ps": 1.5,
+      "physical_pulses_per_vector": 4,
+      "clock_fanout": "two source/destination clock taps per exchange, shared across native modes"
+     }
+    ],
+    "deskew": {
+     "first_load_signal_skews_ps": [
+      [
+       0.0
+      ],
+      [
+       38.0
+      ]
+     ],
+     "last_encounter_signal_skews_ps": [
+      [
+       38.0
+      ],
+      [
+       0.0
+      ]
+     ],
+     "exchange_arrival_skews_ps": [
+      {
+       "after_visit": 20,
+       "skews_ps": [
+        [
+         0.0
+        ],
+        [
+         38.0
+        ]
+       ]
+      }
+     ],
+     "aperture_reference": "Group clock offsets reference the aligned idler. Add the fixed site/arm signal skew where applicable. Address a common signal register before branch fanout."
+    },
+    "scope": "Normally passive return paths; each driven cross/clear action and each addressed termination is charged. Off-chip pump launch, correction and memory switching are external."
+   }
+  ],
+  "per_bank_calendar": {
+   "min_signal_start_separation_ps": 97.0,
+   "min_signal_with_postcompute_clear_ps": 97.0,
+   "min_pump_or_idler_separation_ps": 135.0,
+   "signal_support_plus_clearance_ps": 92.0,
+   "idler_support_plus_clearance_ps": 52.0,
+   "signal_margin_ps": 5.0,
+   "pass_signal_packet": true,
+   "pass_idler_packet": true,
+   "one_copy_uniform_pump_period_ok": null,
+   "uniform_rate": true,
+   "branch_detail": "All orientations and source groups. Fixed offsets of the P branches cancel in same-guide gap differences."
+  },
+  "per_bank_shortest_signal_free_mm": 1.3219514286363592,
+  "per_bank_shortest_idler_free_mm": 6.976355377272723,
+  "nonlinear_guides_programmed": 8,
+  "fixed_single_tone_conjugators": 0,
+  "final_output_amplifiers": 2,
+  "realizable_source_modes_per_guide": 3,
+  "each_bank_pump_spectra": 8,
+  "high_teeth_per_programmable_guide": 159,
+  "area_floor_mm2": 28.969515063681815,
+  "nominal_occupied_optical_mm2": 44.99842322091527,
+  "added_front_module_and_edge_mm2": 0.0,
+  "deduplicated_final_gain_filter_mm2": 0.0,
+  "rate_Gvec_s": 0.17226528854435832,
+  "dense_real_MACs_per_vector": 25600,
+  "area_scope": {
+   "PPLN_length_mm": 5.0,
+   "EO_path_per_gate_mm": 1.9,
+   "triplexer_pair_path_mm": 1.8,
+   "shared_tree_layer_mm": 0.18,
+   "local_access_mm": 2.0,
+   "each_neighbor_link_mm": 1.65,
+   "SOA_sites_included": true,
+   "pump_fiber_and_electrical_driver_area_excluded": true,
+   "mask_routing_complete": false
+  },
+  "additional_note": "Two-bank physical lists share both terminal SOAs and one filter per native output. The separate fixed-tone front, mode separation, route and fiber accesses enter once. Fixed 2x2 splitters have no per-tooth electrical events."
+ }
+]

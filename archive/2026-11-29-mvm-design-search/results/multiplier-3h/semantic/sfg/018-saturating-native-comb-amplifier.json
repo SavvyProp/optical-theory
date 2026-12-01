@@ -1,0 +1,75 @@
+{
+  "id": "sfg-018",
+  "date_utc": "2026-11-26T07:10:04.645554+00:00",
+  "name": "saturating-native-comb-amplifier",
+  "parent": "sfg-015",
+  "construction": "Replace ideal constant terminal gain with the short-pulse Frantz-Nodvik energy solution. Integrate cumulative energy through the actual time envelope, apply differential gain before reprojecting native comb teeth, and let inversion recover between 17 columns. Generate the amplifier noise in the time domain at the instantaneous gain, including a selectable excess noise figure. Calibrate before probes at nominal energy and enforce an explicit maximum available small-signal gain.",
+  "falsifier": "Does nominal zero-dB stage gain remain attainable across valid complex vectors with gain compression, intermode distortion and memory?",
+  "representative": [
+    {
+      "saturation_energy_pj": 0.3,
+      "required_small_signal_gain_db": 35.02356243501972,
+      "native_projection_scale_db_quantiles": [
+        -3.7755527149957553,
+        -3.5832179008500056,
+        -2.9818971319006766,
+        -2.1133047909632396,
+        -0.7442002207285914
+      ],
+      "energy_weighted_pair_rms": 0.42863114800254265,
+      "mean_out_of_band_power": 0.0018959903460498792,
+      "same17_both_fj": 13.823530511663035
+    },
+    {
+      "saturation_energy_pj": 1.0,
+      "required_small_signal_gain_db": 27.852681804342907,
+      "native_projection_scale_db_quantiles": [
+        -1.0819548478059393,
+        -0.9557917561310872,
+        -0.5859822235696414,
+        -0.13640422295770613,
+        0.35082318502948623
+      ],
+      "energy_weighted_pair_rms": 0.17377165257259755,
+      "mean_out_of_band_power": 0.00048602784363874706,
+      "same17_both_fj": 14.595199515751967
+    },
+    {
+      "saturation_energy_pj": 3.0,
+      "required_small_signal_gain_db": 25.93554936812037,
+      "native_projection_scale_db_quantiles": [
+        -0.3443651999944023,
+        -0.2985558461988319,
+        -0.12385056914859119,
+        0.054707654876650746,
+        0.11332322710453102
+      ],
+      "energy_weighted_pair_rms": 0.1009391922585291,
+      "mean_out_of_band_power": 6.692179115395363e-05,
+      "same17_both_fj": 14.795069700783865
+    },
+    {
+      "saturation_energy_pj": 10.0,
+      "required_small_signal_gain_db": 25.279047006718756,
+      "native_projection_scale_db_quantiles": [
+        -0.25232114937825634,
+        -0.2263835578385421,
+        -0.15750101805286004,
+        -0.0886304877182217,
+        -0.05072938315455988
+      ],
+      "energy_weighted_pair_rms": 0.09163864680919509,
+      "mean_out_of_band_power": 6.017378054932449e-06,
+      "same17_both_fj": 14.783637324217903
+    }
+  ],
+  "parts": "Same N48 two-SFG plus one serial-DFG design. One physical phase-insensitive native amplifier. Tests span 0.3-10 pJ reference saturation energy, +24/+27/+30 dB available unsaturated gain, and 3.01/5 dB noise figure as sensitivities.",
+  "native_port": "Native carrier, 25 GHz spacing, same T=40 ps packet and phase convention. M/N tooth counts follow output/input dimensions. Nominal external gain is calibrated; hardware loaded gain and application-independent accuracy are unverified.",
+  "energy": "The electrical estimate covers delivered compute and terminal DFG pumps at 25%, and signal-amplifier incremental light at 12.1%. Fresh W with terminal shared is 17 distinct W over one fixed native converter program. Same17 is 17 eligible reads of the same W; W and fixed pumps are separate. Compiler, controller, bias, locking and active routing power are additional.Amplifier cost uses actual aggregate emitted minus incident light from each full vector, not assumed unit output power.",
+  "outcome": "At 1 pJ saturation energy the 25 dB nominal design needs 27.85 dB small-signal gain at recovery persistence .35; with a 27 dB cap paired RMS is 17.4%. At 10 pJ and the same cap it is 9.2% but the sampled native projection still has a small negative median gain. These are device sensitivities, not measured hardware closure.",
+  "source": [
+    "loaded_amplifier.py",
+    "loaded-amplifier-panel.jsonl"
+  ],
+  "physics_source": "Frantz and Nodvik, Theory of Pulse Propagation in a Laser Amplifier, https://doi.org/10.1063/1.1702744"
+}
